@@ -1,0 +1,25 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_storage_browser_TGBrowserProvider["TGBrowserProvider"] {
+    -context : TGContext
+    +TGBrowserProvider(context: TGContext)
+    +createAction(actionId: String) TGActionProcessor
+    +createBrowserAction(actionId: String) TGActionProcessor
+    +createListeners()
+    +createOpenFileAction() TGActionProcessor
+    +createSaveFileAction() TGActionProcessor
+    +createSaveFileAsAction() TGActionProcessor
+    +findBrowserSession() TGBrowserSession
+    +openDocument()
+    +saveDocument()
+    +saveDocumentAs()
+    +updateSession(source: TGAbstractContext)
+  }
+  class java_org_herac_tuxguitar_android_storage_browser_TGBrowserUpdateFragmentListener["TGBrowserUpdateFragmentListener"] {
+    -actionMap : Map<String, TGFragmentController<?>>
+    -context : TGContext
+    +TGBrowserUpdateFragmentListener(context: TGContext)
+    +checkForFragmentToOpen(event: TGEvent)
+    +fillActionMap()
+    +findActivity() TGActivity
+    +processEvent(event: TGEvent)
+  }

@@ -1,0 +1,18 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_action_impl_ActionDialog["ActionDialog"] {
+    <<abstract>>
+    +BUTTON_HEIGHT : int
+    +BUTTON_WIDTH : int
+    +DEFAULT_MARGIN : int
+    +H_GAP : int
+    +V_GAP : int
+    -dialog : JFrame
+    +ActionDialog(context: TGContext, name: String)
+    #createDialog() JFrame
+    #getConstraints(column: int, row: int, weightx: float, weighty: float, fill: int) GridBagConstraints
+    #getConstraints(column: int, row: int, weightx: float, weighty: float, fill: int, colspan: int) GridBagConstraints
+    #getConstraints(column: int, row: int, weightx: float, weighty: float, fill: int, colspan: int, rowspan: int) GridBagConstraints
+    #getConstraints(column: int, row: int, weightx: float, weighty: float, fill: int, colspan: int, rowspan: int, margin: int) GridBagConstraints
+    #openDialog(context: TGActionContext)
+    #processAction(context: TGActionContext)
+  }

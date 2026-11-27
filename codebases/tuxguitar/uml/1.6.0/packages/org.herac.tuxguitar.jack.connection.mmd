@@ -1,0 +1,82 @@
+classDiagram
+  class java_org_herac_tuxguitar_jack_connection_JackConnection["JackConnection"] {
+    -dstPortId : long
+    -srcPortId : long
+    +JackConnection(srcPortId: long, dstPortId: long)
+    +equals(obj: Object) boolean
+    +getDstPortId() long
+    +getSrcPortId() long
+    +hashCode() int
+    +setDstPortId(dstPortId: long)
+    +setSrcPortId(srcPortId: long)
+  }
+  class java_org_herac_tuxguitar_jack_connection_JackConnectionConfig["JackConnectionConfig"] {
+    -JACK_AUTOMATICALLY_RESTORE_CONNECTIONS : String
+    -JACK_CONFIG_ID : String
+    -JACK_CONNECTIONS : String
+    -JACK_CONNECTIONS_SEPARATOR : String
+    -JACK_CONNECTIONS_SRC_DST_SEPARATOR : String
+    -context : TGContext
+    -jackConnectionManager : JackConnectionManager
+    +JackConnectionConfig(context: TGContext, jackConnectionManager: JackConnectionManager)
+    +load()
+    +save()
+  }
+  class java_org_herac_tuxguitar_jack_connection_JackConnectionListener["JackConnectionListener"] {
+    -jackConnectionProcess : JackConnectionProcess
+    +JackConnectionListener(context: TGContext, jackConnectionManager: JackConnectionManager)
+    +onPortRegistered()
+  }
+  class java_org_herac_tuxguitar_jack_connection_JackConnectionManager["JackConnectionManager"] {
+    -autoConnectPorts : boolean
+    -jackClient : JackClient
+    -jackClientProvider : JackClientProvider
+    -jackConnectionConfig : JackConnectionConfig
+    -jackConnectionListener : JackConnectionListener
+    -jackConnections : List<JackConnection>
+    +JackConnectionManager(context: TGContext, jackClientProvider: JackClientProvider)
+    +addJackConnection(jackConnection: JackConnection)
+    +clearJackConnections()
+    +connectAllPorts()
+    +connectPorts(jackConnection: JackConnection)
+    +createPortId(portName: String) long
+    +destroy()
+    +findPortNameById(portId: long) String
+    +findPortNameById(portId: long, portNames: List<String>) String
+    +getJackConnections() List<JackConnection>
+    +initialize()
+    +isAutoConnectPorts() boolean
+    +isJackClientOpen() boolean
+    +loadConfig()
+    +loadExistingConnection(existingConnections: List<JackConnection>, srcPortName: String, dstPortName: String)
+    +loadExistingConnections()
+    +loadExistingConnections(existingConnections: List<JackConnection>)
+    +loadExistingConnections(existingConnections: List<JackConnection>, srcPortName: String)
+    +loadPreviousConnectionsToExistingList(existingConnections: List<JackConnection>, existingPortNames: List<String>)
+    +openJackClient(quiet: boolean)
+    +saveConfig()
+    +setAutoConnectPorts(autoConnectPorts: boolean)
+  }
+  class java_org_herac_tuxguitar_jack_connection_JackConnectionPlugin["JackConnectionPlugin"] {
+    -jackConnectionManager : JackConnectionManager
+    +connect(context: TGContext)
+    +disconnect(context: TGContext)
+    +getJackConnectionManager() JackConnectionManager
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_jack_connection_JackConnectionProcess["JackConnectionProcess"] {
+    -JackConnectionProcessWaiting : boolean
+    -WAIT_MILLIS : long
+    -context : TGContext
+    -jackConnectionManager : JackConnectionManager
+    +JackConnectionProcess(context: TGContext, jackConnectionManager: JackConnectionManager)
+    +process()
+    +run()
+  }
+  java_org_herac_tuxguitar_jack_connection_JackConnectionConfig --> java_org_herac_tuxguitar_jack_connection_JackConnectionManager : jackConnectionManager
+  java_org_herac_tuxguitar_jack_connection_JackConnectionListener --> java_org_herac_tuxguitar_jack_connection_JackConnectionProcess : jackConnectionProcess
+  java_org_herac_tuxguitar_jack_connection_JackConnectionManager --> java_org_herac_tuxguitar_jack_connection_JackConnection : jackConnections
+  java_org_herac_tuxguitar_jack_connection_JackConnectionManager --> java_org_herac_tuxguitar_jack_connection_JackConnectionConfig : jackConnectionConfig
+  java_org_herac_tuxguitar_jack_connection_JackConnectionManager --> java_org_herac_tuxguitar_jack_connection_JackConnectionListener : jackConnectionListener
+  java_org_herac_tuxguitar_jack_connection_JackConnectionPlugin --> java_org_herac_tuxguitar_jack_connection_JackConnectionManager : jackConnectionManager
+  java_org_herac_tuxguitar_jack_connection_JackConnectionProcess --> java_org_herac_tuxguitar_jack_connection_JackConnectionManager : jackConnectionManager

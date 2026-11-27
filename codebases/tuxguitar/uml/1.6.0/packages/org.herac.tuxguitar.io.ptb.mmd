@@ -1,0 +1,104 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_ptb_PTFileFormatDetector["PTFileFormatDetector"] {
+    +PTB_VERSION : String
+    +PTFileFormatDetector()
+    +getFileFormat(is: InputStream) TGFileFormat
+    -readVersion(is: InputStream) String
+  }
+  class java_org_herac_tuxguitar_io_ptb_PTInputStream["PTInputStream"] {
+    +FILE_FORMAT : TGFileFormat
+    -parser : PTSongParser
+    -song : PTSong
+    -stream : InputStream
+    +PTInputStream()
+    -close()
+    +getFileFormat() TGFileFormat
+    +read(handle: TGSongReaderHandle)
+    -readBarLine(section: PTSection)
+    -readBoolean() boolean
+    -readByte() int
+    -readChord()
+    -readChordText()
+    -readDataInstruments(track: PTTrack)
+    -readDirection(section: PTSection)
+    -readDynamic()
+    -readFloattingText()
+    -readFontSetting()
+    -readGuitarIn(track: PTTrack)
+    -readHeaderItems() int
+    -readInt() int
+    -readKeySignature()
+    -readNote(beat: PTBeat)
+    -readPosition(staff: int, voice: int, section: PTSection)
+    -readRehearsalSign()
+    -readRhythmSlash()
+    -readSection(section: PTSection)
+    -readSectionSymbol(track: PTTrack)
+    -readShort() int
+    -readSongInfo()
+    -readStaff(staff: int, section: PTSection)
+    -readString() String
+    -readString(length: int) String
+    -readTempoMarker(track: PTTrack)
+    -readTimeSignature(bar: PTBar)
+    -readTrackInfo(track: PTTrack)
+    -skip(bytes: int)
+  }
+  class java_org_herac_tuxguitar_io_ptb_PTInputStreamPlugin["PTInputStreamPlugin"] {
+    +MODULE_ID : String
+    +PTInputStreamPlugin()
+    #createFileFormatDetector(context: TGContext) TGFileFormatDetector
+    #createInputStream(context: TGContext) TGSongReader
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_ptb_PTSongParser["PTSongParser"] {
+    -helper : TrackHelper
+    -manager : TGSongManager
+    +PTSongParser(factory: TGFactory)
+    -createTrack(tgSong: TGSong) TGTrack
+    -createTrack(tgSong: TGSong, info: PTTrackInfo) TGTrack
+    -getBeat(measure: TGMeasure, start: long) TGBeat
+    -getMeasure(tgSong: TGSong, track: TGTrack, start: long) TGMeasure
+    -getMeasure(tgSong: TGSong, trackNumber: int, start: long) TGMeasure
+    +getStaffTrack(tgSong: TGSong, staff: int) TGTrack
+    -getTrack(tgSong: TGSong, number: int) TGTrack
+    -hasSameInfo(tgSong: TGSong, track: TGTrack, info: PTTrackInfo) boolean
+    -makeBend(value: int) TGEffectBend
+    -parseBar(bar: PTBar)
+    -parseBeat(tgSong: TGSong, beat: PTBeat)
+    -parseGuitarIn(tgSong: TGSong, track: PTTrack, guitarIn: PTGuitarIn)
+    -parsePosition(tgSong: TGSong, track: PTTrack, position: PTPosition)
+    -parseProperties(tgSong: TGSong, info: PTSongInfo)
+    +parseSong(src: PTSong) TGSong
+    -parseTempo(tgSong: TGSong, tempo: PTTempo)
+    -parseTrack(tgSong: TGSong, track: PTTrack)
+    -setTrackInfo(tgSong: TGSong, tgTrack: TGTrack, info: PTTrackInfo)
+  }
+  class java_org_herac_tuxguitar_io_ptb_PTSongSynchronizerUtil["PTSongSynchronizerUtil"] {
+    -applyInfo(src: PTSongInfo, dst: PTSongInfo)
+    -applyInfos(src: PTTrack, dst: PTTrack)
+    -applyRepeats(src: PTTrack, dst: PTTrack)
+    -applyRepeats(src: PTTrack, dst: PTTrack, index: PTIndex, rd: PTSongSynchronizerData, useds: List<PTDirection>)
+    -canUseDirection(direction: PTDirection, useds: List<PTDirection>) boolean
+    -findUnusedDirection(src: PTTrack, useds: List<PTDirection>, value: int, sEndIndex: int, pEndIndex: int) PTIndex
+    -findUnusedDirection(src: PTTrack, useds: List<PTDirection>, value: int, sEndIndex: int, pEndIndex: int, activeSymbol: int) PTIndex
+    -synchronizeTrack(src: PTTrack, dst: PTTrack)
+    +synchronizeTracks(src: PTSong, dst: PTSong)
+  }
+  class java_org_herac_tuxguitar_io_ptb_PTSongSynchronizerUtil_PTIndex["PTSongSynchronizerUtil.PTIndex"] {
+    #c : int
+    #p : int
+    #s : int
+    #PTIndex(s: int, p: int, c: int)
+  }
+  class java_org_herac_tuxguitar_io_ptb_PTSongSynchronizerUtil_PTSongSynchronizerData["PTSongSynchronizerUtil.PTSongSynchronizerData"] {
+    #findActiveSymbol : int
+    #repeatAlternative : boolean
+    #repeatInProgress : boolean
+    #repeatNumber : int
+    #repeatStart : PTIndex
+    #skip : boolean
+    #PTSongSynchronizerData()
+  }
+  java_org_herac_tuxguitar_io_ptb_PTInputStream --> java_org_herac_tuxguitar_io_ptb_PTSongParser : parser
+  java_org_herac_tuxguitar_io_ptb_PTSongSynchronizerUtil_PTSongSynchronizerData --> java_org_herac_tuxguitar_io_ptb_PTSongSynchronizerUtil_PTIndex : repeatStart

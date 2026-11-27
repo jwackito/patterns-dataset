@@ -1,0 +1,58 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_component_tab_edit_EditorKit["EditorKit"] {
+    +ATTRIBUTE_X : String
+    +ATTRIBUTE_Y : String
+    -FIRST_LINE_VALUES : int
+    +MOUSE_MODE_EDITION : int
+    +MOUSE_MODE_SELECTION : int
+    -mouseKit : MouseKit
+    -mouseMode : int
+    -natural : boolean
+    -selectedMeasure : TGMeasureImpl
+    -tablature : Tablature
+    +EditorKit(tablature: Tablature)
+    +fillAddOrRemoveBeat(context: TGAbstractContext) boolean
+    +fillCreateNoteContext(targetContext: TGAbstractContext) boolean
+    +fillRemoveNoteContext(context: TGAbstractContext) boolean
+    +fillSelection(context: TGAbstractContext) boolean
+    -findBestString(track: TGTrack, voice: TGVoice, value: int) TGString
+    -findBestVoice(measure: TGMeasureImpl, x: float) TGVoiceImpl
+    -findSelectedBeat(measure: TGMeasureImpl, x: float) TGBeatImpl
+    -findSelectedMeasure(track: TGTrackImpl, x: float, y: float) TGMeasureImpl
+    -findSelectedString(measure: TGMeasureImpl, y: float) TGString
+    -findSelectedTrack(y: float) TGTrackImpl
+    +getMouseKit() MouseKit
+    +getMouseMode() int
+    -getRealStart(voice: TGVoiceImpl, x: float) long
+    -getRealValue(value: int) int
+    +getTablature() Tablature
+    +isMouseEditionAvailable() boolean
+    +isNatural() boolean
+    -isPaintableBeat(beat: TGBeat) boolean
+    +isScoreEnabled() boolean
+    +paintSelection(layout: TGLayout, painter: UIPainter)
+    +resetSelectedMeasure()
+    -setDefaults()
+    +setMouseMode(mouseMode: int)
+    +setNatural(natural: boolean)
+    +updateSelectedMeasure(context: TGAbstractContext) boolean
+  }
+  class java_org_herac_tuxguitar_app_view_component_tab_edit_MouseKit["MouseKit"] {
+    -kit : EditorKit
+    -menuOpen : boolean
+    -position : UIPosition
+    -startPosition : UIPosition
+    +MouseKit(kit: EditorKit)
+    +executeAction(actionId: String, position: UIPosition, event: UIEvent, byPassProcessing: boolean)
+    +isBusy() boolean
+    +onMenuHide(event: UIMenuEvent)
+    +onMenuShow(event: UIMenuEvent)
+    +onMouseDown(event: UIMouseEvent)
+    +onMouseDrag(event: UIMouseEvent)
+    +onMouseExit(event: UIMouseEvent)
+    +onMouseMove(event: UIMouseEvent)
+    +onMouseUp(event: UIMouseEvent)
+    +onZoom(event: UIZoomEvent)
+  }
+  java_org_herac_tuxguitar_app_view_component_tab_edit_EditorKit --> java_org_herac_tuxguitar_app_view_component_tab_edit_MouseKit : mouseKit
+  java_org_herac_tuxguitar_app_view_component_tab_edit_MouseKit --> java_org_herac_tuxguitar_app_view_component_tab_edit_EditorKit : kit

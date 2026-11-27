@@ -1,0 +1,57 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_gpx_v6_GPXByteBuffer["GPXByteBuffer"] {
+    -BUFFER_TYPE_BITS : int
+    -buffer : byte[]
+    -position : int
+    +GPXByteBuffer(buffer: byte[])
+    +end() boolean
+    +length() int
+    +offset() int
+    +readBit() int
+    +readBits(count: int) int
+    +readBitsReversed(count: int) int
+    +readBytes(count: int) byte[]
+  }
+  class java_org_herac_tuxguitar_io_gpx_v6_GPXFileFormatDetector["GPXFileFormatDetector"] {
+    +GPXFileFormatDetector()
+    +getFileFormat(is: InputStream) TGFileFormat
+  }
+  class java_org_herac_tuxguitar_io_gpx_v6_GPXFileSystem["GPXFileSystem"] {
+    -HEADER_BCFS : int
+    -HEADER_BCFZ : int
+    -fileSystem : List<GPXFile>
+    +GPXFileSystem()
+    -getBytes(in: InputStream) byte[]
+    -getBytes(source: byte[], offset: int, length: int) byte[]
+    +getFileContents(fileName: String) byte[]
+    +getFileContentsAsStream(fileName: String) InputStream
+    +getFileContentsAsString(fileName: String) String
+    +getFileNames() List<String>
+    +getHeader(in: InputStream) int
+    -getInteger(in: InputStream) int
+    -getInteger(source: byte[], offset: int) int
+    -getString(source: byte[], offset: int, length: int) String
+    +isSupportedHeader(header: int) boolean
+    +load(header: int, in: InputStream)
+    +load(header: int, srcBuffer: GPXByteBuffer)
+    +load(in: InputStream)
+  }
+  class java_org_herac_tuxguitar_io_gpx_v6_GPXFileSystem_GPXFile["GPXFileSystem.GPXFile"] {
+    -fileContents : byte[]
+    -fileName : String
+    +GPXFile(fileName: String, fileContents: byte[])
+    +getFileContents() byte[]
+    +getFileName() String
+  }
+  class java_org_herac_tuxguitar_io_gpx_v6_GPXInputStream["GPXInputStream"] {
+    +FILE_FORMAT : TGFileFormat
+    +getFileFormat() TGFileFormat
+    +read(handle: TGSongReaderHandle)
+  }
+  class java_org_herac_tuxguitar_io_gpx_v6_GPXInputStreamPlugin["GPXInputStreamPlugin"] {
+    +GPXInputStreamPlugin()
+    #createFileFormatDetector(context: TGContext) TGFileFormatDetector
+    #createInputStream(context: TGContext) TGSongReader
+    +getModuleId() String
+  }
+  java_org_herac_tuxguitar_io_gpx_v6_GPXFileSystem --> java_org_herac_tuxguitar_io_gpx_v6_GPXFileSystem_GPXFile : fileSystem

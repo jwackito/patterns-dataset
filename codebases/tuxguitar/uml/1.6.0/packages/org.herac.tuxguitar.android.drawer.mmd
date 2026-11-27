@@ -1,0 +1,41 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_drawer_TGDrawerActionInterceptor["TGDrawerActionInterceptor"] {
+    -drawerManager : TGDrawerManager
+    +TGDrawerActionInterceptor(drawerManager: TGDrawerManager)
+    +closeDrawerLater()
+    +intercept(id: String, context: TGActionContext) boolean
+  }
+  class java_org_herac_tuxguitar_android_drawer_TGDrawerEventListener["TGDrawerEventListener"] {
+    -drawerManager : TGDrawerManager
+    +TGDrawerEventListener(drawerManager: TGDrawerManager)
+    +closeDrawer()
+    +processEvent(event: TGEvent)
+    +processNavigationEvent(event: TGEvent)
+  }
+  class java_org_herac_tuxguitar_android_drawer_TGDrawerManager["TGDrawerManager"] {
+    -activity : TGActivity
+    -drawerBuilder : TGDrawerViewBuilder
+    -drawerLayout : DrawerLayout
+    -drawerToggle : ActionBarDrawerToggle
+    -drawerView : ViewGroup
+    -open : boolean
+    +TGDrawerManager(activity: TGActivity)
+    +appendListeners()
+    +closeDrawer()
+    +findContext() TGContext
+    +initialize()
+    +isOpen() boolean
+    +onConfigurationChanged(configuration: Configuration)
+    +onOpenFragment(controller: TGFragmentController<?>)
+    +onOptionsItemSelected(item: MenuItem) boolean
+    +onVisibilityChanged()
+    +setDrawerBuilder(drawerBuilder: TGDrawerViewBuilder)
+    +syncState()
+  }
+  class java_org_herac_tuxguitar_android_drawer_TGDrawerViewBuilder["TGDrawerViewBuilder"] {
+    <<interface>>
+    ~onOpenFragment(controller: TGFragmentController<?>, drawerView: ViewGroup)
+  }
+  java_org_herac_tuxguitar_android_drawer_TGDrawerActionInterceptor --> java_org_herac_tuxguitar_android_drawer_TGDrawerManager : drawerManager
+  java_org_herac_tuxguitar_android_drawer_TGDrawerEventListener --> java_org_herac_tuxguitar_android_drawer_TGDrawerManager : drawerManager
+  java_org_herac_tuxguitar_android_drawer_TGDrawerManager --> java_org_herac_tuxguitar_android_drawer_TGDrawerViewBuilder : drawerBuilder

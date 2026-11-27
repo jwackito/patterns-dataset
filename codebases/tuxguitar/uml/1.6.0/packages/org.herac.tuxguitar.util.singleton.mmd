@@ -1,0 +1,9 @@
+classDiagram
+  class java_org_herac_tuxguitar_util_singleton_TGSingletonFactory["TGSingletonFactory"] {
+    <<interface>>
+    ~createInstance(context: TGContext) T
+  }
+  class java_org_herac_tuxguitar_util_singleton_TGSingletonUtil["TGSingletonUtil"] {
+    +getInstance(context: TGContext, key: String, factory: TGSingletonFactory<T>) T
+    -getSingletonLock(context: TGContext, key: String) Object
+  }

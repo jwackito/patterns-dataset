@@ -1,0 +1,26 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_plugin_TGPluginInfoDialog["TGPluginInfoDialog"] {
+    +ATTRIBUTE_MODULE_ID : String
+    -setBold(factory: UIFactory, label: UILabel)
+    +show(context: TGViewContext)
+    -showInfoString(factory: UIFactory, parent: UIPanel, key: String, value: String, row: int)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_plugin_TGPluginInfoDialogController["TGPluginInfoDialogController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_plugin_TGPluginListDialog["TGPluginListDialog"] {
+    -TABLE_HEIGHT : float
+    -TABLE_WIDTH : float
+    +configure(context: TGContext, parent: UIWindow, moduleId: String)
+    -getModuleIds() List<String>
+    -isConfigurable(moduleId: String) boolean
+    +show(context: TGViewContext)
+    +showInfo(context: TGContext, parent: UIWindow, moduleId: String)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_plugin_TGPluginListDialogController["TGPluginListDialogController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_plugin_TGPluginSettingsDialogController["TGPluginSettingsDialogController"] {
+    +ATTRIBUTE_MODULE_ID : String
+    +openView(context: TGViewContext)
+  }

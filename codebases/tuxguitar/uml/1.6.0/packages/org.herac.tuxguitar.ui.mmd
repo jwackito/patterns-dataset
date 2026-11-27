@@ -1,0 +1,72 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_UIApplication["UIApplication"] {
+    <<interface>>
+    ~getAppearance() UIAppearance
+    ~getFactory() UIFactory
+    ~isInUiThread() boolean
+    ~openUrl(url: URL)
+    ~runInUiThread(runnable: Runnable)
+    ~start(runnable: Runnable)
+  }
+  class java_org_herac_tuxguitar_ui_UIApplicationFactory["UIApplicationFactory"] {
+    <<interface>>
+    ~createApplication(name: String) UIApplication
+  }
+  class java_org_herac_tuxguitar_ui_UIComponent["UIComponent"] {
+    <<interface>>
+    ~dispose()
+    ~getData(key: String) T
+    ~isDisposed() boolean
+    ~setData(key: String, data: T)
+  }
+  class java_org_herac_tuxguitar_ui_UIFactory["UIFactory"] {
+    <<interface>>
+    ~createButton(parent: UIContainer) UIButton
+    ~createCanvas(parent: UIContainer, bordered: boolean) UICanvas
+    ~createCheckBox(parent: UIContainer) UICheckBox
+    ~createCheckTable(parent: UIContainer, headerVisible: boolean) UICheckTable<T>
+    ~createColorChooser(parent: UIWindow) UIColorChooser
+    ~createDirectoryChooser(parent: UIWindow) UIDirectoryChooser
+    ~createDropDownSelect(parent: UIContainer) UIDropDownSelect<T>
+    ~createFontChooser(parent: UIWindow) UIFontChooser
+    ~createHorizontalDivider(parent: UIContainer) UIDivider
+    ~createHorizontalScale(parent: UIContainer) UIScale
+    ~createHorizontalSeparator(parent: UIContainer) UISeparator
+    ~createHorizontalSlider(parent: UIContainer) UISlider
+    ~createHorizontalToolBar(parent: UIContainer) UIToolBar
+    ~createImageView(parent: UIContainer) UIImageView
+    ~createIndeterminateProgressBar(parent: UIContainer) UIIndeterminateProgressBar
+    ~createKnob(parent: UIContainer) UIKnob
+    ~createLabel(parent: UIContainer) UILabel
+    ~createLegendPanel(parent: UIContainer) UILegendPanel
+    ~createLinkLabel(parent: UIContainer) UILinkLabel
+    ~createListBoxSelect(parent: UIContainer) UIListBoxSelect<T>
+    ~createMenuBar(parent: UIWindow) UIMenuBar
+    ~createOpenFileChooser(parent: UIWindow) UIFileChooser
+    ~createPanel(parent: UIContainer, bordered: boolean) UIPanel
+    ~createPasswordField(parent: UIContainer) UIPasswordField
+    ~createPopupMenu(parent: UIWindow) UIPopupMenu
+    ~createPrinterChooser(parent: UIWindow) UIPrinterChooser
+    ~createProgressBar(parent: UIContainer) UIProgressBar
+    ~createRadioButton(parent: UIContainer) UIRadioButton
+    ~createReadOnlyTextBox(parent: UIContainer, vScroll: boolean, hScroll: boolean) UIReadOnlyTextBox
+    ~createReadOnlyTextField(parent: UIContainer) UIReadOnlyTextField
+    ~createSaveFileChooser(parent: UIWindow) UIFileChooser
+    ~createScrollBarPanel(parent: UIContainer, vScroll: boolean, hScroll: boolean, bordered: boolean) UIScrollBarPanel
+    ~createSpinner(parent: UIContainer) UISpinner
+    ~createSplashWindow() UISplashWindow
+    ~createTabFolder(parent: UIContainer, showClose: boolean) UITabFolder
+    ~createTable(parent: UIContainer, headerVisible: boolean) UITable<T>
+    ~createTextArea(parent: UIContainer, vScroll: boolean, hScroll: boolean) UITextArea
+    ~createTextField(parent: UIContainer) UITextField
+    ~createToggleButton(parent: UIContainer) UIToggleButton
+    ~createVerticalDivider(parent: UIContainer) UIDivider
+    ~createVerticalScale(parent: UIContainer) UIScale
+    ~createVerticalSeparator(parent: UIContainer) UISeparator
+    ~createVerticalSlider(parent: UIContainer) UISlider
+    ~createVerticalToolBar(parent: UIContainer) UIToolBar
+    ~createWindow() UIWindow
+    ~createWindow(parent: UIWindow, modal: boolean, resizable: boolean) UIWindow
+    ~createWrapLabel(parent: UIContainer) UIWrapLabel
+  }
+  java_org_herac_tuxguitar_ui_UIApplication --|> java_org_herac_tuxguitar_ui_UIComponent

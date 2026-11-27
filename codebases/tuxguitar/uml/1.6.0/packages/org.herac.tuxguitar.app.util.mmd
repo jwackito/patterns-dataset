@@ -1,0 +1,149 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_util_ArgumentParser["ArgumentParser"] {
+    -OPTION_HELP : String[]
+    -OPTION_JRE_INFO : String[]
+    -OPTION_VERSION : String[]
+    -TG_DEFAULT_URL : String
+    -arguments : String[]
+    -processAndExit : boolean
+    -url : URL
+    +ArgumentParser(arguments: String[])
+    -checkHelp()
+    -checkProperties()
+    -checkSystemInfo()
+    -checkURL()
+    -checkVersion()
+    +getURL() URL
+    -makeURL(spec: String) boolean
+    -parse()
+    #print(s: String)
+    #print(s: String, ignoreNull: boolean)
+    +processAndExit() boolean
+  }
+  class java_org_herac_tuxguitar_app_util_MidiTickUtil_59c93a96["MidiTickUtil"] {
+    +getEHeader() int
+    +getSHeader() int
+    +getStart(tick: long) long
+    -getStartPoint() long
+    +getTick(start: long) long
+  }
+  class java_org_herac_tuxguitar_app_util_MidiTickUtil_761ec59b["MidiTickUtil"] {
+    +getEHeader(context: TGContext) int
+    +getSHeader(context: TGContext) int
+    +getStart(context: TGContext, tick: long) long
+    -getStartPoint(context: TGContext) long
+    +getTick(context: TGContext, start: long) long
+  }
+  class java_org_herac_tuxguitar_app_util_SyncThread["SyncThread"] {
+    -runnable : Runnable
+    +SyncThread(runnable: Runnable)
+    +run()
+  }
+  class java_org_herac_tuxguitar_app_util_TGClassLoader["TGClassLoader"] {
+    -classLoader : URLClassLoaderImpl
+    -filePaths : String[]
+    -TGClassLoader()
+    +addPath(path: String)
+    +addPaths(folder: File)
+    +getClassLoader() ClassLoader
+    +getFilePaths() String[]
+    +getInstance(context: TGContext) TGClassLoader
+    +getResource(name: String) URL
+    +getResourceAsStream(name: String) InputStream
+    +getResources(name: String) Enumeration<URL>
+    +loadClass(name: String) Class<T>
+    +setFilePaths(filePaths: String[])
+  }
+  class java_org_herac_tuxguitar_app_util_TGClassLoader_URLClassLoaderImpl["TGClassLoader.URLClassLoaderImpl"] {
+    +URLClassLoaderImpl()
+    +addURL(url: URL)
+  }
+  class java_org_herac_tuxguitar_app_util_TGFileChooser["TGFileChooser"] {
+    +ALL_FORMATS : TGFileFormat
+    +DEFAULT_OPEN_FILENAME : String
+    +DEFAULT_SAVE_FILENAME : String
+    -context : TGContext
+    -TGFileChooser(context: TGContext)
+    +getDefaultChooserPath() String
+    +getInstance(context: TGContext) TGFileChooser
+    +openChooser(handler: TGFileChooserHandler, format: TGFileFormat, style: Integer)
+    +openChooser(handler: TGFileChooserHandler, format: TGFileFormat, style: Integer, fileName: String)
+    +openChooser(handler: TGFileChooserHandler, format: TGFileFormat, style: Integer, fileName: String, chooserPath: String)
+    +openChooser(handler: TGFileChooserHandler, format: TGFileFormat, style: Integer, fileName: String, chooserPath: String, defaultExtension: String)
+    +openChooser(handler: TGFileChooserHandler, formats: List<TGFileFormat>, style: Integer)
+    +openChooser(handler: TGFileChooserHandler, formats: List<TGFileFormat>, style: Integer, fileName: String)
+    +openChooser(handler: TGFileChooserHandler, formats: List<TGFileFormat>, style: Integer, fileName: String, chooserPath: String)
+    +openChooser(handler: TGFileChooserHandler, formats: List<TGFileFormat>, style: Integer, fileName: String, chooserPath: String, defaultExtension: String)
+    +toFileFormatList(format: TGFileFormat) List<TGFileFormat>
+  }
+  class java_org_herac_tuxguitar_app_util_TGFileUtils["TGFileUtils"] {
+    -FILE_SCHEME : String
+    +PATH_HOME : String
+    +PATH_USER_CONFIG : String
+    +PATH_USER_DIR : String
+    +PATH_USER_PLUGINS_CONFIG : String
+    +PATH_USER_SHARE_PATH : String
+    -TG_CLASS_PATH : String
+    -TG_LIBRARY_EXTENSION : String
+    -TG_LIBRARY_PATH : String
+    -TG_LIBRARY_PREFIX : String
+    -TG_SHARE_PATH : String
+    +TG_STATIC_SHARED_PATHS : String[]
+    +getDecodedFileName(fileName: String) String
+    +getDecodedFileName(uri: URI) String
+    +getDecodedFileName(url: URL) String
+    +getDecodedPath(path: String) String
+    +getFileNames(context: TGContext, resource: String) String[]
+    -getResourcePath(context: TGContext, resource: String) String
+    -getStaticSharedPaths() String[]
+    -getUrlPath(url: URL) String
+    +isDirectoryAndReadable(file: File) boolean
+    +isExistentAndReadable(file: File) boolean
+    +isLocalFile(uri: URI) boolean
+    +isLocalFile(url: URL) boolean
+    +loadClasspath(context: TGContext)
+    +loadImage(context: TGContext, skin: String, name: String) UIImage
+    +loadLibraries(context: TGContext)
+    +tryCreateDirectory(file: File) boolean
+  }
+  class java_org_herac_tuxguitar_app_util_TGMessageDialogUtil["TGMessageDialogUtil"] {
+    +errorMessage(context: TGContext, window: UIWindow, message: String)
+    +infoMessage(context: TGContext, title: String, message: String)
+    +infoMessage(context: TGContext, window: UIWindow, title: String, message: String)
+    +showMessage(context: TGContext, window: UIWindow, title: String, message: String, style: int)
+  }
+  class java_org_herac_tuxguitar_app_util_TGMusicKeyNames["TGMusicKeyNames"] {
+    -names : String[]
+    -prefix : String
+    -sharp : boolean
+    +TGMusicKeyNames(sharp: boolean, prefix: String)
+    +getNames() String[]
+    +loadProperties()
+    +processEvent(event: TGEvent)
+  }
+  class java_org_herac_tuxguitar_app_util_TGMusicKeyUtils["TGMusicKeyUtils"] {
+    -DEFAULT_KEY_NAMES : String[][]
+    +PREFIX_CHORD : String
+    +PREFIX_FRETBOARD : String
+    +PREFIX_MATRIX : String
+    +PREFIX_SCALE : String
+    +PREFIX_TUNING : String
+    +getFlatKeyNames(prefix: String) String[]
+    -getName(prefix: String, key: int, signature: int) String
+    +getSharpKeyNames(prefix: String) String[]
+    -loadFlatKeyNames(names: String[], prefix: String)
+    #loadKeyNames(names: String[], prefix: String, sharp: boolean)
+    -loadSharpKeyNames(names: String[], prefix: String)
+  }
+  class java_org_herac_tuxguitar_app_util_TGResourceUtils["TGResourceUtils"] {
+    +loadIcon(resource: String) Icon
+  }
+  class java_org_herac_tuxguitar_app_util_TGSplash["TGSplash"] {
+    -context : TGContext
+    -shell : UISplashWindow
+    -TGSplash(context: TGContext)
+    +finish()
+    +getInstance(context: TGContext) TGSplash
+    +init()
+  }
+  java_org_herac_tuxguitar_app_util_TGClassLoader --> java_org_herac_tuxguitar_app_util_TGClassLoader_URLClassLoaderImpl : classLoader

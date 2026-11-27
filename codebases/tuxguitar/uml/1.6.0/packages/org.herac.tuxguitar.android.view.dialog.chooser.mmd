@@ -1,0 +1,24 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_chooser_TGChooserDialog["TGChooserDialog"] {
+    +TGChooserDialog()
+    +onChooseInNewThread(handler: TGChooserDialogHandler<T>, value: T)
+    +onCreateDialog() Dialog
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_chooser_TGChooserDialogController["TGChooserDialogController"] {
+    +ATTRIBUTE_HANDLER : String
+    +ATTRIBUTE_OPTIONS : String
+    +ATTRIBUTE_TITLE : String
+    +TGChooserDialogController()
+    +createNewInstance() TGChooserDialog<T>
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_chooser_TGChooserDialogHandler["TGChooserDialogHandler"] {
+    <<interface>>
+    ~onChoose(value: T)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_chooser_TGChooserDialogOption["TGChooserDialogOption"] {
+    -label : String
+    -value : T
+    +TGChooserDialogOption(label: String, value: T)
+    +getLabel() String
+    +getValue() T
+  }

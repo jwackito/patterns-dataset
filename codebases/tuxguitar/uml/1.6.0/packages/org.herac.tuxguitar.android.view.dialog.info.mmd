@@ -1,0 +1,15 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_info_TGSongInfoDialog["TGSongInfoDialog"] {
+    +TGSongInfoDialog()
+    +fillSongInfo()
+    +getSong() TGSong
+    +getTextFieldValue(textFieldId: int) String
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +setTextFieldValue(textFieldId: int, value: String)
+    +updateSongInfo()
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_info_TGSongInfoDialogController["TGSongInfoDialogController"] {
+    +createNewInstance() TGSongInfoDialog
+  }

@@ -1,0 +1,67 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_system_properties_TGDefaultAndStoredPropertiesHandler["TGDefaultAndStoredPropertiesHandler"] {
+    -context : TGContext
+    -defaultsPrefix : String
+    -defaultsSuffix : String
+    -storedPrefix : String
+    -storedSuffix : String
+    +TGDefaultAndStoredPropertiesHandler(context: TGContext, defaultsPrefix: String, defaultsSuffix: String, storedPrefix: String, storedSuffix: String)
+    -readDefaultProperties(properties: TGProperties, module: String)
+    +readProperties(properties: TGProperties, module: String)
+    -readStoredProperties(properties: TGProperties, module: String)
+    +writeProperties(properties: TGProperties, module: String)
+  }
+  class java_org_herac_tuxguitar_app_system_properties_TGFilePropertiesHandler["TGFilePropertiesHandler"] {
+    +TGFilePropertiesHandler(prefix: String, suffix: String)
+    +readProperties(properties: TGProperties, module: String)
+    +writeProperties(properties: TGProperties, module: String)
+  }
+  class java_org_herac_tuxguitar_app_system_properties_TGFilePropertiesReader["TGFilePropertiesReader"] {
+    +TGFilePropertiesReader(prefix: String, suffix: String)
+    +readProperties(properties: TGProperties, module: String)
+  }
+  class java_org_herac_tuxguitar_app_system_properties_TGFilePropertiesWriter["TGFilePropertiesWriter"] {
+    +TGFilePropertiesWriter(prefix: String, suffix: String)
+    +writeProperties(properties: TGProperties, module: String)
+  }
+  class java_org_herac_tuxguitar_app_system_properties_TGPropertiesAdapter["TGPropertiesAdapter"] {
+    +initialize(context: TGContext)
+  }
+  class java_org_herac_tuxguitar_app_system_properties_TGPropertiesBaseHandler["TGPropertiesBaseHandler"] {
+    -prefix : String
+    -suffix : String
+    +TGPropertiesBaseHandler(prefix: String, suffix: String)
+    +getPrefix() String
+    +getSuffix() String
+  }
+  class java_org_herac_tuxguitar_app_system_properties_TGPropertiesFactoryImpl["TGPropertiesFactoryImpl"] {
+    +createProperties() TGProperties
+  }
+  class java_org_herac_tuxguitar_app_system_properties_TGPropertiesImpl["TGPropertiesImpl"] {
+    -properties : Properties
+    +TGPropertiesImpl()
+    +clear()
+    +getValue(key: String) String
+    +load(inputStream: InputStream)
+    +remove(key: String)
+    +setValue(key: String, value: String)
+    +store(outputStream: OutputStream, comments: String)
+    +update(newProperties: Properties)
+  }
+  class java_org_herac_tuxguitar_app_system_properties_TGPropertiesUIUtil["TGPropertiesUIUtil"] {
+    +getColorModelValue(context: TGContext, properties: TGProperties, key: String) UIColorModel
+    +getColorModelValue(context: TGContext, properties: TGProperties, key: String, defaultValue: UIColorModel) UIColorModel
+    +getFontModelValue(properties: TGProperties, key: String) UIFontModel
+    +getFontModelValue(properties: TGProperties, key: String, defaultValue: UIFontModel) UIFontModel
+    +setValue(properties: TGProperties, key: String, value: UIColorModel)
+    +setValue(properties: TGProperties, key: String, value: UIFontModel)
+  }
+  class java_org_herac_tuxguitar_app_system_properties_TGResourcePropertiesReader["TGResourcePropertiesReader"] {
+    -context : TGContext
+    +TGResourcePropertiesReader(context: TGContext, prefix: String, suffix: String)
+    +readProperties(properties: TGProperties, module: String)
+  }
+  java_org_herac_tuxguitar_app_system_properties_TGFilePropertiesHandler --|> java_org_herac_tuxguitar_app_system_properties_TGPropertiesBaseHandler
+  java_org_herac_tuxguitar_app_system_properties_TGFilePropertiesReader --|> java_org_herac_tuxguitar_app_system_properties_TGPropertiesBaseHandler
+  java_org_herac_tuxguitar_app_system_properties_TGFilePropertiesWriter --|> java_org_herac_tuxguitar_app_system_properties_TGPropertiesBaseHandler
+  java_org_herac_tuxguitar_app_system_properties_TGResourcePropertiesReader --|> java_org_herac_tuxguitar_app_system_properties_TGPropertiesBaseHandler

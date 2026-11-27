@@ -1,0 +1,209 @@
+classDiagram
+  class java_org_herac_tuxguitar_jack_sequencer_JackEvent["JackEvent"] {
+    +ALL_TRACKS : int
+    +MIDI_EVENT_CONTROL_CHANGE : int
+    +MIDI_EVENT_NOTEOFF : int
+    +MIDI_EVENT_NOTEON : int
+    +MIDI_EVENT_PITCH_BEND : int
+    +MIDI_EVENT_PROGRAM_CHANGE : int
+    +MIDI_SYSTEM_EVENT : int
+    -data : byte[]
+    -tick : long
+    -track : int
+    -type : int
+    +JackEvent(tick: long, type: int, data: byte[])
+    +JackEvent(tick: long, type: int, track: int, data: byte[])
+    +controlChange(tick: long, track: int, channel: int, controller: int, value: int) JackEvent
+    +getData() byte[]
+    +getTick() long
+    +getTrack() int
+    +getType() int
+    +noteOff(tick: long, track: int, channel: int, key: int, velocity: int, voice: int, bendMode: boolean) JackEvent
+    +noteOn(tick: long, track: int, channel: int, key: int, velocity: int, voice: int, bendMode: boolean) JackEvent
+    +pitchBend(tick: long, track: int, channel: int, value: int, voice: int, bendMode: boolean) JackEvent
+    +programChange(tick: long, track: int, channel: int, value: int) JackEvent
+    +systemReset(tick: long) JackEvent
+    +tempoInUSQ(tick: long, usq: int) JackEvent
+  }
+  class java_org_herac_tuxguitar_jack_sequencer_JackEventController["JackEventController"] {
+    -events : List<JackEvent>
+    -lastTick : double
+    -reset : boolean
+    -sequencer : JackSequencer
+    -tick : double
+    +JackEventController(sequencer: JackSequencer)
+    +addEvent(event: JackEvent)
+    +clearEvents()
+    +getEvents() List<JackEvent>
+    +getTempoChanges() List<long[]>
+    +process()
+    +reset()
+    -shouldSend(event: JackEvent, tick: double, lastTick: double) boolean
+  }
+  class java_org_herac_tuxguitar_jack_sequencer_JackEventDispacher["JackEventDispacher"] {
+    -sequencer : JackSequencer
+    +JackEventDispacher(sequencer: JackSequencer)
+    +dispatch(event: JackEvent)
+  }
+  class java_org_herac_tuxguitar_jack_sequencer_JackMidiPlayerStarter["JackMidiPlayerStarter"] {
+    -context : TGContext
+    -countDownByPass : boolean
+    -jackSequencer : JackSequencer
+    +JackMidiPlayerStarter(context: TGContext, jackSequencer: JackSequencer)
+    +close()
+    -getPlayer() MidiPlayer
+    +open()
+    +processCountDownStarted()
+    +processCountDownStopped()
+    +processEvent(event: TGEvent)
+    +start()
+  }
+  class java_org_herac_tuxguitar_jack_sequencer_JackSequenceHandler["JackSequenceHandler"] {
+    -seq : JackSequencer
+    +JackSequenceHandler(seq: JackSequencer, tracks: int)
+    +addControlChange(tick: long, track: int, channel: int, controller: int, value: int)
+    +addNoteOff(tick: long, track: int, channel: int, note: int, velocity: int, voice: int, bendMode: boolean)
+    +addNoteOn(tick: long, track: int, channel: int, note: int, velocity: int, voice: int, bendMode: boolean)
+    +addPitchBend(tick: long, track: int, channel: int, value: int, voice: int, bendMode: boolean)
+    +addProgramChange(tick: long, track: int, channel: int, instrument: int)
+    +addTempoInUSQ(tick: long, track: int, usq: int)
+    +addTimeSignature(tick: long, track: int, ts: TGTimeSignature)
+    +addTrackName(tick: long, track: int, name: String)
+    +notifyFinish()
+  }
+  class java_org_herac_tuxguitar_jack_sequencer_JackSequencer["JackSequencer"] {
+    -jackClient : JackClient
+    -jackEventController : JackEventController
+    -jackEventDispacher : JackEventDispacher
+    -jackLock : Object
+    -jackMidiPlayerStarter : JackMidiPlayerStarter
+    -jackTickController : JackTickController
+    -jackTimer : JackTimer
+    -jackTrackController : JackTrackController
+    -reset : boolean
+    -running : boolean
+    -stopped : boolean
+    -transmitter : MidiTransmitter
+    -transportLockTick : boolean
+    -transportRunning : boolean
+    -transportTryCount : long
+    -transportTryNumber : long
+    -transportUID : long
+    +JackSequencer(context: TGContext, jackClient: JackClient)
+    +addEvent(event: JackEvent)
+    +check()
+    +clearEvents()
+    +close()
+    +createSequence(tracks: int) MidiSequenceHandler
+    +getJackClient() JackClient
+    +getJackEventController() JackEventController
+    +getJackTickController() JackTickController
+    +getJackTrackController() JackTrackController
+    +getKey() String
+    +getName() String
+    +getTickLength() long
+    +getTickPosition() long
+    +getTransmitter() MidiTransmitter
+    +isRunning() boolean
+    +open()
+    #process()
+    +reset()
+    +sendEvent(event: JackEvent)
+    +setMute(index: int, mute: boolean)
+    +setSolo(index: int, solo: boolean)
+    +setTempo(tempo: int)
+    +setTickPosition(tickPosition: long)
+    +setTickPosition(tickPosition: long, transportUpdate: boolean)
+    +setTransmitter(transmitter: MidiTransmitter)
+    +start()
+    +start(startTransport: boolean)
+    #startPlayer()
+    +stop()
+    +stop(stopTransport: boolean)
+    +stopAndClearEvents()
+  }
+  class java_org_herac_tuxguitar_jack_sequencer_JackSequencer_JackTimer["JackSequencer.JackTimer"] {
+    -TIMER_DELAY : int
+    -running : boolean
+    -sequencer : JackSequencer
+    -sequencerSync : Object
+    +JackTimer(sequencer: JackSequencer)
+    +run()
+    +setRunning(running: boolean)
+  }
+  class java_org_herac_tuxguitar_jack_sequencer_JackSequencerProvider["JackSequencerProvider"] {
+    -context : TGContext
+    -jackClientProvider : JackClientProvider
+    -jackSequencers : List<MidiSequencer>
+    +JackSequencerProvider(context: TGContext, jackClientProvider: JackClientProvider)
+    +clearSequencers()
+    +closeAll()
+    +listSequencers() List<MidiSequencer>
+  }
+  class java_org_herac_tuxguitar_jack_sequencer_JackSequencerProviderPlugin["JackSequencerProviderPlugin"] {
+    -jackSequencerProvider : MidiSequencerProvider
+    +JackSequencerProviderPlugin()
+    #createProvider(context: TGContext) MidiSequencerProvider
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_jack_sequencer_JackTickController["JackTickController"] {
+    -TRANSPORT_FRAME_WAIT_COUNT : int
+    -TRANSPORT_FRAME_WAIT_TIME : int
+    -frame : long
+    -lastFrame : long
+    -lock : Object
+    -sequencer : JackSequencer
+    -tempo : int
+    -tick : double
+    -tickLength : long
+    +JackTickController(sequencer: JackSequencer)
+    +clearTick()
+    +frameToTick(frame: long, frameRate: long) double
+    +getTempo() int
+    +getTick() double
+    +getTickLength() long
+    +notifyTick(tick: long)
+    +process()
+    +setTempo(tempo: int)
+    +setTick(tick: long, updateTransport: boolean)
+    +setTransportFrame(frame: long)
+    +tickToFrame(tick: long, frameRate: long) double
+  }
+  class java_org_herac_tuxguitar_jack_sequencer_JackTrack["JackTrack"] {
+    -mute : boolean
+    -solo : boolean
+    +JackTrack()
+    +isMute() boolean
+    +isSolo() boolean
+    +setMute(mute: boolean)
+    +setSolo(solo: boolean)
+  }
+  class java_org_herac_tuxguitar_jack_sequencer_JackTrackController["JackTrackController"] {
+    -anySolo : boolean
+    -sequencer : JackSequencer
+    -tracks : List<JackTrack>
+    +JackTrackController(sequencer: JackSequencer)
+    +checkAnySolo()
+    +clearTracks()
+    +init(count: int)
+    +isAnySolo() boolean
+    +isMute(index: int) boolean
+    +isSolo(index: int) boolean
+    +setMute(index: int, mute: boolean)
+    +setSolo(index: int, solo: boolean)
+  }
+  java_org_herac_tuxguitar_jack_sequencer_JackEventController --> java_org_herac_tuxguitar_jack_sequencer_JackEvent : events
+  java_org_herac_tuxguitar_jack_sequencer_JackEventController --> java_org_herac_tuxguitar_jack_sequencer_JackSequencer : sequencer
+  java_org_herac_tuxguitar_jack_sequencer_JackEventDispacher --> java_org_herac_tuxguitar_jack_sequencer_JackSequencer : sequencer
+  java_org_herac_tuxguitar_jack_sequencer_JackMidiPlayerStarter --> java_org_herac_tuxguitar_jack_sequencer_JackSequencer : jackSequencer
+  java_org_herac_tuxguitar_jack_sequencer_JackSequenceHandler --> java_org_herac_tuxguitar_jack_sequencer_JackSequencer : seq
+  java_org_herac_tuxguitar_jack_sequencer_JackSequencer --> java_org_herac_tuxguitar_jack_sequencer_JackEventController : jackEventController
+  java_org_herac_tuxguitar_jack_sequencer_JackSequencer --> java_org_herac_tuxguitar_jack_sequencer_JackEventDispacher : jackEventDispacher
+  java_org_herac_tuxguitar_jack_sequencer_JackSequencer --> java_org_herac_tuxguitar_jack_sequencer_JackMidiPlayerStarter : jackMidiPlayerStarter
+  java_org_herac_tuxguitar_jack_sequencer_JackSequencer --> java_org_herac_tuxguitar_jack_sequencer_JackSequencer_JackTimer : jackTimer
+  java_org_herac_tuxguitar_jack_sequencer_JackSequencer --> java_org_herac_tuxguitar_jack_sequencer_JackTickController : jackTickController
+  java_org_herac_tuxguitar_jack_sequencer_JackSequencer --> java_org_herac_tuxguitar_jack_sequencer_JackTrackController : jackTrackController
+  java_org_herac_tuxguitar_jack_sequencer_JackSequencer_JackTimer --> java_org_herac_tuxguitar_jack_sequencer_JackSequencer : sequencer
+  java_org_herac_tuxguitar_jack_sequencer_JackTickController --> java_org_herac_tuxguitar_jack_sequencer_JackSequencer : sequencer
+  java_org_herac_tuxguitar_jack_sequencer_JackTrackController --> java_org_herac_tuxguitar_jack_sequencer_JackSequencer : sequencer
+  java_org_herac_tuxguitar_jack_sequencer_JackTrackController --> java_org_herac_tuxguitar_jack_sequencer_JackTrack : tracks

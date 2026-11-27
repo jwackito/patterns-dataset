@@ -1,0 +1,69 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_transport_TGTransport_68709d4a["TGTransport"] {
+    -cache : TGTransportCache
+    -context : TGContext
+    +TGTransport(context: TGContext)
+    +getCache() TGTransportCache
+    +getInstance(context: TGContext) TGTransport
+    +getSong() TGSong
+    +getSongManager() TGSongManager
+    +goToTickPosition()
+    +gotoCaretPosition()
+    +gotoFirst()
+    +gotoLast()
+    +gotoMeasure(header: TGMeasureHeader)
+    +gotoMeasure(header: TGMeasureHeader, moveCaret: boolean)
+    +gotoNext()
+    +gotoPlayerPosition()
+    +gotoPrevious()
+    -pause()
+    -play()
+    +playPause()
+    +playStop()
+    +stop()
+  }
+  class java_org_herac_tuxguitar_app_transport_TGTransport_ea7a026b["TGTransport"] {
+    -context : TGContext
+    +TGTransport(context: TGContext)
+    +getSong() TGSong
+    +getSongManager() TGSongManager
+    +gotoFirst()
+    +gotoLast()
+    +gotoMeasure(header: TGMeasureHeader)
+    +gotoMeasure(header: TGMeasureHeader, moveCaret: boolean)
+    +gotoNext()
+    +gotoPrevious()
+  }
+  class java_org_herac_tuxguitar_app_transport_TGTransportCache["TGTransportCache"] {
+    -context : TGContext
+    -playBeat : TGBeatImpl
+    -playBeatEnd : long
+    -playChanges : boolean
+    -playMeasure : TGMeasureImpl
+    -playStart : long
+    -playTick : long
+    -playTrack : int
+    -playUpdate : boolean
+    +TGTransportCache(context: TGContext)
+    +getPlayBeat() TGBeatImpl
+    +getPlayMeasure() TGMeasureImpl
+    +getPlayStart() long
+    +getPlayTick() long
+    +isPlaying() boolean
+    +isPlaying(measure: TGMeasure) boolean
+    +isPlaying(measure: TGMeasure, b: TGBeat) boolean
+    +isPlayingCountDown() boolean
+    +reset()
+    +shouldRedraw() boolean
+    +updatePlayMode()
+  }
+  class java_org_herac_tuxguitar_app_transport_TGTransportListener["TGTransportListener"] {
+    -context : TGContext
+    +TGTransportListener(context: TGContext)
+    +notifyStarted()
+    +notifyStopped()
+    +processEvent(event: TGEvent)
+    +processLoop() boolean
+    +startLoop()
+  }
+  java_org_herac_tuxguitar_app_transport_TGTransport_68709d4a --> java_org_herac_tuxguitar_app_transport_TGTransportCache : cache

@@ -1,0 +1,95 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_fragment_TGBaseFragment["TGBaseFragment"] {
+    <<abstract>>
+    +TGBaseFragment()
+    +createActionBar(hasOptionsMenu: boolean, showIcon: boolean, title: String)
+    +createActionBar(hasOptionsMenu: boolean, showIcon: boolean, titleId: int)
+    +findActionBar() TGActivityActionBarController
+    +findActivity() TGActivity
+    +findContext() TGContext
+    +fireEvent(action: String)
+    +isReady() boolean
+    +onCreate(savedInstanceState: Bundle)
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle, createdView: View) View
+    +postWhenReady(runnable: Runnable)
+  }
+  class java_org_herac_tuxguitar_android_fragment_TGCachedFragment["TGCachedFragment"] {
+    <<abstract>>
+    -layout : int
+    -view : View
+    +TGCachedFragment(layout: int)
+    +getView() View
+    +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+    +onDestroyView()
+    +onHideView()
+    +onPostCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle, createdView: View) View
+    +onPostInflateView()
+    +onShowView()
+  }
+  class java_org_herac_tuxguitar_android_fragment_TGCachedFragmentController["TGCachedFragmentController"] {
+    <<abstract>>
+    -instance : T
+    +TGCachedFragmentController()
+    +attachInstance(instance: T)
+    +createNewInstance() T
+    +detachInstance(instance: T)
+    +findOrCreateInstance() T
+    +getFragment() T
+  }
+  class java_org_herac_tuxguitar_android_fragment_TGFragmentController["TGFragmentController"] {
+    <<interface>>
+    ~getFragment() T
+  }
+  class java_org_herac_tuxguitar_android_fragment_TGFragmentEvent["TGFragmentEvent"] {
+    +ACTION_CREATED : String
+    +ACTION_OPTIONS_MENU_CREATED : String
+    +ACTION_VIEW_CREATED : String
+    +ATTRIBUTE_ACTION : String
+    +ATTRIBUTE_FRAGMENT : String
+    +EVENT_TYPE : String
+    +TGFragmentEvent(fragment: Fragment, action: String)
+  }
+  class java_org_herac_tuxguitar_android_fragment_TGFragmentTransaction["TGFragmentTransaction"] {
+    -forceAllowingStateLoss : boolean
+    -handle : FragmentTransaction
+    +TGFragmentTransaction(fragmentManager: FragmentManager, forceAllowingStateLoss: boolean)
+    +TGFragmentTransaction(handle: FragmentTransaction, forceAllowingStateLoss: boolean)
+    +add(containerViewId: int, fragment: Fragment) FragmentTransaction
+    +add(containerViewId: int, fragment: Fragment, tag: String) FragmentTransaction
+    +add(fragment: Fragment, tag: String) FragmentTransaction
+    +addSharedElement(sharedElement: View, name: String) FragmentTransaction
+    +addToBackStack(name: String) FragmentTransaction
+    +attach(fragment: Fragment) FragmentTransaction
+    +commit() int
+    +commitAllowingStateLoss() int
+    +commitNow()
+    +commitNowAllowingStateLoss()
+    +detach(fragment: Fragment) FragmentTransaction
+    +disallowAddToBackStack() FragmentTransaction
+    +hide(fragment: Fragment) FragmentTransaction
+    +isAddToBackStackAllowed() boolean
+    +isEmpty() boolean
+    +remove(fragment: Fragment) FragmentTransaction
+    +replace(containerViewId: int, fragment: Fragment) FragmentTransaction
+    +replace(containerViewId: int, fragment: Fragment, tag: String) FragmentTransaction
+    +runOnCommit(runnable: Runnable) FragmentTransaction
+    +setAllowOptimization(allowOptimization: boolean) FragmentTransaction
+    +setBreadCrumbShortTitle(res: int) FragmentTransaction
+    +setBreadCrumbShortTitle(text: CharSequence) FragmentTransaction
+    +setBreadCrumbTitle(res: int) FragmentTransaction
+    +setBreadCrumbTitle(text: CharSequence) FragmentTransaction
+    +setCustomAnimations(enter: int, exit: int) FragmentTransaction
+    +setCustomAnimations(enter: int, exit: int, popEnter: int, popExit: int) FragmentTransaction
+    +setMaxLifecycle(fragment: Fragment, state: Lifecycle.State) FragmentTransaction
+    +setPrimaryNavigationFragment(fragment: Fragment) FragmentTransaction
+    +setReorderingAllowed(reorderingAllowed: boolean) FragmentTransaction
+    +setTransition(transition: int) FragmentTransaction
+    +setTransitionStyle(styleRes: int) FragmentTransaction
+    +show(fragment: Fragment) FragmentTransaction
+  }
+  java_org_herac_tuxguitar_android_fragment_TGCachedFragment --|> java_org_herac_tuxguitar_android_fragment_TGBaseFragment
+  java_org_herac_tuxguitar_android_fragment_TGCachedFragmentController ..|> java_org_herac_tuxguitar_android_fragment_TGFragmentController

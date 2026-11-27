@@ -1,0 +1,11 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_application_TGApplication["TGApplication"] {
+    +TGApplication()
+    #attachBaseContext(base: Context)
+  }
+  class java_org_herac_tuxguitar_android_application_TGApplicationUtil["TGApplicationUtil"] {
+    +findContext(activity: Activity) TGContext
+    +findContext(context: Context) TGContext
+    +findContext(fragment: Fragment) TGContext
+    +findContext(view: View) TGContext
+  }

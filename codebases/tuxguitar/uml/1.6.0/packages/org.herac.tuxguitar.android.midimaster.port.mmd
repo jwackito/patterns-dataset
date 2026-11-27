@@ -1,0 +1,44 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_midimaster_port_MidiOutputPortImpl["MidiOutputPortImpl"] {
+    -receiver : MidiReceiverImpl
+    +MidiOutputPortImpl()
+    +check()
+    +close()
+    +getKey() String
+    +getName() String
+    +getReceiver() GMReceiver
+    +open()
+  }
+  class java_org_herac_tuxguitar_android_midimaster_port_MidiOutputPortProviderImpl["MidiOutputPortProviderImpl"] {
+    -ports : List<MidiOutputPort>
+    +MidiOutputPortProviderImpl()
+    +closeAll()
+    +listPorts() List<MidiOutputPort>
+  }
+  class java_org_herac_tuxguitar_android_midimaster_port_MidiOutputPortProviderPlugin["MidiOutputPortProviderPlugin"] {
+    -MODULE_ID : String
+    +MidiOutputPortProviderPlugin()
+    +connect(context: TGContext)
+    +createProvider(context: TGContext) MidiOutputPortProvider
+    +disconnect(context: TGContext)
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_android_midimaster_port_MidiReceiverImpl["MidiReceiverImpl"] {
+    -connected : boolean
+    -midiDriver : MidiDriver
+    +MidiReceiverImpl()
+    +connect()
+    +disconnect()
+    +isConnected() boolean
+    +sendAllNotesOff()
+    +sendControlChange(channel: int, controller: int, value: int)
+    +sendEvent(event: byte[])
+    +sendNoteOff(channel: int, key: int, velocity: int)
+    +sendNoteOn(channel: int, key: int, velocity: int)
+    +sendPitchBend(channel: int, value: int)
+    +sendProgramChange(channel: int, value: int)
+    +sendSystemReset()
+    +startMidiDriver()
+    +stopMidiDriver()
+  }
+  java_org_herac_tuxguitar_android_midimaster_port_MidiOutputPortImpl --> java_org_herac_tuxguitar_android_midimaster_port_MidiReceiverImpl : receiver

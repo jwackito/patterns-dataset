@@ -1,0 +1,43 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_TGEditorManager["TGEditorManager"] {
+    -context : TGContext
+    -lockControl : TGLock
+    +TGEditorManager(context: TGContext)
+    +addDestroyListener(listener: TGEventListener)
+    +addRedrawListener(listener: TGEventListener)
+    +addUpdateListener(listener: TGEventListener)
+    +asyncRunLocked(runnable: Runnable)
+    +destroy(context: TGAbstractContext)
+    -doDestroy(context: TGAbstractContext)
+    -doRedraw(type: int, context: TGAbstractContext)
+    -doUpdate(type: int, context: TGAbstractContext)
+    -doUpdateMeasures(numbers: List<Integer>, context: TGAbstractContext)
+    +getInstance(context: TGContext) TGEditorManager
+    +getLockControl() TGLock
+    +isLocked() boolean
+    +isUnderLockControl() boolean
+    +lock()
+    +redraw()
+    +redraw(sourceContext: TGAbstractContext)
+    +redrawPlayingNewBeat()
+    +redrawPlayingNewBeat(sourceContext: TGAbstractContext)
+    +redrawPlayingThread()
+    +redrawPlayingThread(sourceContext: TGAbstractContext)
+    +removeDestroyListener(listener: TGEventListener)
+    +removeRedrawListener(listener: TGEventListener)
+    +removeUpdateListener(listener: TGEventListener)
+    +runLocked(runnable: Runnable)
+    +setLockControl(lockControl: TGLock)
+    +tryLock() boolean
+    +unlock()
+    +updateLoadedSong()
+    +updateLoadedSong(context: TGAbstractContext)
+    +updateMeasures(numbers: List<Integer>)
+    +updateMeasures(numbers: List<Integer>, sourceContext: TGAbstractContext)
+    +updateSavedSong()
+    +updateSavedSong(sourceContext: TGAbstractContext)
+    +updateSelection()
+    +updateSelection(sourceContext: TGAbstractContext)
+    +updateSong()
+    +updateSong(sourceContext: TGAbstractContext)
+  }

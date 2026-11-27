@@ -1,0 +1,38 @@
+classDiagram
+  class java_org_herac_tuxguitar_event_TGEvent["TGEvent"] {
+    +ATTRIBUTE_SOURCE_CONTEXT : String
+    -eventType : String
+    +TGEvent(eventType: String)
+    +TGEvent(eventType: String, sourceContext: TGAbstractContext)
+    +getEventType() String
+  }
+  class java_org_herac_tuxguitar_event_TGEventException["TGEventException"] {
+    -serialVersionUID : long
+    +TGEventException(cause: Throwable)
+    +TGEventException(message: String)
+    +TGEventException(message: String, cause: Throwable)
+  }
+  class java_org_herac_tuxguitar_event_TGEventHandler["TGEventHandler"] {
+    -listeners : List<TGEventListener>
+    -lock : Object
+    +TGEventHandler()
+    +addListener(listener: TGEventListener)
+    +processEvent(event: TGEvent)
+    +removeListener(listener: TGEventListener)
+  }
+  class java_org_herac_tuxguitar_event_TGEventListener["TGEventListener"] {
+    <<interface>>
+    +processEvent(event: TGEvent)
+  }
+  class java_org_herac_tuxguitar_event_TGEventManager["TGEventManager"] {
+    -eventHandlers : Map<String, TGEventHandler>
+    -TGEventManager()
+    +addListener(eventType: String, listener: TGEventListener)
+    +clear()
+    +findEventHandler(eventType: String) TGEventHandler
+    +fireEvent(event: TGEvent)
+    +getInstance(context: TGContext) TGEventManager
+    +removeListener(eventType: String, listener: TGEventListener)
+  }
+  java_org_herac_tuxguitar_event_TGEventHandler --> java_org_herac_tuxguitar_event_TGEventListener : listeners
+  java_org_herac_tuxguitar_event_TGEventManager --> java_org_herac_tuxguitar_event_TGEventHandler : eventHandlers

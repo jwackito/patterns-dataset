@@ -1,0 +1,177 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackChannelDialog["TGTrackChannelDialog"] {
+    -song : TGSong
+    -songManager : TGSongManager
+    -track : TGTrack
+    +TGTrackChannelDialog()
+    +createConfigureInstrumentsAction() TGActionProcessorListener
+    +createSelectableChannels() TGSelectableItem[]
+    +fillTrackInstrument()
+    +findSelectedChannel() TGChannel
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +onShowView()
+    +updateTrackInstrument()
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackChannelDialogController["TGTrackChannelDialogController"] {
+    +createNewInstance() TGTrackChannelDialog
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackNameDialog["TGTrackNameDialog"] {
+    +TGTrackNameDialog()
+    +fillTrackName()
+    +getTextFieldValue(textFieldId: int) String
+    +getTrack() TGTrack
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +setTextFieldValue(textFieldId: int, value: String)
+    +updateTrackName()
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackNameDialogController["TGTrackNameDialogController"] {
+    +createNewInstance() TGTrackNameDialog
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackStringCountDialog["TGTrackStringCountDialog"] {
+    +TGTrackStringCountDialog()
+    +createCountValues() Integer[]
+    +getSong() TGSong
+    +getTrack() TGTrack
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +parseCount() int
+    +updateStringCount()
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackStringCountDialogController["TGTrackStringCountDialogController"] {
+    +createNewInstance() TGTrackStringCountDialog
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningActionHandler["TGTrackTuningActionHandler"] {
+    -dialog : TGTrackTuningDialog
+    +TGTrackTuningActionHandler(channelList: TGTrackTuningDialog)
+    +createAction(actionId: String) TGActionProcessorListener
+    +createAddTuningModelAction() TGActionProcessorListener
+    +createEditTuningModelAction(model: TGTrackTuningModel) TGActionProcessorListener
+    +createOpenCabMenuAction(controller: TGMenuController, selectableView: View) TGActionProcessorListener
+    +createOpenDialogAction(controller: TGDialogController) TGActionProcessorListener
+    +createRemoveTuningModelAction(model: TGTrackTuningModel) MenuItem.OnMenuItemClickListener
+    +createTuningModelMenuAction(model: TGTrackTuningModel, selectableView: View) TGActionProcessorListener
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningAdapter["TGTrackTuningAdapter"] {
+    -context : Context
+    -dialog : TGTrackTuningDialog
+    +TGTrackTuningAdapter(dialog: TGTrackTuningDialog, context: Context)
+    +getCount() int
+    +getItem(position: int) Object
+    +getItemId(position: int) long
+    +getLayoutInflater() LayoutInflater
+    +getView(position: int, convertView: View, parent: ViewGroup) View
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningDialog["TGTrackTuningDialog"] {
+    -actionHandler : TGTrackTuningActionHandler
+    -tuning : List<TGTrackTuningModel>
+    -tuningPresets : List<TGTrackTuningPresetModel>
+    +TGTrackTuningDialog()
+    +addTuningModel(model: TGTrackTuningModel)
+    +createSelectableIntegers(minimum: int, maximum: int) TGSelectableItem[]
+    +createSelectableOffsets() TGSelectableItem[]
+    +createSelectablePresets() TGSelectableItem[]
+    +createTuningPreset(tuning: TGTuning) TGTrackTuningPresetModel
+    +createTuningPresetLabel(tuningPreset: TGTrackTuningPresetModel) String
+    +createTuningPresets()
+    +fillOffset(track: TGTrack)
+    +fillOptions(songManager: TGSongManager, song: TGSong, track: TGTrack)
+    +fillPreset()
+    +fillTuningListView()
+    +findOptionValue(optionId: int) Boolean
+    +findSelectedOffset() int
+    +findSelectedPreset() TGTrackTuningPresetModel
+    +findSelectedTuning() List<TGString>
+    +getActionHandler() TGTrackTuningActionHandler
+    +getTuning() List<TGTrackTuningModel>
+    -hasOffsetChanges(offset: Integer) boolean
+    -hasTuningChanges(newStrings: List<TGString>) boolean
+    -isUsingPreset(preset: TGTrackTuningPresetModel) boolean
+    +modifyTuningModel(model: TGTrackTuningModel, value: Integer)
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    -onSelectPreset()
+    +onTransposeOptionChanged(songManager: TGSongManager, song: TGSong, track: TGTrack)
+    +postAddTuningModel(model: TGTrackTuningModel)
+    +postModifyTuningModel(model: TGTrackTuningModel, value: Integer)
+    +postRemoveTuningModel(model: TGTrackTuningModel)
+    +removeTuningModel(model: TGTrackTuningModel)
+    +showErrorMessage(message: String)
+    +updateItems(percussionChannel: boolean)
+    +updateOffset(enabled: boolean)
+    +updateOptions(enabled: boolean)
+    +updateTrackProperties() boolean
+    +updateTuningControls()
+    -updateTuningFromPreset(preset: TGTrackTuningPresetModel)
+    +updateTuningFromTrack(track: TGTrack)
+    +updateTuningListView()
+    +updateTuningModels(models: List<TGTrackTuningModel>)
+    -updateTuningPresetSelection()
+    -validateTrackTuning(strings: List<TGString>) boolean
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningDialogController["TGTrackTuningDialogController"] {
+    +createNewInstance() TGTrackTuningDialog
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningLabel["TGTrackTuningLabel"] {
+    +KEY_NAMES : String[]
+    +valueOf(value: Integer) String
+    +valueOf(value: Integer, octave: boolean) String
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningListItemMenu["TGTrackTuningListItemMenu"] {
+    -dialog : TGTrackTuningDialog
+    -model : TGTrackTuningModel
+    +TGTrackTuningListItemMenu(dialog: TGTrackTuningDialog, model: TGTrackTuningModel)
+    +inflate(menu: Menu, inflater: MenuInflater)
+    +initializeItems(menu: Menu)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningModel["TGTrackTuningModel"] {
+    -value : Integer
+    +TGTrackTuningModel()
+    +getName() String
+    +getValue() Integer
+    +setValue(value: Integer)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningModelDialog["TGTrackTuningModelDialog"] {
+    -MAX_OCTAVES : int
+    +TGTrackTuningModelDialog()
+    +createSelectableTunings() TGSelectableItem[]
+    +fillPreview()
+    +fillTuning()
+    +findSelectedValue() int
+    +handleSelection() boolean
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +showErrorMessage(message: String)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningModelDialogController["TGTrackTuningModelDialogController"] {
+    +ATTRIBUTE_HANDLER : String
+    +ATTRIBUTE_MODEL : String
+    +createNewInstance() TGTrackTuningModelDialog
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningModelHandler["TGTrackTuningModelHandler"] {
+    <<interface>>
+    ~handleSelection(model: TGTrackTuningModel)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningPresetModel["TGTrackTuningPresetModel"] {
+    -name : String
+    -values : TGTrackTuningModel[]
+    +TGTrackTuningPresetModel()
+    +getName() String
+    +getValues() TGTrackTuningModel[]
+    +setName(name: String)
+    +setValues(values: TGTrackTuningModel[])
+  }
+  java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningActionHandler --> java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningDialog : dialog
+  java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningAdapter --> java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningDialog : dialog
+  java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningDialog --> java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningActionHandler : actionHandler
+  java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningDialog --> java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningModel : tuning
+  java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningDialog --> java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningPresetModel : tuningPresets
+  java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningListItemMenu --> java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningDialog : dialog
+  java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningListItemMenu --> java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningModel : model
+  java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningPresetModel --> java_org_herac_tuxguitar_android_view_dialog_track_TGTrackTuningModel : values

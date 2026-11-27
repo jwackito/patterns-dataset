@@ -1,0 +1,50 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_main_TGWindow["TGWindow"] {
+    -context : TGContext
+    -cursorController : TGCursorController
+    -loadTitleProcess : TGSyncProcess
+    -tableDivider : TGWindowDivider
+    -window : UIWindow
+    +TGWindow(context: TGContext)
+    -createShellComposites(uiFactory: UIFactory)
+    -createShellListeners()
+    +createSyncProcesses()
+    +createWindow()
+    +getInstance(context: TGContext) TGWindow
+    +getTableDivider() TGWindowDivider
+    +getWindow() UIWindow
+    +isDisposed() boolean
+    +loadBusyCursor()
+    +loadCursor(cursor: UICursor)
+    +loadDefaultCursor()
+    +loadIcons()
+    -loadInitialBounds()
+    +loadTitle()
+    +loadTitleInCurrentThread()
+    +moveToTop()
+    +open()
+    +processEvent(event: TGEvent)
+  }
+  class java_org_herac_tuxguitar_app_view_main_TGWindowDivider["TGWindowDivider"] {
+    -context : TGContext
+    -divider : UIDivider
+    +TGWindowDivider(context: TGContext)
+    +computeHeight(control: UIControl, move: float) Float
+    +createDivider(parent: UIContainer)
+    +getControl() UIDivider
+    +onMouseDrag(event: UIMouseEvent)
+    +setVisible(visible: boolean)
+  }
+  class java_org_herac_tuxguitar_app_view_main_TGWindowLayout["TGWindowLayout"] {
+    -bottom : UIControl
+    -bottomContainer : UIControl
+    -divider : UIControl
+    -top : UIControl
+    -topContainer : UIControl
+    +TGWindowLayout(top: UIControl, topContainer: UIControl, divider: UIControl, bottomContainer: UIControl, bottom: UIControl)
+    +computePackedSize(container: UILayoutContainer) UISize
+    +computePackedSize(container: UILayoutContainer, resetTableHeight: boolean) UISize
+    +configure()
+    +setBounds(container: UILayoutContainer, bounds: UIRectangle)
+  }
+  java_org_herac_tuxguitar_app_view_main_TGWindow --> java_org_herac_tuxguitar_app_view_main_TGWindowDivider : tableDivider

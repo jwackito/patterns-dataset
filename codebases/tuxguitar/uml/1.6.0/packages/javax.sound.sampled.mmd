@@ -1,0 +1,418 @@
+classDiagram
+  class java_javax_sound_sampled_AudioFileFormat["AudioFileFormat"] {
+    -byteLength : int
+    -format : AudioFormat
+    -frameLength : int
+    -properties : HashMap<String, Object>
+    -type : Type
+    #AudioFileFormat(type: Type, byteLength: int, format: AudioFormat, frameLength: int)
+    +AudioFileFormat(type: Type, format: AudioFormat, frameLength: int)
+    +AudioFileFormat(type: Type, format: AudioFormat, frameLength: int, properties: Map<String, Object>)
+    +getByteLength() int
+    +getFormat() AudioFormat
+    +getFrameLength() int
+    +getProperty(key: String) Object
+    +getType() Type
+    +properties() Map<String,Object>
+    +toString() String
+  }
+  class java_javax_sound_sampled_AudioFileFormat_Type["AudioFileFormat.Type"] {
+    +AIFC : Type
+    +AIFF : Type
+    +AU : Type
+    +SND : Type
+    +WAVE : Type
+    -extension : String
+    -name : String
+    +Type(name: String, extension: String)
+    +equals(obj: Object) boolean
+    +getExtension() String
+    +hashCode() int
+    +toString() String
+  }
+  class java_javax_sound_sampled_AudioFormat["AudioFormat"] {
+    #bigEndian : boolean
+    #channels : int
+    #encoding : Encoding
+    #frameRate : float
+    #frameSize : int
+    -properties : HashMap<String, Object>
+    #sampleRate : float
+    #sampleSizeInBits : int
+    +AudioFormat(encoding: Encoding, sampleRate: float, sampleSizeInBits: int, channels: int, frameSize: int, frameRate: float, bigEndian: boolean)
+    +AudioFormat(encoding: Encoding, sampleRate: float, sampleSizeInBits: int, channels: int, frameSize: int, frameRate: float, bigEndian: boolean, properties: Map<String, Object>)
+    +AudioFormat(sampleRate: float, sampleSizeInBits: int, channels: int, signed: boolean, bigEndian: boolean)
+    +getChannels() int
+    +getEncoding() Encoding
+    +getFrameRate() float
+    +getFrameSize() int
+    +getProperty(key: String) Object
+    +getSampleRate() float
+    +getSampleSizeInBits() int
+    +isBigEndian() boolean
+    +matches(format: AudioFormat) boolean
+    +properties() Map<String,Object>
+    +toString() String
+  }
+  class java_javax_sound_sampled_AudioFormat_Encoding["AudioFormat.Encoding"] {
+    +ALAW : Encoding
+    +PCM_FLOAT : Encoding
+    +PCM_SIGNED : Encoding
+    +PCM_UNSIGNED : Encoding
+    +ULAW : Encoding
+    -name : String
+    +Encoding(name: String)
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +toString() String
+  }
+  class java_javax_sound_sampled_AudioInputStream["AudioInputStream"] {
+    #format : AudioFormat
+    #frameLength : long
+    #framePos : long
+    #frameSize : int
+    -markPushBackBuffer : byte[]
+    -markPushBackLen : int
+    -markpos : long
+    -pushBackBuffer : byte[]
+    -pushBackLen : int
+    -stream : InputStream
+    +AudioInputStream(line: TargetDataLine)
+    +AudioInputStream(stream: InputStream, format: AudioFormat, length: long)
+    +available() int
+    +close()
+    +getFormat() AudioFormat
+    +getFrameLength() long
+    +mark(readlimit: int)
+    +markSupported() boolean
+    +read() int
+    +read(b: byte[]) int
+    +read(b: byte[], off: int, len: int) int
+    +reset()
+    +skip(n: long) long
+  }
+  class java_javax_sound_sampled_AudioInputStream_TargetDataLineInputStream["AudioInputStream.TargetDataLineInputStream"] {
+    ~line : TargetDataLine
+    ~TargetDataLineInputStream(line: TargetDataLine)
+    +available() int
+    +close()
+    +read() int
+    +read(b: byte[], off: int, len: int) int
+  }
+  class java_javax_sound_sampled_AudioPermission["AudioPermission"] {
+    +AudioPermission(name: String)
+    +AudioPermission(name: String, actions: String)
+  }
+  class java_javax_sound_sampled_AudioSystem["AudioSystem"] {
+    +NOT_SPECIFIED : int
+    +getAudioFileFormat(stream: InputStream) AudioFileFormat
+    -getAudioFileReaders() List
+    +getAudioInputStream(file: File) AudioInputStream
+    +getAudioInputStream(stream: InputStream) AudioInputStream
+    +getAudioInputStream(targetEncoding: AudioFormat.Encoding, sourceStream: AudioInputStream) AudioInputStream
+    +getAudioInputStream(targetFormat: AudioFormat, sourceStream: AudioInputStream) AudioInputStream
+    +getAudioInputStream(url: URL) AudioInputStream
+    -getFormatConversionProviders() List
+    +getLine(info: Line.Info) Line
+    -getMixerProviders() List
+    -getNamedMixer(mixerName: String, provider: MixerProvider, info: Line.Info) Mixer
+    -getNamedProvider(providerClassName: String, providers: List) MixerProvider
+    -getProviders(providerClass: Class) List
+    +getSourceDataLine(format: AudioFormat) SourceDataLine
+    +getTargetFormats(targetEncoding: AudioFormat.Encoding, sourceFormat: AudioFormat) AudioFormat[]
+    -isAppropriateMixer(mixer: Mixer, lineInfo: Line.Info, isMixingRequired: boolean) boolean
+  }
+  class java_javax_sound_sampled_BooleanControl["BooleanControl"] {
+    <<abstract>>
+    -falseStateLabel : String
+    -trueStateLabel : String
+    -value : boolean
+    #BooleanControl(type: Type, initialValue: boolean)
+    #BooleanControl(type: Type, initialValue: boolean, trueStateLabel: String, falseStateLabel: String)
+    +getStateLabel(state: boolean) String
+    +getValue() boolean
+    +setValue(value: boolean)
+    +toString() String
+  }
+  class java_javax_sound_sampled_BooleanControl_Type["BooleanControl.Type"] {
+    +APPLY_REVERB : Type
+    +MUTE : Type
+    #Type(name: String)
+  }
+  class java_javax_sound_sampled_Clip["Clip"] {
+    <<interface>>
+    +LOOP_CONTINUOUSLY : int
+    +getFrameLength() int
+    +getMicrosecondLength() long
+    +loop(count: int)
+    +open(format: AudioFormat, data: byte[], offset: int, bufferSize: int)
+    +open(stream: AudioInputStream)
+    +setFramePosition(frames: int)
+    +setLoopPoints(start: int, end: int)
+    +setMicrosecondPosition(microseconds: long)
+  }
+  class java_javax_sound_sampled_CompoundControl["CompoundControl"] {
+    <<abstract>>
+    -controls : Control[]
+    #CompoundControl(type: Type, memberControls: Control[])
+    +getMemberControls() Control[]
+    +toString() String
+  }
+  class java_javax_sound_sampled_CompoundControl_Type["CompoundControl.Type"] {
+    #Type(name: String)
+  }
+  class java_javax_sound_sampled_Control["Control"] {
+    <<abstract>>
+    -type : Type
+    #Control(type: Type)
+    +getType() Type
+    +toString() String
+  }
+  class java_javax_sound_sampled_Control_Type["Control.Type"] {
+    -name : String
+    #Type(name: String)
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +toString() String
+  }
+  class java_javax_sound_sampled_DataLine["DataLine"] {
+    <<interface>>
+    +available() int
+    +drain()
+    +flush()
+    +getBufferSize() int
+    +getFormat() AudioFormat
+    +getFramePosition() int
+    +getLevel() float
+    +getLongFramePosition() long
+    +getMicrosecondPosition() long
+    +isActive() boolean
+    +isRunning() boolean
+    +start()
+    +stop()
+  }
+  class java_javax_sound_sampled_DataLine_Info["DataLine.Info"] {
+    -formats : AudioFormat[]
+    -maxBufferSize : int
+    -minBufferSize : int
+    +Info(lineClass: Class<?>, format: AudioFormat)
+    +Info(lineClass: Class<?>, format: AudioFormat, bufferSize: int)
+    +Info(lineClass: Class<?>, formats: AudioFormat[], minBufferSize: int, maxBufferSize: int)
+    +getFormats() AudioFormat[]
+    +getMaxBufferSize() int
+    +getMinBufferSize() int
+    +isFormatSupported(format: AudioFormat) boolean
+    +matches(info: Line.Info) boolean
+    +toString() String
+  }
+  class java_javax_sound_sampled_EnumControl["EnumControl"] {
+    <<abstract>>
+    -value : Object
+    -values : Object[]
+    #EnumControl(type: Type, values: Object[], value: Object)
+    +getValue() Object
+    +getValues() Object[]
+    -isValueSupported(value: Object) boolean
+    +setValue(value: Object)
+    +toString() String
+  }
+  class java_javax_sound_sampled_EnumControl_Type["EnumControl.Type"] {
+    +REVERB : Type
+    #Type(name: String)
+  }
+  class java_javax_sound_sampled_FloatControl["FloatControl"] {
+    <<abstract>>
+    -maxLabel : String
+    -maximum : float
+    -midLabel : String
+    -minLabel : String
+    -minimum : float
+    -precision : float
+    -units : String
+    -updatePeriod : int
+    -value : float
+    #FloatControl(type: Type, minimum: float, maximum: float, precision: float, updatePeriod: int, initialValue: float, units: String)
+    #FloatControl(type: Type, minimum: float, maximum: float, precision: float, updatePeriod: int, initialValue: float, units: String, minLabel: String, midLabel: String, maxLabel: String)
+    +getMaxLabel() String
+    +getMaximum() float
+    +getMidLabel() String
+    +getMinLabel() String
+    +getMinimum() float
+    +getPrecision() float
+    +getUnits() String
+    +getUpdatePeriod() int
+    +getValue() float
+    +setValue(newValue: float)
+    +shift(from: float, to: float, microseconds: int)
+    +toString() String
+  }
+  class java_javax_sound_sampled_FloatControl_Type["FloatControl.Type"] {
+    +AUX_RETURN : Type
+    +AUX_SEND : Type
+    +BALANCE : Type
+    +MASTER_GAIN : Type
+    +PAN : Type
+    +REVERB_RETURN : Type
+    +REVERB_SEND : Type
+    +SAMPLE_RATE : Type
+    +VOLUME : Type
+    #Type(name: String)
+  }
+  class java_javax_sound_sampled_Line["Line"] {
+    <<interface>>
+    +addLineListener(listener: LineListener)
+    +close()
+    +getControl(control: Control.Type) Control
+    +getControls() Control[]
+    +getLineInfo() Line.Info
+    +isControlSupported(control: Control.Type) boolean
+    +isOpen() boolean
+    +open()
+    +removeLineListener(listener: LineListener)
+  }
+  class java_javax_sound_sampled_Line_Info["Line.Info"] {
+    -lineClass : Class
+    +Info(lineClass: Class<?>)
+    +getLineClass() Class<?>
+    +matches(info: Info) boolean
+    +toString() String
+  }
+  class java_javax_sound_sampled_LineEvent["LineEvent"] {
+    -position : long
+    -type : Type
+    +LineEvent(line: Line, type: Type, position: long)
+    +getFramePosition() long
+    +getLine() Line
+    +getType() Type
+    +toString() String
+  }
+  class java_javax_sound_sampled_LineEvent_Type["LineEvent.Type"] {
+    +CLOSE : Type
+    +OPEN : Type
+    +START : Type
+    +STOP : Type
+    -name : String
+    #Type(name: String)
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +toString() String
+  }
+  class java_javax_sound_sampled_LineListener["LineListener"] {
+    <<interface>>
+    +update(event: LineEvent)
+  }
+  class java_javax_sound_sampled_LineUnavailableException["LineUnavailableException"] {
+    +LineUnavailableException()
+    +LineUnavailableException(message: String)
+  }
+  class java_javax_sound_sampled_Mixer["Mixer"] {
+    <<interface>>
+    +getLine(info: Line.Info) Line
+    +getMaxLines(info: Line.Info) int
+    +getMixerInfo() Info
+    +getSourceLineInfo() Line.Info[]
+    +getSourceLineInfo(info: Line.Info) Line.Info[]
+    +getSourceLines() Line[]
+    +getTargetLineInfo() Line.Info[]
+    +getTargetLineInfo(info: Line.Info) Line.Info[]
+    +getTargetLines() Line[]
+    +isLineSupported(info: Line.Info) boolean
+    +isSynchronizationSupported(lines: Line[], maintainSync: boolean) boolean
+    +synchronize(lines: Line[], maintainSync: boolean)
+    +unsynchronize(lines: Line[])
+  }
+  class java_javax_sound_sampled_Mixer_Info["Mixer.Info"] {
+    -description : String
+    -name : String
+    -vendor : String
+    -version : String
+    #Info(name: String, vendor: String, description: String, version: String)
+    +equals(obj: Object) boolean
+    +getDescription() String
+    +getName() String
+    +getVendor() String
+    +getVersion() String
+    +hashCode() int
+    +toString() String
+  }
+  class java_javax_sound_sampled_Port["Port"] {
+    <<interface>>
+  }
+  class java_javax_sound_sampled_Port_Info["Port.Info"] {
+    +COMPACT_DISC : Info
+    +HEADPHONE : Info
+    +LINE_IN : Info
+    +LINE_OUT : Info
+    +MICROPHONE : Info
+    +SPEAKER : Info
+    -isSource : boolean
+    -name : String
+    +Info(lineClass: Class<?>, name: String, isSource: boolean)
+    +equals(obj: Object) boolean
+    +getName() String
+    +hashCode() int
+    +isSource() boolean
+    +matches(info: Line.Info) boolean
+    +toString() String
+  }
+  class java_javax_sound_sampled_ReverbType["ReverbType"] {
+    -decayTime : int
+    -earlyReflectionDelay : int
+    -earlyReflectionIntensity : float
+    -lateReflectionDelay : int
+    -lateReflectionIntensity : float
+    -name : String
+    #ReverbType(name: String, earlyReflectionDelay: int, earlyReflectionIntensity: float, lateReflectionDelay: int, lateReflectionIntensity: float, decayTime: int)
+    +equals(obj: Object) boolean
+    +getDecayTime() int
+    +getEarlyReflectionDelay() int
+    +getEarlyReflectionIntensity() float
+    +getLateReflectionDelay() int
+    +getLateReflectionIntensity() float
+    +getName() String
+    +hashCode() int
+    +toString() String
+  }
+  class java_javax_sound_sampled_SourceDataLine["SourceDataLine"] {
+    <<interface>>
+    +open(format: AudioFormat)
+    +open(format: AudioFormat, bufferSize: int)
+    +write(b: byte[], off: int, len: int) int
+  }
+  class java_javax_sound_sampled_TargetDataLine["TargetDataLine"] {
+    <<interface>>
+    +open(format: AudioFormat)
+    +open(format: AudioFormat, bufferSize: int)
+    +read(b: byte[], off: int, len: int) int
+  }
+  class java_javax_sound_sampled_UnsupportedAudioFileException["UnsupportedAudioFileException"] {
+    +UnsupportedAudioFileException()
+    +UnsupportedAudioFileException(message: String)
+  }
+  java_javax_sound_sampled_AudioFileFormat --> java_javax_sound_sampled_AudioFormat : format
+  java_javax_sound_sampled_AudioFormat --> java_javax_sound_sampled_AudioFormat_Encoding : encoding
+  java_javax_sound_sampled_AudioFormat_Encoding --* java_javax_sound_sampled_AudioFormat_Encoding : ALAW
+  java_javax_sound_sampled_AudioFormat_Encoding --* java_javax_sound_sampled_AudioFormat_Encoding : PCM_FLOAT
+  java_javax_sound_sampled_AudioFormat_Encoding --* java_javax_sound_sampled_AudioFormat_Encoding : PCM_SIGNED
+  java_javax_sound_sampled_AudioFormat_Encoding --* java_javax_sound_sampled_AudioFormat_Encoding : PCM_UNSIGNED
+  java_javax_sound_sampled_AudioFormat_Encoding --* java_javax_sound_sampled_AudioFormat_Encoding : ULAW
+  java_javax_sound_sampled_AudioInputStream --> java_javax_sound_sampled_AudioFormat : format
+  java_javax_sound_sampled_AudioInputStream_TargetDataLineInputStream --> java_javax_sound_sampled_TargetDataLine : line
+  java_javax_sound_sampled_BooleanControl --|> java_javax_sound_sampled_Control
+  java_javax_sound_sampled_BooleanControl_Type --|> java_javax_sound_sampled_Control_Type
+  java_javax_sound_sampled_Clip --|> java_javax_sound_sampled_DataLine
+  java_javax_sound_sampled_CompoundControl --> java_javax_sound_sampled_Control : controls
+  java_javax_sound_sampled_CompoundControl --|> java_javax_sound_sampled_Control
+  java_javax_sound_sampled_CompoundControl_Type --|> java_javax_sound_sampled_Control_Type
+  java_javax_sound_sampled_DataLine --|> java_javax_sound_sampled_Line
+  java_javax_sound_sampled_DataLine_Info --> java_javax_sound_sampled_AudioFormat : formats
+  java_javax_sound_sampled_DataLine_Info --|> java_javax_sound_sampled_Line_Info
+  java_javax_sound_sampled_EnumControl --|> java_javax_sound_sampled_Control
+  java_javax_sound_sampled_EnumControl_Type --|> java_javax_sound_sampled_Control_Type
+  java_javax_sound_sampled_FloatControl --|> java_javax_sound_sampled_Control
+  java_javax_sound_sampled_FloatControl_Type --|> java_javax_sound_sampled_Control_Type
+  java_javax_sound_sampled_Mixer --|> java_javax_sound_sampled_Line
+  java_javax_sound_sampled_Port --|> java_javax_sound_sampled_Line
+  java_javax_sound_sampled_Port_Info --|> java_javax_sound_sampled_Line_Info
+  java_javax_sound_sampled_SourceDataLine --|> java_javax_sound_sampled_DataLine
+  java_javax_sound_sampled_TargetDataLine --|> java_javax_sound_sampled_DataLine

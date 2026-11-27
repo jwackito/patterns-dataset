@@ -1,0 +1,2824 @@
+classDiagram
+  class java_com_sun_media_sound_AudioFileSoundbankReader["AudioFileSoundbankReader"] {
+    +getSoundbank(ais: AudioInputStream) Soundbank
+    +getSoundbank(file: File) Soundbank
+    +getSoundbank(stream: InputStream) Soundbank
+    +getSoundbank(url: URL) Soundbank
+  }
+  class java_com_sun_media_sound_AudioFloatConverter["AudioFloatConverter"] {
+    <<abstract>>
+    +PCM_FLOAT : Encoding
+    -format : AudioFormat
+    +getConverter(format: AudioFormat) AudioFloatConverter
+    +getFormat() AudioFormat
+    +toByteArray(in_buff: float[], in_len: int, out_buff: byte[]) byte[]
+    +toByteArray(in_buff: float[], in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[]) byte[]
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toByteArray(in_buff: float[], out_buff: byte[]) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_len: int) float[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+    +toFloatArray(in_buff: byte[], out_buff: float[]) float[]
+    +toFloatArray(in_buff: byte[], out_buff: float[], out_len: int) float[]
+    +toFloatArray(in_buff: byte[], out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion16SB["AudioFloatConverter.AudioFloatConversion16SB"] {
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion16SL["AudioFloatConverter.AudioFloatConversion16SL"] {
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion16UB["AudioFloatConverter.AudioFloatConversion16UB"] {
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion16UL["AudioFloatConverter.AudioFloatConversion16UL"] {
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion24SB["AudioFloatConverter.AudioFloatConversion24SB"] {
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion24SL["AudioFloatConverter.AudioFloatConversion24SL"] {
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion24UB["AudioFloatConverter.AudioFloatConversion24UB"] {
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion24UL["AudioFloatConverter.AudioFloatConversion24UL"] {
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32B["AudioFloatConverter.AudioFloatConversion32B"] {
+    ~bytebuffer : ByteBuffer
+    ~floatbuffer : FloatBuffer
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32L["AudioFloatConverter.AudioFloatConversion32L"] {
+    ~bytebuffer : ByteBuffer
+    ~floatbuffer : FloatBuffer
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32SB["AudioFloatConverter.AudioFloatConversion32SB"] {
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32SL["AudioFloatConverter.AudioFloatConversion32SL"] {
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32UB["AudioFloatConverter.AudioFloatConversion32UB"] {
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32UL["AudioFloatConverter.AudioFloatConversion32UL"] {
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32xSB["AudioFloatConverter.AudioFloatConversion32xSB"] {
+    ~xbytes : int
+    +AudioFloatConversion32xSB(xbytes: int)
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32xSL["AudioFloatConverter.AudioFloatConversion32xSL"] {
+    ~xbytes : int
+    +AudioFloatConversion32xSL(xbytes: int)
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32xUB["AudioFloatConverter.AudioFloatConversion32xUB"] {
+    ~xbytes : int
+    +AudioFloatConversion32xUB(xbytes: int)
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32xUL["AudioFloatConverter.AudioFloatConversion32xUL"] {
+    ~xbytes : int
+    +AudioFloatConversion32xUL(xbytes: int)
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion64B["AudioFloatConverter.AudioFloatConversion64B"] {
+    ~bytebuffer : ByteBuffer
+    ~double_buff : double[]
+    ~floatbuffer : DoubleBuffer
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion64L["AudioFloatConverter.AudioFloatConversion64L"] {
+    ~bytebuffer : ByteBuffer
+    ~double_buff : double[]
+    ~floatbuffer : DoubleBuffer
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion8S["AudioFloatConverter.AudioFloatConversion8S"] {
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion8U["AudioFloatConverter.AudioFloatConversion8U"] {
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatConverter_AudioFloatLSBFilter["AudioFloatConverter.AudioFloatLSBFilter"] {
+    -converter : AudioFloatConverter
+    -mask : byte
+    -mask_buffer : byte[]
+    -offset : int
+    -stepsize : int
+    +AudioFloatLSBFilter(converter: AudioFloatConverter, format: AudioFormat)
+    +toByteArray(in_buff: float[], in_offset: int, in_len: int, out_buff: byte[], out_offset: int) byte[]
+    +toFloatArray(in_buff: byte[], in_offset: int, out_buff: float[], out_offset: int, out_len: int) float[]
+  }
+  class java_com_sun_media_sound_AudioFloatFormatConverter["AudioFloatFormatConverter"] {
+    -formats : Encoding[]
+    +getAudioInputStream(targetEncoding: Encoding, sourceStream: AudioInputStream) AudioInputStream
+    +getAudioInputStream(targetFormat: AudioFormat, sourceStream: AudioFloatInputStream) AudioInputStream
+    +getAudioInputStream(targetFormat: AudioFormat, sourceStream: AudioInputStream) AudioInputStream
+    +getSourceEncodings() Encoding[]
+    +getTargetEncodings() Encoding[]
+    +getTargetEncodings(sourceFormat: AudioFormat) Encoding[]
+    +getTargetFormats(targetEncoding: Encoding, sourceFormat: AudioFormat) AudioFormat[]
+    +isConversionSupported(targetEncoding: Encoding, sourceFormat: AudioFormat) boolean
+    +isConversionSupported(targetFormat: AudioFormat, sourceFormat: AudioFormat) boolean
+  }
+  class java_com_sun_media_sound_AudioFloatFormatConverter_AudioFloatFormatConverterInputStream["AudioFloatFormatConverter.AudioFloatFormatConverterInputStream"] {
+    -converter : AudioFloatConverter
+    -fsize : int
+    -readfloatbuffer : float[]
+    -stream : AudioFloatInputStream
+    +AudioFloatFormatConverterInputStream(targetFormat: AudioFormat, stream: AudioFloatInputStream)
+    +available() int
+    +close()
+    +mark(readlimit: int)
+    +markSupported() boolean
+    +read() int
+    +read(b: byte[], off: int, len: int) int
+    +reset()
+    +skip(n: long) long
+  }
+  class java_com_sun_media_sound_AudioFloatFormatConverter_AudioFloatInputStreamChannelMixer["AudioFloatFormatConverter.AudioFloatInputStreamChannelMixer"] {
+    -ais : AudioFloatInputStream
+    -conversion_buffer : float[]
+    -sourceChannels : int
+    -targetChannels : int
+    -targetFormat : AudioFormat
+    +AudioFloatInputStreamChannelMixer(ais: AudioFloatInputStream, targetChannels: int)
+    +available() int
+    +close()
+    +getFormat() AudioFormat
+    +getFrameLength() long
+    +mark(readlimit: int)
+    +markSupported() boolean
+    +read(b: float[], off: int, len: int) int
+    +reset()
+    +skip(len: long) long
+  }
+  class java_com_sun_media_sound_AudioFloatFormatConverter_AudioFloatInputStreamResampler["AudioFloatFormatConverter.AudioFloatInputStreamResampler"] {
+    -ais : AudioFloatInputStream
+    -buffer_len : int
+    -cbuffer : float[][]
+    -ibuffer : float[][]
+    -ibuffer2 : float[]
+    -ibuffer_index : float
+    -ibuffer_len : int
+    -ix : float[]
+    -mark_ibuffer : float[][]
+    -mark_ibuffer_index : float
+    -mark_ibuffer_len : int
+    -nrofchannels : int
+    -ox : int[]
+    -pad : int
+    -pad2 : int
+    -pitch : float[]
+    -resampler : SoftAbstractResampler
+    -skipbuffer : float[]
+    -targetFormat : AudioFormat
+    +AudioFloatInputStreamResampler(ais: AudioFloatInputStream, format: AudioFormat)
+    +available() int
+    +close()
+    +getFormat() AudioFormat
+    +getFrameLength() long
+    +mark(readlimit: int)
+    +markSupported() boolean
+    +read(b: float[], off: int, len: int) int
+    -readNextBuffer()
+    +reset()
+    +skip(len: long) long
+  }
+  class java_com_sun_media_sound_AudioFloatInputStream["AudioFloatInputStream"] {
+    <<abstract>>
+    +available() int
+    +close()
+    +getFormat() AudioFormat
+    +getFrameLength() long
+    +getInputStream(file: File) AudioFloatInputStream
+    +getInputStream(format: AudioFormat, buffer: byte[], offset: int, len: int) AudioFloatInputStream
+    +getInputStream(stream: AudioInputStream) AudioFloatInputStream
+    +getInputStream(stream: InputStream) AudioFloatInputStream
+    +getInputStream(url: URL) AudioFloatInputStream
+    +mark(readlimit: int)
+    +markSupported() boolean
+    +read() float
+    +read(b: float[]) int
+    +read(b: float[], off: int, len: int) int
+    +reset()
+    +skip(len: long) long
+  }
+  class java_com_sun_media_sound_AudioFloatInputStream_BytaArrayAudioFloatInputStream["AudioFloatInputStream.BytaArrayAudioFloatInputStream"] {
+    -buffer : byte[]
+    -buffer_len : int
+    -buffer_offset : int
+    -converter : AudioFloatConverter
+    -format : AudioFormat
+    -framesize_pc : int
+    -markpos : int
+    -pos : int
+    +BytaArrayAudioFloatInputStream(converter: AudioFloatConverter, buffer: byte[], offset: int, len: int)
+    +available() int
+    +close()
+    +getFormat() AudioFormat
+    +getFrameLength() long
+    +mark(readlimit: int)
+    +markSupported() boolean
+    +read(b: float[], off: int, len: int) int
+    +reset()
+    +skip(len: long) long
+  }
+  class java_com_sun_media_sound_AudioFloatInputStream_DirectAudioFloatInputStream["AudioFloatInputStream.DirectAudioFloatInputStream"] {
+    -buffer : byte[]
+    -converter : AudioFloatConverter
+    -framesize_pc : int
+    -stream : AudioInputStream
+    +DirectAudioFloatInputStream(stream: AudioInputStream)
+    +available() int
+    +close()
+    +getFormat() AudioFormat
+    +getFrameLength() long
+    +mark(readlimit: int)
+    +markSupported() boolean
+    +read(b: float[], off: int, len: int) int
+    +reset()
+    +skip(len: long) long
+  }
+  class java_com_sun_media_sound_AudioSynthesizer["AudioSynthesizer"] {
+    <<interface>>
+    +getFormat() AudioFormat
+    +getPropertyInfo(info: Map<String, Object>) AudioSynthesizerPropertyInfo[]
+    +open(line: SourceDataLine, info: Map<String, Object>)
+    +openStream(targetFormat: AudioFormat, info: Map<String, Object>) AudioInputStream
+  }
+  class java_com_sun_media_sound_AudioSynthesizerPropertyInfo["AudioSynthesizerPropertyInfo"] {
+    +choices : Object[]
+    +description : String
+    +name : String
+    +value : Object
+    +valueClass : Class
+    +AudioSynthesizerPropertyInfo(name: String, value: Object)
+  }
+  class java_com_sun_media_sound_DLSInfo["DLSInfo"] {
+    +archival_location : String
+    +artist : String
+    +comments : String
+    +commissioned : String
+    +copyright : String
+    +creationDate : String
+    +engineers : String
+    +genre : String
+    +keywords : String
+    +medium : String
+    +name : String
+    +product : String
+    +source : String
+    +source_form : String
+    +subject : String
+    +technician : String
+    +tools : String
+  }
+  class java_com_sun_media_sound_DLSInstrument["DLSInstrument"] {
+    #bank : int
+    #druminstrument : boolean
+    #guid : byte[]
+    #info : DLSInfo
+    #modulators : List<DLSModulator>
+    #preset : int
+    #regions : List<DLSRegion>
+    +DLSInstrument()
+    +DLSInstrument(soundbank: DLSSoundbank)
+    -convertToModel(mod: DLSModulator) ModelConnectionBlock
+    -convertToModelDest(dest: int) ModelIdentifier
+    -convertToModelSrc(src: int) ModelIdentifier
+    +getData() Object
+    +getGuid() byte[]
+    +getInfo() DLSInfo
+    +getModulators() List<DLSModulator>
+    +getName() String
+    +getPatch() ModelPatch
+    +getPerformers() ModelPerformer[]
+    +getRegions() List<DLSRegion>
+    +setGuid(guid: byte[])
+    +setName(name: String)
+    +setPatch(patch: Patch)
+    +toString() String
+  }
+  class java_com_sun_media_sound_DLSModulator["DLSModulator"] {
+    +CONN_DST_CENTER : int
+    +CONN_DST_CHORUS : int
+    +CONN_DST_EG1_ATTACKTIME : int
+    +CONN_DST_EG1_DECAYTIME : int
+    +CONN_DST_EG1_DELAYTIME : int
+    +CONN_DST_EG1_HOLDTIME : int
+    +CONN_DST_EG1_RELEASETIME : int
+    +CONN_DST_EG1_SHUTDOWNTIME : int
+    +CONN_DST_EG1_SUSTAINLEVEL : int
+    +CONN_DST_EG2_ATTACKTIME : int
+    +CONN_DST_EG2_DECAYTIME : int
+    +CONN_DST_EG2_DELAYTIME : int
+    +CONN_DST_EG2_HOLDTIME : int
+    +CONN_DST_EG2_RELEASETIME : int
+    +CONN_DST_EG2_SUSTAINLEVEL : int
+    +CONN_DST_FILTER_CUTOFF : int
+    +CONN_DST_FILTER_Q : int
+    +CONN_DST_GAIN : int
+    +CONN_DST_KEYNUMBER : int
+    +CONN_DST_LEFT : int
+    +CONN_DST_LEFTREAR : int
+    +CONN_DST_LFE_CHANNEL : int
+    +CONN_DST_LFO_FREQUENCY : int
+    +CONN_DST_LFO_STARTDELAY : int
+    +CONN_DST_NONE : int
+    +CONN_DST_PAN : int
+    +CONN_DST_PITCH : int
+    +CONN_DST_REVERB : int
+    +CONN_DST_RIGHT : int
+    +CONN_DST_RIGHTREAR : int
+    +CONN_DST_VIB_FREQUENCY : int
+    +CONN_DST_VIB_STARTDELAY : int
+    +CONN_SRC_CC1 : int
+    +CONN_SRC_CC10 : int
+    +CONN_SRC_CC11 : int
+    +CONN_SRC_CC7 : int
+    +CONN_SRC_CC91 : int
+    +CONN_SRC_CC93 : int
+    +CONN_SRC_CHANNELPRESSURE : int
+    +CONN_SRC_EG1 : int
+    +CONN_SRC_EG2 : int
+    +CONN_SRC_KEYNUMBER : int
+    +CONN_SRC_KEYONVELOCITY : int
+    +CONN_SRC_LFO : int
+    +CONN_SRC_MONOPRESSURE : int
+    +CONN_SRC_NONE : int
+    +CONN_SRC_PITCHWHEEL : int
+    +CONN_SRC_POLYPRESSURE : int
+    +CONN_SRC_RPN0 : int
+    +CONN_SRC_RPN1 : int
+    +CONN_SRC_RPN2 : int
+    +CONN_SRC_VIBRATO : int
+    +CONN_TRN_CONCAVE : int
+    +CONN_TRN_CONVEX : int
+    +CONN_TRN_NONE : int
+    +CONN_TRN_SWITCH : int
+    +DST_FORMAT_CB : int
+    +DST_FORMAT_CENT : int
+    +DST_FORMAT_PERCENT : int
+    +DST_FORMAT_TIMECENT : int
+    #control : int
+    #destination : int
+    #scale : int
+    #source : int
+    #transform : int
+    #version : int
+    +getControl() int
+    +getDestination() int
+    +getDestinationFormat(destination: int) int
+    +getDestinationName(destination: int) String
+    +getScale() int
+    +getSource() int
+    +getSourceName(source: int) String
+    +getTransform() int
+    +getVersion() int
+    +setControl(control: int)
+    +setDestination(destination: int)
+    +setScale(scale: int)
+    +setSource(source: int)
+    +setTransform(transform: int)
+    +setVersion(version: int)
+  }
+  class java_com_sun_media_sound_DLSRegion["DLSRegion"] {
+    +OPTION_SELFNONEXCLUSIVE : int
+    #channel : long
+    #exclusiveClass : int
+    #fusoptions : int
+    #keyfrom : int
+    #keyto : int
+    #modulators : List<DLSModulator>
+    #options : int
+    #phasegroup : int
+    #sample : DLSSample
+    #sampleoptions : DLSSampleOptions
+    #velfrom : int
+    #velto : int
+    +getChannel() long
+    +getExclusiveClass() int
+    +getFusoptions() int
+    +getKeyfrom() int
+    +getKeyto() int
+    +getModulators() List<DLSModulator>
+    +getOptions() int
+    +getPhasegroup() int
+    +getSample() DLSSample
+    +getSampleoptions() DLSSampleOptions
+    +getVelfrom() int
+    +getVelto() int
+    +setChannel(channel: long)
+    +setExclusiveClass(exclusiveClass: int)
+    +setFusoptions(fusoptions: int)
+    +setKeyfrom(keyfrom: int)
+    +setKeyto(keyto: int)
+    +setModulators(modulators: List<DLSModulator>)
+    +setOptions(options: int)
+    +setPhasegroup(phasegroup: int)
+    +setSample(sample: DLSSample)
+    +setSampleoptions(sampleOptions: DLSSampleOptions)
+    +setVelfrom(velfrom: int)
+    +setVelto(velto: int)
+  }
+  class java_com_sun_media_sound_DLSSample["DLSSample"] {
+    #data : ModelByteBuffer
+    #format : AudioFormat
+    #guid : byte[]
+    #info : DLSInfo
+    #sampleoptions : DLSSampleOptions
+    +DLSSample()
+    +DLSSample(soundBank: Soundbank)
+    +getData() Object
+    +getDataBuffer() ModelByteBuffer
+    +getFormat() AudioFormat
+    +getGuid() byte[]
+    +getInfo() DLSInfo
+    +getName() String
+    +getSampleoptions() DLSSampleOptions
+    +setData(data: ModelByteBuffer)
+    +setData(data: byte[])
+    +setData(data: byte[], offset: int, length: int)
+    +setFormat(format: AudioFormat)
+    +setGuid(guid: byte[])
+    +setName(name: String)
+    +setSampleoptions(sampleOptions: DLSSampleOptions)
+    +toString() String
+  }
+  class java_com_sun_media_sound_DLSSampleLoop["DLSSampleLoop"] {
+    +LOOP_TYPE_FORWARD : int
+    +LOOP_TYPE_RELEASE : int
+    #length : long
+    #start : long
+    #type : long
+    +getLength() long
+    +getStart() long
+    +getType() long
+    +setLength(length: long)
+    +setStart(start: long)
+    +setType(type: long)
+  }
+  class java_com_sun_media_sound_DLSSampleOptions["DLSSampleOptions"] {
+    #attenuation : int
+    #finetune : short
+    #loops : List<DLSSampleLoop>
+    #options : long
+    #unitynote : int
+    +getAttenuation() int
+    +getFinetune() short
+    +getLoops() List<DLSSampleLoop>
+    +getOptions() long
+    +getUnitynote() int
+    +setAttenuation(attenuation: int)
+    +setFinetune(finetune: short)
+    +setOptions(options: long)
+    +setUnitynote(unitynote: int)
+  }
+  class java_com_sun_media_sound_DLSSoundbank["DLSSoundbank"] {
+    -DLSID_GMInHardware : DLSID
+    -DLSID_GSInHardware : DLSID
+    -DLSID_ManufacturersID : DLSID
+    -DLSID_ProductID : DLSID
+    -DLSID_SampleMemorySize : DLSID
+    -DLSID_SamplePlaybackRate : DLSID
+    -DLSID_SupportsDLS1 : DLSID
+    -DLSID_SupportsDLS2 : DLSID
+    -DLSID_XGInHardware : DLSID
+    -DLS_CDL_ADD : int
+    -DLS_CDL_AND : int
+    -DLS_CDL_CONST : int
+    -DLS_CDL_DIVIDE : int
+    -DLS_CDL_EQ : int
+    -DLS_CDL_GE : int
+    -DLS_CDL_GT : int
+    -DLS_CDL_LE : int
+    -DLS_CDL_LOGICAL_AND : int
+    -DLS_CDL_LOGICAL_OR : int
+    -DLS_CDL_LT : int
+    -DLS_CDL_MULTIPLY : int
+    -DLS_CDL_NOT : int
+    -DLS_CDL_OR : int
+    -DLS_CDL_QUERY : int
+    -DLS_CDL_QUERYSUPPORTED : int
+    -DLS_CDL_SUBTRACT : int
+    -DLS_CDL_XOR : int
+    -info : DLSInfo
+    -instruments : List<DLSInstrument>
+    -largeFormat : boolean
+    -major : long
+    -minor : long
+    -sampleFile : File
+    -samples : List<DLSSample>
+    -temp_rgnassign : Map<DLSRegion, Long>
+    +DLSSoundbank()
+    +DLSSoundbank(file: File)
+    +DLSSoundbank(inputstream: InputStream)
+    +DLSSoundbank(url: URL)
+    +addInstrument(resource: DLSInstrument)
+    +addResource(resource: SoundbankResource)
+    -cdlIsQuerySupported(uuid: DLSID) boolean
+    -cdlQuery(uuid: DLSID) long
+    +getDescription() String
+    +getInfo() DLSInfo
+    +getInstrument(patch: Patch) Instrument
+    +getInstruments() DLSInstrument[]
+    +getMajor() long
+    +getMinor() long
+    +getName() String
+    +getResources() SoundbankResource[]
+    +getSamples() DLSSample[]
+    +getVendor() String
+    +getVersion() String
+    -readArt1Chunk(modulators: List<DLSModulator>, riff: RIFFReader)
+    -readArt2Chunk(modulators: List<DLSModulator>, riff: RIFFReader)
+    -readCdlChunk(riff: RIFFReader) boolean
+    -readInfoChunk(riff: RIFFReader)
+    -readInsChunk(riff: RIFFReader)
+    -readInsInfoChunk(dlsinstrument: DLSInstrument, riff: RIFFReader)
+    -readLinsChunk(riff: RIFFReader)
+    -readRgnChunk(split: DLSRegion, riff: RIFFReader) boolean
+    -readSoundbank(inputstream: InputStream)
+    -readWaveChunk(riff: RIFFReader)
+    -readWaveInfoChunk(dlssample: DLSSample, riff: RIFFReader)
+    -readWsmpChunk(sampleOptions: DLSSampleOptions, riff: RIFFReader)
+    -readWvplChunk(riff: RIFFReader)
+    +removeInstrument(resource: DLSInstrument)
+    +removeResource(resource: SoundbankResource)
+    +save(file: File)
+    +save(name: String)
+    +save(out: OutputStream)
+    +setDescription(s: String)
+    +setMajor(major: long)
+    +setMinor(minor: long)
+    +setName(s: String)
+    +setVendor(s: String)
+    -writeArticulators(writer: RIFFWriter, modulators: List<DLSModulator>)
+    -writeInfo(writer: RIFFWriter, info: DLSInfo)
+    -writeInfoStringChunk(writer: RIFFWriter, name: String, value: String)
+    -writeInstrument(writer: RIFFWriter, instrument: DLSInstrument)
+    -writeInstruments(writer: RIFFWriter)
+    -writeRegion(writer: RIFFWriter, region: DLSRegion, version: int)
+    -writeSample(writer: RIFFWriter, sample: DLSSample)
+    -writeSampleOptions(wsmp: RIFFWriter, sampleoptions: DLSSampleOptions)
+    -writeSoundbank(writer: RIFFWriter)
+  }
+  class java_com_sun_media_sound_DLSSoundbank_DLSID["DLSSoundbank.DLSID"] {
+    ~i1 : long
+    ~s1 : int
+    ~s2 : int
+    ~x1 : int
+    ~x2 : int
+    ~x3 : int
+    ~x4 : int
+    ~x5 : int
+    ~x6 : int
+    ~x7 : int
+    ~x8 : int
+    -DLSID()
+    +DLSID(i1: long, s1: int, s2: int, x1: int, x2: int, x3: int, x4: int, x5: int, x6: int, x7: int, x8: int)
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +read(riff: RIFFReader) DLSID
+  }
+  class java_com_sun_media_sound_DLSSoundbankReader["DLSSoundbankReader"] {
+    +getSoundbank(file: File) Soundbank
+    +getSoundbank(stream: InputStream) Soundbank
+    +getSoundbank(url: URL) Soundbank
+  }
+  class java_com_sun_media_sound_EmergencySoundbank["EmergencySoundbank"] {
+    -general_midi_instruments : String[]
+    +complexGaussianDist(cdata: double[], m: double, s: double, v: double)
+    +createSoundbank() SF2Soundbank
+    +fadeUp(data: double[], samples: int)
+    +fadeUp(data: float[], samples: int)
+    +fft(data: double[])
+    +ifft(data: double[])
+    +imgPart(in: double[]) double[]
+    +loopExtend(data: double[], newsize: int) double[]
+    +loopExtend(data: float[], newsize: int) float[]
+    +newInstrument(sf2: SF2Soundbank, name: String, patch: Patch) SF2Instrument
+    +newLayer(sf2: SF2Soundbank, name: String, sample: SF2Sample) SF2Layer
+    +newSimpleDrumSample(sf2: SF2Soundbank, name: String, data: double[]) SF2Sample
+    +newSimpleFFTSample(sf2: SF2Soundbank, name: String, data: double[], base: double) SF2Sample
+    +newSimpleFFTSample(sf2: SF2Soundbank, name: String, data: double[], base: double, fadeuptime: int) SF2Sample
+    +newSimpleFFTSample_dist(sf2: SF2Soundbank, name: String, data: double[], base: double, preamp: double) SF2Sample
+    +new_bass1(sf2: SF2Soundbank) SF2Layer
+    +new_bass2(sf2: SF2Soundbank) SF2Layer
+    +new_bass_drum(sf2: SF2Soundbank) SF2Layer
+    +new_bassoon(sf2: SF2Soundbank) SF2Layer
+    +new_bell(sf2: SF2Soundbank) SF2Layer
+    +new_brass_section(sf2: SF2Soundbank) SF2Layer
+    +new_ch_organ(sf2: SF2Soundbank) SF2Layer
+    +new_choir(sf2: SF2Soundbank) SF2Layer
+    +new_clarinet(sf2: SF2Soundbank) SF2Layer
+    +new_closed_hihat(sf2: SF2Soundbank) SF2Layer
+    +new_crash_cymbal(sf2: SF2Soundbank) SF2Layer
+    +new_epiano1(sf2: SF2Soundbank) SF2Layer
+    +new_epiano2(sf2: SF2Soundbank) SF2Layer
+    +new_flute(sf2: SF2Soundbank) SF2Layer
+    +new_gpiano(sf2: SF2Soundbank) SF2Layer
+    +new_gpiano2(sf2: SF2Soundbank) SF2Layer
+    +new_guitar1(sf2: SF2Soundbank) SF2Layer
+    +new_guitar_dist(sf2: SF2Soundbank) SF2Layer
+    +new_guitar_pick(sf2: SF2Soundbank) SF2Layer
+    +new_horn(sf2: SF2Soundbank) SF2Layer
+    +new_melodic_toms(sf2: SF2Soundbank) SF2Layer
+    +new_oboe(sf2: SF2Soundbank) SF2Layer
+    +new_open_hihat(sf2: SF2Soundbank) SF2Layer
+    +new_orchhit(sf2: SF2Soundbank) SF2Layer
+    +new_organ(sf2: SF2Soundbank) SF2Layer
+    +new_piano1(sf2: SF2Soundbank) SF2Layer
+    +new_piano_hammer(sf2: SF2Soundbank) SF2Layer
+    +new_reverse_cymbal(sf2: SF2Soundbank) SF2Layer
+    +new_sax(sf2: SF2Soundbank) SF2Layer
+    +new_side_stick(sf2: SF2Soundbank) SF2Layer
+    +new_snare_drum(sf2: SF2Soundbank) SF2Layer
+    +new_solostring(sf2: SF2Soundbank) SF2Layer
+    +new_string2(sf2: SF2Soundbank) SF2Layer
+    +new_synthbass(sf2: SF2Soundbank) SF2Layer
+    +new_timpani(sf2: SF2Soundbank) SF2Layer
+    +new_tom(sf2: SF2Soundbank) SF2Layer
+    +new_trombone(sf2: SF2Soundbank) SF2Layer
+    +new_trumpet(sf2: SF2Soundbank) SF2Layer
+    +normalize(data: double[], target: double)
+    +normalize(data: float[], target: double)
+    +randomPhase(data: double[])
+    +randomPhase(data: double[], random: Random)
+    +realPart(in: double[]) double[]
+    +toBytes(in: float[], format: AudioFormat) byte[]
+    +toFloat(in: double[]) float[]
+  }
+  class java_com_sun_media_sound_FFT["FFT"] {
+    -bitm_array : int[]
+    -fftFrameSize : int
+    -fftFrameSize2 : int
+    -sign : int
+    -w : double[]
+    +FFT(fftFrameSize: int, sign: int)
+    -bitreversal(data: double[])
+    -calc(fftFrameSize: int, data: double[], sign: int, w: double[])
+    -calcF2E(fftFrameSize: int, data: double[], i: int, nstep: int, w: double[])
+    -calcF4F(fftFrameSize: int, data: double[], i: int, nstep: int, w: double[])
+    -calcF4FE(fftFrameSize: int, data: double[], i: int, nstep: int, w: double[])
+    -calcF4I(fftFrameSize: int, data: double[], i: int, nstep: int, w: double[])
+    -calcF4IE(fftFrameSize: int, data: double[], i: int, nstep: int, w: double[])
+    -computeTwiddleFactors(fftFrameSize: int, sign: int) double[]
+    +transform(data: double[])
+  }
+  class java_com_sun_media_sound_InvalidDataException["InvalidDataException"] {
+    -serialVersionUID : long
+    +InvalidDataException()
+    +InvalidDataException(s: String)
+  }
+  class java_com_sun_media_sound_InvalidFormatException["InvalidFormatException"] {
+    -serialVersionUID : long
+    +InvalidFormatException()
+    +InvalidFormatException(s: String)
+  }
+  class java_com_sun_media_sound_JARSoundbankReader["JARSoundbankReader"] {
+    +getSoundbank(file: File) Soundbank
+    +getSoundbank(stream: InputStream) Soundbank
+    +getSoundbank(url: URL) Soundbank
+    +isZIP(url: URL) boolean
+  }
+  class java_com_sun_media_sound_ModelAbstractChannelMixer["ModelAbstractChannelMixer"] {
+    <<abstract>>
+    +allNotesOff()
+    +allSoundOff()
+    +controlChange(controller: int, value: int)
+    +getChannelPressure() int
+    +getController(controller: int) int
+    +getMono() boolean
+    +getMute() boolean
+    +getOmni() boolean
+    +getPitchBend() int
+    +getPolyPressure(noteNumber: int) int
+    +getProgram() int
+    +getSolo() boolean
+    +localControl(on: boolean) boolean
+    +noteOff(noteNumber: int)
+    +noteOff(noteNumber: int, velocity: int)
+    +noteOn(noteNumber: int, velocity: int)
+    +process(buffer: float[][], offset: int, len: int) boolean
+    +programChange(bank: int, program: int)
+    +programChange(program: int)
+    +resetAllControllers()
+    +setChannelPressure(pressure: int)
+    +setMono(on: boolean)
+    +setMute(mute: boolean)
+    +setOmni(on: boolean)
+    +setPitchBend(bend: int)
+    +setPolyPressure(noteNumber: int, pressure: int)
+    +setSolo(soloState: boolean)
+    +stop()
+  }
+  class java_com_sun_media_sound_ModelAbstractOscillator["ModelAbstractOscillator"] {
+    <<abstract>>
+    #channel : MidiChannel
+    #noteNumber : int
+    #on : boolean
+    #pitch : float
+    #samplerate : float
+    #velocity : int
+    #voice : VoiceStatus
+    +close()
+    +getAttenuation() float
+    +getChannel() MidiChannel
+    +getChannels() int
+    +getDescription() String
+    +getInstrument() ModelInstrument
+    +getInstrument(patch: Patch) Instrument
+    +getInstruments() Instrument[]
+    +getName() String
+    +getNoteNumber() int
+    +getPatch() Patch
+    +getPerformer() ModelPerformer
+    +getPitch() float
+    +getResources() SoundbankResource[]
+    +getSampleRate() float
+    +getSoundBank() Soundbank
+    +getVelocity() int
+    +getVendor() String
+    +getVersion() String
+    +getVoice() VoiceStatus
+    +init()
+    +isOn() boolean
+    +noteOff(velocity: int)
+    +noteOn(channel: MidiChannel, voice: VoiceStatus, noteNumber: int, velocity: int)
+    +open(samplerate: float) ModelOscillatorStream
+    +read(buffer: float[][], offset: int, len: int) int
+    +setPitch(pitch: float)
+    +setSampleRate(samplerate: float)
+  }
+  class java_com_sun_media_sound_ModelByteBuffer["ModelByteBuffer"] {
+    -buffer : byte[]
+    -file : File
+    -fileoffset : long
+    -len : long
+    -offset : long
+    -root : ModelByteBuffer
+    +ModelByteBuffer(buffer: byte[])
+    +ModelByteBuffer(buffer: byte[], offset: int, len: int)
+    +ModelByteBuffer(file: File)
+    +ModelByteBuffer(file: File, offset: long, len: long)
+    -ModelByteBuffer(parent: ModelByteBuffer, beginIndex: long, endIndex: long, independent: boolean)
+    +array() byte[]
+    +arrayOffset() long
+    +capacity() long
+    +getFile() File
+    +getFilePointer() long
+    +getInputStream() InputStream
+    +getRoot() ModelByteBuffer
+    +load()
+    +loadAll(col: Collection<ModelByteBuffer>)
+    +subbuffer(beginIndex: long) ModelByteBuffer
+    +subbuffer(beginIndex: long, endIndex: long) ModelByteBuffer
+    +subbuffer(beginIndex: long, endIndex: long, independent: boolean) ModelByteBuffer
+    +unload()
+    +writeTo(out: OutputStream)
+  }
+  class java_com_sun_media_sound_ModelByteBuffer_RandomFileInputStream["ModelByteBuffer.RandomFileInputStream"] {
+    -left : long
+    -mark : long
+    -markleft : long
+    -raf : RandomAccessFile
+    +RandomFileInputStream()
+    +available() int
+    +close()
+    +mark(readlimit: int)
+    +markSupported() boolean
+    +read() int
+    +read(b: byte, off: int, len: int) int
+    +read(b: byte[]) int
+    +reset()
+    +skip(n: long) long
+  }
+  class java_com_sun_media_sound_ModelByteBufferWavetable["ModelByteBufferWavetable"] {
+    -attenuation : float
+    -buffer : ModelByteBuffer
+    -buffer8 : ModelByteBuffer
+    -format : AudioFormat
+    -loopLength : float
+    -loopStart : float
+    -loopType : int
+    -pitchcorrection : float
+    +ModelByteBufferWavetable(buffer: ModelByteBuffer)
+    +ModelByteBufferWavetable(buffer: ModelByteBuffer, format: AudioFormat)
+    +ModelByteBufferWavetable(buffer: ModelByteBuffer, format: AudioFormat, pitchcorrection: float)
+    +ModelByteBufferWavetable(buffer: ModelByteBuffer, pitchcorrection: float)
+    +get8BitExtensionBuffer() ModelByteBuffer
+    +getAttenuation() float
+    +getBuffer() ModelByteBuffer
+    +getChannels() int
+    +getFormat() AudioFormat
+    +getLoopLength() float
+    +getLoopStart() float
+    +getLoopType() int
+    +getPitchcorrection() float
+    +open(samplerate: float) ModelOscillatorStream
+    +openStream() AudioFloatInputStream
+    +set8BitExtensionBuffer(buffer: ModelByteBuffer)
+    +setAttenuation(attenuation: float)
+    +setLoopLength(loopLength: float)
+    +setLoopStart(loopStart: float)
+    +setLoopType(loopType: int)
+    +setPitchcorrection(pitchcorrection: float)
+  }
+  class java_com_sun_media_sound_ModelByteBufferWavetable_Buffer8PlusInputStream["ModelByteBufferWavetable.Buffer8PlusInputStream"] {
+    -bigendian : boolean
+    -framesize_pc : int
+    ~markpos : int
+    ~markpos2 : int
+    ~pos : int
+    ~pos2 : int
+    +Buffer8PlusInputStream()
+    +available() int
+    +mark(readlimit: int)
+    +markSupported() boolean
+    +read() int
+    +read(b: byte[]) int
+    +read(b: byte[], off: int, len: int) int
+    +reset()
+    +skip(n: long) long
+  }
+  class java_com_sun_media_sound_ModelChannelMixer["ModelChannelMixer"] {
+    <<interface>>
+    +process(buffer: float[][], offset: int, len: int) boolean
+    +stop()
+  }
+  class java_com_sun_media_sound_ModelConnectionBlock["ModelConnectionBlock"] {
+    -destination : ModelDestination
+    -no_sources : ModelSource[]
+    -scale : double
+    -sources : ModelSource[]
+    +ModelConnectionBlock()
+    +ModelConnectionBlock(scale: double, destination: ModelDestination)
+    +ModelConnectionBlock(source: ModelSource, control: ModelSource, destination: ModelDestination)
+    +ModelConnectionBlock(source: ModelSource, control: ModelSource, scale: double, destination: ModelDestination)
+    +ModelConnectionBlock(source: ModelSource, destination: ModelDestination)
+    +ModelConnectionBlock(source: ModelSource, scale: double, destination: ModelDestination)
+    +addSource(source: ModelSource)
+    +getDestination() ModelDestination
+    +getScale() double
+    +getSources() ModelSource[]
+    +setDestination(destination: ModelDestination)
+    +setScale(scale: double)
+    +setSources(source: ModelSource[])
+  }
+  class java_com_sun_media_sound_ModelDestination["ModelDestination"] {
+    +DESTINATION_CHORUS : ModelIdentifier
+    +DESTINATION_EG1_ATTACK : ModelIdentifier
+    +DESTINATION_EG1_DECAY : ModelIdentifier
+    +DESTINATION_EG1_DELAY : ModelIdentifier
+    +DESTINATION_EG1_HOLD : ModelIdentifier
+    +DESTINATION_EG1_RELEASE : ModelIdentifier
+    +DESTINATION_EG1_SHUTDOWN : ModelIdentifier
+    +DESTINATION_EG1_SUSTAIN : ModelIdentifier
+    +DESTINATION_EG2_ATTACK : ModelIdentifier
+    +DESTINATION_EG2_DECAY : ModelIdentifier
+    +DESTINATION_EG2_DELAY : ModelIdentifier
+    +DESTINATION_EG2_HOLD : ModelIdentifier
+    +DESTINATION_EG2_RELEASE : ModelIdentifier
+    +DESTINATION_EG2_SHUTDOWN : ModelIdentifier
+    +DESTINATION_EG2_SUSTAIN : ModelIdentifier
+    +DESTINATION_FILTER_FREQ : ModelIdentifier
+    +DESTINATION_FILTER_Q : ModelIdentifier
+    +DESTINATION_GAIN : ModelIdentifier
+    +DESTINATION_KEYNUMBER : ModelIdentifier
+    +DESTINATION_LFO1_DELAY : ModelIdentifier
+    +DESTINATION_LFO1_FREQ : ModelIdentifier
+    +DESTINATION_LFO2_DELAY : ModelIdentifier
+    +DESTINATION_LFO2_FREQ : ModelIdentifier
+    +DESTINATION_NONE : ModelIdentifier
+    +DESTINATION_PAN : ModelIdentifier
+    +DESTINATION_PITCH : ModelIdentifier
+    +DESTINATION_REVERB : ModelIdentifier
+    +DESTINATION_VELOCITY : ModelIdentifier
+    -destination : ModelIdentifier
+    -transform : ModelTransform
+    +ModelDestination()
+    +ModelDestination(id: ModelIdentifier)
+    +getIdentifier() ModelIdentifier
+    +getTransform() ModelTransform
+    +setIdentifier(destination: ModelIdentifier)
+    +setTransform(transform: ModelTransform)
+  }
+  class java_com_sun_media_sound_ModelDirectedPlayer["ModelDirectedPlayer"] {
+    <<interface>>
+    +play(performerIndex: int, connectionBlocks: ModelConnectionBlock[])
+  }
+  class java_com_sun_media_sound_ModelDirector["ModelDirector"] {
+    <<interface>>
+    +close()
+    +noteOff(noteNumber: int, velocity: int)
+    +noteOn(noteNumber: int, velocity: int)
+  }
+  class java_com_sun_media_sound_ModelIdentifier["ModelIdentifier"] {
+    -instance : int
+    -object : String
+    -variable : String
+    +ModelIdentifier(object: String)
+    +ModelIdentifier(object: String, instance: int)
+    +ModelIdentifier(object: String, variable: String)
+    +ModelIdentifier(object: String, variable: String, instance: int)
+    +equals(obj: Object) boolean
+    +getInstance() int
+    +getObject() String
+    +getVariable() String
+    +hashCode() int
+    +setInstance(instance: int)
+    +setObject(object: String)
+    +setVariable(variable: String)
+    +toString() String
+  }
+  class java_com_sun_media_sound_ModelInstrument["ModelInstrument"] {
+    <<abstract>>
+    #ModelInstrument(soundbank: Soundbank, patch: Patch, name: String, dataClass: Class<?>)
+    +getChannelMixer(channel: MidiChannel, format: AudioFormat) ModelChannelMixer
+    +getChannels() boolean[]
+    +getDirector(performers: ModelPerformer[], channel: MidiChannel, player: ModelDirectedPlayer) ModelDirector
+    +getKeys() String[]
+    +getPatchAlias() Patch
+    +getPerformers() ModelPerformer[]
+  }
+  class java_com_sun_media_sound_ModelInstrumentComparator["ModelInstrumentComparator"] {
+    +compare(arg0: Instrument, arg1: Instrument) int
+  }
+  class java_com_sun_media_sound_ModelMappedInstrument["ModelMappedInstrument"] {
+    -ins : ModelInstrument
+    +ModelMappedInstrument(ins: ModelInstrument, patch: Patch)
+    +getChannelMixer(channel: MidiChannel, format: AudioFormat) ModelChannelMixer
+    +getData() Object
+    +getDirector(performers: ModelPerformer[], channel: MidiChannel, player: ModelDirectedPlayer) ModelDirector
+    +getPerformers() ModelPerformer[]
+  }
+  class java_com_sun_media_sound_ModelOscillator["ModelOscillator"] {
+    <<interface>>
+    +getAttenuation() float
+    +getChannels() int
+    +open(samplerate: float) ModelOscillatorStream
+  }
+  class java_com_sun_media_sound_ModelOscillatorStream["ModelOscillatorStream"] {
+    <<interface>>
+    +close()
+    +noteOff(velocity: int)
+    +noteOn(channel: MidiChannel, voice: VoiceStatus, noteNumber: int, velocity: int)
+    +read(buffer: float[][], offset: int, len: int) int
+    +setPitch(pitch: float)
+  }
+  class java_com_sun_media_sound_ModelPatch["ModelPatch"] {
+    -percussion : boolean
+    +ModelPatch(bank: int, program: int)
+    +ModelPatch(bank: int, program: int, percussion: boolean)
+    +isPercussion() boolean
+  }
+  class java_com_sun_media_sound_ModelPerformer["ModelPerformer"] {
+    -addDefaultConnections : boolean
+    -connectionBlocks : List<ModelConnectionBlock>
+    -exclusiveClass : int
+    -keyFrom : int
+    -keyTo : int
+    -name : String
+    -oscillators : List<ModelOscillator>
+    -releaseTrigger : boolean
+    -selfNonExclusive : boolean
+    -userObject : Object
+    -velFrom : int
+    -velTo : int
+    +getConnectionBlocks() List<ModelConnectionBlock>
+    +getExclusiveClass() int
+    +getKeyFrom() int
+    +getKeyTo() int
+    +getName() String
+    +getOscillators() List<ModelOscillator>
+    +getUserObject() Object
+    +getVelFrom() int
+    +getVelTo() int
+    +isDefaultConnectionsEnabled() boolean
+    +isReleaseTriggered() boolean
+    +isSelfNonExclusive() boolean
+    +setConnectionBlocks(connectionBlocks: List<ModelConnectionBlock>)
+    +setDefaultConnectionsEnabled(addDefaultConnections: boolean)
+    +setExclusiveClass(exclusiveClass: int)
+    +setKeyFrom(keyFrom: int)
+    +setKeyTo(keyTo: int)
+    +setName(name: String)
+    +setReleaseTriggered(value: boolean)
+    +setSelfNonExclusive(selfNonExclusive: boolean)
+    +setUserObject(object: Object)
+    +setVelFrom(velFrom: int)
+    +setVelTo(velTo: int)
+  }
+  class java_com_sun_media_sound_ModelSource["ModelSource"] {
+    +SOURCE_EG1 : ModelIdentifier
+    +SOURCE_EG2 : ModelIdentifier
+    +SOURCE_LFO1 : ModelIdentifier
+    +SOURCE_LFO2 : ModelIdentifier
+    +SOURCE_MIDI_CC_0 : ModelIdentifier
+    +SOURCE_MIDI_CHANNEL_PRESSURE : ModelIdentifier
+    +SOURCE_MIDI_PITCH : ModelIdentifier
+    +SOURCE_MIDI_POLY_PRESSURE : ModelIdentifier
+    +SOURCE_MIDI_RPN_0 : ModelIdentifier
+    +SOURCE_NONE : ModelIdentifier
+    +SOURCE_NOTEON_KEYNUMBER : ModelIdentifier
+    +SOURCE_NOTEON_VELOCITY : ModelIdentifier
+    -source : ModelIdentifier
+    -transform : ModelTransform
+    +ModelSource()
+    +ModelSource(id: ModelIdentifier)
+    +ModelSource(id: ModelIdentifier, direction: boolean)
+    +ModelSource(id: ModelIdentifier, direction: boolean, polarity: boolean)
+    +ModelSource(id: ModelIdentifier, direction: boolean, polarity: boolean, transform: int)
+    +ModelSource(id: ModelIdentifier, transform: ModelTransform)
+    +getIdentifier() ModelIdentifier
+    +getTransform() ModelTransform
+    +setIdentifier(source: ModelIdentifier)
+    +setTransform(transform: ModelTransform)
+  }
+  class java_com_sun_media_sound_ModelStandardDirector["ModelStandardDirector"] {
+    ~noteOffUsed : boolean
+    ~noteOnUsed : boolean
+    ~performers : ModelPerformer[]
+    ~player : ModelDirectedPlayer
+    +ModelStandardDirector(performers: ModelPerformer[], player: ModelDirectedPlayer)
+    +close()
+    +noteOff(noteNumber: int, velocity: int)
+    +noteOn(noteNumber: int, velocity: int)
+  }
+  class java_com_sun_media_sound_ModelStandardTransform["ModelStandardTransform"] {
+    +DIRECTION_MAX2MIN : boolean
+    +DIRECTION_MIN2MAX : boolean
+    +POLARITY_BIPOLAR : boolean
+    +POLARITY_UNIPOLAR : boolean
+    +TRANSFORM_ABSOLUTE : int
+    +TRANSFORM_CONCAVE : int
+    +TRANSFORM_CONVEX : int
+    +TRANSFORM_LINEAR : int
+    +TRANSFORM_SWITCH : int
+    -direction : boolean
+    -polarity : boolean
+    -transform : int
+    +ModelStandardTransform()
+    +ModelStandardTransform(direction: boolean)
+    +ModelStandardTransform(direction: boolean, polarity: boolean)
+    +ModelStandardTransform(direction: boolean, polarity: boolean, transform: int)
+    +getDirection() boolean
+    +getPolarity() boolean
+    +getTransform() int
+    +setDirection(direction: boolean)
+    +setPolarity(polarity: boolean)
+    +setTransform(transform: int)
+    +transform(value: double) double
+  }
+  class java_com_sun_media_sound_ModelTransform["ModelTransform"] {
+    <<interface>>
+    +transform(value: double) double
+  }
+  class java_com_sun_media_sound_ModelWavetable["ModelWavetable"] {
+    <<interface>>
+    +LOOP_TYPE_FORWARD : int
+    +LOOP_TYPE_OFF : int
+    +LOOP_TYPE_PINGPONG : int
+    +LOOP_TYPE_RELEASE : int
+    +LOOP_TYPE_REVERSE : int
+    +getLoopLength() float
+    +getLoopStart() float
+    +getLoopType() int
+    +getPitchcorrection() float
+    +openStream() AudioFloatInputStream
+  }
+  class java_com_sun_media_sound_RIFFInvalidDataException["RIFFInvalidDataException"] {
+    -serialVersionUID : long
+    +RIFFInvalidDataException()
+    +RIFFInvalidDataException(s: String)
+  }
+  class java_com_sun_media_sound_RIFFInvalidFormatException["RIFFInvalidFormatException"] {
+    -serialVersionUID : long
+    +RIFFInvalidFormatException()
+    +RIFFInvalidFormatException(s: String)
+  }
+  class java_com_sun_media_sound_RIFFReader["RIFFReader"] {
+    -avail : long
+    -ckSize : long
+    -filepointer : long
+    -fourcc : String
+    -lastiterator : RIFFReader
+    -riff_type : String
+    -root : RIFFReader
+    -stream : InputStream
+    +RIFFReader(stream: InputStream)
+    +available() int
+    +close()
+    +finish()
+    +getFilePointer() long
+    +getFormat() String
+    +getSize() long
+    +getType() String
+    +hasNextChunk() boolean
+    +nextChunk() RIFFReader
+    +read() int
+    +read(b: byte[], offset: int, len: int) int
+    +readByte() byte
+    +readFully(b: byte)
+    +readFully(b: byte, off: int, len: int)
+    +readInt() int
+    +readLong() long
+    +readShort() short
+    +readString(len: int) String
+    +readUnsignedByte() int
+    +readUnsignedInt() long
+    +readUnsignedShort() int
+    +skip(n: long) long
+    +skipBytes(n: long) long
+  }
+  class java_com_sun_media_sound_RIFFWriter["RIFFWriter"] {
+    -childchunk : RIFFWriter
+    -chunksizepointer : long
+    -chunktype : int
+    -open : boolean
+    -raf : RandomAccessWriter
+    -startpointer : long
+    -writeoverride : boolean
+    +RIFFWriter(file: File, format: String)
+    +RIFFWriter(name: String, format: String)
+    -RIFFWriter(raf: RandomAccessWriter, format: String, chunktype: int)
+    +RIFFWriter(stream: OutputStream, format: String)
+    +close()
+    +getFilePointer() long
+    +getWriteOverride() boolean
+    +seek(pos: long)
+    +setWriteOverride(writeoverride: boolean)
+    +write(b: byte, off: int, len: int)
+    +write(b: int)
+    +writeByte(b: int)
+    +writeChunk(format: String) RIFFWriter
+    +writeInt(b: int)
+    +writeList(format: String) RIFFWriter
+    +writeLong(b: long)
+    +writeShort(b: short)
+    +writeString(string: String)
+    +writeString(string: String, len: int)
+    +writeUnsignedByte(b: int)
+    +writeUnsignedInt(b: long)
+    +writeUnsignedShort(b: int)
+  }
+  class java_com_sun_media_sound_RIFFWriter_RandomAccessByteWriter["RIFFWriter.RandomAccessByteWriter"] {
+    ~buff : byte[]
+    ~length : int
+    ~pos : int
+    ~s : byte[]
+    ~stream : OutputStream
+    +RandomAccessByteWriter(stream: OutputStream)
+    +close()
+    +getPointer() long
+    +length() long
+    +seek(chunksizepointer: long)
+    +setLength(i: long)
+    +write(b: byte[], off: int, len: int)
+    +write(b: int)
+    +write(bytes: byte[])
+  }
+  class java_com_sun_media_sound_RIFFWriter_RandomAccessFileWriter["RIFFWriter.RandomAccessFileWriter"] {
+    ~raf : RandomAccessFile
+    +RandomAccessFileWriter(file: File)
+    +RandomAccessFileWriter(name: String)
+    +close()
+    +getPointer() long
+    +length() long
+    +seek(chunksizepointer: long)
+    +setLength(i: long)
+    +write(b: byte[], off: int, len: int)
+    +write(b: int)
+    +write(bytes: byte[])
+  }
+  class java_com_sun_media_sound_RIFFWriter_RandomAccessWriter["RIFFWriter.RandomAccessWriter"] {
+    <<interface>>
+    +close()
+    +getPointer() long
+    +length() long
+    +seek(chunksizepointer: long)
+    +setLength(i: long)
+    +write(b: byte[], off: int, len: int)
+    +write(b: int)
+    +write(bytes: byte[])
+  }
+  class java_com_sun_media_sound_SF2GlobalRegion["SF2GlobalRegion"]
+  class java_com_sun_media_sound_SF2Instrument["SF2Instrument"] {
+    #bank : int
+    #genre : long
+    #globalregion : SF2GlobalRegion
+    #library : long
+    #morphology : long
+    #name : String
+    #preset : int
+    #regions : List<SF2InstrumentRegion>
+    +SF2Instrument()
+    +SF2Instrument(soundbank: SF2Soundbank)
+    -addTimecentValue(performer: ModelPerformer, dest: ModelIdentifier, value: short)
+    -addValue(performer: ModelPerformer, dest: ModelIdentifier, value: double)
+    -addValue(performer: ModelPerformer, dest: ModelIdentifier, value: short)
+    #convertDestination(dst: int, amountcorrection: double[], extrasrc: ModelSource[]) ModelDestination
+    -convertModulator(performer: ModelPerformer, modulator: SF2Modulator)
+    -convertSource(src: int) ModelSource
+    +getData() Object
+    -getGeneratorValue(generators: Map<Integer, Short>, gen: int) short
+    +getGenre() long
+    +getGlobalRegion() SF2GlobalRegion
+    +getLibrary() long
+    +getMorphology() long
+    +getName() String
+    +getPatch() Patch
+    +getPerformers() ModelPerformer[]
+    +getRegions() List<SF2InstrumentRegion>
+    +setGenre(genre: long)
+    +setGlobalZone(zone: SF2GlobalRegion)
+    +setLibrary(library: long)
+    +setMorphology(morphology: long)
+    +setName(name: String)
+    +setPatch(patch: Patch)
+    +toString() String
+  }
+  class java_com_sun_media_sound_SF2InstrumentRegion["SF2InstrumentRegion"] {
+    #layer : SF2Layer
+    +getLayer() SF2Layer
+    +setLayer(layer: SF2Layer)
+  }
+  class java_com_sun_media_sound_SF2Layer["SF2Layer"] {
+    #globalregion : SF2GlobalRegion
+    #name : String
+    #regions : List<SF2LayerRegion>
+    +SF2Layer()
+    +SF2Layer(soundBank: SF2Soundbank)
+    +getData() Object
+    +getGlobalRegion() SF2GlobalRegion
+    +getName() String
+    +getRegions() List<SF2LayerRegion>
+    +setGlobalZone(zone: SF2GlobalRegion)
+    +setName(name: String)
+    +toString() String
+  }
+  class java_com_sun_media_sound_SF2LayerRegion["SF2LayerRegion"] {
+    #sample : SF2Sample
+    +getSample() SF2Sample
+    +setSample(sample: SF2Sample)
+  }
+  class java_com_sun_media_sound_SF2Modulator["SF2Modulator"] {
+    +SOURCE_CHANNEL_PRESSURE : int
+    +SOURCE_DIRECTION_MAX_MIN : int
+    +SOURCE_DIRECTION_MIN_MAX : int
+    +SOURCE_MIDI_CONTROL : int
+    +SOURCE_NONE : int
+    +SOURCE_NOTE_ON_KEYNUMBER : int
+    +SOURCE_NOTE_ON_VELOCITY : int
+    +SOURCE_PITCH_SENSITIVITY : int
+    +SOURCE_PITCH_WHEEL : int
+    +SOURCE_POLARITY_BIPOLAR : int
+    +SOURCE_POLARITY_UNIPOLAR : int
+    +SOURCE_POLY_PRESSURE : int
+    +SOURCE_TYPE_CONCAVE : int
+    +SOURCE_TYPE_CONVEX : int
+    +SOURCE_TYPE_LINEAR : int
+    +SOURCE_TYPE_SWITCH : int
+    +TRANSFORM_ABSOLUTE : int
+    +TRANSFORM_LINEAR : int
+    #amount : short
+    #amountSourceOperator : int
+    #destinationOperator : int
+    #sourceOperator : int
+    #transportOperator : int
+    +getAmount() short
+    +getAmountSourceOperator() int
+    +getDestinationOperator() int
+    +getSourceOperator() int
+    +getTransportOperator() int
+    +setAmount(amount: short)
+    +setAmountSourceOperator(amountSourceOperator: int)
+    +setDestinationOperator(destinationOperator: int)
+    +setSourceOperator(sourceOperator: int)
+    +setTransportOperator(transportOperator: int)
+  }
+  class java_com_sun_media_sound_SF2Region["SF2Region"] {
+    +GENERATOR_ATTACKMODENV : int
+    +GENERATOR_ATTACKVOLENV : int
+    +GENERATOR_CHORUSEFFECTSSEND : int
+    +GENERATOR_COARSETUNE : int
+    +GENERATOR_DECAYMODENV : int
+    +GENERATOR_DECAYVOLENV : int
+    +GENERATOR_DELAYMODENV : int
+    +GENERATOR_DELAYMODLFO : int
+    +GENERATOR_DELAYVIBLFO : int
+    +GENERATOR_DELAYVOLENV : int
+    +GENERATOR_ENDADDRSCOARSEOFFSET : int
+    +GENERATOR_ENDADDRSOFFSET : int
+    +GENERATOR_ENDLOOPADDRSCOARSEOFFSET : int
+    +GENERATOR_ENDLOOPADDRSOFFSET : int
+    +GENERATOR_ENDOPR : int
+    +GENERATOR_EXCLUSIVECLASS : int
+    +GENERATOR_FINETUNE : int
+    +GENERATOR_FREQMODLFO : int
+    +GENERATOR_FREQVIBLFO : int
+    +GENERATOR_HOLDMODENV : int
+    +GENERATOR_HOLDVOLENV : int
+    +GENERATOR_INITIALATTENUATION : int
+    +GENERATOR_INITIALFILTERFC : int
+    +GENERATOR_INITIALFILTERQ : int
+    +GENERATOR_INSTRUMENT : int
+    +GENERATOR_KEYNUM : int
+    +GENERATOR_KEYNUMTOMODENVDECAY : int
+    +GENERATOR_KEYNUMTOMODENVHOLD : int
+    +GENERATOR_KEYNUMTOVOLENVDECAY : int
+    +GENERATOR_KEYNUMTOVOLENVHOLD : int
+    +GENERATOR_KEYRANGE : int
+    +GENERATOR_MODENVTOFILTERFC : int
+    +GENERATOR_MODENVTOPITCH : int
+    +GENERATOR_MODLFOTOFILTERFC : int
+    +GENERATOR_MODLFOTOPITCH : int
+    +GENERATOR_MODLFOTOVOLUME : int
+    +GENERATOR_OVERRIDINGROOTKEY : int
+    +GENERATOR_PAN : int
+    +GENERATOR_RELEASEMODENV : int
+    +GENERATOR_RELEASEVOLENV : int
+    +GENERATOR_RESERVED1 : int
+    +GENERATOR_RESERVED2 : int
+    +GENERATOR_RESERVED3 : int
+    +GENERATOR_REVERBEFFECTSSEND : int
+    +GENERATOR_SAMPLEID : int
+    +GENERATOR_SAMPLEMODES : int
+    +GENERATOR_SCALETUNING : int
+    +GENERATOR_STARTADDRSCOARSEOFFSET : int
+    +GENERATOR_STARTADDRSOFFSET : int
+    +GENERATOR_STARTLOOPADDRSCOARSEOFFSET : int
+    +GENERATOR_STARTLOOPADDRSOFFSET : int
+    +GENERATOR_SUSTAINMODENV : int
+    +GENERATOR_SUSTAINVOLENV : int
+    +GENERATOR_UNUSED1 : int
+    +GENERATOR_UNUSED2 : int
+    +GENERATOR_UNUSED3 : int
+    +GENERATOR_UNUSED4 : int
+    +GENERATOR_UNUSED5 : int
+    +GENERATOR_VELOCITY : int
+    +GENERATOR_VELRANGE : int
+    +GENERATOR_VIBLFOTOPITCH : int
+    #generators : Map<Integer, Short>
+    #modulators : List<SF2Modulator>
+    +contains(generator: int) boolean
+    +getBytes(generator: int) byte[]
+    +getDefaultValue(generator: int) short
+    +getGenerators() Map<Integer, Short>
+    +getInteger(generator: int) int
+    +getModulators() List<SF2Modulator>
+    +getShort(generator: int) short
+    +putBytes(generator: int, bytes: byte[])
+    +putInteger(generator: int, value: int)
+    +putShort(generator: int, value: short)
+  }
+  class java_com_sun_media_sound_SF2Sample["SF2Sample"] {
+    #data : ModelByteBuffer
+    #data24 : ModelByteBuffer
+    #endLoop : long
+    #name : String
+    #originalPitch : int
+    #pitchCorrection : byte
+    #sampleLink : int
+    #sampleRate : long
+    #sampleType : int
+    #startLoop : long
+    +SF2Sample()
+    +SF2Sample(soundBank: Soundbank)
+    +getData() Object
+    +getData24Buffer() ModelByteBuffer
+    +getDataBuffer() ModelByteBuffer
+    +getEndLoop() long
+    +getFormat() AudioFormat
+    +getName() String
+    +getOriginalPitch() int
+    +getPitchCorrection() byte
+    +getSampleLink() int
+    +getSampleRate() long
+    +getSampleType() int
+    +getStartLoop() long
+    +setData(data: ModelByteBuffer)
+    +setData(data: byte[])
+    +setData(data: byte[], offset: int, length: int)
+    +setData24(data24: ModelByteBuffer)
+    +setData24(data24: byte[])
+    +setData24(data24: byte[], offset: int, length: int)
+    +setEndLoop(endLoop: long)
+    +setName(name: String)
+    +setOriginalPitch(originalPitch: int)
+    +setPitchCorrection(pitchCorrection: byte)
+    +setSampleLink(sampleLink: int)
+    +setSampleRate(sampleRate: long)
+    +setSampleType(sampleType: int)
+    +setStartLoop(startLoop: long)
+    +toString() String
+  }
+  class java_com_sun_media_sound_SF2Soundbank["SF2Soundbank"] {
+    #comments : String
+    #copyright : String
+    #creationDate : String
+    #engineers : String
+    -instruments : List<SF2Instrument>
+    -largeFormat : boolean
+    -layers : List<SF2Layer>
+    #major : int
+    #minor : int
+    #name : String
+    #product : String
+    #romName : String
+    #romVersionMajor : int
+    #romVersionMinor : int
+    -sampleData : ModelByteBuffer
+    -sampleData24 : ModelByteBuffer
+    -sampleFile : File
+    -samples : List<SF2Sample>
+    #targetEngine : String
+    #tools : String
+    +SF2Soundbank()
+    +SF2Soundbank(file: File)
+    +SF2Soundbank(inputstream: InputStream)
+    +SF2Soundbank(url: URL)
+    +addInstrument(resource: SF2Instrument)
+    +addResource(resource: SoundbankResource)
+    +getCreationDate() String
+    +getDescription() String
+    +getInstrument(patch: Patch) Instrument
+    +getInstruments() SF2Instrument[]
+    +getLayers() SF2Layer[]
+    +getName() String
+    +getProduct() String
+    +getResources() SoundbankResource[]
+    +getRomName() String
+    +getRomVersionMajor() int
+    +getRomVersionMinor() int
+    +getSamples() SF2Sample[]
+    +getTargetEngine() String
+    +getTools() String
+    +getVendor() String
+    +getVersion() String
+    -readInfoChunk(riff: RIFFReader)
+    -readPdtaChunk(riff: RIFFReader)
+    -readSdtaChunk(riff: RIFFReader)
+    -readSoundbank(inputstream: InputStream)
+    +removeInstrument(resource: SF2Instrument)
+    +removeResource(resource: SoundbankResource)
+    +save(file: File)
+    +save(name: String)
+    +save(out: OutputStream)
+    +setCreationDate(creationDate: String)
+    +setDescription(s: String)
+    +setName(s: String)
+    +setProduct(product: String)
+    +setRomName(romName: String)
+    +setRomVersionMajor(romVersionMajor: int)
+    +setRomVersionMinor(romVersionMinor: int)
+    +setTargetEngine(targetEngine: String)
+    +setTools(tools: String)
+    +setVendor(s: String)
+    -writeGenerators(writer: RIFFWriter, generators: Map<Integer, Short>)
+    -writeInfo(writer: RIFFWriter)
+    -writeInfoStringChunk(writer: RIFFWriter, name: String, value: String)
+    -writeModulators(writer: RIFFWriter, modulators: List<SF2Modulator>)
+    -writePdtaChunk(writer: RIFFWriter)
+    -writeSdtaChunk(writer: RIFFWriter)
+    -writeSoundbank(writer: RIFFWriter)
+  }
+  class java_com_sun_media_sound_SF2SoundbankReader["SF2SoundbankReader"] {
+    +getSoundbank(file: File) Soundbank
+    +getSoundbank(stream: InputStream) Soundbank
+    +getSoundbank(url: URL) Soundbank
+  }
+  class java_com_sun_media_sound_SimpleInstrument["SimpleInstrument"] {
+    #bank : int
+    #name : String
+    #parts : List<SimpleInstrumentPart>
+    #percussion : boolean
+    #preset : int
+    +SimpleInstrument()
+    +add(ins: ModelInstrument)
+    +add(ins: ModelInstrument, keyFrom: int, keyTo: int)
+    +add(ins: ModelInstrument, keyFrom: int, keyTo: int, velFrom: int, velTo: int)
+    +add(ins: ModelInstrument, keyFrom: int, keyTo: int, velFrom: int, velTo: int, exclusiveClass: int)
+    +add(performer: ModelPerformer)
+    +add(performer: ModelPerformer, keyFrom: int, keyTo: int)
+    +add(performer: ModelPerformer, keyFrom: int, keyTo: int, velFrom: int, velTo: int)
+    +add(performer: ModelPerformer, keyFrom: int, keyTo: int, velFrom: int, velTo: int, exclusiveClass: int)
+    +add(performers: ModelPerformer[])
+    +add(performers: ModelPerformer[], keyFrom: int, keyTo: int)
+    +add(performers: ModelPerformer[], keyFrom: int, keyTo: int, velFrom: int, velTo: int)
+    +add(performers: ModelPerformer[], keyFrom: int, keyTo: int, velFrom: int, velTo: int, exclusiveClass: int)
+    +clear()
+    +getData() Object
+    +getName() String
+    +getPatch() ModelPatch
+    +getPerformers() ModelPerformer[]
+    +setName(name: String)
+    +setPatch(patch: Patch)
+  }
+  class java_com_sun_media_sound_SimpleInstrument_SimpleInstrumentPart["SimpleInstrument.SimpleInstrumentPart"] {
+    ~exclusiveClass : int
+    ~keyFrom : int
+    ~keyTo : int
+    ~performers : ModelPerformer[]
+    ~velFrom : int
+    ~velTo : int
+  }
+  class java_com_sun_media_sound_SimpleSoundbank["SimpleSoundbank"] {
+    ~description : String
+    ~instruments : List<Instrument>
+    ~name : String
+    ~resources : List<SoundbankResource>
+    ~vendor : String
+    ~version : String
+    +addAllInstruments(soundbank: Soundbank)
+    +addInstrument(resource: Instrument)
+    +addResource(resource: SoundbankResource)
+    +getDescription() String
+    +getInstrument(patch: Patch) Instrument
+    +getInstruments() Instrument[]
+    +getName() String
+    +getResources() SoundbankResource[]
+    +getVendor() String
+    +getVersion() String
+    +removeAllInstruments(soundbank: Soundbank)
+    +removeInstrument(resource: Instrument)
+    +removeResource(resource: SoundbankResource)
+    +setDescription(description: String)
+    +setName(name: String)
+    +setVendor(vendor: String)
+    +setVersion(version: String)
+  }
+  class java_com_sun_media_sound_SoftAbstractResampler["SoftAbstractResampler"] {
+    <<abstract>>
+    +getPadding() int
+    +interpolate(in: float[], in_offset: float[], in_end: float, pitch: float[], pitchstep: float, out: float[], out_offset: int[], out_end: int)
+    +openStreamer() SoftResamplerStreamer
+  }
+  class java_com_sun_media_sound_SoftAbstractResampler_ModelAbstractResamplerStream["SoftAbstractResampler.ModelAbstractResamplerStream"] {
+    ~current_pitch : float[]
+    ~eof : boolean
+    ~ibuffer : float[][]
+    ~ibuffer_order : boolean
+    ~ix : float[]
+    ~loopdirection : boolean
+    ~looplen : float
+    ~loopmode : int
+    ~loopstart : float
+    ~marklimit : int
+    ~markset : boolean
+    ~noteOff_flag : boolean
+    ~nrofchannels : int
+    ~ox : int[]
+    ~pad : int
+    ~pad2 : int
+    ~pitchcorrection : float
+    ~samplerateconv : float
+    ~sbuffer : float[]
+    ~sector_loopstart : int
+    ~sector_pos : int
+    ~sector_size : int
+    ~started : boolean
+    ~stream : AudioFloatInputStream
+    ~stream_eof : boolean
+    ~streampos : int
+    ~target_pitch : float
+    +ModelAbstractResamplerStream()
+    +close()
+    +nextBuffer()
+    +noteOff(velocity: int)
+    +noteOn(channel: MidiChannel, voice: VoiceStatus, noteNumber: int, velocity: int)
+    +open(osc: ModelWavetable, outputsamplerate: float)
+    +read(buffer: float[][], offset: int, len: int) int
+    +reverseBuffers()
+    +setPitch(pitch: float)
+  }
+  class java_com_sun_media_sound_SoftAudioBuffer["SoftAudioBuffer"] {
+    -buffer : float[]
+    -converter : AudioFloatConverter
+    -converter_buffer : byte[]
+    -empty : boolean
+    -format : AudioFormat
+    -size : int
+    +SoftAudioBuffer(size: int, format: AudioFormat)
+    +array() float[]
+    +clear()
+    +get(buffer: byte[], channel: int)
+    +getFormat() AudioFormat
+    +getSize() int
+    +isSilent() boolean
+  }
+  class java_com_sun_media_sound_SoftAudioProcessor["SoftAudioProcessor"] {
+    <<interface>>
+    +globalParameterControlChange(slothpath: int[], param: long, value: long)
+    +init(samplerate: float, controlrate: float)
+    +processAudio()
+    +processControlLogic()
+    +setInput(pin: int, input: SoftAudioBuffer)
+    +setMixMode(mix: boolean)
+    +setOutput(pin: int, output: SoftAudioBuffer)
+  }
+  class java_com_sun_media_sound_SoftAudioPusher["SoftAudioPusher"] {
+    -active : boolean
+    -ais : AudioInputStream
+    -audiothread : Thread
+    -buffer : byte[]
+    -sourceDataLine : SourceDataLine
+    +SoftAudioPusher(sourceDataLine: SourceDataLine, ais: AudioInputStream, workbuffersizer: int)
+    +run()
+    +start()
+    +stop()
+  }
+  class java_com_sun_media_sound_SoftChannel["SoftChannel"] {
+    -RPN_NULL_VALUE : int
+    -bank : int
+    #cds_channelpressure_connections : ModelConnectionBlock[]
+    #cds_control_connections : ModelConnectionBlock[]
+    #cds_control_number : int
+    #cds_polypressure_connections : ModelConnectionBlock[]
+    -channel : int
+    -channelpressure : int
+    -co_midi : SoftControl[]
+    -co_midi_cc : SoftControl
+    -co_midi_cc_cc : double[][]
+    -co_midi_channel_pressure : double[]
+    -co_midi_nrpn : SoftControl
+    ~co_midi_nrpn_nrpn : Map<Integer, double[]>
+    ~co_midi_nrpn_nrpn_i : Map<Integer, int[]>
+    -co_midi_pitch : double[]
+    -co_midi_rpn : SoftControl
+    ~co_midi_rpn_rpn : Map<Integer, double[]>
+    ~co_midi_rpn_rpn_i : Map<Integer, int[]>
+    -control_mutex : Object
+    -controller : int[]
+    -current_director : ModelDirector
+    #current_instrument : SoftInstrument
+    #current_mixer : ModelChannelMixer
+    -dontResetControls : boolean[]
+    -firstVoice : boolean
+    #keybasedcontroller_active : boolean[][]
+    #keybasedcontroller_value : double[][]
+    -lastVelocity : int[]
+    -mainmixer : SoftMainMixer
+    -mono : boolean
+    -mute : boolean
+    -nrpn_control : int
+    -pitchbend : int
+    -play_noteNumber : int
+    -play_releasetriggered : boolean
+    -play_velocity : int
+    -polypressure : int[]
+    -portamento : boolean
+    -portamento_control_note : int
+    #portamento_lastnote : int[]
+    #portamento_lastnote_ix : int
+    #portamento_time : double
+    -prevVoiceID : int
+    -program : int
+    -rpn_control : int
+    -solo : boolean
+    -solomute : boolean
+    #sustain : boolean
+    -synthesizer : SoftSynthesizer
+    #tuning : SoftTuning
+    #tuning_bank : int
+    #tuning_program : int
+    -voiceNo : int
+    -voices : SoftVoice[]
+    +SoftChannel(synth: SoftSynthesizer, channel: int)
+    +allNotesOff()
+    +allSoundOff()
+    #applyInstrumentCustomization()
+    +controlChange(controller: int, value: int)
+    +controlChangePerNote(noteNumber: int, controller: int, value: int)
+    -createModelConnections(sid: ModelIdentifier, destination: int[], range: int[]) ModelConnectionBlock[]
+    -findFreeVoice(x: int) int
+    +getChannelPressure() int
+    +getControlPerNote(noteNumber: int, controller: int) int
+    +getController(controller: int) int
+    +getMono() boolean
+    +getMute() boolean
+    +getOmni() boolean
+    +getPitchBend() int
+    +getPolyPressure(noteNumber: int) int
+    +getProgram() int
+    +getSolo() boolean
+    #initVoice(voice: SoftVoice, p: SoftPerformer, voiceID: int, noteNumber: int, velocity: int, connectionBlocks: ModelConnectionBlock[], channelmixer: ModelChannelMixer, releaseTriggered: boolean)
+    +localControl(on: boolean) boolean
+    +mapChannelPressureToDestination(destination: int[], range: int[])
+    +mapControlToDestination(control: int, destination: int[], range: int[])
+    +mapPolyPressureToDestination(destination: int[], range: int[])
+    +noteOff(noteNumber: int)
+    +noteOff(noteNumber: int, velocity: int)
+    -noteOff_internal(noteNumber: int, velocity: int)
+    +noteOn(noteNumber: int, velocity: int)
+    -noteOn_internal(noteNumber: int, velocity: int)
+    +nrpnChange(controller: int, value: int)
+    +play(performerIndex: int, connectionBlocks: ModelConnectionBlock[])
+    +programChange(bank: int, program: int)
+    +programChange(program: int)
+    +resetAllControllers()
+    +resetAllControllers(allControls: boolean)
+    -restrict14Bit(value: int) int
+    -restrict7Bit(value: int) int
+    +rpnChange(controller: int, value: int)
+    +setChannelPressure(pressure: int)
+    +setMono(on: boolean)
+    +setMute(mute: boolean)
+    +setOmni(on: boolean)
+    +setPitchBend(bend: int)
+    +setPolyPressure(noteNumber: int, pressure: int)
+    +setSolo(soloState: boolean)
+    -setSoloMute(mute: boolean)
+    +tuningChange(bank: int, program: int)
+    +tuningChange(program: int)
+  }
+  class java_com_sun_media_sound_SoftChannel_MidiControlObject["SoftChannel.MidiControlObject"] {
+    ~channel_pressure : double[]
+    ~pitch : double[]
+    ~poly_pressure : double[]
+    +get(instance: int, name: String) double[]
+  }
+  class java_com_sun_media_sound_SoftChannelProxy["SoftChannelProxy"] {
+    -channel : MidiChannel
+    +allNotesOff()
+    +allSoundOff()
+    +controlChange(controller: int, value: int)
+    +getChannel() MidiChannel
+    +getChannelPressure() int
+    +getController(controller: int) int
+    +getMono() boolean
+    +getMute() boolean
+    +getOmni() boolean
+    +getPitchBend() int
+    +getPolyPressure(noteNumber: int) int
+    +getProgram() int
+    +getSolo() boolean
+    +localControl(on: boolean) boolean
+    +noteOff(noteNumber: int)
+    +noteOff(noteNumber: int, velocity: int)
+    +noteOn(noteNumber: int, velocity: int)
+    +programChange(bank: int, program: int)
+    +programChange(program: int)
+    +resetAllControllers()
+    +setChannel(channel: MidiChannel)
+    +setChannelPressure(pressure: int)
+    +setMono(on: boolean)
+    +setMute(mute: boolean)
+    +setOmni(on: boolean)
+    +setPitchBend(bend: int)
+    +setPolyPressure(noteNumber: int, pressure: int)
+    +setSolo(soloState: boolean)
+  }
+  class java_com_sun_media_sound_SoftChorus["SoftChorus"] {
+    -controlrate : float
+    -dirty : boolean
+    -dirty_vdelay1L_depth : double
+    -dirty_vdelay1L_feedback : float
+    -dirty_vdelay1L_rate : double
+    -dirty_vdelay1L_reverbsendgain : float
+    -dirty_vdelay1R_depth : double
+    -dirty_vdelay1R_feedback : float
+    -dirty_vdelay1R_rate : double
+    -dirty_vdelay1R_reverbsendgain : float
+    -inputA : SoftAudioBuffer
+    -left : SoftAudioBuffer
+    -mix : boolean
+    -reverb : SoftAudioBuffer
+    -rgain : float
+    -right : SoftAudioBuffer
+    ~silentcounter : double
+    -vdelay1L : LFODelay
+    -vdelay1R : LFODelay
+    +globalParameterControlChange(slothpath: int[], param: long, value: long)
+    +init(samplerate: float, controlrate: float)
+    +processAudio()
+    +processControlLogic()
+    +setInput(pin: int, input: SoftAudioBuffer)
+    +setMixMode(mix: boolean)
+    +setOutput(pin: int, output: SoftAudioBuffer)
+  }
+  class java_com_sun_media_sound_SoftChorus_LFODelay["SoftChorus.LFODelay"] {
+    -c_cos : double
+    -c_cos_delta : double
+    -c_sin : double
+    -c_sin_delta : double
+    -controlrate : double
+    -depth : double
+    -samplerate : double
+    -vdelay : VariableDelay
+    +LFODelay(samplerate: double, controlrate: double)
+    +processMix(in: float[], out: float[], rout: float[])
+    +processReplace(in: float[], out: float[], rout: float[])
+    +setDepth(depth: double)
+    +setFeedBack(feedback: float)
+    +setGain(gain: float)
+    +setPhase(phase: double)
+    +setRate(rate: double)
+    +setReverbSendGain(rgain: float)
+  }
+  class java_com_sun_media_sound_SoftChorus_VariableDelay["SoftChorus.VariableDelay"] {
+    -delay : float
+    -delaybuffer : float[]
+    -feedback : float
+    -gain : float
+    -lastdelay : float
+    -rgain : float
+    -rovepos : int
+    +VariableDelay(maxbuffersize: int)
+    +processMix(in: float[], out: float[], rout: float[])
+    +processReplace(in: float[], out: float[], rout: float[])
+    +setDelay(delay: float)
+    +setFeedBack(feedback: float)
+    +setGain(gain: float)
+    +setReverbSendGain(rgain: float)
+  }
+  class java_com_sun_media_sound_SoftControl["SoftControl"] {
+    <<interface>>
+    +get(instance: int, name: String) double[]
+  }
+  class java_com_sun_media_sound_SoftCubicResampler["SoftCubicResampler"] {
+    +getPadding() int
+    +interpolate(in: float[], in_offset: float[], in_end: float, startpitch: float[], pitchstep: float, out: float[], out_offset: int[], out_end: int)
+  }
+  class java_com_sun_media_sound_SoftEnvelopeGenerator["SoftEnvelopeGenerator"] {
+    +EG_ATTACK : int
+    +EG_DECAY : int
+    +EG_DELAY : int
+    +EG_END : int
+    +EG_HOLD : int
+    +EG_OFF : int
+    +EG_RELEASE : int
+    +EG_SHUTDOWN : int
+    +EG_SUSTAIN : int
+    -active : double[][]
+    -attack : double[][]
+    -attack2 : double[][]
+    -control_time : double
+    -decay : double[][]
+    -decay2 : double[][]
+    -delay : double[][]
+    -hold : double[][]
+    ~max_count : int
+    -on : double[][]
+    -out : double[][]
+    -release : double[][]
+    -release2 : double[][]
+    -shutdown : double[][]
+    -stage : int[]
+    -stage_count : int[]
+    -stage_ix : int[]
+    -stage_v : double[]
+    -sustain : double[][]
+    ~used_count : int
+    +get(instance: int, name: String) double[]
+    +init(synth: SoftSynthesizer)
+    +processControlLogic()
+    +reset()
+  }
+  class java_com_sun_media_sound_SoftFilter["SoftFilter"] {
+    +FILTERTYPE_BP12 : int
+    +FILTERTYPE_HP12 : int
+    +FILTERTYPE_HP24 : int
+    +FILTERTYPE_LP12 : int
+    +FILTERTYPE_LP24 : int
+    +FILTERTYPE_LP6 : int
+    +FILTERTYPE_NP12 : int
+    -a0 : float
+    -a1 : float
+    -a2 : float
+    -b1 : float
+    -b2 : float
+    -cutoff : double
+    -dirty : boolean
+    -filtertype : int
+    -gain : float
+    -last_a0 : float
+    -last_a1 : float
+    -last_a2 : float
+    -last_b1 : float
+    -last_b2 : float
+    -last_gain : float
+    -last_q : float
+    -last_set : boolean
+    -last_wet : float
+    -q : float
+    -resonancedB : double
+    -samplerate : float
+    -wet : float
+    -x1 : float
+    -x2 : float
+    -xx1 : float
+    -xx2 : float
+    -y1 : float
+    -y2 : float
+    -yy1 : float
+    -yy2 : float
+    +SoftFilter(samplerate: float)
+    +filter1(sbuffer: SoftAudioBuffer)
+    +filter1calc()
+    +filter2(sbuffer: SoftAudioBuffer)
+    +filter2calc()
+    +filter4(sbuffer: SoftAudioBuffer)
+    +processAudio(sbuffer: SoftAudioBuffer)
+    +reset()
+    +setFilterType(filtertype: int)
+    +setFrequency(cent: double)
+    +setResonance(db: double)
+    -sinh(x: double) double
+  }
+  class java_com_sun_media_sound_SoftInstrument["SoftInstrument"] {
+    -data : Object
+    -ins : ModelInstrument
+    -modelperformers : ModelPerformer[]
+    -performers : SoftPerformer[]
+    +SoftInstrument(ins: ModelInstrument)
+    +SoftInstrument(ins: ModelInstrument, overrideperformers: ModelPerformer[])
+    +getData() Object
+    +getDirector(channel: MidiChannel, player: ModelDirectedPlayer) ModelDirector
+    +getPerformers() SoftPerformer[]
+    +getSourceInstrument() ModelInstrument
+    -initPerformers(modelperformers: ModelPerformer[])
+  }
+  class java_com_sun_media_sound_SoftJitterCorrector["SoftJitterCorrector"] {
+    +SoftJitterCorrector(stream: AudioInputStream, buffersize: int, smallbuffersize: int)
+  }
+  class java_com_sun_media_sound_SoftJitterCorrector_JitterStream["SoftJitterCorrector.JitterStream"] {
+    ~MAX_BUFFER_SIZE : int
+    ~active : boolean
+    ~bbuffer : byte[]
+    ~bbuffer_max : int
+    ~bbuffer_pos : int
+    ~buffers : byte[][]
+    ~buffers_mutex : Object
+    ~readpos : int
+    ~stream : AudioInputStream
+    ~thread : Thread
+    ~w : int
+    ~w_count : int
+    ~w_max_tol : int
+    ~w_min : int
+    ~w_min_tol : int
+    ~writepos : int
+    +JitterStream(s: AudioInputStream, buffersize: int, smallbuffersize: int)
+    +available() int
+    +close()
+    +commit()
+    +fillBuffer()
+    +nextReadBuffer() byte[]
+    +nextWriteBuffer() byte[]
+    +read() int
+    +read(b: byte[], off: int, len: int) int
+  }
+  class java_com_sun_media_sound_SoftLanczosResampler["SoftLanczosResampler"] {
+    ~sinc_table : float[][]
+    ~sinc_table_center : int
+    ~sinc_table_fsize : int
+    ~sinc_table_size : int
+    +SoftLanczosResampler()
+    +getPadding() int
+    +interpolate(in: float[], in_offset: float[], in_end: float, startpitch: float[], pitchstep: float, out: float[], out_offset: int[], out_end: int)
+    +sinc(x: double) double
+    +sincTable(size: int, offset: float) float[]
+  }
+  class java_com_sun_media_sound_SoftLimiter["SoftLimiter"] {
+    ~bufferL : SoftAudioBuffer
+    ~bufferLout : SoftAudioBuffer
+    ~bufferR : SoftAudioBuffer
+    ~bufferRout : SoftAudioBuffer
+    ~controlrate : float
+    ~gain : float
+    ~lastmax : float
+    ~mix : boolean
+    ~silentcounter : double
+    ~temp_bufferL : float[]
+    ~temp_bufferR : float[]
+    +globalParameterControlChange(slothpath: int[], param: long, value: long)
+    +init(samplerate: float, controlrate: float)
+    +processAudio()
+    +processControlLogic()
+    +setInput(pin: int, input: SoftAudioBuffer)
+    +setMixMode(mix: boolean)
+    +setOutput(pin: int, output: SoftAudioBuffer)
+  }
+  class java_com_sun_media_sound_SoftLinearResampler["SoftLinearResampler"] {
+    +getPadding() int
+    +interpolate(in: float[], in_offset: float[], in_end: float, startpitch: float[], pitchstep: float, out: float[], out_offset: int[], out_end: int)
+  }
+  class java_com_sun_media_sound_SoftLinearResampler2["SoftLinearResampler2"] {
+    +getPadding() int
+    +interpolate(in: float[], in_offset: float[], in_end: float, startpitch: float[], pitchstep: float, out: float[], out_offset: int[], out_end: int)
+  }
+  class java_com_sun_media_sound_SoftLowFrequencyOscillator["SoftLowFrequencyOscillator"] {
+    -PI2 : double
+    -control_time : double
+    -delay : double[][]
+    -delay2 : double[][]
+    -delay_counter : int[]
+    -freq : double[][]
+    -max_count : int
+    -out : double[][]
+    -sin_factor : double
+    -sin_phase : double[]
+    -sin_step : double[]
+    -sin_stepfreq : double[]
+    -used_count : int
+    +get(instance: int, name: String) double[]
+    +init(synth: SoftSynthesizer)
+    +processControlLogic()
+    +reset()
+  }
+  class java_com_sun_media_sound_SoftMainMixer["SoftMainMixer"] {
+    +CHANNEL_CHANNELMIXER_LEFT : int
+    +CHANNEL_CHANNELMIXER_RIGHT : int
+    +CHANNEL_EFFECT1 : int
+    +CHANNEL_EFFECT2 : int
+    +CHANNEL_EFFECT3 : int
+    +CHANNEL_EFFECT4 : int
+    +CHANNEL_LEFT : int
+    +CHANNEL_LEFT_DRY : int
+    +CHANNEL_RIGHT : int
+    +CHANNEL_RIGHT_DRY : int
+    +CHANNEL_SCRATCH1 : int
+    +CHANNEL_SCRATCH2 : int
+    #active_sensing_on : boolean
+    -agc : SoftAudioProcessor
+    -ais : AudioInputStream
+    -buffers : SoftAudioBuffer[]
+    -chorus : SoftAudioProcessor
+    #co_master : SoftControl
+    -co_master_balance : double[]
+    -co_master_coarse_tuning : double[]
+    -co_master_fine_tuning : double[]
+    -co_master_volume : double[]
+    -control_mutex : Object
+    -cur_registeredMixers : ModelChannelMixer[]
+    ~last_volume_left : double
+    ~last_volume_right : double
+    #midimessages : TreeMap<Long, Object>
+    -msec_buffer_len : long
+    -msec_last_activity : long
+    -msec_pos : long
+    -nrofchannels : int
+    -pusher_silent : boolean
+    -pusher_silent_count : int
+    #readfully : boolean
+    -registeredMixers : Set<ModelChannelMixer>
+    -reverb : SoftAudioProcessor
+    -stoppedMixers : Set<ModelChannelMixer>
+    -synth : SoftSynthesizer
+    -voicestatus : SoftVoice[]
+    +SoftMainMixer(synth: SoftSynthesizer)
+    +activity()
+    +close()
+    +getBalance() int
+    +getCoarseTuning() int
+    +getFineTuning() int
+    +getInputStream() AudioInputStream
+    +getMicrosecondPosition() long
+    +getVolume() int
+    +globalParameterControlChange(slothpath: int[], params: long[], paramsvalue: long[])
+    #processAudioBuffers()
+    +processMessage(ch: int, cmd: int, data1: int, data2: int)
+    +processMessage(data: byte[])
+    +processMessage(message: MidiMessage)
+    +processMessage(object: Object)
+    -processMessages(timeStamp: long)
+    -processSystemExclusiveMessage(data: byte[])
+    +registerMixer(mixer: ModelChannelMixer)
+    +reset()
+    +setBalance(value: int)
+    +setCoarseTuning(value: int)
+    +setFineTuning(value: int)
+    +setVolume(value: int)
+    +stopMixer(mixer: ModelChannelMixer)
+  }
+  class java_com_sun_media_sound_SoftPerformer["SoftPerformer"] {
+    +connections : ModelConnectionBlock[]
+    +ctrl_connections : int[]
+    -ctrl_connections_list : List<Integer>
+    ~defaultconnections : ModelConnectionBlock[]
+    +exclusiveClass : int
+    +forcedKeynumber : boolean
+    +forcedVelocity : boolean
+    +keyFrom : int
+    -keySortComparator : KeySortComparator
+    +keyTo : int
+    +midi_connections : int[][]
+    +midi_ctrl_connections : int[][]
+    +midi_nrpn_connections : Map<Integer, int[]>
+    +midi_rpn_connections : Map<Integer, int[]>
+    +oscillators : ModelOscillator[]
+    +performer : ModelPerformer
+    +selfNonExclusive : boolean
+    +velFrom : int
+    +velTo : int
+    +SoftPerformer(performer: ModelPerformer)
+    -extractKeys(conn: ModelConnectionBlock) String
+    -isUnnecessaryTransform(transform: ModelTransform) boolean
+    -processMidiControlSource(src: ModelSource, ix: int)
+    -processMidiNrpnSource(src: ModelSource, ix: int)
+    -processMidiRpnSource(src: ModelSource, ix: int)
+    -processMidiSource(src: ModelSource, ix: int)
+    -processNoteOnSource(src: ModelSource, ix: int)
+    -processSource(src: ModelSource, ix: int)
+  }
+  class java_com_sun_media_sound_SoftPerformer_KeySortComparator["SoftPerformer.KeySortComparator"] {
+    +compare(o1: ModelSource, o2: ModelSource) int
+  }
+  class java_com_sun_media_sound_SoftPointResampler["SoftPointResampler"] {
+    +getPadding() int
+    +interpolate(in: float[], in_offset: float[], in_end: float, startpitch: float[], pitchstep: float, out: float[], out_offset: int[], out_end: int)
+  }
+  class java_com_sun_media_sound_SoftProcess["SoftProcess"] {
+    <<interface>>
+    +get(instance: int, name: String) double[]
+    +init(synth: SoftSynthesizer)
+    +processControlLogic()
+    +reset()
+  }
+  class java_com_sun_media_sound_SoftProvider["SoftProvider"] {
+    #softinfo : Info
+    -softinfos : Info[]
+    +getDevice(info: MidiDevice.Info) MidiDevice
+    +getDeviceInfo() MidiDevice.Info[]
+  }
+  class java_com_sun_media_sound_SoftReceiver["SoftReceiver"] {
+    -control_mutex : Object
+    #mainmixer : SoftMainMixer
+    #midimessages : TreeMap<Long, Object>
+    #open : boolean
+    -synth : SoftSynthesizer
+    +SoftReceiver(synth: SoftSynthesizer)
+    +close()
+    +send(message: MidiMessage, timeStamp: long)
+  }
+  class java_com_sun_media_sound_SoftResampler["SoftResampler"] {
+    <<interface>>
+    +openStreamer() SoftResamplerStreamer
+  }
+  class java_com_sun_media_sound_SoftResamplerStreamer["SoftResamplerStreamer"] {
+    <<interface>>
+    +open(osc: ModelWavetable, outputsamplerate: float)
+  }
+  class java_com_sun_media_sound_SoftReverb["SoftReverb"] {
+    -allpassL : AllPass[]
+    -allpassR : AllPass[]
+    -combL : Comb[]
+    -combR : Comb[]
+    -damp : float
+    -delay : Delay
+    -dirty : boolean
+    -dirty_damp : float
+    -dirty_gain : float
+    -dirty_predelay : float
+    -dirty_roomsize : float
+    -gain : float
+    -input : float[]
+    -inputA : SoftAudioBuffer
+    -left : SoftAudioBuffer
+    -mix : boolean
+    -outL : float[]
+    -outR : float[]
+    -right : SoftAudioBuffer
+    -roomsize : float
+    -samplerate : float
+    -silent : boolean
+    +globalParameterControlChange(slothpath: int[], param: long, value: long)
+    +init(samplerate: float, controlrate: float)
+    +processAudio()
+    +processControlLogic()
+    +setDamp(value: float)
+    +setGain(gain: float)
+    +setInput(pin: int, input: SoftAudioBuffer)
+    +setMixMode(mix: boolean)
+    +setOutput(pin: int, output: SoftAudioBuffer)
+    +setPreDelay(value: float)
+    +setRoomSize(value: float)
+  }
+  class java_com_sun_media_sound_SoftReverb_AllPass["SoftReverb.AllPass"] {
+    -delaybuffer : float[]
+    -delaybuffersize : int
+    -feedback : float
+    -rovepos : int
+    ~ucount : int
+    +AllPass(size: int)
+    +processReplace(in: float, out: float)
+    +setFeedBack(feedback: float)
+  }
+  class java_com_sun_media_sound_SoftReverb_Comb["SoftReverb.Comb"] {
+    -delaybuffer : float[]
+    -delaybuffersize : int
+    -feedback : float
+    -filtercoeff1 : float
+    -filtercoeff2 : float
+    -filtertemp : float
+    -rovepos : int
+    ~ucount : int
+    +Comb(size: int)
+    +processMix(in: float, out: float)
+    +setDamp(val: float)
+    +setFeedBack(feedback: float)
+  }
+  class java_com_sun_media_sound_SoftReverb_Delay["SoftReverb.Delay"] {
+    -delaybuffer : float[]
+    -rovepos : int
+    +Delay()
+    +processReplace(in: float[], out: float[])
+    +setDelay(delay: int)
+  }
+  class java_com_sun_media_sound_SoftShortMessage["SoftShortMessage"] {
+    ~channel : int
+    +clone() Object
+    +getChannel() int
+    +setMessage(command: int, channel: int, data1: int, data2: int)
+  }
+  class java_com_sun_media_sound_SoftSincResampler["SoftSincResampler"] {
+    ~sinc_scale_size : int
+    ~sinc_table : float[][][]
+    ~sinc_table_center : int
+    ~sinc_table_fsize : int
+    ~sinc_table_size : int
+    +SoftSincResampler()
+    +getPadding() int
+    +interpolate(in: float[], in_offset: float[], in_end: float, startpitch: float[], pitchstep: float, out: float[], out_offset: int[], out_end: int)
+    +sinc(x: double) double
+    +sincTable(size: int, offset: float, scale: float) float[]
+    +wHanning(size: int, offset: float) float[]
+  }
+  class java_com_sun_media_sound_SoftSynthesizer["SoftSynthesizer"] {
+    #INFO_DESCRIPTION : String
+    #INFO_NAME : String
+    #INFO_VENDOR : String
+    #INFO_VERSION : String
+    #agc_on : boolean
+    -availlist : Map<String, ModelInstrument>
+    #channels : SoftChannel[]
+    #chorus_on : boolean
+    #control_mutex : Object
+    -controlrate : float
+    -deviceid : int
+    #external_channels : SoftChannelProxy[]
+    -format : AudioFormat
+    -gmmode : int
+    -implicitOpen : boolean
+    #info : MidiDevice.Info
+    -inslist : Map<String, SoftInstrument>
+    -jitter_correction : boolean
+    -largemode : boolean
+    -latency : long
+    -loadedlist : Map<String, ModelInstrument>
+    -mainmixer : SoftMainMixer
+    -maxpoly : int
+    -number_of_midi_channels : int
+    -open : boolean
+    -pusher : SoftAudioPusher
+    -pusher_stream : AudioInputStream
+    -recvslist : ArrayList<Receiver>
+    -resampler : SoftResampler
+    -resamplerType : String
+    #reverb_on : boolean
+    -sourceDataLine : SourceDataLine
+    -testline : SourceDataLine
+    -tunings : Map<String, SoftTuning>
+    #voiceIDCounter : int
+    #voice_allocation_mode : int
+    -voices : SoftVoice[]
+    #weakstream : WeakAudioStream
+    +close()
+    #findInstrument(program: int, bank: int, channel: int) SoftInstrument
+    +getAvailableInstruments() Instrument[]
+    -getBuffers(instrument: ModelInstrument, buffers: List<ModelByteBuffer>)
+    +getChannels() MidiChannel[]
+    #getControlRate() float
+    +getDefaultSoundbank() Soundbank
+    #getDeviceID() int
+    +getDeviceInfo() MidiDevice.Info
+    +getFormat() AudioFormat
+    #getGeneralMidiMode() int
+    +getLatency() long
+    +getLoadedInstruments() Instrument[]
+    #getMainMixer() SoftMainMixer
+    +getMaxPolyphony() int
+    +getMaxReceivers() int
+    +getMaxTransmitters() int
+    +getMicrosecondPosition() long
+    +getPropertyInfo(info: Map<String, Object>) AudioSynthesizerPropertyInfo[]
+    +getReceiver() Receiver
+    +getReceiverReferenceCounting() Receiver
+    +getReceivers() List<Receiver>
+    +getTransmitter() Transmitter
+    +getTransmitterReferenceCounting() Transmitter
+    +getTransmitters() List<Transmitter>
+    #getTuning(patch: Patch) SoftTuning
+    #getVoiceAllocationMode() int
+    +getVoiceStatus() VoiceStatus[]
+    #getVoices() SoftVoice[]
+    +isOpen() boolean
+    +isSoundbankSupported(soundbank: Soundbank) boolean
+    +loadAllInstruments(soundbank: Soundbank) boolean
+    +loadInstrument(instrument: Instrument) boolean
+    -loadInstruments(instruments: List<ModelInstrument>) boolean
+    +loadInstruments(soundbank: Soundbank, patchList: Patch[]) boolean
+    -loadSamples(instruments: List<ModelInstrument>) boolean
+    +open()
+    +open(line: SourceDataLine, info: Map<String, Object>)
+    +openStream(targetFormat: AudioFormat, info: Map<String, Object>) AudioInputStream
+    -patchToString(patch: Patch) String
+    -processPropertyInfo(info: Map<String, Object>)
+    +remapInstrument(from: Instrument, to: Instrument) boolean
+    #removeReceiver(recv: Receiver)
+    -setFormat(format: AudioFormat)
+    #setGeneralMidiMode(gmmode: int)
+    +unloadAllInstruments(soundbank: Soundbank)
+    +unloadInstrument(instrument: Instrument)
+    +unloadInstruments(soundbank: Soundbank, patchList: Patch[])
+  }
+  class java_com_sun_media_sound_SoftSynthesizer_Info["SoftSynthesizer.Info"] {
+    +Info()
+  }
+  class java_com_sun_media_sound_SoftSynthesizer_WeakAudioStream["SoftSynthesizer.WeakAudioStream"] {
+    -converter : AudioFloatConverter
+    +jitter_stream : AudioInputStream
+    +pusher : SoftAudioPusher
+    -samplesize : int
+    -silentbuffer : float[]
+    +sourceDataLine : SourceDataLine
+    -stream : AudioInputStream
+    -weak_stream_link : WeakReference<AudioInputStream>
+    +WeakAudioStream(stream: AudioInputStream)
+    +available() int
+    +close()
+    +getAudioInputStream() AudioInputStream
+    +read() int
+    +read(b: byte[], off: int, len: int) int
+    +setInputStream(stream: AudioInputStream)
+  }
+  class java_com_sun_media_sound_SoftTuning["SoftTuning"] {
+    -name : String
+    -patch : Patch
+    -tuning : double[]
+    +SoftTuning()
+    +SoftTuning(data: byte[])
+    +SoftTuning(patch: Patch)
+    +SoftTuning(patch: Patch, data: byte[])
+    -checksumOK(data: byte[]) boolean
+    +getName() String
+    +getPatch() Patch
+    +getTuning() double[]
+    +getTuning(noteNumber: int) double
+    +load(data: byte[])
+    +setName(name: String)
+  }
+  class java_com_sun_media_sound_SoftVoice["SoftVoice"] {
+    -audiostarted : boolean
+    #channelmixer : ModelChannelMixer
+    -co_filter : SoftControl
+    -co_filter_freq : double[]
+    -co_filter_q : double[]
+    -co_filter_type : double[]
+    -co_mixer : SoftControl
+    -co_mixer_active : double[]
+    -co_mixer_balance : double[]
+    -co_mixer_chorus : double[]
+    -co_mixer_gain : double[]
+    -co_mixer_pan : double[]
+    -co_mixer_reverb : double[]
+    -co_noteon : SoftControl
+    #co_noteon_keynumber : double[]
+    #co_noteon_on : double[]
+    #co_noteon_velocity : double[]
+    -co_osc : SoftControl
+    -co_osc_pitch : double[]
+    -connections : ModelConnectionBlock[]
+    -connections_dst : double[][]
+    -connections_last : double[]
+    -connections_src : double[][][]
+    -connections_src_kc : int[][]
+    -eg : SoftProcess
+    +exclusiveClass : int
+    #extendedConnectionBlocks : ModelConnectionBlock[]
+    -filter_left : SoftFilter
+    -filter_right : SoftFilter
+    #instrument : SoftInstrument
+    -lastMuteValue : float
+    -lastSoloMuteValue : float
+    -last_out_mixer_effect1 : float
+    -last_out_mixer_effect2 : float
+    -last_out_mixer_left : float
+    -last_out_mixer_right : float
+    -lfo : SoftProcess
+    -noteOff_velocity : int
+    -noteOn_noteNumber : int
+    -noteOn_velocity : int
+    -nrofchannels : int
+    #objects : Map<String, SoftControl>
+    #on : boolean
+    -osc_attenuation : float
+    -osc_buff : float[][]
+    -osc_stream : ModelOscillatorStream
+    -osc_stream_nrofchannels : int
+    -osc_stream_off_transmitted : boolean
+    -out_mixer_effect1 : float
+    -out_mixer_effect2 : float
+    -out_mixer_end : boolean
+    -out_mixer_left : float
+    -out_mixer_right : float
+    #performer : SoftPerformer
+    #portamento : boolean
+    +releaseTriggered : boolean
+    #resampler : SoftResamplerStreamer
+    #softchannel : SoftChannel
+    #sostenuto : boolean
+    -soundoff : boolean
+    -started : boolean
+    #stealer_channel : SoftChannel
+    #stealer_channelmixer : ModelChannelMixer
+    #stealer_extendedConnectionBlocks : ModelConnectionBlock[]
+    #stealer_noteNumber : int
+    #stealer_performer : SoftPerformer
+    #stealer_releaseTriggered : boolean
+    #stealer_velocity : int
+    #stealer_voiceID : int
+    -stopping : boolean
+    #sustain : boolean
+    #synthesizer : SoftSynthesizer
+    #tunedKey : double
+    #tuning : SoftTuning
+    #voiceID : int
+    +SoftVoice(synth: SoftSynthesizer)
+    #controlChange(controller: int, value: int)
+    -getValue(id: ModelIdentifier) double[]
+    -getValueKC(id: ModelIdentifier) int
+    #mixAudioStream(in: SoftAudioBuffer, out: SoftAudioBuffer, amp_from: float, amp_to: float)
+    #noteOff(velocity: int)
+    #noteOn(noteNumber: int, velocity: int)
+    #nrpnChange(controller: int, value: int)
+    #processAudioLogic(buffer: SoftAudioBuffer[])
+    -processConnection(ix: int)
+    #processControlLogic()
+    -processKeyBasedController(value: double, keycontrol: int) double
+    #redamp()
+    #rpnChange(controller: int, value: int)
+    #setChannelPressure(pressure: int)
+    #setMute(mute: boolean)
+    #setNote(noteNumber: int)
+    #setPitchBend(bend: int)
+    #setPolyPressure(pressure: int)
+    #setSoloMute(mute: boolean)
+    #shutdown()
+    #soundOff()
+    -transformValue(value: double, dst: ModelDestination) double
+    -transformValue(value: double, src: ModelSource) double
+    #updateTuning(newtuning: SoftTuning)
+  }
+  class java_com_sun_media_sound_WaveExtensibleFileReader["WaveExtensibleFileReader"] {
+    -SUBTYPE_IEEE_FLOAT : GUID
+    -SUBTYPE_PCM : GUID
+    -allchannelnames : String[]
+    -channelnames : String[]
+    -decodeChannelMask(channelmask: long) String
+    +getAudioFileFormat(file: File) AudioFileFormat
+    +getAudioFileFormat(stream: InputStream) AudioFileFormat
+    +getAudioFileFormat(url: URL) AudioFileFormat
+    +getAudioInputStream(file: File) AudioInputStream
+    +getAudioInputStream(stream: InputStream) AudioInputStream
+    +getAudioInputStream(url: URL) AudioInputStream
+    -internal_getAudioFileFormat(stream: InputStream) AudioFileFormat
+  }
+  class java_com_sun_media_sound_WaveExtensibleFileReader_GUID["WaveExtensibleFileReader.GUID"] {
+    ~i1 : long
+    ~s1 : int
+    ~s2 : int
+    ~x1 : int
+    ~x2 : int
+    ~x3 : int
+    ~x4 : int
+    ~x5 : int
+    ~x6 : int
+    ~x7 : int
+    ~x8 : int
+    -GUID()
+    +GUID(i1: long, s1: int, s2: int, x1: int, x2: int, x3: int, x4: int, x5: int, x6: int, x7: int, x8: int)
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +read(riff: RIFFReader) GUID
+  }
+  class java_com_sun_media_sound_WaveFloatFileReader["WaveFloatFileReader"] {
+    +getAudioFileFormat(file: File) AudioFileFormat
+    +getAudioFileFormat(stream: InputStream) AudioFileFormat
+    +getAudioFileFormat(url: URL) AudioFileFormat
+    +getAudioInputStream(file: File) AudioInputStream
+    +getAudioInputStream(stream: InputStream) AudioInputStream
+    +getAudioInputStream(url: URL) AudioInputStream
+    -internal_getAudioFileFormat(stream: InputStream) AudioFileFormat
+  }
+  class java_com_sun_media_sound_WaveFloatFileWriter["WaveFloatFileWriter"] {
+    -checkFormat(type: AudioFileFormat.Type, stream: AudioInputStream)
+    +getAudioFileTypes() Type[]
+    +getAudioFileTypes(stream: AudioInputStream) Type[]
+    -toLittleEndian(ais: AudioInputStream) AudioInputStream
+    +write(stream: AudioInputStream, fileType: Type, out: File) int
+    +write(stream: AudioInputStream, fileType: Type, out: OutputStream) int
+    +write(stream: AudioInputStream, writer: RIFFWriter)
+  }
+  class java_com_sun_media_sound_WaveFloatFileWriter_NoCloseOutputStream["WaveFloatFileWriter.NoCloseOutputStream"] {
+    ~out : OutputStream
+    +NoCloseOutputStream(out: OutputStream)
+    +flush()
+    +write(b: byte[])
+    +write(b: byte[], off: int, len: int)
+    +write(b: int)
+  }
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion16SB --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion16SL --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion16UB --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion16UL --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion24SB --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion24SL --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion24UB --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion24UL --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32B --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32L --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32SB --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32SL --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32UB --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32UL --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32xSB --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32xSL --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32xUB --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion32xUL --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion64B --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion64L --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion8S --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatConversion8U --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatLSBFilter --> java_com_sun_media_sound_AudioFloatConverter : converter
+  java_com_sun_media_sound_AudioFloatConverter_AudioFloatLSBFilter --|> java_com_sun_media_sound_AudioFloatConverter
+  java_com_sun_media_sound_AudioFloatFormatConverter_AudioFloatFormatConverterInputStream --> java_com_sun_media_sound_AudioFloatConverter : converter
+  java_com_sun_media_sound_AudioFloatFormatConverter_AudioFloatFormatConverterInputStream --> java_com_sun_media_sound_AudioFloatInputStream : stream
+  java_com_sun_media_sound_AudioFloatFormatConverter_AudioFloatInputStreamChannelMixer --> java_com_sun_media_sound_AudioFloatInputStream : ais
+  java_com_sun_media_sound_AudioFloatFormatConverter_AudioFloatInputStreamChannelMixer --|> java_com_sun_media_sound_AudioFloatInputStream
+  java_com_sun_media_sound_AudioFloatFormatConverter_AudioFloatInputStreamResampler --> java_com_sun_media_sound_AudioFloatInputStream : ais
+  java_com_sun_media_sound_AudioFloatFormatConverter_AudioFloatInputStreamResampler --> java_com_sun_media_sound_SoftAbstractResampler : resampler
+  java_com_sun_media_sound_AudioFloatFormatConverter_AudioFloatInputStreamResampler --|> java_com_sun_media_sound_AudioFloatInputStream
+  java_com_sun_media_sound_AudioFloatInputStream_BytaArrayAudioFloatInputStream --> java_com_sun_media_sound_AudioFloatConverter : converter
+  java_com_sun_media_sound_AudioFloatInputStream_BytaArrayAudioFloatInputStream --|> java_com_sun_media_sound_AudioFloatInputStream
+  java_com_sun_media_sound_AudioFloatInputStream_DirectAudioFloatInputStream --> java_com_sun_media_sound_AudioFloatConverter : converter
+  java_com_sun_media_sound_AudioFloatInputStream_DirectAudioFloatInputStream --|> java_com_sun_media_sound_AudioFloatInputStream
+  java_com_sun_media_sound_DLSInstrument --* java_com_sun_media_sound_DLSInfo : info
+  java_com_sun_media_sound_DLSInstrument --* java_com_sun_media_sound_DLSModulator : modulators
+  java_com_sun_media_sound_DLSInstrument --* java_com_sun_media_sound_DLSRegion : regions
+  java_com_sun_media_sound_DLSInstrument --|> java_com_sun_media_sound_ModelInstrument
+  java_com_sun_media_sound_DLSRegion --> java_com_sun_media_sound_DLSSample : sample
+  java_com_sun_media_sound_DLSRegion --> java_com_sun_media_sound_DLSSampleOptions : sampleoptions
+  java_com_sun_media_sound_DLSRegion --* java_com_sun_media_sound_DLSModulator : modulators
+  java_com_sun_media_sound_DLSSample --> java_com_sun_media_sound_DLSSampleOptions : sampleoptions
+  java_com_sun_media_sound_DLSSample --> java_com_sun_media_sound_ModelByteBuffer : data
+  java_com_sun_media_sound_DLSSample --* java_com_sun_media_sound_DLSInfo : info
+  java_com_sun_media_sound_DLSSampleOptions --* java_com_sun_media_sound_DLSSampleLoop : loops
+  java_com_sun_media_sound_DLSSoundbank --* java_com_sun_media_sound_DLSInfo : info
+  java_com_sun_media_sound_DLSSoundbank --* java_com_sun_media_sound_DLSInstrument : instruments
+  java_com_sun_media_sound_DLSSoundbank --* java_com_sun_media_sound_DLSRegion : temp_rgnassign
+  java_com_sun_media_sound_DLSSoundbank --* java_com_sun_media_sound_DLSSample : samples
+  java_com_sun_media_sound_DLSSoundbank --* java_com_sun_media_sound_DLSSoundbank_DLSID : DLSID_GMInHardware
+  java_com_sun_media_sound_DLSSoundbank --* java_com_sun_media_sound_DLSSoundbank_DLSID : DLSID_GSInHardware
+  java_com_sun_media_sound_DLSSoundbank --* java_com_sun_media_sound_DLSSoundbank_DLSID : DLSID_ManufacturersID
+  java_com_sun_media_sound_DLSSoundbank --* java_com_sun_media_sound_DLSSoundbank_DLSID : DLSID_ProductID
+  java_com_sun_media_sound_DLSSoundbank --* java_com_sun_media_sound_DLSSoundbank_DLSID : DLSID_SampleMemorySize
+  java_com_sun_media_sound_DLSSoundbank --* java_com_sun_media_sound_DLSSoundbank_DLSID : DLSID_SamplePlaybackRate
+  java_com_sun_media_sound_DLSSoundbank --* java_com_sun_media_sound_DLSSoundbank_DLSID : DLSID_SupportsDLS1
+  java_com_sun_media_sound_DLSSoundbank --* java_com_sun_media_sound_DLSSoundbank_DLSID : DLSID_SupportsDLS2
+  java_com_sun_media_sound_DLSSoundbank --* java_com_sun_media_sound_DLSSoundbank_DLSID : DLSID_XGInHardware
+  java_com_sun_media_sound_InvalidFormatException --|> java_com_sun_media_sound_InvalidDataException
+  java_com_sun_media_sound_ModelAbstractChannelMixer ..|> java_com_sun_media_sound_ModelChannelMixer
+  java_com_sun_media_sound_ModelAbstractOscillator ..|> java_com_sun_media_sound_ModelOscillator
+  java_com_sun_media_sound_ModelAbstractOscillator ..|> java_com_sun_media_sound_ModelOscillatorStream
+  java_com_sun_media_sound_ModelByteBuffer --> java_com_sun_media_sound_ModelByteBuffer : root
+  java_com_sun_media_sound_ModelByteBufferWavetable --> java_com_sun_media_sound_ModelByteBuffer : buffer
+  java_com_sun_media_sound_ModelByteBufferWavetable --> java_com_sun_media_sound_ModelByteBuffer : buffer8
+  java_com_sun_media_sound_ModelByteBufferWavetable ..|> java_com_sun_media_sound_ModelWavetable
+  java_com_sun_media_sound_ModelConnectionBlock --> java_com_sun_media_sound_ModelDestination : destination
+  java_com_sun_media_sound_ModelConnectionBlock --> java_com_sun_media_sound_ModelSource : no_sources
+  java_com_sun_media_sound_ModelConnectionBlock --> java_com_sun_media_sound_ModelSource : sources
+  java_com_sun_media_sound_ModelDestination --> java_com_sun_media_sound_ModelIdentifier : DESTINATION_NONE
+  java_com_sun_media_sound_ModelDestination --> java_com_sun_media_sound_ModelIdentifier : destination
+  java_com_sun_media_sound_ModelDestination --> java_com_sun_media_sound_ModelTransform : transform
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_CHORUS
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_EG1_ATTACK
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_EG1_DECAY
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_EG1_DELAY
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_EG1_HOLD
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_EG1_RELEASE
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_EG1_SHUTDOWN
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_EG1_SUSTAIN
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_EG2_ATTACK
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_EG2_DECAY
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_EG2_DELAY
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_EG2_HOLD
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_EG2_RELEASE
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_EG2_SHUTDOWN
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_EG2_SUSTAIN
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_FILTER_FREQ
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_FILTER_Q
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_GAIN
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_KEYNUMBER
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_LFO1_DELAY
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_LFO1_FREQ
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_LFO2_DELAY
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_LFO2_FREQ
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_PAN
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_PITCH
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_REVERB
+  java_com_sun_media_sound_ModelDestination --* java_com_sun_media_sound_ModelIdentifier : DESTINATION_VELOCITY
+  java_com_sun_media_sound_ModelMappedInstrument --> java_com_sun_media_sound_ModelInstrument : ins
+  java_com_sun_media_sound_ModelMappedInstrument --|> java_com_sun_media_sound_ModelInstrument
+  java_com_sun_media_sound_ModelPerformer --* java_com_sun_media_sound_ModelConnectionBlock : connectionBlocks
+  java_com_sun_media_sound_ModelPerformer --* java_com_sun_media_sound_ModelOscillator : oscillators
+  java_com_sun_media_sound_ModelSource --> java_com_sun_media_sound_ModelIdentifier : SOURCE_NONE
+  java_com_sun_media_sound_ModelSource --> java_com_sun_media_sound_ModelIdentifier : source
+  java_com_sun_media_sound_ModelSource --> java_com_sun_media_sound_ModelTransform : transform
+  java_com_sun_media_sound_ModelSource --* java_com_sun_media_sound_ModelIdentifier : SOURCE_EG1
+  java_com_sun_media_sound_ModelSource --* java_com_sun_media_sound_ModelIdentifier : SOURCE_EG2
+  java_com_sun_media_sound_ModelSource --* java_com_sun_media_sound_ModelIdentifier : SOURCE_LFO1
+  java_com_sun_media_sound_ModelSource --* java_com_sun_media_sound_ModelIdentifier : SOURCE_LFO2
+  java_com_sun_media_sound_ModelSource --* java_com_sun_media_sound_ModelIdentifier : SOURCE_MIDI_CC_0
+  java_com_sun_media_sound_ModelSource --* java_com_sun_media_sound_ModelIdentifier : SOURCE_MIDI_CHANNEL_PRESSURE
+  java_com_sun_media_sound_ModelSource --* java_com_sun_media_sound_ModelIdentifier : SOURCE_MIDI_PITCH
+  java_com_sun_media_sound_ModelSource --* java_com_sun_media_sound_ModelIdentifier : SOURCE_MIDI_POLY_PRESSURE
+  java_com_sun_media_sound_ModelSource --* java_com_sun_media_sound_ModelIdentifier : SOURCE_MIDI_RPN_0
+  java_com_sun_media_sound_ModelSource --* java_com_sun_media_sound_ModelIdentifier : SOURCE_NOTEON_KEYNUMBER
+  java_com_sun_media_sound_ModelSource --* java_com_sun_media_sound_ModelIdentifier : SOURCE_NOTEON_VELOCITY
+  java_com_sun_media_sound_ModelStandardDirector --> java_com_sun_media_sound_ModelDirectedPlayer : player
+  java_com_sun_media_sound_ModelStandardDirector --> java_com_sun_media_sound_ModelPerformer : performers
+  java_com_sun_media_sound_ModelStandardDirector ..|> java_com_sun_media_sound_ModelDirector
+  java_com_sun_media_sound_ModelStandardTransform ..|> java_com_sun_media_sound_ModelTransform
+  java_com_sun_media_sound_ModelWavetable --|> java_com_sun_media_sound_ModelOscillator
+  java_com_sun_media_sound_RIFFInvalidDataException --|> java_com_sun_media_sound_InvalidDataException
+  java_com_sun_media_sound_RIFFInvalidFormatException --|> java_com_sun_media_sound_InvalidFormatException
+  java_com_sun_media_sound_RIFFReader --> java_com_sun_media_sound_RIFFReader : lastiterator
+  java_com_sun_media_sound_RIFFReader --> java_com_sun_media_sound_RIFFReader : root
+  java_com_sun_media_sound_RIFFWriter --> java_com_sun_media_sound_RIFFWriter : childchunk
+  java_com_sun_media_sound_RIFFWriter --> java_com_sun_media_sound_RIFFWriter_RandomAccessWriter : raf
+  java_com_sun_media_sound_RIFFWriter_RandomAccessByteWriter ..|> java_com_sun_media_sound_RIFFWriter_RandomAccessWriter
+  java_com_sun_media_sound_RIFFWriter_RandomAccessFileWriter ..|> java_com_sun_media_sound_RIFFWriter_RandomAccessWriter
+  java_com_sun_media_sound_SF2GlobalRegion --|> java_com_sun_media_sound_SF2Region
+  java_com_sun_media_sound_SF2Instrument --> java_com_sun_media_sound_SF2GlobalRegion : globalregion
+  java_com_sun_media_sound_SF2Instrument --* java_com_sun_media_sound_SF2InstrumentRegion : regions
+  java_com_sun_media_sound_SF2Instrument --|> java_com_sun_media_sound_ModelInstrument
+  java_com_sun_media_sound_SF2InstrumentRegion --> java_com_sun_media_sound_SF2Layer : layer
+  java_com_sun_media_sound_SF2InstrumentRegion --|> java_com_sun_media_sound_SF2Region
+  java_com_sun_media_sound_SF2Layer --> java_com_sun_media_sound_SF2GlobalRegion : globalregion
+  java_com_sun_media_sound_SF2Layer --* java_com_sun_media_sound_SF2LayerRegion : regions
+  java_com_sun_media_sound_SF2LayerRegion --> java_com_sun_media_sound_SF2Sample : sample
+  java_com_sun_media_sound_SF2LayerRegion --|> java_com_sun_media_sound_SF2Region
+  java_com_sun_media_sound_SF2Region --* java_com_sun_media_sound_SF2Modulator : modulators
+  java_com_sun_media_sound_SF2Sample --> java_com_sun_media_sound_ModelByteBuffer : data
+  java_com_sun_media_sound_SF2Sample --> java_com_sun_media_sound_ModelByteBuffer : data24
+  java_com_sun_media_sound_SF2Soundbank --> java_com_sun_media_sound_ModelByteBuffer : sampleData
+  java_com_sun_media_sound_SF2Soundbank --> java_com_sun_media_sound_ModelByteBuffer : sampleData24
+  java_com_sun_media_sound_SF2Soundbank --* java_com_sun_media_sound_SF2Instrument : instruments
+  java_com_sun_media_sound_SF2Soundbank --* java_com_sun_media_sound_SF2Layer : layers
+  java_com_sun_media_sound_SF2Soundbank --* java_com_sun_media_sound_SF2Sample : samples
+  java_com_sun_media_sound_SimpleInstrument --* java_com_sun_media_sound_SimpleInstrument_SimpleInstrumentPart : parts
+  java_com_sun_media_sound_SimpleInstrument --|> java_com_sun_media_sound_ModelInstrument
+  java_com_sun_media_sound_SimpleInstrument_SimpleInstrumentPart --> java_com_sun_media_sound_ModelPerformer : performers
+  java_com_sun_media_sound_SoftAbstractResampler ..|> java_com_sun_media_sound_SoftResampler
+  java_com_sun_media_sound_SoftAbstractResampler_ModelAbstractResamplerStream --> java_com_sun_media_sound_AudioFloatInputStream : stream
+  java_com_sun_media_sound_SoftAbstractResampler_ModelAbstractResamplerStream ..|> java_com_sun_media_sound_SoftResamplerStreamer
+  java_com_sun_media_sound_SoftAudioBuffer --> java_com_sun_media_sound_AudioFloatConverter : converter
+  java_com_sun_media_sound_SoftChannel --> java_com_sun_media_sound_ModelChannelMixer : current_mixer
+  java_com_sun_media_sound_SoftChannel --> java_com_sun_media_sound_ModelConnectionBlock : cds_channelpressure_connections
+  java_com_sun_media_sound_SoftChannel --> java_com_sun_media_sound_ModelConnectionBlock : cds_control_connections
+  java_com_sun_media_sound_SoftChannel --> java_com_sun_media_sound_ModelConnectionBlock : cds_polypressure_connections
+  java_com_sun_media_sound_SoftChannel --> java_com_sun_media_sound_ModelDirector : current_director
+  java_com_sun_media_sound_SoftChannel --> java_com_sun_media_sound_SoftControl : co_midi
+  java_com_sun_media_sound_SoftChannel --> java_com_sun_media_sound_SoftInstrument : current_instrument
+  java_com_sun_media_sound_SoftChannel --> java_com_sun_media_sound_SoftMainMixer : mainmixer
+  java_com_sun_media_sound_SoftChannel --> java_com_sun_media_sound_SoftSynthesizer : synthesizer
+  java_com_sun_media_sound_SoftChannel --> java_com_sun_media_sound_SoftVoice : voices
+  java_com_sun_media_sound_SoftChannel --* java_com_sun_media_sound_SoftControl : co_midi_cc
+  java_com_sun_media_sound_SoftChannel --* java_com_sun_media_sound_SoftControl : co_midi_nrpn
+  java_com_sun_media_sound_SoftChannel --* java_com_sun_media_sound_SoftControl : co_midi_rpn
+  java_com_sun_media_sound_SoftChannel --* java_com_sun_media_sound_SoftTuning : tuning
+  java_com_sun_media_sound_SoftChannel ..|> java_com_sun_media_sound_ModelDirectedPlayer
+  java_com_sun_media_sound_SoftChannel_MidiControlObject ..|> java_com_sun_media_sound_SoftControl
+  java_com_sun_media_sound_SoftChorus --> java_com_sun_media_sound_SoftAudioBuffer : inputA
+  java_com_sun_media_sound_SoftChorus --> java_com_sun_media_sound_SoftAudioBuffer : left
+  java_com_sun_media_sound_SoftChorus --> java_com_sun_media_sound_SoftAudioBuffer : reverb
+  java_com_sun_media_sound_SoftChorus --> java_com_sun_media_sound_SoftAudioBuffer : right
+  java_com_sun_media_sound_SoftChorus --> java_com_sun_media_sound_SoftChorus_LFODelay : vdelay1L
+  java_com_sun_media_sound_SoftChorus --> java_com_sun_media_sound_SoftChorus_LFODelay : vdelay1R
+  java_com_sun_media_sound_SoftChorus ..|> java_com_sun_media_sound_SoftAudioProcessor
+  java_com_sun_media_sound_SoftChorus_LFODelay --> java_com_sun_media_sound_SoftChorus_VariableDelay : vdelay
+  java_com_sun_media_sound_SoftCubicResampler --|> java_com_sun_media_sound_SoftAbstractResampler
+  java_com_sun_media_sound_SoftEnvelopeGenerator ..|> java_com_sun_media_sound_SoftProcess
+  java_com_sun_media_sound_SoftInstrument --> java_com_sun_media_sound_ModelInstrument : ins
+  java_com_sun_media_sound_SoftInstrument --> java_com_sun_media_sound_ModelPerformer : modelperformers
+  java_com_sun_media_sound_SoftInstrument --> java_com_sun_media_sound_SoftPerformer : performers
+  java_com_sun_media_sound_SoftLanczosResampler --|> java_com_sun_media_sound_SoftAbstractResampler
+  java_com_sun_media_sound_SoftLimiter --> java_com_sun_media_sound_SoftAudioBuffer : bufferL
+  java_com_sun_media_sound_SoftLimiter --> java_com_sun_media_sound_SoftAudioBuffer : bufferLout
+  java_com_sun_media_sound_SoftLimiter --> java_com_sun_media_sound_SoftAudioBuffer : bufferR
+  java_com_sun_media_sound_SoftLimiter --> java_com_sun_media_sound_SoftAudioBuffer : bufferRout
+  java_com_sun_media_sound_SoftLimiter ..|> java_com_sun_media_sound_SoftAudioProcessor
+  java_com_sun_media_sound_SoftLinearResampler --|> java_com_sun_media_sound_SoftAbstractResampler
+  java_com_sun_media_sound_SoftLinearResampler2 --|> java_com_sun_media_sound_SoftAbstractResampler
+  java_com_sun_media_sound_SoftLowFrequencyOscillator ..|> java_com_sun_media_sound_SoftProcess
+  java_com_sun_media_sound_SoftMainMixer --> java_com_sun_media_sound_ModelChannelMixer : cur_registeredMixers
+  java_com_sun_media_sound_SoftMainMixer --> java_com_sun_media_sound_ModelChannelMixer : registeredMixers
+  java_com_sun_media_sound_SoftMainMixer --> java_com_sun_media_sound_ModelChannelMixer : stoppedMixers
+  java_com_sun_media_sound_SoftMainMixer --> java_com_sun_media_sound_SoftAudioBuffer : buffers
+  java_com_sun_media_sound_SoftMainMixer --> java_com_sun_media_sound_SoftAudioProcessor : agc
+  java_com_sun_media_sound_SoftMainMixer --> java_com_sun_media_sound_SoftAudioProcessor : chorus
+  java_com_sun_media_sound_SoftMainMixer --> java_com_sun_media_sound_SoftAudioProcessor : reverb
+  java_com_sun_media_sound_SoftMainMixer --> java_com_sun_media_sound_SoftSynthesizer : synth
+  java_com_sun_media_sound_SoftMainMixer --> java_com_sun_media_sound_SoftVoice : voicestatus
+  java_com_sun_media_sound_SoftMainMixer --* java_com_sun_media_sound_SoftControl : co_master
+  java_com_sun_media_sound_SoftPerformer --> java_com_sun_media_sound_ModelConnectionBlock : connections
+  java_com_sun_media_sound_SoftPerformer --> java_com_sun_media_sound_ModelConnectionBlock : defaultconnections
+  java_com_sun_media_sound_SoftPerformer --> java_com_sun_media_sound_ModelOscillator : oscillators
+  java_com_sun_media_sound_SoftPerformer --> java_com_sun_media_sound_ModelPerformer : performer
+  java_com_sun_media_sound_SoftPerformer --* java_com_sun_media_sound_SoftPerformer_KeySortComparator : keySortComparator
+  java_com_sun_media_sound_SoftPointResampler --|> java_com_sun_media_sound_SoftAbstractResampler
+  java_com_sun_media_sound_SoftProcess --|> java_com_sun_media_sound_SoftControl
+  java_com_sun_media_sound_SoftReceiver --> java_com_sun_media_sound_SoftMainMixer : mainmixer
+  java_com_sun_media_sound_SoftReceiver --> java_com_sun_media_sound_SoftSynthesizer : synth
+  java_com_sun_media_sound_SoftResamplerStreamer --|> java_com_sun_media_sound_ModelOscillatorStream
+  java_com_sun_media_sound_SoftReverb --> java_com_sun_media_sound_SoftAudioBuffer : inputA
+  java_com_sun_media_sound_SoftReverb --> java_com_sun_media_sound_SoftAudioBuffer : left
+  java_com_sun_media_sound_SoftReverb --> java_com_sun_media_sound_SoftAudioBuffer : right
+  java_com_sun_media_sound_SoftReverb --> java_com_sun_media_sound_SoftReverb_AllPass : allpassL
+  java_com_sun_media_sound_SoftReverb --> java_com_sun_media_sound_SoftReverb_AllPass : allpassR
+  java_com_sun_media_sound_SoftReverb --> java_com_sun_media_sound_SoftReverb_Comb : combL
+  java_com_sun_media_sound_SoftReverb --> java_com_sun_media_sound_SoftReverb_Comb : combR
+  java_com_sun_media_sound_SoftReverb --> java_com_sun_media_sound_SoftReverb_Delay : delay
+  java_com_sun_media_sound_SoftReverb ..|> java_com_sun_media_sound_SoftAudioProcessor
+  java_com_sun_media_sound_SoftSincResampler --|> java_com_sun_media_sound_SoftAbstractResampler
+  java_com_sun_media_sound_SoftSynthesizer --> java_com_sun_media_sound_SoftAudioPusher : pusher
+  java_com_sun_media_sound_SoftSynthesizer --> java_com_sun_media_sound_SoftChannel : channels
+  java_com_sun_media_sound_SoftSynthesizer --> java_com_sun_media_sound_SoftChannelProxy : external_channels
+  java_com_sun_media_sound_SoftSynthesizer --> java_com_sun_media_sound_SoftMainMixer : mainmixer
+  java_com_sun_media_sound_SoftSynthesizer --> java_com_sun_media_sound_SoftResampler : resampler
+  java_com_sun_media_sound_SoftSynthesizer --> java_com_sun_media_sound_SoftSynthesizer_WeakAudioStream : weakstream
+  java_com_sun_media_sound_SoftSynthesizer --> java_com_sun_media_sound_SoftVoice : voices
+  java_com_sun_media_sound_SoftSynthesizer --* java_com_sun_media_sound_ModelInstrument : availlist
+  java_com_sun_media_sound_SoftSynthesizer --* java_com_sun_media_sound_ModelInstrument : loadedlist
+  java_com_sun_media_sound_SoftSynthesizer --* java_com_sun_media_sound_SoftInstrument : inslist
+  java_com_sun_media_sound_SoftSynthesizer --* java_com_sun_media_sound_SoftTuning : tunings
+  java_com_sun_media_sound_SoftSynthesizer ..|> java_com_sun_media_sound_AudioSynthesizer
+  java_com_sun_media_sound_SoftSynthesizer_WeakAudioStream --> java_com_sun_media_sound_AudioFloatConverter : converter
+  java_com_sun_media_sound_SoftSynthesizer_WeakAudioStream --> java_com_sun_media_sound_SoftAudioPusher : pusher
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_ModelChannelMixer : channelmixer
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_ModelChannelMixer : stealer_channelmixer
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_ModelConnectionBlock : connections
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_ModelConnectionBlock : extendedConnectionBlocks
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_ModelConnectionBlock : stealer_extendedConnectionBlocks
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_ModelOscillatorStream : osc_stream
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_SoftChannel : softchannel
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_SoftChannel : stealer_channel
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_SoftFilter : filter_left
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_SoftFilter : filter_right
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_SoftInstrument : instrument
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_SoftPerformer : performer
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_SoftPerformer : stealer_performer
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_SoftProcess : eg
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_SoftProcess : lfo
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_SoftResamplerStreamer : resampler
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_SoftSynthesizer : synthesizer
+  java_com_sun_media_sound_SoftVoice --> java_com_sun_media_sound_SoftTuning : tuning
+  java_com_sun_media_sound_SoftVoice --* java_com_sun_media_sound_SoftControl : co_filter
+  java_com_sun_media_sound_SoftVoice --* java_com_sun_media_sound_SoftControl : co_mixer
+  java_com_sun_media_sound_SoftVoice --* java_com_sun_media_sound_SoftControl : co_noteon
+  java_com_sun_media_sound_SoftVoice --* java_com_sun_media_sound_SoftControl : co_osc
+  java_com_sun_media_sound_SoftVoice --* java_com_sun_media_sound_SoftControl : objects
+  java_com_sun_media_sound_WaveExtensibleFileReader --* java_com_sun_media_sound_WaveExtensibleFileReader_GUID : SUBTYPE_IEEE_FLOAT
+  java_com_sun_media_sound_WaveExtensibleFileReader --* java_com_sun_media_sound_WaveExtensibleFileReader_GUID : SUBTYPE_PCM

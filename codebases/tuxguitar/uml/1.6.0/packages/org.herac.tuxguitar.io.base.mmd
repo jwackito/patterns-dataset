@@ -1,0 +1,184 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_base_TGFileFormat["TGFileFormat"] {
+    -mimeType : String
+    -name : String
+    -supportedFormats : String[]
+    +TGFileFormat(name: String, mimeType: String, supportedFormats: String[])
+    +equals(obj: Object) boolean
+    +getMimeType() String
+    +getName() String
+    +getSupportedFormats() String[]
+    +isSupportedCode(formatCode: String) boolean
+    +isSupportedMimeType(mimeType: String) boolean
+  }
+  class java_org_herac_tuxguitar_io_base_TGFileFormatAvailabilityEvent["TGFileFormatAvailabilityEvent"] {
+    +EVENT_TYPE : String
+    +TGFileFormatAvailabilityEvent()
+  }
+  class java_org_herac_tuxguitar_io_base_TGFileFormatDetector["TGFileFormatDetector"] {
+    <<interface>>
+    ~getFileFormat(inputStream: InputStream) TGFileFormat
+  }
+  class java_org_herac_tuxguitar_io_base_TGFileFormatException["TGFileFormatException"] {
+    -serialVersionUID : long
+    +TGFileFormatException()
+    +TGFileFormatException(cause: Throwable)
+    +TGFileFormatException(message: String)
+    +TGFileFormatException(message: String, cause: Throwable)
+  }
+  class java_org_herac_tuxguitar_io_base_TGFileFormatManager["TGFileFormatManager"] {
+    -commonReadFileFormats : List<TGFileFormat>
+    -commonWriteFileFormats : List<TGFileFormat>
+    -context : TGContext
+    -exporters : List<TGSongExporter>
+    -fileFormatDetectors : List<TGFileFormatDetector>
+    -importers : List<TGSongImporter>
+    -readers : List<TGSongReader>
+    -writers : List<TGSongWriter>
+    -TGFileFormatManager(context: TGContext)
+    +addCommonReadFileFormat(fileFormat: TGFileFormat)
+    +addCommonWriteFileFormat(fileFormat: TGFileFormat)
+    -addDefaults()
+    +addExporter(exporter: TGSongExporter)
+    +addFileFormatAvailabilityListener(listener: TGEventListener)
+    +addFileFormatDetector(detector: TGFileFormatDetector)
+    +addImporter(importer: TGSongImporter)
+    +addReader(stream: TGSongReader)
+    +addWriter(stream: TGSongWriter)
+    +findReadFileFormats(commonFileFormats: Boolean) List<TGFileFormat>
+    +findReaderFileFormatByCode(formatCode: String) TGFileFormat
+    +findReaderFileFormatByCode(formatCode: String, commonFileFormats: Boolean) TGFileFormat
+    +findReaderFileFormatByMimeType(mimeType: String) TGFileFormat
+    +findReaderFileFormatByMimeType(mimeType: String, commonFileFormats: Boolean) TGFileFormat
+    +findSongReader(fileFormat: TGFileFormat) TGSongReader
+    +findSongReaders(commonFileFormats: Boolean) List<TGSongReader>
+    +findSongWriter(fileFormat: TGFileFormat) TGSongWriter
+    +findSongWriters(commonFileFormats: Boolean) List<TGSongWriter>
+    +findWriteFileFormats(commonFileFormats: Boolean) List<TGFileFormat>
+    +findWriterFileFormatByCode(formatCode: String) TGFileFormat
+    +findWriterFileFormatByCode(formatCode: String, commonFileFormats: Boolean) TGFileFormat
+    +findWriterFileFormatByMimeType(mimeType: String) TGFileFormat
+    +findWriterFileFormatByMimeType(mimeType: String, commonFileFormats: Boolean) TGFileFormat
+    +fireFileFormatAvailabilityEvent()
+    +getExporters() List<TGSongExporter>
+    +getFileFormatDetectors() List<TGFileFormatDetector>
+    +getImporters() List<TGSongImporter>
+    +getInstance(context: TGContext) TGFileFormatManager
+    +isCommonReadFileFormat(fileFormat: TGFileFormat) boolean
+    +isCommonWriteFileFormat(fileFormat: TGFileFormat) boolean
+    +read(handle: TGSongReaderHandle)
+    +removeCommonReadFileFormat(fileFormat: TGFileFormat)
+    +removeCommonWriteFileFormat(fileFormat: TGFileFormat)
+    +removeExporter(exporter: TGSongExporter)
+    +removeFileFormatAvailabilityListener(listener: TGEventListener)
+    +removeFileFormatDetector(detector: TGFileFormatDetector)
+    +removeImporter(importer: TGSongImporter)
+    +removeReader(stream: TGSongReader)
+    +removeWriter(stream: TGSongWriter)
+    +write(handle: TGSongWriterHandle)
+  }
+  class java_org_herac_tuxguitar_io_base_TGFileFormatUtils["TGFileFormatUtils"] {
+    +DEFAULT_EXTENSION : String
+    +getBytes(in: InputStream) byte[]
+    +getDefaultExtension(format: TGFileFormat) String
+    +getDefaultExtension(format: TGFileFormat, defaultValue: String) String
+    +getFileExtension(path: String) String
+    +getFileExtension(path: String, defaultValue: String) String
+    +getFileFormatCode(path: String) String
+    +getFileFormatCode(path: String, defaultValue: String) String
+    +getInputStream(in: InputStream) InputStream
+    +isSupportedFormat(formats: List<TGFileFormat>, fileName: String) boolean
+  }
+  class java_org_herac_tuxguitar_io_base_TGSongExporter["TGSongExporter"] {
+    <<interface>>
+    ~getExportName() String
+  }
+  class java_org_herac_tuxguitar_io_base_TGSongImporter["TGSongImporter"] {
+    <<interface>>
+    ~getImportName() String
+  }
+  class java_org_herac_tuxguitar_io_base_TGSongPersistenceHandle["TGSongPersistenceHandle"] {
+    -context : TGSongStreamContext
+    -factory : TGFactory
+    -format : TGFileFormat
+    -song : TGSong
+    +TGSongPersistenceHandle()
+    +getContext() TGSongStreamContext
+    +getFactory() TGFactory
+    +getFormat() TGFileFormat
+    +getSong() TGSong
+    +setContext(context: TGSongStreamContext)
+    +setFactory(factory: TGFactory)
+    +setFormat(format: TGFileFormat)
+    +setSong(song: TGSong)
+  }
+  class java_org_herac_tuxguitar_io_base_TGSongPersistenceHandler["TGSongPersistenceHandler"] {
+    <<interface>>
+    ~getFileFormat() TGFileFormat
+  }
+  class java_org_herac_tuxguitar_io_base_TGSongPersistenceHelper["TGSongPersistenceHelper"] {
+    +ATTRIBUTE_FORMAT_CODE : String
+    +ATTRIBUTE_MIME_TYPE : String
+    -context : TGContext
+    +TGSongPersistenceHelper(context: TGContext)
+    +getContext() TGContext
+  }
+  class java_org_herac_tuxguitar_io_base_TGSongReader["TGSongReader"] {
+    <<interface>>
+    ~read(handle: TGSongReaderHandle)
+  }
+  class java_org_herac_tuxguitar_io_base_TGSongReaderHandle["TGSongReaderHandle"] {
+    -inputStream : InputStream
+    +TGSongReaderHandle()
+    +getInputStream() InputStream
+    +setInputStream(is: InputStream)
+  }
+  class java_org_herac_tuxguitar_io_base_TGSongReaderHelper["TGSongReaderHelper"] {
+    +TGSongReaderHelper(context: TGContext)
+    +detectFileFormat(handle: TGSongReaderHandle, buffer: byte[]) TGFileFormat
+    +read(handle: TGSongReaderHandle)
+  }
+  class java_org_herac_tuxguitar_io_base_TGSongStream["TGSongStream"] {
+    <<interface>>
+    ~process()
+  }
+  class java_org_herac_tuxguitar_io_base_TGSongStreamContext["TGSongStreamContext"] {
+    +TGSongStreamContext()
+  }
+  class java_org_herac_tuxguitar_io_base_TGSongStreamProvider["TGSongStreamProvider"] {
+    <<interface>>
+    ~getProviderId() String
+    ~openStream(context: TGSongStreamContext) TGSongStream
+  }
+  class java_org_herac_tuxguitar_io_base_TGSongWriter["TGSongWriter"] {
+    <<interface>>
+    ~write(handle: TGSongWriterHandle)
+  }
+  class java_org_herac_tuxguitar_io_base_TGSongWriterHandle["TGSongWriterHandle"] {
+    -outputStream : OutputStream
+    +TGSongWriterHandle()
+    +getOutputStream() OutputStream
+    +setOutputStream(os: OutputStream)
+  }
+  class java_org_herac_tuxguitar_io_base_TGSongWriterHelper["TGSongWriterHelper"] {
+    +TGSongWriterHelper(context: TGContext)
+    +detectFileFormat(handle: TGSongWriterHandle) TGFileFormat
+    +write(handle: TGSongWriterHandle)
+  }
+  java_org_herac_tuxguitar_io_base_TGFileFormatManager --> java_org_herac_tuxguitar_io_base_TGFileFormat : commonReadFileFormats
+  java_org_herac_tuxguitar_io_base_TGFileFormatManager --> java_org_herac_tuxguitar_io_base_TGFileFormat : commonWriteFileFormats
+  java_org_herac_tuxguitar_io_base_TGFileFormatManager --> java_org_herac_tuxguitar_io_base_TGFileFormatDetector : fileFormatDetectors
+  java_org_herac_tuxguitar_io_base_TGFileFormatManager --> java_org_herac_tuxguitar_io_base_TGSongExporter : exporters
+  java_org_herac_tuxguitar_io_base_TGFileFormatManager --> java_org_herac_tuxguitar_io_base_TGSongImporter : importers
+  java_org_herac_tuxguitar_io_base_TGFileFormatManager --> java_org_herac_tuxguitar_io_base_TGSongReader : readers
+  java_org_herac_tuxguitar_io_base_TGFileFormatManager --> java_org_herac_tuxguitar_io_base_TGSongWriter : writers
+  java_org_herac_tuxguitar_io_base_TGSongExporter --|> java_org_herac_tuxguitar_io_base_TGSongStreamProvider
+  java_org_herac_tuxguitar_io_base_TGSongImporter --|> java_org_herac_tuxguitar_io_base_TGSongStreamProvider
+  java_org_herac_tuxguitar_io_base_TGSongPersistenceHandle --> java_org_herac_tuxguitar_io_base_TGFileFormat : format
+  java_org_herac_tuxguitar_io_base_TGSongPersistenceHandle --> java_org_herac_tuxguitar_io_base_TGSongStreamContext : context
+  java_org_herac_tuxguitar_io_base_TGSongReader --|> java_org_herac_tuxguitar_io_base_TGSongPersistenceHandler
+  java_org_herac_tuxguitar_io_base_TGSongReaderHandle --|> java_org_herac_tuxguitar_io_base_TGSongPersistenceHandle
+  java_org_herac_tuxguitar_io_base_TGSongReaderHelper --|> java_org_herac_tuxguitar_io_base_TGSongPersistenceHelper
+  java_org_herac_tuxguitar_io_base_TGSongWriter --|> java_org_herac_tuxguitar_io_base_TGSongPersistenceHandler
+  java_org_herac_tuxguitar_io_base_TGSongWriterHandle --|> java_org_herac_tuxguitar_io_base_TGSongPersistenceHandle
+  java_org_herac_tuxguitar_io_base_TGSongWriterHelper --|> java_org_herac_tuxguitar_io_base_TGSongPersistenceHelper

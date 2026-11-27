@@ -1,0 +1,141 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_TGApplet["TGApplet"] {
+    -serialVersionUID : long
+    +TGApplet()
+    +applicationDestroy()
+    +applicationInit()
+    +destroy()
+    +getFrame() Frame
+    -getInputStream(in: InputStream) InputStream
+    +init()
+    -initConfig()
+    -initSynchronizer()
+    -initThreadHandler()
+    +load()
+    +loadSong()
+    +repaint()
+    +setFocus()
+    +start()
+    +update(g: Graphics)
+  }
+  class java_org_herac_tuxguitar_app_TGMain["TGMain"] {
+    +main(args: String[])
+  }
+  class java_org_herac_tuxguitar_app_TGMainSingleton["TGMainSingleton"] {
+    -CHECK_DELAY : Long
+    -EMPTY_URL : String
+    -LOCK_FILE_TIMEOUT : Long
+    -getLockFile() File
+    -getTemporaryFolder() File
+    -getUrlFile(hash: String) File
+    -getUrlFolder() File
+    -joinTuxGuitar(url: URL)
+    +launchClientUrl(url: URL)
+    -launchLockThread()
+    -launchSingleton(url: URL)
+    -launchTuxGuitar(url: URL)
+    +main(args: String[])
+    +parseUrl(spec: String) URL
+    -tryLock() boolean
+    -unLock()
+  }
+  class java_org_herac_tuxguitar_app_TuxGuitar_1b447abd["TuxGuitar"] {
+    -context : TGContext
+    -customChordManager : TGCustomChordManager
+    -initialized : boolean
+    -instance : TuxGuitar
+    -itemManager : TGMenuManager
+    -languageManager : TGLanguageManager
+    -lock : TGLock
+    +TuxGuitar()
+    +createApplication(url: URL)
+    -createMainContext()
+    -createUIContext(url: URL)
+    +getActionAdapterManager() TGActionAdapterManager
+    +getActionManager() TGActionManager
+    +getBrowser() TGBrowserDialog
+    +getChannelManager() TGChannelManagerDialog
+    +getConfig() TGConfigManager
+    +getContext() TGContext
+    +getCustomChordManager() TGCustomChordManager
+    +getDocumentManager() TGDocumentManager
+    +getEditorManager() TGEditorManager
+    +getErrorManager() TGErrorManager
+    +getEventManager() TGEventManager
+    +getFileFormatManager() TGFileFormatManager
+    +getFretBoardEditor() TGFretBoardEditor
+    +getIconManager() TGIconManager
+    +getInstance() TuxGuitar
+    +getItemManager() TGMenuManager
+    +getKeyBindingManager() KeyBindingActionManager
+    +getLanguageManager() TGLanguageManager
+    +getLyricEditor() TGLyricEditor
+    +getMatrixEditor() TGMatrixEditor
+    +getPianoEditor() TGPianoEditor
+    +getPlayer() MidiPlayer
+    +getPluginManager() TGPluginManager
+    +getPropertiesManager() TGPropertiesManager
+    +getProperty(key: String) String
+    +getProperty(key: String, arguments: String[]) String
+    +getScaleManager() ScaleManager
+    +getSkinManager() TGSkinManager
+    +getSongManager() TGSongManager
+    +getTablatureEditor() TablatureEditor
+    +getTable() TGTableViewer
+    +getTuningManager() TuningManager
+    +getUndoableManager() TGUndoableManager
+    +initMidiPlayer()
+    +isDisposed() boolean
+    +isInitialized() boolean
+    +isLocked() boolean
+    +lock()
+    +playBeat(beat: TGBeat)
+    +restoreControlsConfig()
+    +restorePlayerConfig()
+    +setInitialized(initialized: boolean)
+    -startDefaultSong()
+    -startSong(url: URL)
+    -startUIContext(url: URL)
+    +unlock()
+    +updateCache(updateItems: boolean)
+    +updateCache(updateItems: boolean, sourceContext: TGAbstractContext)
+  }
+  class java_org_herac_tuxguitar_app_TuxGuitar_9d5a8680["TuxGuitar"] {
+    -context : TGContext
+    -editorCache : EditorCache
+    -instance : TuxGuitar
+    -keyBindingManager : KeyBindingActionManager
+    -lock : TGLock
+    -player : MidiPlayer
+    -shell : TGApplet
+    -tablatureEditor : TablatureEditor
+    -toolBar : TGToolBar
+    -transport : TGTransport
+    -TuxGuitar()
+    +fireNewSong(song: TGSong)
+    +fireUpdate()
+    +getActionAdapterManager() TGActionAdapterManager
+    +getActionManager() TGActionManager
+    +getContext() TGContext
+    +getDocumentManager() TGDocumentManager
+    +getEditorCache() EditorCache
+    +getPlayer() MidiPlayer
+    +getShell() TGApplet
+    +getSongManager() TGSongManager
+    +getTablatureEditor() TablatureEditor
+    +getToolBar() TGToolBar
+    +getTransport() TGTransport
+    +getkeyBindingManager() KeyBindingActionManager
+    +instance() TuxGuitar
+    +isLocked() boolean
+    +lock()
+    +newSong()
+    #redraw()
+    +redrawPayingMode()
+    +setFocus()
+    +setShell(shell: TGApplet)
+    +tryLock() boolean
+    +unlock()
+    +updateCache(updateItems: boolean)
+  }
+  java_org_herac_tuxguitar_app_TuxGuitar_9d5a8680 --> java_org_herac_tuxguitar_app_TGApplet : shell

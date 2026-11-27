@@ -1,0 +1,15 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_plugin_TGMidiOutputPortProviderPlugin["TGMidiOutputPortProviderPlugin"] {
+    <<abstract>>
+    -provider : MidiOutputPortProvider
+    +connect(context: TGContext)
+    #createProvider(context: TGContext) MidiOutputPortProvider
+    +disconnect(context: TGContext)
+  }
+  class java_org_herac_tuxguitar_player_plugin_TGMidiSequencerProviderPlugin["TGMidiSequencerProviderPlugin"] {
+    <<abstract>>
+    -provider : MidiSequencerProvider
+    +connect(context: TGContext)
+    #createProvider(context: TGContext) MidiSequencerProvider
+    +disconnect(context: TGContext)
+  }

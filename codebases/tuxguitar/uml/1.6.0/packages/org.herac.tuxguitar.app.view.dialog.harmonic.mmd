@@ -1,0 +1,21 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_harmonic_TGHarmonicDialog["TGHarmonicDialog"] {
+    -TYPE_DATA : String
+    +WIDTH : float
+    #harmonicDataCombo : UIDropDownSelect<Integer>
+    #harmonicType : UIDropDownSelect<Integer>
+    #typeButtons : UIRadioButton[]
+    +TGHarmonicDialog()
+    -changeHarmonic(context: TGContext, noteRange: TGNoteRange, effect: TGEffectHarmonic)
+    -getHarmonic() TGEffectHarmonic
+    -getSelectedType() int
+    -getTypeLabel(type: int) String
+    -initButton(uiFactory: UIFactory, parent: UILayoutContainer, listener: UISelectionListener, index: int, type: int, label: String)
+    -initDefaults(noteRange: TGNoteRange)
+    -isNaturalValid(note: TGNote) boolean
+    +show(context: TGViewContext)
+    -updateCombo(harmonic: TGEffectHarmonic)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_harmonic_TGHarmonicDialogController["TGHarmonicDialogController"] {
+    +openView(context: TGViewContext)
+  }

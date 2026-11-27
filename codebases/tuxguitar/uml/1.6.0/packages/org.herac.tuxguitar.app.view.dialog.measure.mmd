@@ -1,0 +1,36 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_measure_TGMeasureAddDialog["TGMeasureAddDialog"] {
+    +processAction(context: TGContext, song: TGSong, number: Integer, count: Integer)
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_measure_TGMeasureAddDialogController["TGMeasureAddDialogController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_measure_TGMeasureCleanDialog["TGMeasureCleanDialog"] {
+    +processAction(context: TGContext, track: TGTrack, measure1: Integer, measure2: Integer)
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_measure_TGMeasureCleanDialogController["TGMeasureCleanDialogController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_measure_TGMeasureCopyDialog["TGMeasureCopyDialog"] {
+    +processAction(context: TGContext, measure1: Integer, measure2: Integer, copyAllTracks: Boolean)
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_measure_TGMeasureCopyDialogController["TGMeasureCopyDialogController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_measure_TGMeasurePasteDialog["TGMeasurePasteDialog"] {
+    +processAction(context: TGContext, pasteMode: Integer, pasteCount: Integer)
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_measure_TGMeasurePasteDialogController["TGMeasurePasteDialogController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_measure_TGMeasureRemoveDialog["TGMeasureRemoveDialog"] {
+    +processAction(context: TGContext, song: TGSong, measure1: Integer, measure2: Integer)
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_measure_TGMeasureRemoveDialogController["TGMeasureRemoveDialogController"] {
+    +openView(context: TGViewContext)
+  }

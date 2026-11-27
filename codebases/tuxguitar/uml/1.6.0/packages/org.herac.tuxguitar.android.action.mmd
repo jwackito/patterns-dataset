@@ -1,0 +1,83 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_action_TGActionAdapterManager["TGActionAdapterManager"] {
+    -actionContextFactory : TGActionContextFactory
+    -context : TGContext
+    -disableOnPlayInterceptor : TGDisableOnPlayInterceptor
+    -errorHandler : TGActionErrorHandler
+    -lockableActionListener : TGLockableActionListener
+    -stopTransportInterceptor : TGStopTransportInterceptor
+    -syncThreadInterceptor : TGSyncThreadInterceptor
+    -undoableActionListener : TGUndoableActionListener
+    -updatableActionListener : TGUpdateListener
+    -TGActionAdapterManager(context: TGContext)
+    +addAsyncProcessErrorListener(listener: TGEventListener)
+    +addAsyncProcessFinishListener(listener: TGEventListener)
+    +addAsyncProcessStartListener(listener: TGEventListener)
+    +getContext() TGContext
+    +getDisableOnPlayInterceptor() TGDisableOnPlayInterceptor
+    +getInstance(context: TGContext) TGActionAdapterManager
+    +getLockableActionListener() TGLockableActionListener
+    +getStopTransportInterceptor() TGStopTransportInterceptor
+    +getSyncThreadInterceptor() TGSyncThreadInterceptor
+    +getUndoableActionListener() TGUndoableActionListener
+    +getUpdatableActionListener() TGUpdateListener
+    +initialize(activity: TGActivity)
+    -initializeDefaultActions()
+    -initializeHandlers(activity: TGActivity)
+    +removeAsyncProcessEndListener(listener: TGEventListener)
+    +removeAsyncProcessErrorListener(listener: TGEventListener)
+    +removeAsyncProcessStartListener(listener: TGEventListener)
+  }
+  class java_org_herac_tuxguitar_android_action_TGActionAsyncProcess["TGActionAsyncProcess"] {
+    +ATTRIBUTE_ERROR_HANDLED : String
+    -action : TGActionBase
+    -actionContext : TGActionContext
+    +TGActionAsyncProcess(action: TGActionBase, actionContext: TGActionContext)
+    +getAction() TGActionBase
+    +getActionContext() TGActionContext
+    +getEventManager() TGEventManager
+    +handleError(throwable: Throwable)
+    +onFinish()
+    +onStart()
+  }
+  class java_org_herac_tuxguitar_android_action_TGActionAsyncProcessErrorEvent["TGActionAsyncProcessErrorEvent"] {
+    +EVENT_TYPE : String
+    +TGActionAsyncProcessErrorEvent(actionId: String, actionContext: TGActionContext, actionError: Throwable)
+  }
+  class java_org_herac_tuxguitar_android_action_TGActionAsyncProcessFinishEvent["TGActionAsyncProcessFinishEvent"] {
+    +EVENT_TYPE : String
+    +TGActionAsyncProcessFinishEvent(actionId: String, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_TGActionAsyncProcessStartEvent["TGActionAsyncProcessStartEvent"] {
+    +EVENT_TYPE : String
+    +TGActionAsyncProcessStartEvent(actionId: String, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_TGActionBase["TGActionBase"] {
+    <<abstract>>
+    +TGActionBase(context: TGContext, name: String)
+    +getEditor() TGSongViewController
+  }
+  class java_org_herac_tuxguitar_android_action_TGActionContextFactoryImpl["TGActionContextFactoryImpl"] {
+    -context : TGContext
+    +TGActionContextFactoryImpl(context: TGContext)
+    +createActionContext() TGActionContext
+  }
+  class java_org_herac_tuxguitar_android_action_TGActionContextImpl["TGActionContextImpl"] {
+    +TGActionContextImpl()
+  }
+  class java_org_herac_tuxguitar_android_action_TGActionMap["TGActionMap"] {
+    -map : Map<String, T>
+    +TGActionMap()
+    +get(actionId: String) T
+    +set(actionId: String, value: T)
+  }
+  class java_org_herac_tuxguitar_android_action_TGActionProcessorListener["TGActionProcessorListener"] {
+    +PROPERTY_EVENT_SOURCE : String
+    +TGActionProcessorListener(context: TGContext, actionName: String)
+    +onClick(view: View)
+    +onLongClick(view: View) boolean
+    +onMenuItemClick(item: MenuItem) boolean
+    +processEvent(eventSource: Object, attributes: Map<String, Object>)
+    +processEventAttributes(eventSource: Object, attributes: Map<String, Object>) Map<String, Object>
+  }
+  java_org_herac_tuxguitar_android_action_TGActionAsyncProcess --> java_org_herac_tuxguitar_android_action_TGActionBase : action

@@ -1,0 +1,683 @@
+classDiagram
+  class java_org_herac_tuxguitar_song_models_TGBeat["TGBeat"] {
+    <<abstract>>
+    +MAX_VOICES : int
+    -chord : TGChord
+    -measure : TGMeasure
+    -start : long
+    -stroke : TGStroke
+    -text : TGText
+    -voices : TGVoice[]
+    +TGBeat(factory: TGFactory)
+    +clone(factory: TGFactory) TGBeat
+    +countVoices() int
+    +getChord() TGChord
+    +getMeasure() TGMeasure
+    +getStart() long
+    +getStroke() TGStroke
+    +getText() TGText
+    +getVoice(index: int) TGVoice
+    +isChordBeat() boolean
+    +isRestBeat() boolean
+    +isTextBeat() boolean
+    +removeChord()
+    +removeText()
+    +setChord(chord: TGChord)
+    +setMeasure(measure: TGMeasure)
+    +setStart(start: long)
+    +setText(text: TGText)
+    +setVoice(index: int, voice: TGVoice)
+  }
+  class java_org_herac_tuxguitar_song_models_TGChannel["TGChannel"] {
+    <<abstract>>
+    +DEFAULT_BALANCE : short
+    +DEFAULT_BANK : short
+    +DEFAULT_CHORUS : short
+    +DEFAULT_PERCUSSION_BANK : short
+    +DEFAULT_PERCUSSION_CHANNEL : short
+    +DEFAULT_PERCUSSION_PROGRAM : short
+    +DEFAULT_PHASER : short
+    +DEFAULT_PROGRAM : short
+    +DEFAULT_REVERB : short
+    +DEFAULT_TREMOLO : short
+    +DEFAULT_VOLUME : short
+    -balance : short
+    -bank : short
+    -channelId : int
+    -chorus : short
+    -name : String
+    -parameters : List<TGChannelParameter>
+    -phaser : short
+    -program : short
+    -reverb : short
+    -tremolo : short
+    -volume : short
+    +TGChannel()
+    +addParameter(index: int, parameter: TGChannelParameter)
+    +addParameter(parameter: TGChannelParameter)
+    +clone(factory: TGFactory) TGChannel
+    +copyFrom(factory: TGFactory, channel: TGChannel)
+    +countParameters() int
+    +getBalance() short
+    +getBank() short
+    +getChannelId() int
+    +getChorus() short
+    +getName() String
+    +getParameter(index: int) TGChannelParameter
+    +getParameters() Iterator<TGChannelParameter>
+    +getPhaser() short
+    +getProgram() short
+    +getReverb() short
+    +getTremolo() short
+    +getVolume() short
+    +isPercussionChannel() boolean
+    +removeParameter(index: int)
+    +removeParameters()
+    +setBalance(balance: short)
+    +setBank(bank: short)
+    +setChannelId(channelId: int)
+    +setChorus(chorus: short)
+    +setName(name: String)
+    +setPhaser(phaser: short)
+    +setProgram(program: short)
+    +setReverb(reverb: short)
+    +setTremolo(tremolo: short)
+    +setVolume(volume: short)
+  }
+  class java_org_herac_tuxguitar_song_models_TGChannelNames["TGChannelNames"] {
+    +DEFAULT_NAMES : String[]
+  }
+  class java_org_herac_tuxguitar_song_models_TGChannelParameter["TGChannelParameter"] {
+    <<abstract>>
+    -key : String
+    -value : String
+    +TGChannelParameter()
+    +clone(factory: TGFactory) TGChannelParameter
+    +copyFrom(channelParameter: TGChannelParameter)
+    +getKey() String
+    +getValue() String
+    +setKey(key: String)
+    +setValue(value: String)
+  }
+  class java_org_herac_tuxguitar_song_models_TGChord["TGChord"] {
+    <<abstract>>
+    -beat : TGBeat
+    -firstFret : int
+    -name : String
+    -strings : int[]
+    +TGChord(length: int)
+    +addFretValue(string: int, fret: int)
+    +clone(factory: TGFactory) TGChord
+    +countNotes() int
+    +countStrings() int
+    +getBeat() TGBeat
+    +getFirstFret() int
+    +getFretValue(string: int) int
+    +getName() String
+    +getStrings() int[]
+    +setBeat(beat: TGBeat)
+    +setFirstFret(firstFret: int)
+    +setName(name: String)
+  }
+  class java_org_herac_tuxguitar_song_models_TGColor["TGColor"] {
+    <<abstract>>
+    +BLACK : TGColor
+    +BLUE : TGColor
+    +GREEN : TGColor
+    +RED : TGColor
+    +WHITE : TGColor
+    -b : int
+    -g : int
+    -r : int
+    +TGColor()
+    +clone(factory: TGFactory) TGColor
+    +copyFrom(color: TGColor)
+    +getB() int
+    +getG() int
+    +getR() int
+    +isEqual(color: TGColor) boolean
+    +newColor(r: int, g: int, b: int) TGColor
+    +setB(b: int)
+    +setG(g: int)
+    +setR(r: int)
+  }
+  class java_org_herac_tuxguitar_song_models_TGDivisionType["TGDivisionType"] {
+    <<abstract>>
+    +ALTERED_DIVISION_TYPES : TGDivisionType[]
+    +NORMAL : TGDivisionType
+    +TRIPLET : TGDivisionType
+    -enters : int
+    -times : int
+    +TGDivisionType()
+    +clone(factory: TGFactory) TGDivisionType
+    +convertTime(time: long) long
+    +copyFrom(divisionType: TGDivisionType)
+    +getEnters() int
+    +getTimes() int
+    +isEqual(divisionType: TGDivisionType) boolean
+    -newDivisionType(enters: int, times: int) TGDivisionType
+    +setEnters(enters: int)
+    +setTimes(times: int)
+  }
+  class java_org_herac_tuxguitar_song_models_TGDuration["TGDuration"] {
+    <<abstract>>
+    +EIGHTH : int
+    +HALF : int
+    +QUARTER : int
+    +QUARTER_TIME : long
+    +SIXTEENTH : int
+    +SIXTY_FOURTH : int
+    +THIRTY_SECOND : int
+    +WHOLE : int
+    -divisionType : TGDivisionType
+    -dotted : boolean
+    -doubleDotted : boolean
+    -value : int
+    +TGDuration(factory: TGFactory)
+    +clone(factory: TGFactory) TGDuration
+    +copyFrom(duration: TGDuration)
+    +fromTime(factory: TGFactory, time: long) TGDuration
+    +fromTime(factory: TGFactory, time: long, minDuration: TGDuration) TGDuration
+    +fromTime(factory: TGFactory, time: long, minimum: TGDuration, diff: int) TGDuration
+    +getDivision() TGDivisionType
+    +getIndex() int
+    +getTime() long
+    +getValue() int
+    +isDotted() boolean
+    +isDoubleDotted() boolean
+    +isEqual(d: TGDuration) boolean
+    +setDotted(dotted: boolean)
+    +setDoubleDotted(doubleDotted: boolean)
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_song_models_TGLyric["TGLyric"] {
+    <<abstract>>
+    -REGEX : String
+    -from : int
+    -lyrics : String
+    +TGLyric()
+    +clone(factory: TGFactory) TGLyric
+    +copyFrom(lyric: TGLyric)
+    +getFrom() int
+    +getLyricBeats() String[]
+    +getLyrics() String
+    +isEmpty() boolean
+    +setFrom(from: int)
+    +setLyrics(lyrics: String)
+  }
+  class java_org_herac_tuxguitar_song_models_TGMarker["TGMarker"] {
+    <<abstract>>
+    -DEFAULT_COLOR : TGColor
+    -DEFAULT_TITLE : String
+    -color : TGColor
+    -measure : int
+    -title : String
+    +TGMarker(factory: TGFactory)
+    +clone(factory: TGFactory) TGMarker
+    +copyFrom(marker: TGMarker)
+    +getColor() TGColor
+    +getMeasure() int
+    +getTitle() String
+    +setColor(color: TGColor)
+    +setMeasure(measure: int)
+    +setTitle(title: String)
+  }
+  class java_org_herac_tuxguitar_song_models_TGMeasure["TGMeasure"] {
+    <<abstract>>
+    +CLEF_ALTO : int
+    +CLEF_BASS : int
+    +CLEF_TENOR : int
+    +CLEF_TREBLE : int
+    +DEFAULT_CLEF : int
+    +DEFAULT_KEY_SIGNATURE : int
+    -beats : List<TGBeat>
+    -clef : int
+    -header : TGMeasureHeader
+    -keySignature : int
+    -track : TGTrack
+    +TGMeasure(header: TGMeasureHeader)
+    +addBeat(beat: TGBeat)
+    +clear()
+    +clone(factory: TGFactory, header: TGMeasureHeader) TGMeasure
+    +copyFrom(factory: TGFactory, measure: TGMeasure)
+    +countBeats() int
+    +getBeat(index: int) TGBeat
+    +getBeats() List<TGBeat>
+    +getClef() int
+    +getHeader() TGMeasureHeader
+    +getKeySignature() int
+    +getLength() long
+    +getMarker() TGMarker
+    +getNumber() int
+    +getRepeatClose() int
+    +getStart() long
+    +getTempo() TGTempo
+    +getTimeSignature() TGTimeSignature
+    +getTrack() TGTrack
+    +getTripletFeel() int
+    +hasMarker() boolean
+    +isRepeatOpen() boolean
+    +moveBeat(index: int, beat: TGBeat)
+    +removeBeat(beat: TGBeat)
+    +setClef(clef: int)
+    +setHeader(header: TGMeasureHeader)
+    +setKeySignature(keySignature: int)
+    +setTrack(track: TGTrack)
+  }
+  class java_org_herac_tuxguitar_song_models_TGMeasureHeader["TGMeasureHeader"] {
+    <<abstract>>
+    +TRIPLET_FEEL_EIGHTH : int
+    +TRIPLET_FEEL_NONE : int
+    +TRIPLET_FEEL_SIXTEENTH : int
+    -marker : TGMarker
+    -number : int
+    -repeatAlternative : int
+    -repeatClose : int
+    -repeatOpen : boolean
+    -song : TGSong
+    -start : long
+    -tempo : TGTempo
+    -timeSignature : TGTimeSignature
+    -tripletFeel : int
+    +TGMeasureHeader(factory: TGFactory)
+    -checkMarker()
+    +clone(factory: TGFactory) TGMeasureHeader
+    +copyFrom(factory: TGFactory, header: TGMeasureHeader)
+    +getLength() long
+    +getMarker() TGMarker
+    +getNumber() int
+    +getRepeatAlternative() int
+    +getRepeatClose() int
+    +getSong() TGSong
+    +getStart() long
+    +getTempo() TGTempo
+    +getTimeSignature() TGTimeSignature
+    +getTripletFeel() int
+    +hasMarker() boolean
+    +isRepeatOpen() boolean
+    +setMarker(marker: TGMarker)
+    +setNumber(number: int)
+    +setRepeatAlternative(repeatAlternative: int)
+    +setRepeatClose(repeatClose: int)
+    +setRepeatOpen(repeatOpen: boolean)
+    +setSong(song: TGSong)
+    +setStart(start: long)
+    +setTempo(tempo: TGTempo)
+    +setTimeSignature(timeSignature: TGTimeSignature)
+    +setTripletFeel(tripletFeel: int)
+  }
+  class java_org_herac_tuxguitar_song_models_TGNote["TGNote"] {
+    <<abstract>>
+    -effect : TGNoteEffect
+    -string : int
+    -tiedNote : boolean
+    -value : int
+    -velocity : int
+    -voice : TGVoice
+    +TGNote(factory: TGFactory)
+    +clone(factory: TGFactory) TGNote
+    +getEffect() TGNoteEffect
+    +getString() int
+    +getValue() int
+    +getVelocity() int
+    +getVoice() TGVoice
+    +isTiedNote() boolean
+    +setEffect(effect: TGNoteEffect)
+    +setString(string: int)
+    +setTiedNote(tiedNote: boolean)
+    +setValue(value: int)
+    +setVelocity(velocity: int)
+    +setVoice(voice: TGVoice)
+  }
+  class java_org_herac_tuxguitar_song_models_TGNoteEffect["TGNoteEffect"] {
+    <<abstract>>
+    -accentuatedNote : boolean
+    -bend : TGEffectBend
+    -deadNote : boolean
+    -fadeIn : boolean
+    -ghostNote : boolean
+    -grace : TGEffectGrace
+    -hammer : boolean
+    -harmonic : TGEffectHarmonic
+    -heavyAccentuatedNote : boolean
+    -letRing : boolean
+    -palmMute : boolean
+    -popping : boolean
+    -slapping : boolean
+    -slide : boolean
+    -staccato : boolean
+    -tapping : boolean
+    -tremoloBar : TGEffectTremoloBar
+    -tremoloPicking : TGEffectTremoloPicking
+    -trill : TGEffectTrill
+    -vibrato : boolean
+    +TGNoteEffect()
+    +clone(factory: TGFactory) TGNoteEffect
+    +getBend() TGEffectBend
+    +getGrace() TGEffectGrace
+    +getHarmonic() TGEffectHarmonic
+    +getTremoloBar() TGEffectTremoloBar
+    +getTremoloPicking() TGEffectTremoloPicking
+    +getTrill() TGEffectTrill
+    +hasAnyEffect() boolean
+    +isAccentuatedNote() boolean
+    +isBend() boolean
+    +isDeadNote() boolean
+    +isFadeIn() boolean
+    +isGhostNote() boolean
+    +isGrace() boolean
+    +isHammer() boolean
+    +isHarmonic() boolean
+    +isHeavyAccentuatedNote() boolean
+    +isLetRing() boolean
+    +isPalmMute() boolean
+    +isPopping() boolean
+    +isSlapping() boolean
+    +isSlide() boolean
+    +isStaccato() boolean
+    +isTapping() boolean
+    +isTremoloBar() boolean
+    +isTremoloPicking() boolean
+    +isTrill() boolean
+    +isVibrato() boolean
+    +setAccentuatedNote(accentuatedNote: boolean)
+    +setBend(bend: TGEffectBend)
+    +setDeadNote(deadNote: boolean)
+    +setFadeIn(fadeIn: boolean)
+    +setGhostNote(ghostNote: boolean)
+    +setGrace(grace: TGEffectGrace)
+    +setHammer(hammer: boolean)
+    +setHarmonic(harmonic: TGEffectHarmonic)
+    +setHeavyAccentuatedNote(heavyAccentuatedNote: boolean)
+    +setLetRing(letRing: boolean)
+    +setPalmMute(palmMute: boolean)
+    +setPopping(popping: boolean)
+    +setSlapping(slapping: boolean)
+    +setSlide(slide: boolean)
+    +setStaccato(staccato: boolean)
+    +setTapping(tapping: boolean)
+    +setTremoloBar(tremoloBar: TGEffectTremoloBar)
+    +setTremoloPicking(tremoloPicking: TGEffectTremoloPicking)
+    +setTrill(trill: TGEffectTrill)
+    +setVibrato(vibrato: boolean)
+  }
+  class java_org_herac_tuxguitar_song_models_TGScale["TGScale"] {
+    <<abstract>>
+    -key : int
+    -notes : boolean[]
+    +TGScale()
+    +clear()
+    +getKey() int
+    +getNote(note: int) boolean
+    +setKey(key: int)
+    +setNote(note: int, on: boolean)
+  }
+  class java_org_herac_tuxguitar_song_models_TGSong["TGSong"] {
+    <<abstract>>
+    -album : String
+    -artist : String
+    -author : String
+    -channels : List<TGChannel>
+    -comments : String
+    -copyright : String
+    -date : String
+    -measureHeaders : List<TGMeasureHeader>
+    -name : String
+    -tracks : List<TGTrack>
+    -transcriber : String
+    -writer : String
+    +TGSong()
+    +addChannel(channel: TGChannel)
+    +addChannel(index: int, channel: TGChannel)
+    +addMeasureHeader(index: int, measureHeader: TGMeasureHeader)
+    +addMeasureHeader(measureHeader: TGMeasureHeader)
+    +addTrack(index: int, track: TGTrack)
+    +addTrack(track: TGTrack)
+    +clear()
+    +clone(factory: TGFactory) TGSong
+    +copyFrom(factory: TGFactory, song: TGSong)
+    +countChannels() int
+    +countMeasureHeaders() int
+    +countTracks() int
+    +getAlbum() String
+    +getArtist() String
+    +getAuthor() String
+    +getChannel(index: int) TGChannel
+    +getChannels() Iterator<TGChannel>
+    +getComments() String
+    +getCopyright() String
+    +getDate() String
+    +getMeasureHeader(index: int) TGMeasureHeader
+    +getMeasureHeaders() Iterator<TGMeasureHeader>
+    +getName() String
+    +getTrack(index: int) TGTrack
+    +getTracks() Iterator<TGTrack>
+    +getTranscriber() String
+    +getWriter() String
+    +isEmpty() boolean
+    +moveChannel(index: int, channel: TGChannel)
+    +moveTrack(index: int, track: TGTrack)
+    +removeChannel(channel: TGChannel)
+    +removeMeasureHeader(index: int)
+    +removeMeasureHeader(measureHeader: TGMeasureHeader)
+    +removeTrack(track: TGTrack)
+    +setAlbum(album: String)
+    +setArtist(artist: String)
+    +setAuthor(author: String)
+    +setComments(comments: String)
+    +setCopyright(copyright: String)
+    +setDate(date: String)
+    +setName(name: String)
+    +setTranscriber(transcriber: String)
+    +setWriter(writer: String)
+  }
+  class java_org_herac_tuxguitar_song_models_TGString["TGString"] {
+    <<abstract>>
+    -number : int
+    -value : int
+    +TGString()
+    +clone(factory: TGFactory) TGString
+    +copyFrom(string: TGString)
+    +getNumber() int
+    +getValue() int
+    +isEqual(string: TGString) boolean
+    +setNumber(number: int)
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_song_models_TGStroke["TGStroke"] {
+    <<abstract>>
+    +STROKE_DOWN : int
+    +STROKE_NONE : int
+    +STROKE_UP : int
+    -direction : int
+    -value : int
+    +TGStroke()
+    +clone(factory: TGFactory) TGStroke
+    +copyFrom(stroke: TGStroke)
+    +getDirection() int
+    +getIncrementTime(beat: TGBeat) int
+    +getValue() int
+    +setDirection(direction: int)
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_song_models_TGTempo["TGTempo"] {
+    <<abstract>>
+    -SECOND_IN_MILLIS : int
+    -value : int
+    +TGTempo()
+    +clone(factory: TGFactory) TGTempo
+    +copyFrom(tempo: TGTempo)
+    +fromUSQ(factory: TGFactory, usq: int) TGTempo
+    +getInMillis() long
+    +getInUSQ() long
+    +getValue() int
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_song_models_TGText["TGText"] {
+    -beat : TGBeat
+    -value : String
+    +TGText()
+    +clone(factory: TGFactory) TGText
+    +copyFrom(text: TGText)
+    +getBeat() TGBeat
+    +getValue() String
+    +isEmpty() boolean
+    +setBeat(beat: TGBeat)
+    +setValue(value: String)
+  }
+  class java_org_herac_tuxguitar_song_models_TGTimeSignature["TGTimeSignature"] {
+    <<abstract>>
+    -denominator : TGDuration
+    -numerator : int
+    +TGTimeSignature(factory: TGFactory)
+    +clone(factory: TGFactory) TGTimeSignature
+    +copyFrom(timeSignature: TGTimeSignature)
+    +getDenominator() TGDuration
+    +getNumerator() int
+    +isEqual(ts: TGTimeSignature) boolean
+    +setDenominator(denominator: TGDuration)
+    +setNumerator(numerator: int)
+  }
+  class java_org_herac_tuxguitar_song_models_TGTrack["TGTrack"] {
+    <<abstract>>
+    +MAX_OFFSET : int
+    +MAX_STRINGS : int
+    +MIN_OFFSET : int
+    +MIN_STRINGS : int
+    -channelId : int
+    -color : TGColor
+    -lyrics : TGLyric
+    -measures : List<TGMeasure>
+    -mute : boolean
+    -name : String
+    -number : int
+    -offset : int
+    -solo : boolean
+    -song : TGSong
+    -strings : List<TGString>
+    +TGTrack(factory: TGFactory)
+    +addMeasure(index: int, measure: TGMeasure)
+    +addMeasure(measure: TGMeasure)
+    +clear()
+    +clone(factory: TGFactory, song: TGSong) TGTrack
+    +copyFrom(factory: TGFactory, song: TGSong, track: TGTrack)
+    +countMeasures() int
+    +getChannelId() int
+    +getColor() TGColor
+    +getLyrics() TGLyric
+    +getMeasure(index: int) TGMeasure
+    +getMeasures() Iterator<TGMeasure>
+    +getName() String
+    +getNumber() int
+    +getOffset() int
+    +getSong() TGSong
+    +getString(number: int) TGString
+    +getStrings() List<TGString>
+    +isMute() boolean
+    +isSolo() boolean
+    +removeMeasure(index: int)
+    +setChannelId(channelId: int)
+    +setColor(color: TGColor)
+    +setLyrics(lyrics: TGLyric)
+    +setMute(mute: boolean)
+    +setName(name: String)
+    +setNumber(number: int)
+    +setOffset(offset: int)
+    +setSolo(solo: boolean)
+    +setSong(song: TGSong)
+    +setStrings(strings: List<TGString>)
+    +stringCount() int
+  }
+  class java_org_herac_tuxguitar_song_models_TGTuning["TGTuning"] {
+    -name : String
+    -values : int[]
+    +getName() String
+    +getValues() int[]
+    +setName(name: String)
+    +setValues(values: int[])
+  }
+  class java_org_herac_tuxguitar_song_models_TGVelocities["TGVelocities"] {
+    <<interface>>
+    +DEFAULT : int
+    +FORTE : int
+    +FORTE_FORTISSIMO : int
+    +FORTISSIMO : int
+    +MEZZO_FORTE : int
+    +MEZZO_PIANO : int
+    +MIN_VELOCITY : int
+    +PIANISSIMO : int
+    +PIANO : int
+    +PIANO_PIANISSIMO : int
+    +VELOCITY_INCREMENT : int
+  }
+  class java_org_herac_tuxguitar_song_models_TGVoice["TGVoice"] {
+    <<abstract>>
+    +DIRECTION_DOWN : int
+    +DIRECTION_NONE : int
+    +DIRECTION_UP : int
+    -beat : TGBeat
+    -direction : int
+    -duration : TGDuration
+    -empty : boolean
+    -index : int
+    -notes : List<TGNote>
+    +TGVoice(factory: TGFactory, index: int)
+    +addNote(note: TGNote)
+    +clone(factory: TGFactory) TGVoice
+    +countNotes() int
+    +getBeat() TGBeat
+    +getDirection() int
+    +getDuration() TGDuration
+    +getIndex() int
+    +getNote(index: int) TGNote
+    +getNotes() List<TGNote>
+    +isEmpty() boolean
+    +isRestVoice() boolean
+    +moveNote(index: int, note: TGNote)
+    +removeNote(note: TGNote)
+    +setBeat(beat: TGBeat)
+    +setDirection(direction: int)
+    +setDuration(duration: TGDuration)
+    +setEmpty(empty: boolean)
+    +setIndex(index: int)
+  }
+  java_org_herac_tuxguitar_song_models_TGBeat --> java_org_herac_tuxguitar_song_models_TGChord : chord
+  java_org_herac_tuxguitar_song_models_TGBeat --> java_org_herac_tuxguitar_song_models_TGMeasure : measure
+  java_org_herac_tuxguitar_song_models_TGBeat --> java_org_herac_tuxguitar_song_models_TGStroke : stroke
+  java_org_herac_tuxguitar_song_models_TGBeat --> java_org_herac_tuxguitar_song_models_TGText : text
+  java_org_herac_tuxguitar_song_models_TGBeat --> java_org_herac_tuxguitar_song_models_TGVoice : voices
+  java_org_herac_tuxguitar_song_models_TGChannel --> java_org_herac_tuxguitar_song_models_TGChannelParameter : parameters
+  java_org_herac_tuxguitar_song_models_TGChord --> java_org_herac_tuxguitar_song_models_TGBeat : beat
+  java_org_herac_tuxguitar_song_models_TGColor --> java_org_herac_tuxguitar_song_models_TGColor : BLACK
+  java_org_herac_tuxguitar_song_models_TGColor --> java_org_herac_tuxguitar_song_models_TGColor : BLUE
+  java_org_herac_tuxguitar_song_models_TGColor --> java_org_herac_tuxguitar_song_models_TGColor : GREEN
+  java_org_herac_tuxguitar_song_models_TGColor --> java_org_herac_tuxguitar_song_models_TGColor : RED
+  java_org_herac_tuxguitar_song_models_TGColor --> java_org_herac_tuxguitar_song_models_TGColor : WHITE
+  java_org_herac_tuxguitar_song_models_TGDivisionType --> java_org_herac_tuxguitar_song_models_TGDivisionType : ALTERED_DIVISION_TYPES
+  java_org_herac_tuxguitar_song_models_TGDivisionType --> java_org_herac_tuxguitar_song_models_TGDivisionType : NORMAL
+  java_org_herac_tuxguitar_song_models_TGDivisionType --> java_org_herac_tuxguitar_song_models_TGDivisionType : TRIPLET
+  java_org_herac_tuxguitar_song_models_TGDuration --> java_org_herac_tuxguitar_song_models_TGDivisionType : divisionType
+  java_org_herac_tuxguitar_song_models_TGMarker --> java_org_herac_tuxguitar_song_models_TGColor : DEFAULT_COLOR
+  java_org_herac_tuxguitar_song_models_TGMarker --> java_org_herac_tuxguitar_song_models_TGColor : color
+  java_org_herac_tuxguitar_song_models_TGMeasure --> java_org_herac_tuxguitar_song_models_TGBeat : beats
+  java_org_herac_tuxguitar_song_models_TGMeasure --> java_org_herac_tuxguitar_song_models_TGMeasureHeader : header
+  java_org_herac_tuxguitar_song_models_TGMeasure --> java_org_herac_tuxguitar_song_models_TGTrack : track
+  java_org_herac_tuxguitar_song_models_TGMeasureHeader --> java_org_herac_tuxguitar_song_models_TGMarker : marker
+  java_org_herac_tuxguitar_song_models_TGMeasureHeader --> java_org_herac_tuxguitar_song_models_TGSong : song
+  java_org_herac_tuxguitar_song_models_TGMeasureHeader --> java_org_herac_tuxguitar_song_models_TGTempo : tempo
+  java_org_herac_tuxguitar_song_models_TGMeasureHeader --> java_org_herac_tuxguitar_song_models_TGTimeSignature : timeSignature
+  java_org_herac_tuxguitar_song_models_TGNote --> java_org_herac_tuxguitar_song_models_TGNoteEffect : effect
+  java_org_herac_tuxguitar_song_models_TGNote --> java_org_herac_tuxguitar_song_models_TGVoice : voice
+  java_org_herac_tuxguitar_song_models_TGSong --> java_org_herac_tuxguitar_song_models_TGChannel : channels
+  java_org_herac_tuxguitar_song_models_TGSong --> java_org_herac_tuxguitar_song_models_TGMeasureHeader : measureHeaders
+  java_org_herac_tuxguitar_song_models_TGSong --> java_org_herac_tuxguitar_song_models_TGTrack : tracks
+  java_org_herac_tuxguitar_song_models_TGText --> java_org_herac_tuxguitar_song_models_TGBeat : beat
+  java_org_herac_tuxguitar_song_models_TGTimeSignature --> java_org_herac_tuxguitar_song_models_TGDuration : denominator
+  java_org_herac_tuxguitar_song_models_TGTrack --> java_org_herac_tuxguitar_song_models_TGColor : color
+  java_org_herac_tuxguitar_song_models_TGTrack --> java_org_herac_tuxguitar_song_models_TGLyric : lyrics
+  java_org_herac_tuxguitar_song_models_TGTrack --> java_org_herac_tuxguitar_song_models_TGMeasure : measures
+  java_org_herac_tuxguitar_song_models_TGTrack --> java_org_herac_tuxguitar_song_models_TGSong : song
+  java_org_herac_tuxguitar_song_models_TGTrack --> java_org_herac_tuxguitar_song_models_TGString : strings
+  java_org_herac_tuxguitar_song_models_TGVoice --> java_org_herac_tuxguitar_song_models_TGBeat : beat
+  java_org_herac_tuxguitar_song_models_TGVoice --> java_org_herac_tuxguitar_song_models_TGDuration : duration
+  java_org_herac_tuxguitar_song_models_TGVoice --> java_org_herac_tuxguitar_song_models_TGNote : notes

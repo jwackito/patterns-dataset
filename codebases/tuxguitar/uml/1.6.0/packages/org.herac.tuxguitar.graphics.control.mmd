@@ -1,0 +1,1044 @@
+classDiagram
+  class java_org_herac_tuxguitar_graphics_control_TGBeatGroup["TGBeatGroup"] {
+    +DIRECTION_DOWN : int
+    +DIRECTION_NOT_SETTED : int
+    +DIRECTION_UP : int
+    -DOWN_OFFSET : int
+    -UP_OFFSET : int
+    -direction : int
+    -firstMaxNote : TGNoteImpl
+    -firstMinNote : TGNoteImpl
+    -lastMaxNote : TGNoteImpl
+    -lastMinNote : TGNoteImpl
+    -maxNote : TGNoteImpl
+    -minNote : TGNoteImpl
+    -voice : int
+    -voices : List<TGVoice>
+    +TGBeatGroup(voice: int)
+    -check(layout: TGLayout, note: TGNoteImpl)
+    +check(layout: TGLayout, voice: TGVoiceImpl)
+    +finish(layout: TGLayout, measure: TGMeasureImpl)
+    +getDirection() int
+    +getDownOffset(layout: TGLayout) float
+    +getMaxNote() TGNoteImpl
+    +getMinNote() TGNoteImpl
+    +getUpOffset(layout: TGLayout) float
+    +getVoices() List<TGVoice>
+    +getY1(layout: TGLayout, note: TGNoteImpl, key: int, clef: int) float
+    +getY2(layout: TGLayout, x: float, key: int, clef: int) float
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGBeatImpl["TGBeatImpl"] {
+    +JOINED_TYPE_LEFT : int
+    +JOINED_TYPE_NONE_LEFT : int
+    +JOINED_TYPE_NONE_RIGHT : int
+    +JOINED_TYPE_RIGHT : int
+    -accentuated : boolean
+    -bend : boolean
+    -bs : TGBeatSpacing
+    -fadeIn : boolean
+    -group : TGBeatGroup
+    -harmonic : boolean
+    -heavyAccentuated : boolean
+    -join1 : TGBeatImpl
+    -join2 : TGBeatImpl
+    -joinedGreaterThanQuarter : boolean
+    -joinedType : int
+    -letRing : boolean
+    -maxNote : TGNoteImpl
+    -minNote : TGNoteImpl
+    -next : TGBeatImpl
+    -palmMute : boolean
+    -popping : boolean
+    -posX : float
+    -previous : TGBeatImpl
+    -slapping : boolean
+    -tapping : boolean
+    -trill : boolean
+    -usedStrings : boolean[]
+    -vibrato : boolean
+    -width : float
+    +TGBeatImpl(factory: TGFactory)
+    +check(layout: TGLayout, note: TGNoteImpl)
+    -findRequiredExtraLines(layout: TGLayout, lineY: float, noteY: float, direction: int) int
+    +getBeatGroup() TGBeatGroup
+    +getBs() TGBeatSpacing
+    +getEffectsSpacing(layout: TGLayout) float
+    +getJoin1() TGBeatImpl
+    +getJoin2() TGBeatImpl
+    +getJoinedType() int
+    +getMaxNote() TGNoteImpl
+    +getMeasureImpl() TGMeasureImpl
+    +getMinNote() TGNoteImpl
+    +getMinimumWidth() float
+    +getNextBeat() TGBeatImpl
+    +getPaintPosition(index: int) float
+    +getPosX() float
+    +getPreviousBeat() TGBeatImpl
+    +getSpacing(layout: TGLayout) float
+    +getUsedStrings() boolean[]
+    +getVoiceImpl(index: int) TGVoiceImpl
+    +isJoinedGreaterThanQuarter() boolean
+    +isPlaying(layout: TGLayout) boolean
+    +paint(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    +paintExtraLines(painter: UIPainter, layout: TGLayout, fromX: float, fromY: float)
+    -paintExtraLines(painter: UIPainter, layout: TGLayout, note: TGNoteImpl, fromX: float, fromY: float)
+    +paintStroke(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    +registerBuffer(layout: TGLayout)
+    +reset()
+    +resetEffectsSpacing(layout: TGLayout)
+    +setBeatGroup(group: TGBeatGroup)
+    +setJoin1(join1: TGBeatImpl)
+    +setJoin2(join2: TGBeatImpl)
+    +setJoinedGreaterThanQuarter(joinedGreaterThanQuarter: boolean)
+    +setJoinedType(joinedType: int)
+    +setNextBeat(next: TGBeatImpl)
+    +setPosX(posX: float)
+    +setPreviousBeat(previous: TGBeatImpl)
+    +setWidth(width: float)
+    +updateEffectsSpacing(layout: TGLayout, effect: TGNoteEffect)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGBeatSpacing["TGBeatSpacing"] {
+    -EFFECT_POSITIONS : int[]
+    -POSITIONS : int[][]
+    +POSITION_ACCENTUATED_EFFECT : int
+    +POSITION_BEND_VALUE : int
+    +POSITION_FADE_IN : int
+    +POSITION_HARMONIC_EFFEC : int
+    +POSITION_HEAVY_ACCENTUATED_EFFECT : int
+    +POSITION_LET_RING_EFFEC : int
+    +POSITION_PALM_MUTE_EFFEC : int
+    +POSITION_POPPING_EFFEC : int
+    +POSITION_SLAPPING_EFFEC : int
+    +POSITION_TAPPING_EFFEC : int
+    +POSITION_TRILL_EFFEC : int
+    +POSITION_VIBRATO_EFFEC : int
+    +TGBeatSpacing(layout: TGLayout)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGChordImpl["TGChordImpl"] {
+    +MAX_FRETS : int
+    -backgroundColor : UIColor
+    -color : UIColor
+    -diagram : UIImage
+    -diagramHeight : float
+    -diagramWidth : float
+    -editing : boolean
+    -firstFretFont : UIFont
+    -firstFretSpacing : float
+    -font : UIFont
+    -foregroundColor : UIColor
+    -fretSpacing : float
+    -height : float
+    -lineWidth : float
+    -nameHeight : float
+    -nameWidth : float
+    -noteColor : UIColor
+    -noteSize : float
+    -posX : float
+    -posY : float
+    -registryKey : Object
+    -stringSpacing : float
+    -style : int
+    -tonic : int
+    -tonicColor : UIColor
+    -width : float
+    +TGChordImpl(length: int)
+    +addFretValue(string: int, fret: int)
+    +calculateFirstFret()
+    +dispose()
+    +getBackgroundColor() UIColor
+    +getBeatImpl() TGBeatImpl
+    +getColor() UIColor
+    +getFirstFretFont() UIFont
+    +getFirstFretSpacing() float
+    +getFont() UIFont
+    +getForegroundColor() UIColor
+    +getFretSpacing() float
+    +getHeight() float
+    +getLineWidth() float
+    +getNoteColor() UIColor
+    +getNoteSize() float
+    +getPaintPosition(index: int) float
+    +getPosX() float
+    +getPosY() float
+    +getStringSpacing() float
+    +getTonicColor() UIColor
+    +getWidth() float
+    +isDisposed() boolean
+    +isEditing() boolean
+    -isSameColor(c1: UIColor, c2: UIColor) boolean
+    -isSameFont(f1: UIFont, f2: UIFont) boolean
+    -isTonicFret(stringIndex: int, fret: int) boolean
+    +paint(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    +paint(painter: UIPainter, fromX: float, fromY: float)
+    #paintDiagram(painter: UIPainter, fromX: float, fromY: float)
+    +registerBuffer(resourceBuffer: TGResourceBuffer)
+    +registerBuffer(resourceBuffer: TGResourceBuffer, registryKey: Object)
+    +setBackgroundColor(backgroundColor: UIColor)
+    +setColor(color: UIColor)
+    +setEditing(editing: boolean)
+    +setFirstFret(firstFret: int)
+    +setFirstFretFont(firstFretFont: UIFont)
+    +setFirstFretSpacing(firstFretSpacing: float)
+    +setFont(font: UIFont)
+    +setForegroundColor(foregroundColor: UIColor)
+    +setFretSpacing(fretSpacing: float)
+    +setLineWidth(lineWidth: float)
+    +setNoteColor(noteColor: UIColor)
+    +setNoteSize(noteSize: float)
+    +setPosX(posX: float)
+    +setPosY(posY: float)
+    +setStringSpacing(stringSpacing: float)
+    +setStyle(style: int)
+    +setTonic(tonic: int)
+    +setTonicColor(tonicColor: UIColor)
+    +update(painter: UIPainter, factory: UIResourceFactory, buffer: TGResourceBuffer)
+    #updateDiagram(bufferFactory: UIResourceFactory, resourceBuffer: TGResourceBuffer)
+    #updateName(painter: UIPainter)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGController["TGController"] {
+    <<interface>>
+    +getResourceBuffer() TGResourceBuffer
+    +getResourceFactory() UIResourceFactory
+    +getSong() TGSong
+    +getSongManager() TGSongManager
+    +getStyles() TGLayoutStyles
+    +getTrackSelection() int
+    +isLoopEHeader(measureHeader: TGMeasureHeader) boolean
+    +isLoopSHeader(measureHeader: TGMeasureHeader) boolean
+    +isRunning(beat: TGBeat) boolean
+    +isRunning(measure: TGMeasure) boolean
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGDrumMap["TGDrumMap"] {
+    +DEFAULT_KIND : int
+    +DEFAULT_POSITION : int
+    +KIND_CIRCLE_AROUND : int
+    +KIND_CLOSED : int
+    +KIND_CYMBAL : int
+    +KIND_EFFECT_CYMBAL : int
+    +KIND_NOTE : int
+    +KIND_OPEN : int
+    +KIND_SLANTED_DIAMOND : int
+    +KIND_TRIANGLE : int
+    -MAP_KIND : int
+    -MAP_LEN : int
+    -MAP_POSITION : int
+    -MAX_NOTES : int
+    -mapping : int[][]
+    +TGDrumMap()
+    -createDefaultMapping()
+    +getPosition(value: int) int
+    +getRenderType(value: int) int
+    -map(key: int, position: int, kind: int)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGFactoryImpl["TGFactoryImpl"] {
+    +TGFactoryImpl()
+    +newBeat() TGBeat
+    +newChord(length: int) TGChord
+    +newHeader() TGMeasureHeader
+    +newLyric() TGLyric
+    +newMeasure(header: TGMeasureHeader) TGMeasure
+    +newNote() TGNote
+    +newText() TGText
+    +newTrack() TGTrack
+    +newVoice(index: int) TGVoice
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGLayout["TGLayout"] {
+    <<abstract>>
+    +DEFAULT_MODE : int
+    +DISPLAY_CHORD_DIAGRAM : int
+    +DISPLAY_CHORD_NAME : int
+    +DISPLAY_COMPACT : int
+    +DISPLAY_MODE_BLACK_WHITE : int
+    +DISPLAY_MULTITRACK : int
+    +DISPLAY_SCORE : int
+    +DISPLAY_TABLATURE : int
+    +MODE_HORIZONTAL : int
+    +MODE_VERTICAL : int
+    -bufferEnabled : boolean
+    -chordFretIndexSpacing : float
+    -chordFretSpacing : float
+    -chordLineWidth : float
+    -chordNoteSize : float
+    -chordStringSpacing : float
+    -clefSpacing : float
+    -controller : TGController
+    -divisionTypeSpacing : float
+    -drumMap : TGDrumMap
+    -durationWidths : float[]
+    -effectSpacing : float
+    -firstMeasureSpacing : float
+    -firstNoteSpacing : float
+    -firstTrackSpacing : float
+    -fontScale : float
+    -height : float
+    -keySignatureSpacing : float
+    -lineWidths : float[]
+    -loopMarkerSpacing : float
+    -markerSpacing : float
+    -measureLeftSpacing : float
+    -measureRightSpacing : float
+    -minBufferSeparator : float
+    -minScoreTabSpacing : float
+    -minTopSpacing : float
+    -playModeEnabled : boolean
+    -repeatEndingSpacing : float
+    -resources : TGResources
+    -scale : float
+    -scoreLineSpacing : float
+    -stringSpacing : float
+    -style : int
+    -tabNotePathRendererEnabled : boolean
+    -textSpacing : float
+    -timeSignatureSpacing : float
+    -trackPositions : List<TrackPosition>
+    -trackSpacing : float
+    -updateDependants : Map<TGMeasureHeader, List<TGMeasureHeader>>
+    -width : float
+    +TGLayout(controller: TGController, style: int)
+    #addTrackPosition(track: int, posY: float, height: float)
+    +addUpdateDependant(header: TGMeasureHeader, dependant: TGMeasureHeader)
+    #checkDefaultSpacing(ts: TGTrackSpacing)
+    #checkScale() float
+    #clearTrackPositions()
+    +disposeLayout()
+    +fillBackground(painter: UIPainter, area: UIRectangle)
+    +getChordFretIndexSpacing() float
+    +getChordFretSpacing() float
+    +getChordLineWidth() float
+    +getChordNoteSize() float
+    +getChordStringSpacing() float
+    +getClefSpacing() float
+    +getComponent() TGController
+    +getDarkColor(color: UIColor) UIColor
+    +getDefaultChordSpacing() float
+    +getDivisionTypeSpacing() float
+    +getDrumMap() TGDrumMap
+    +getDurationWidth(duration: TGDuration) float
+    +getEffectSpacing() float
+    +getFirstMeasureSpacing() float
+    +getFirstNoteSpacing() float
+    +getFirstTrackSpacing() float
+    +getFontScale() float
+    +getHeight() float
+    +getKeySignatureSpacing() float
+    +getLightColor(color: UIColor) UIColor
+    +getLineWidth(level: int) float
+    +getLoopMarkerSpacing() float
+    +getMarkerSpacing() float
+    +getMeasureLeftSpacing() float
+    +getMeasureRightSpacing() float
+    +getMinBufferSeparator() float
+    +getMinScoreTabSpacing() float
+    +getMinTopSpacing() float
+    +getMinimumDurationWidth() float
+    +getMode() int
+    +getRepeatEndingSpacing() float
+    +getResourceBuffer() TGResourceBuffer
+    +getResources() TGResources
+    +getScale() float
+    +getScoreLineSpacing() float
+    +getScoreNoteWidth() float
+    +getSong() TGSong
+    +getSongManager() TGSongManager
+    +getSpacingForQuarter(duration: TGDuration) float
+    +getStringSpacing() float
+    +getStyle() int
+    +getTextSpacing() float
+    +getTimeSignatureSpacing() float
+    +getTrackNumberAt(y: float) int
+    +getTrackPositionAt(y: float) TrackPosition
+    +getTrackSpacing() float
+    +getWidth() float
+    +hasLoopMarker(measure: TGMeasure) boolean
+    +hasLoopMarker(mh: TGMeasureHeader) boolean
+    +isBufferEnabled() boolean
+    +isFirstMeasure(measure: TGMeasure) boolean
+    +isFirstMeasure(mh: TGMeasureHeader) boolean
+    +isLastMeasure(measure: TGMeasure) boolean
+    +isLastMeasure(mh: TGMeasureHeader) boolean
+    +isPlayModeEnabled() boolean
+    +isTabNotePathRendererEnabled() boolean
+    +loadStyles()
+    +loadStyles(scale: float)
+    +loadStyles(scale: float, fontScale: float)
+    +paint(painter: UIPainter, clientArea: UIRectangle, fromX: float, fromY: float)
+    +paintLines(track: TGTrackImpl, ts: TGTrackSpacing, painter: UIPainter, x: float, y: float, width: float)
+    +paintMeasure(measure: TGMeasureImpl, painter: UIPainter, spacing: float)
+    +paintPlayMode(painter: UIPainter, measure: TGMeasureImpl, beat: TGBeatImpl)
+    +paintSong(painter: UIPainter, clientArea: UIRectangle, fromX: float, fromY: float)
+    +setChordStyle(chord: TGChordImpl)
+    +setClefStyle(painter: UIPainter)
+    +setDivisionTypeStyle(painter: UIPainter)
+    +setDivisionsStyle(painter: UIPainter, fill: boolean)
+    +setDotStyle(painter: UIPainter)
+    +setHeight(height: float)
+    +setKeySignatureStyle(painter: UIPainter)
+    +setLineStyle(painter: UIPainter)
+    +setLoopEMarkerStyle(painter: UIPainter)
+    +setLoopSMarkerStyle(painter: UIPainter)
+    +setLyricStyle(painter: UIPainter, playMode: boolean)
+    +setMarkerStyle(painter: UIPainter, color: UIColor)
+    +setMeasureNumberStyle(painter: UIPainter)
+    +setMeasurePlayingStyle(painter: UIPainter)
+    +setOfflineEffectStyle(painter: UIPainter)
+    +setPlayNoteColor(painter: UIPainter)
+    +setRepeatEndingStyle(painter: UIPainter)
+    +setScoreEffectStyle(painter: UIPainter)
+    +setScoreNoteFooterStyle(painter: UIPainter)
+    +setScoreNoteStyle(painter: UIPainter, playing: boolean)
+    +setScoreSilenceStyle(painter: UIPainter, playMode: boolean)
+    +setStyle(style: int)
+    +setTabEffectStyle(painter: UIPainter)
+    +setTabGraceStyle(painter: UIPainter)
+    +setTabNoteFontStyle(painter: UIPainter, playMode: boolean)
+    +setTabNoteFooterStyle(painter: UIPainter)
+    +setTabNotePathStyle(painter: UIPainter, playMode: boolean)
+    +setTabSilenceStyle(painter: UIPainter, playMode: boolean)
+    +setTabTiedStyle(painter: UIPainter, playing: boolean)
+    +setTempoStyle(painter: UIPainter, fontStyle: boolean)
+    +setTextStyle(painter: UIPainter)
+    +setTiedStyle(painter: UIPainter, playing: boolean)
+    +setTimeSignatureStyle(painter: UIPainter)
+    +setTripletFeelStyle(painter: UIPainter, fontStyle: boolean)
+    +setWidth(width: float)
+    -updateMeasureIndex(index: int)
+    +updateMeasureNumber(number: Integer)
+    +updateMeasureNumbers(numbers: List<Integer>)
+    +updateMeasures()
+    +updateSong()
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGLayout_TrackPosition["TGLayout.TrackPosition"] {
+    -height : float
+    -posY : float
+    -track : int
+    +TrackPosition(track: int, posY: float, height: float)
+    +getHeight() float
+    +getPosY() float
+    +getTrack() int
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGLayoutHorizontal["TGLayoutHorizontal"] {
+    +TGLayoutHorizontal(controller: TGController, style: int)
+    +getMode() int
+    +paintMeasures(track: TGTrackImpl, painter: UIPainter, fromX: float, fromY: float, ts: TGTrackSpacing, clientArea: UIRectangle)
+    +paintSong(painter: UIPainter, clientArea: UIRectangle, fromX: float, fromY: float)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGLayoutStyles["TGLayoutStyles"] {
+    -backgroundColor : UIColorModel
+    -bufferEnabled : boolean
+    -chordFont : UIFontModel
+    -chordFretFont : UIFontModel
+    -chordFretIndexSpacing : float
+    -chordFretSpacing : float
+    -chordLineWidth : float
+    -chordNoteSize : float
+    -chordStringSpacing : float
+    -clefSpacing : float
+    -defaultFont : UIFontModel
+    -divisionTypeSpacing : float
+    -durationWidths : float[]
+    -effectSpacing : float
+    -firstMeasureSpacing : float
+    -firstNoteSpacing : float
+    -firstTrackSpacing : float
+    -foregroundColor : UIColorModel
+    -graceFont : UIFontModel
+    -keySignatureSpacing : float
+    -lineColor : UIColorModel
+    -lineWidths : float[]
+    -loopEMarkerColor : UIColorModel
+    -loopMarkerSpacing : float
+    -loopSMarkerColor : UIColorModel
+    -lyricFont : UIFontModel
+    -markerFont : UIFontModel
+    -markerSpacing : float
+    -measureLeftSpacing : float
+    -measureNumberColor : UIColorModel
+    -measureRightSpacing : float
+    -minBufferSeparator : float
+    -minScoreTabSpacing : float
+    -minTopSpacing : float
+    -noteFont : UIFontModel
+    -playNoteColor : UIColorModel
+    -repeatEndingSpacing : float
+    -scoreLineSpacing : float
+    -scoreNoteColor : UIColorModel
+    -selectionColor : UIColorModel
+    -stringSpacing : float
+    -tabNoteColor : UIColorModel
+    -tabNotePathRendererEnabled : boolean
+    -textFont : UIFontModel
+    -textSpacing : float
+    -timeSignatureSpacing : float
+    -trackSpacing : float
+    +TGLayoutStyles()
+    +getBackgroundColor() UIColorModel
+    +getChordFont() UIFontModel
+    +getChordFretFont() UIFontModel
+    +getChordFretIndexSpacing() float
+    +getChordFretSpacing() float
+    +getChordLineWidth() float
+    +getChordNoteSize() float
+    +getChordStringSpacing() float
+    +getClefSpacing() float
+    +getDefaultFont() UIFontModel
+    +getDivisionTypeSpacing() float
+    +getDurationWidths() float[]
+    +getEffectSpacing() float
+    +getFirstMeasureSpacing() float
+    +getFirstNoteSpacing() float
+    +getFirstTrackSpacing() float
+    +getForegroundColor() UIColorModel
+    +getGraceFont() UIFontModel
+    +getKeySignatureSpacing() float
+    +getLineColor() UIColorModel
+    +getLineWidths() float[]
+    +getLoopEMarkerColor() UIColorModel
+    +getLoopMarkerSpacing() float
+    +getLoopSMarkerColor() UIColorModel
+    +getLyricFont() UIFontModel
+    +getMarkerFont() UIFontModel
+    +getMarkerSpacing() float
+    +getMeasureLeftSpacing() float
+    +getMeasureNumberColor() UIColorModel
+    +getMeasureRightSpacing() float
+    +getMinBufferSeparator() float
+    +getMinScoreTabSpacing() float
+    +getMinTopSpacing() float
+    +getNoteFont() UIFontModel
+    +getPlayNoteColor() UIColorModel
+    +getRepeatEndingSpacing() float
+    +getScoreLineSpacing() float
+    +getScoreNoteColor() UIColorModel
+    +getSelectionColor() UIColorModel
+    +getStringSpacing() float
+    +getTabNoteColor() UIColorModel
+    +getTextFont() UIFontModel
+    +getTextSpacing() float
+    +getTimeSignatureSpacing() float
+    +getTrackSpacing() float
+    +isBufferEnabled() boolean
+    +isTabNotePathRendererEnabled() boolean
+    +setBackgroundColor(backgroundColor: UIColorModel)
+    +setBufferEnabled(bufferEnabled: boolean)
+    +setChordFont(chordFont: UIFontModel)
+    +setChordFretFont(chordFretFont: UIFontModel)
+    +setChordFretIndexSpacing(chordFretIndexSpacing: float)
+    +setChordFretSpacing(chordFretSpacing: float)
+    +setChordLineWidth(chordLineWidth: float)
+    +setChordNoteSize(chordNoteSize: float)
+    +setChordStringSpacing(chordStringSpacing: float)
+    +setClefSpacing(clefSpacing: float)
+    +setDefaultFont(defaultFont: UIFontModel)
+    +setDivisionTypeSpacing(divisionTypeSpacing: float)
+    +setDurationWidths(durationWidths: float[])
+    +setEffectSpacing(effectSpacing: float)
+    +setFirstMeasureSpacing(firstMeasureSpacing: float)
+    +setFirstNoteSpacing(firstNoteSpacing: float)
+    +setFirstTrackSpacing(firstTrackSpacing: float)
+    +setForegroundColor(foregroundColor: UIColorModel)
+    +setGraceFont(graceFont: UIFontModel)
+    +setKeySignatureSpacing(keySignatureSpacing: float)
+    +setLineColor(lineColor: UIColorModel)
+    +setLineWidths(lineWidths: float[])
+    +setLoopEMarkerColor(loopEMarkerColor: UIColorModel)
+    +setLoopMarkerSpacing(loopMarkerSpacing: float)
+    +setLoopSMarkerColor(loopSMarkerColor: UIColorModel)
+    +setLyricFont(lyricFont: UIFontModel)
+    +setMarkerFont(markerFont: UIFontModel)
+    +setMarkerSpacing(markerSpacing: float)
+    +setMeasureLeftSpacing(measureLeftSpacing: float)
+    +setMeasureNumberColor(measureNumberColor: UIColorModel)
+    +setMeasureRightSpacing(measureRightSpacing: float)
+    +setMinBufferSeparator(minBufferSeparator: float)
+    +setMinScoreTabSpacing(minScoreTabSpacing: float)
+    +setMinTopSpacing(minTopSpacing: float)
+    +setNoteFont(noteFont: UIFontModel)
+    +setPlayNoteColor(playNoteColor: UIColorModel)
+    +setRepeatEndingSpacing(repeatEndingSpacing: float)
+    +setScoreLineSpacing(scoreLineSpacing: float)
+    +setScoreNoteColor(scoreNoteColor: UIColorModel)
+    +setSelectionColor(selectionColor: UIColorModel)
+    +setStringSpacing(stringSpacing: float)
+    +setTabNoteColor(tabNoteColor: UIColorModel)
+    +setTabNotePathRendererEnabled(tabNotePathRendererEnabled: boolean)
+    +setTextFont(textFont: UIFontModel)
+    +setTextSpacing(textSpacing: float)
+    +setTimeSignatureSpacing(timeSignatureSpacing: float)
+    +setTrackSpacing(trackSpacing: float)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGLayoutVertical["TGLayoutVertical"] {
+    -marginLeft : float
+    -marginRight : float
+    -maximumWidth : float
+    +TGLayoutVertical(controller: TGController, style: int)
+    +addToTempLine(line: TempLine, ts: TGTrackSpacing, measure: TGMeasureImpl, measureIdx: int)
+    +getMode() int
+    +getTempLines(track: TGTrack, fromIndex: int, ts: TGTrackSpacing) TempLine
+    +paintLine(track: TGTrackImpl, line: TempLine, painter: UIPainter, fromX: float, fromY: float, ts: TGTrackSpacing, clientArea: UIRectangle)
+    +paintSong(painter: UIPainter, clientArea: UIRectangle, fromX: float, fromY: float)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGLayoutVertical_TempLine["TGLayoutVertical.TempLine"] {
+    #fullLine : boolean
+    #lastIndex : int
+    #maxY : float
+    #measures : List<Integer>
+    #minY : float
+    #tempWith : float
+    +TempLine()
+    #addMeasure(index: int)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGLyricImpl["TGLyricImpl"] {
+    -height : int
+    -nextIndex : int
+    +TGLyricImpl()
+    +getHeight() int
+    +paintCurrentNoteBeats(painter: UIPainter, layout: TGLayout, currentMeasure: TGMeasureImpl, fromX: float, fromY: float)
+    +setCurrentMeasure(measure: TGMeasureImpl)
+    +setFrom(from: int)
+    +setLyrics(lyrics: String)
+    +start()
+    +start(index: int)
+    -update()
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGMeasureBuffer["TGMeasureBuffer"] {
+    -height : float
+    -width : float
+    +TGMeasureBuffer()
+    +createBuffer(resourceBuffer: TGResourceBuffer, resourceFactory: UIResourceFactory, width: float, height: float, background: UIColor) UIPainter
+    +getRegistryKey() Object
+    +isDisposed(resourceBuffer: TGResourceBuffer) boolean
+    +paintBuffer(resourceBuffer: TGResourceBuffer, painter: UIPainter, x: float, y: float)
+    +register(resourceBuffer: TGResourceBuffer)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGMeasureHeaderImpl["TGMeasureHeaderImpl"] {
+    -DEFAULT_TEMPO_WIDTH : float
+    -DEFAULT_TIME_SIGNATURE_WIDTH : float
+    -DEFAULT_TRIPLET_FEEL_WIDTH : float
+    -PAINT_TEMPO : int
+    -PAINT_TIME_SIGNATURE : int
+    -PAINT_TRIPLET_FEEL : int
+    -maxClefSpacing : float
+    -maxKeySignatureSpacing : float
+    -maxQuarterSpacing : float
+    -maxWidth : float
+    -paintFlags : int
+    +TGMeasureHeaderImpl(factory: TGFactory)
+    +calculateMeasureChanges(layout: TGLayout)
+    +getClefSpacing(layout: TGLayout, measure: TGMeasureImpl) float
+    +getFirstNoteSpacing(layout: TGLayout, measure: TGMeasureImpl) float
+    +getKeySignatureSpacing(layout: TGLayout, measure: TGMeasureImpl) float
+    +getLeftSpacing(layout: TGLayout) float
+    +getMaxQuarterSpacing() float
+    +getMaxWidth() float
+    +getRightSpacing(layout: TGLayout) float
+    +getTempoSpacing(layout: TGLayout) float
+    +getTimeSignatureSpacing(layout: TGLayout) float
+    +getTripletFeelSpacing(layout: TGLayout) float
+    +notifyClefSpacing(spacing: float)
+    +notifyKeySignatureSpacing(spacing: float)
+    +notifyQuarterSpacing(spacing: float)
+    +notifyWidth(width: float)
+    +reset()
+    +shouldPaintTempo() boolean
+    +shouldPaintTimeSignature() boolean
+    +shouldPaintTripletFeel() boolean
+    +update(layout: TGLayout, index: int)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGMeasureImpl["TGMeasureImpl"] {
+    +ACCIDENTAL_FLAT_NOTES : int
+    +ACCIDENTAL_NOTES : boolean
+    +ACCIDENTAL_SHARP_NOTES : int
+    -DEFAULT_CLEF_WIDTH : int
+    +FLAT : int
+    +KEY_SIGNATURES : int
+    +NATURAL : int
+    +SCORE_KEY_FLAT_POSITIONS : int
+    +SCORE_KEY_SHARP_POSITIONS : int
+    -SELECTION_ALPHA : int
+    +SHARP : int
+    -beatEffectSpacing : float
+    -buffer : TGMeasureBuffer
+    -bufferCreated : boolean
+    -chord : boolean
+    -compactMode : boolean
+    -division1 : boolean
+    -division2 : boolean
+    -divisionLength : long
+    -firstOfLine : boolean
+    -lyricBeatIndex : int
+    -maxY : float
+    -minY : float
+    -notEmptyBeats : int
+    -notEmptyVoices : int
+    -outOfBounds : boolean
+    -paintClef : boolean
+    -paintKeySignature : boolean
+    -posX : float
+    -posY : float
+    -previousMeasure : TGMeasureImpl
+    -quarterSpacing : float
+    -readyToPaint : boolean
+    -registeredAccidentals : boolean[][]
+    -spacing : float
+    -text : boolean
+    -ts : TGTrackSpacing
+    -voiceEffectSpacing : float
+    -voiceGroups : List<TGBeatGroup>[]
+    -width : float
+    -widthBeats : float
+    +TGMeasureImpl(header: TGMeasureHeader)
+    -autoCompleteSilences(manager: TGSongManager)
+    -calculateBeats(layout: TGLayout)
+    -calculateClefSpacing(layout: TGLayout) float
+    -calculateKeySignatureSpacing(layout: TGLayout) float
+    +calculateMeasureChanges(layout: TGLayout)
+    +calculateWidth(layout: TGLayout)
+    +canJoin(manager: TGSongManager, b1: TGVoiceImpl, b2: TGVoiceImpl) boolean
+    -checkCompactMode(layout: TGLayout)
+    -checkValue(layout: TGLayout, note: TGNoteImpl, direction: int)
+    -clearRegisteredAccidentals()
+    +create(layout: TGLayout)
+    -getBeatLeftEdge(layout: TGLayout, beat: TGBeatImpl) float
+    -getBeatRightEdge(layout: TGLayout, beat: TGBeatImpl) float
+    +getBeatSpacing(layout: TGLayout, beat: TGBeatImpl) float
+    -getBottomEdge(layout: TGLayout) float
+    +getBuffer() TGMeasureBuffer
+    +getClefSpacing(layout: TGLayout) float
+    +getCompactMode() boolean
+    +getDisplayPosition(start: long, quarterWidth: float) float
+    +getDivisionLength() long
+    +getFirstNoteSpacing(layout: TGLayout) float
+    +getHeaderImpl() TGMeasureHeaderImpl
+    +getKeySignatureSpacing(layout: TGLayout) float
+    +getLyricBeatIndex() int
+    +getMarkerColor(buffer: TGResourceBuffer, factory: UIResourceFactory) UIColor
+    +getMarkerRegistryKey() String
+    -getMaxQuarterSpacing(layout: TGLayout) float
+    +getMaxY() float
+    +getMinY() float
+    +getNotEmptyBeats() int
+    +getNotEmptyVoices() int
+    +getNoteAccidental(noteValue: int) int
+    +getPosX() float
+    +getPosY() float
+    +getPreviousMeasure() TGMeasureImpl
+    -getQuarterSpacing() float
+    -getRightEdge(layout: TGLayout) float
+    +getSpacing() float
+    -getTopEdge(layout: TGLayout) float
+    +getTrackImpl() TGTrackImpl
+    +getTs() TGTrackSpacing
+    +getWidth(layout: TGLayout) float
+    +hasTrack(number: int) boolean
+    -initSelectionPath(layout: TGLayout, painter: UIPainter, style: int)
+    +isBufferCreated() boolean
+    +isFirstOfLine() boolean
+    +isOutOfBounds() boolean
+    +isPaintClef() boolean
+    +isPaintKeySignature() boolean
+    +isPlaying(layout: TGLayout) boolean
+    -makeBeat(layout: TGLayout, beat: TGBeatImpl, previousBeat: TGBeatImpl, chordEnabled: boolean)
+    -makeVoice(layout: TGLayout, voice: TGVoiceImpl, previousVoice: TGVoiceImpl, group: TGBeatGroup, voiceEs: float)
+    -orderBeats(manager: TGSongManager)
+    -paintClef(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    +paintComponents(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    +paintDivisionType(layout: TGLayout, painter: UIPainter, divisionType: TGDivisionType, beatX1: float, beatX2: float, fromY: float, voice: int)
+    +paintDivisionTypes(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    +paintDivisionTypes(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float, voiceIndex: int)
+    -paintDivisions(layout: TGLayout, painter: UIPainter)
+    -paintDivisions(layout: TGLayout, painter: UIPainter, x1: float, y1: float, x2: float, y2: float, offsetY: float, addInfo: boolean)
+    +paintFullSelection(layout: TGLayout, painter: UIPainter)
+    +paintInternalSelection(layout: TGLayout, painter: UIPainter, from: TGBeat, to: TGBeat)
+    -paintKeySignature(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    -paintLoopMarker(layout: TGLayout, painter: UIPainter)
+    -paintLoopMarker(painter: UIPainter, x: float, y: float, size: float)
+    -paintMarker(layout: TGLayout, painter: UIPainter)
+    +paintMeasure(layout: TGLayout, painter: UIPainter)
+    +paintPlayMode(layout: TGLayout, painter: UIPainter)
+    +paintRepeatEnding(layout: TGLayout, painter: UIPainter)
+    +paintSelectionEnd(layout: TGLayout, painter: UIPainter, to: TGBeat)
+    +paintSelectionStart(layout: TGLayout, painter: UIPainter, from: TGBeat)
+    -paintTempo(layout: TGLayout, painter: UIPainter)
+    -paintTexts(layout: TGLayout, painter: UIPainter)
+    -paintTimeSignature(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    -paintTripletFeel(layout: TGLayout, painter: UIPainter)
+    +registerBuffer(layout: TGLayout)
+    +registerSpacing(layout: TGLayout, ts: TGTrackSpacing)
+    -resetSpacing()
+    +setBufferCreated(bufferCreated: boolean)
+    +setFirstOfLine(firstOfLine: boolean)
+    +setLyricBeatIndex(lyricBeatIndex: int)
+    +setOutOfBounds(outOfBounds: boolean)
+    +setPosX(posX: float)
+    +setPosY(posY: float)
+    +setSpacing(spacing: float)
+    +setTs(ts: TGTrackSpacing)
+    -shouldRepaintBuffer(resourceBuffer: TGResourceBuffer) boolean
+    +update(layout: TGLayout)
+    -updateComponents(layout: TGLayout)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGNotation["TGNotation"] {
+    -SCORE_CLEF_OFFSETS : int
+    -SCORE_FLAT_POSITIONS : int
+    -SCORE_SHARP_POSITIONS : int
+    +computePosition(layout: TGLayout, note: TGNoteImpl) int
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGNoteImpl["TGNoteImpl"] {
+    -accidental : int
+    -scorePosY : float
+    -tabPosY : float
+    +TGNoteImpl(factory: TGFactory)
+    -bendReleaseConflicts() boolean
+    +fillBackground(layout: TGLayout, painter: UIPainter, margin: UIInset, fromX: float, fromY: float)
+    +getBeatImpl() TGBeatImpl
+    -getBendSpacing(layout: TGLayout, bend: TGEffectBend) float
+    +getEffectSpacing(layout: TGLayout) float
+    +getMeasureImpl() TGMeasureImpl
+    -getNoteForTie() TGNoteImpl
+    +getNoteLabel(note: TGNote) String
+    +getPaintPosition(index: int) float
+    +getPosX() float
+    +getScorePosY() float
+    +getTabPosY() float
+    +getVoiceImpl() TGVoiceImpl
+    -isLastBeatContainingValue(layout: TGLayout, value: int) boolean
+    -multipleBendConflicts() boolean
+    +paint(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    -paintAccentuated(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    -paintBend(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float, margin: UIInset, bend: TGEffectBend) float
+    -paintEffects(layout: TGLayout, painter: UIPainter, margin: UIInset, fromX: float, fromY: float, spacing: float)
+    -paintFadeIn(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    -paintGrace(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    -paintHammer(layout: TGLayout, painter: UIPainter, nextNote: TGNoteImpl, fromX: float, fromY: float, nextFromX: float)
+    -paintHeavyAccentuated(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    -paintOfflineEffects(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float, spacing: float)
+    -paintPercussionScoreNote(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    -paintScoreNote(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float, spacing: float)
+    -paintSlide(layout: TGLayout, painter: UIPainter, nextNote: TGNoteImpl, fromX: float, fromY: float, nextFromX: float)
+    +paintTablatureNote(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float, spacing: float)
+    +paintTablatureNoteValue(layout: TGLayout, painter: UIPainter, margin: UIInset, fromX: float, fromY: float, running: boolean)
+    +paintTablatureNoteValuePathMode(layout: TGLayout, painter: UIPainter, margin: UIInset, fromX: float, fromY: float, running: boolean)
+    +paintTablatureNoteValueTextMode(layout: TGLayout, painter: UIPainter, margin: UIInset, fromX: float, fromY: float, running: boolean)
+    -paintTremoloBar(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    -paintTrill(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    -paintVibrato(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    +update(layout: TGLayout)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGResourceBuffer["TGResourceBuffer"] {
+    -buffer : Map<Object, UIResource>
+    -registry : List<Object>
+    +TGResourceBuffer()
+    +clearRegistry()
+    +disposeAllResources()
+    +disposeResource(key: Object)
+    +disposeUnregisteredResources()
+    +getResource(key: Object) T
+    +isRegistered(key: Object) boolean
+    +isResourceDisposed(key: Object) boolean
+    +register(key: Object)
+    +setResource(key: Object, resource: UIResource)
+    +unregister(key: Object)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGResources["TGResources"] {
+    -backgroundColor : UIColor
+    -chordFont : UIFont
+    -chordFretFont : UIFont
+    -colorBlack : UIColor
+    -colorWhite : UIColor
+    -defaultFont : UIFont
+    -foregroundColor : UIColor
+    -graceFont : UIFont
+    -layout : TGLayout
+    -lineColor : UIColor
+    -loopEMarkerColor : UIColor
+    -loopSMarkerColor : UIColor
+    -lyricFont : UIFont
+    -markerFont : UIFont
+    -measureNumberColor : UIColor
+    -noteFont : UIFont
+    -playNoteColor : UIColor
+    -resources : List<UIResource>
+    -scoreNoteColor : UIColor
+    -selectionColor : UIColor
+    -tabNoteColor : UIColor
+    -textFont : UIFont
+    +TGResources(layout: TGLayout)
+    -addResource(resource: UIResource) UIResource
+    +dispose()
+    +getBackgroundColor() UIColor
+    +getChordFont() UIFont
+    +getChordFretFont() UIFont
+    -getColor(model: UIColorModel) UIColor
+    +getColorBlack() UIColor
+    +getColorWhite() UIColor
+    +getDefaultFont() UIFont
+    -getFont(model: UIFontModel, scale: float) UIFont
+    +getForegroundColor() UIColor
+    +getGraceFont() UIFont
+    +getLayout() TGLayout
+    +getLineColor() UIColor
+    +getLoopEMarkerColor() UIColor
+    +getLoopSMarkerColor() UIColor
+    +getLyricFont() UIFont
+    +getMarkerFont() UIFont
+    +getMeasureNumberColor() UIColor
+    +getNoteFont() UIFont
+    +getPlayNoteColor() UIColor
+    +getScoreNoteColor() UIColor
+    +getSelectionColor() UIColor
+    +getTabNoteColor() UIColor
+    +getTextFont() UIFont
+    -initColors(style: TGLayoutStyles)
+    -initFonts(style: TGLayoutStyles)
+    +load(styles: TGLayoutStyles)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGSpacing["TGSpacing"] {
+    <<abstract>>
+    +SCORE : int
+    +TABLATURE : int
+    -flags : int
+    -positions : int[][]
+    -spacing : float[]
+    +TGSpacing(layout: TGLayout, positions: int[][], len: int)
+    +clear()
+    +getPosition(index: int) float
+    +getSize() float
+    +getSize(index: int) float
+    +setSize(index: int, size: float)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGTextImpl["TGTextImpl"] {
+    +paint(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGTrackImpl["TGTrackImpl"] {
+    -scoreHeight : float
+    -tabHeight : float
+    +TGTrackImpl(factory: TGFactory)
+    +calculateScoreHeight(layout: TGLayout)
+    +calculateTabHeight(layout: TGLayout)
+    +getScoreHeight() float
+    +getTabHeight() float
+    +paintBeatSelection(viewLayout: TGLayout, painter: UIPainter, from: TGBeat, to: TGBeat)
+    +setTabHeight(tabHeight: float)
+    +update(layout: TGLayout)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGTrackSpacing["TGTrackSpacing"] {
+    -POSITIONS : int[][]
+    +POSITION_BOTTOM : int
+    +POSITION_BUFFER_SEPARATOR : int
+    +POSITION_CHORD : int
+    +POSITION_DIVISION_TYPE_1 : int
+    +POSITION_DIVISION_TYPE_2 : int
+    +POSITION_EFFECTS : int
+    +POSITION_LOOP_MARKER : int
+    +POSITION_LYRIC : int
+    +POSITION_MARKER : int
+    +POSITION_REPEAT_ENDING : int
+    +POSITION_SCORE_DOWN_LINES : int
+    +POSITION_SCORE_MIDDLE_LINES : int
+    +POSITION_SCORE_UP_LINES : int
+    +POSITION_TABLATURE : int
+    +POSITION_TABLATURE_TOP_SEPARATOR : int
+    +POSITION_TEXT : int
+    +POSITION_TOP : int
+    +TGTrackSpacing(layout: TGLayout)
+  }
+  class java_org_herac_tuxguitar_graphics_control_TGVoiceImpl["TGVoiceImpl"] {
+    +JOINED_TYPE_LEFT : int
+    +JOINED_TYPE_NONE_LEFT : int
+    +JOINED_TYPE_NONE_RIGHT : int
+    +JOINED_TYPE_RIGHT : int
+    -group : TGBeatGroup
+    -hiddenSilence : boolean
+    -join1 : TGVoiceImpl
+    -join2 : TGVoiceImpl
+    -joinedGreaterThanQuarter : boolean
+    -joinedType : int
+    -maxNote : TGNoteImpl
+    -maxString : int
+    -maxY : float
+    -minNote : TGNoteImpl
+    -minString : int
+    -minY : float
+    -next : TGVoiceImpl
+    -previous : TGVoiceImpl
+    -silenceHeight : float
+    -silenceY : float
+    -usedStrings : boolean[]
+    -width : float
+    +TGVoiceImpl(factory: TGFactory, index: int)
+    +check(layout: TGLayout, note: TGNoteImpl)
+    +getBeatGroup() TGBeatGroup
+    +getBeatImpl() TGBeatImpl
+    +getJoin1() TGVoiceImpl
+    +getJoin2() TGVoiceImpl
+    +getJoinedType() int
+    +getMaxNote() TGNoteImpl
+    +getMaxString() int
+    +getMaxY() float
+    +getMeasureImpl() TGMeasureImpl
+    +getMinNote() TGNoteImpl
+    +getMinString() int
+    +getMinY() float
+    +getPaintPosition(index: int) float
+    +getPosX() float
+    +getUsedStrings() boolean[]
+    +getVoiceEffectSpacing(layout: TGLayout) float
+    +getWidth() float
+    +isHiddenSilence() boolean
+    +isJoinedGreaterThanQuarter() boolean
+    +isPlaying(layout: TGLayout) boolean
+    +paint(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    +paintBeat(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    +paintDot(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float, scale: float)
+    +paintScoreBeat(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float, spacing: float)
+    +paintSilence(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float)
+    +paintTablatureBeat(layout: TGLayout, painter: UIPainter, fromX: float, fromY: float, spacing: float)
+    +reset()
+    +setBeatGroup(group: TGBeatGroup)
+    +setHiddenSilence(hiddenSilence: boolean)
+    +setJoin1(join1: TGVoiceImpl)
+    +setJoin2(join2: TGVoiceImpl)
+    +setJoinedGreaterThanQuarter(joinedGreaterThanQuarter: boolean)
+    +setJoinedType(joinedType: int)
+    +setNextBeat(next: TGVoiceImpl)
+    +setPreviousBeat(previous: TGVoiceImpl)
+    +setStyle(layout: TGLayout, painter: UIPainter, playMode: boolean)
+    +setWidth(width: float)
+    +update(layout: TGLayout)
+    +updateNoteVoice(layout: TGLayout)
+    +updateSilenceSpacing(layout: TGLayout)
+  }
+  java_org_herac_tuxguitar_graphics_control_TGBeatGroup --> java_org_herac_tuxguitar_graphics_control_TGNoteImpl : firstMaxNote
+  java_org_herac_tuxguitar_graphics_control_TGBeatGroup --> java_org_herac_tuxguitar_graphics_control_TGNoteImpl : firstMinNote
+  java_org_herac_tuxguitar_graphics_control_TGBeatGroup --> java_org_herac_tuxguitar_graphics_control_TGNoteImpl : lastMaxNote
+  java_org_herac_tuxguitar_graphics_control_TGBeatGroup --> java_org_herac_tuxguitar_graphics_control_TGNoteImpl : lastMinNote
+  java_org_herac_tuxguitar_graphics_control_TGBeatGroup --> java_org_herac_tuxguitar_graphics_control_TGNoteImpl : maxNote
+  java_org_herac_tuxguitar_graphics_control_TGBeatGroup --> java_org_herac_tuxguitar_graphics_control_TGNoteImpl : minNote
+  java_org_herac_tuxguitar_graphics_control_TGBeatImpl --> java_org_herac_tuxguitar_graphics_control_TGBeatGroup : group
+  java_org_herac_tuxguitar_graphics_control_TGBeatImpl --> java_org_herac_tuxguitar_graphics_control_TGBeatImpl : join1
+  java_org_herac_tuxguitar_graphics_control_TGBeatImpl --> java_org_herac_tuxguitar_graphics_control_TGBeatImpl : join2
+  java_org_herac_tuxguitar_graphics_control_TGBeatImpl --> java_org_herac_tuxguitar_graphics_control_TGBeatImpl : next
+  java_org_herac_tuxguitar_graphics_control_TGBeatImpl --> java_org_herac_tuxguitar_graphics_control_TGBeatImpl : previous
+  java_org_herac_tuxguitar_graphics_control_TGBeatImpl --> java_org_herac_tuxguitar_graphics_control_TGBeatSpacing : bs
+  java_org_herac_tuxguitar_graphics_control_TGBeatImpl --> java_org_herac_tuxguitar_graphics_control_TGNoteImpl : maxNote
+  java_org_herac_tuxguitar_graphics_control_TGBeatImpl --> java_org_herac_tuxguitar_graphics_control_TGNoteImpl : minNote
+  java_org_herac_tuxguitar_graphics_control_TGBeatSpacing --|> java_org_herac_tuxguitar_graphics_control_TGSpacing
+  java_org_herac_tuxguitar_graphics_control_TGLayout --> java_org_herac_tuxguitar_graphics_control_TGController : controller
+  java_org_herac_tuxguitar_graphics_control_TGLayout --> java_org_herac_tuxguitar_graphics_control_TGDrumMap : drumMap
+  java_org_herac_tuxguitar_graphics_control_TGLayout --> java_org_herac_tuxguitar_graphics_control_TGLayout_TrackPosition : trackPositions
+  java_org_herac_tuxguitar_graphics_control_TGLayout --> java_org_herac_tuxguitar_graphics_control_TGResources : resources
+  java_org_herac_tuxguitar_graphics_control_TGLayoutHorizontal --|> java_org_herac_tuxguitar_graphics_control_TGLayout
+  java_org_herac_tuxguitar_graphics_control_TGLayoutVertical --|> java_org_herac_tuxguitar_graphics_control_TGLayout
+  java_org_herac_tuxguitar_graphics_control_TGMeasureImpl --> java_org_herac_tuxguitar_graphics_control_TGBeatGroup : voiceGroups
+  java_org_herac_tuxguitar_graphics_control_TGMeasureImpl --> java_org_herac_tuxguitar_graphics_control_TGMeasureBuffer : buffer
+  java_org_herac_tuxguitar_graphics_control_TGMeasureImpl --> java_org_herac_tuxguitar_graphics_control_TGMeasureImpl : previousMeasure
+  java_org_herac_tuxguitar_graphics_control_TGMeasureImpl --> java_org_herac_tuxguitar_graphics_control_TGTrackSpacing : ts
+  java_org_herac_tuxguitar_graphics_control_TGResources --> java_org_herac_tuxguitar_graphics_control_TGLayout : layout
+  java_org_herac_tuxguitar_graphics_control_TGTrackSpacing --|> java_org_herac_tuxguitar_graphics_control_TGSpacing
+  java_org_herac_tuxguitar_graphics_control_TGVoiceImpl --> java_org_herac_tuxguitar_graphics_control_TGBeatGroup : group
+  java_org_herac_tuxguitar_graphics_control_TGVoiceImpl --> java_org_herac_tuxguitar_graphics_control_TGNoteImpl : maxNote
+  java_org_herac_tuxguitar_graphics_control_TGVoiceImpl --> java_org_herac_tuxguitar_graphics_control_TGNoteImpl : minNote
+  java_org_herac_tuxguitar_graphics_control_TGVoiceImpl --> java_org_herac_tuxguitar_graphics_control_TGVoiceImpl : join1
+  java_org_herac_tuxguitar_graphics_control_TGVoiceImpl --> java_org_herac_tuxguitar_graphics_control_TGVoiceImpl : join2
+  java_org_herac_tuxguitar_graphics_control_TGVoiceImpl --> java_org_herac_tuxguitar_graphics_control_TGVoiceImpl : next
+  java_org_herac_tuxguitar_graphics_control_TGVoiceImpl --> java_org_herac_tuxguitar_graphics_control_TGVoiceImpl : previous

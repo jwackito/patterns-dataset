@@ -1,0 +1,68 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_browser_assets_TGAssetBrowser["TGAssetBrowser"] {
+    -context : TGContext
+    -data : TGAssetBrowserSettings
+    -element : TGAssetBrowserElement
+    +TGAssetBrowser(context: TGContext, data: TGAssetBrowserSettings)
+    +cdElement(cb: TGBrowserCallBack<Object>, element: TGBrowserElement)
+    +cdRoot(cb: TGBrowserCallBack<Object>)
+    +cdUp(cb: TGBrowserCallBack<Object>)
+    +close(cb: TGBrowserCallBack<Object>)
+    +createElement(cb: TGBrowserCallBack<TGBrowserElement>, name: String)
+    +getInputStream(cb: TGBrowserCallBack<InputStream>, element: TGBrowserElement)
+    +getOutputStream(cb: TGBrowserCallBack<OutputStream>, element: TGBrowserElement)
+    +isWritable() boolean
+    +listElements(cb: TGBrowserCallBack<List<TGBrowserElement>>)
+    +open(cb: TGBrowserCallBack<Object>)
+  }
+  class java_org_herac_tuxguitar_android_browser_assets_TGAssetBrowserElement["TGAssetBrowserElement"] {
+    -childreen : List<TGBrowserElement>
+    -context : TGContext
+    -name : String
+    -parent : TGAssetBrowserElement
+    +TGAssetBrowserElement(context: TGContext, parent: TGAssetBrowserElement, name: String)
+    -findAssetManager() AssetManager
+    +findChildreen() List<TGBrowserElement>
+    +getChildreen() List<TGBrowserElement>
+    -getFullPath() String
+    +getInputStream() InputStream
+    +getName() String
+    +getParent() TGAssetBrowserElement
+    +isFolder() boolean
+    +isWritable() boolean
+  }
+  class java_org_herac_tuxguitar_android_browser_assets_TGAssetBrowserElementComparator["TGAssetBrowserElementComparator"] {
+    -DIRECTION : int
+    -DIRECTION_FOLDER : int
+    -RESULT_GREATER : int
+    -RESULT_LESS : int
+    +compare(element1: TGBrowserElement, element2: TGBrowserElement) int
+  }
+  class java_org_herac_tuxguitar_android_browser_assets_TGAssetBrowserFactory["TGAssetBrowserFactory"] {
+    +BROWSER_NAME : String
+    +BROWSER_TYPE : String
+    -context : TGContext
+    -settings : TGAssetBrowserSettings
+    +TGAssetBrowserFactory(context: TGContext)
+    +createBrowser(handler: TGBrowserFactoryHandler, data: TGBrowserSettings)
+    +createSettings(handler: TGBrowserFactorySettingsHandler)
+    +getDefaultSettings() TGAssetBrowserSettings
+    +getName() String
+    +getType() String
+  }
+  class java_org_herac_tuxguitar_android_browser_assets_TGAssetBrowserSettings["TGAssetBrowserSettings"] {
+    -DEFAULT_ID : String
+    -DEFAULT_PATH : String
+    -DEFAULT_TITLE : String
+    +TGAssetBrowserSettings()
+    +equals(o: Object) boolean
+    +getId() String
+    +getPath() String
+    +getTitle() String
+    +hashCode() int
+    +toBrowserSettings() TGBrowserSettings
+  }
+  java_org_herac_tuxguitar_android_browser_assets_TGAssetBrowser --> java_org_herac_tuxguitar_android_browser_assets_TGAssetBrowserElement : element
+  java_org_herac_tuxguitar_android_browser_assets_TGAssetBrowser --> java_org_herac_tuxguitar_android_browser_assets_TGAssetBrowserSettings : data
+  java_org_herac_tuxguitar_android_browser_assets_TGAssetBrowserElement --> java_org_herac_tuxguitar_android_browser_assets_TGAssetBrowserElement : parent
+  java_org_herac_tuxguitar_android_browser_assets_TGAssetBrowserFactory --> java_org_herac_tuxguitar_android_browser_assets_TGAssetBrowserSettings : settings

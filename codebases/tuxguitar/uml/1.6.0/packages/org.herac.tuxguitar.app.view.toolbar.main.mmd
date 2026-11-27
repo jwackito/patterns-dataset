@@ -1,0 +1,142 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBar["TGMainToolBar"] {
+    -control : UIToolBar
+    -TGMainToolBar(context: TGContext)
+    +createSection(section: TGMainToolBarSection)
+    +createSections()
+    +createToolBar(parent: UIContainer, visible: boolean)
+    +getControl() UIToolBar
+    +getInstance(context: TGContext) TGMainToolBar
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarController["TGMainToolBarController"] {
+    +toggleView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSection["TGMainToolBarSection"] {
+    <<abstract>>
+    -SELECTED_CHAR : String
+    -toolBar : TGMainToolBar
+    +TGMainToolBarSection(toolBar: TGMainToolBar)
+    +createActionProcessor(actionId: String) TGActionProcessorListener
+    +createSection()
+    +getIconManager() TGIconManager
+    +getSong() TGSong
+    +getTablature() Tablature
+    +getText(key: String) String
+    +getText(key: String, selected: boolean) String
+    +getToolBar() TGMainToolBar
+    +toCheckString(text: String, selected: boolean) String
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionComposition["TGMainToolBarSectionComposition"] {
+    -properties : UIToolActionItem
+    +TGMainToolBarSectionComposition(toolBar: TGMainToolBar)
+    +createSection()
+    +loadIcons()
+    +loadProperties()
+    +updateItems()
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionDivider["TGMainToolBarSectionDivider"] {
+    +TGMainToolBarSectionDivider(toolBar: TGMainToolBar)
+    +createSection()
+    +loadIcons()
+    +loadProperties()
+    +updateItems()
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionEdit["TGMainToolBarSectionEdit"] {
+    -redo : UIToolActionItem
+    -undo : UIToolActionItem
+    +TGMainToolBarSectionEdit(toolBar: TGMainToolBar)
+    +createSection()
+    +loadIcons()
+    +loadProperties()
+    +updateItems()
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionFile["TGMainToolBarSectionFile"] {
+    -newSong : UIToolActionItem
+    -openSong : UIToolActionItem
+    -printPreviewSong : UIToolActionItem
+    -printSong : UIToolActionItem
+    -saveAsSong : UIToolActionItem
+    -saveSong : UIToolActionItem
+    +TGMainToolBarSectionFile(toolBar: TGMainToolBar)
+    +createSection()
+    +loadIcons()
+    +loadProperties()
+    +updateItems()
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionLayout["TGMainToolBarSectionLayout"] {
+    -compact : UIMenuActionItem
+    -linearLayout : UIMenuActionItem
+    -menuItem : UIToolMenuItem
+    -multitrack : UIMenuActionItem
+    -pageLayout : UIMenuActionItem
+    -scoreEnabled : UIMenuActionItem
+    +TGMainToolBarSectionLayout(toolBar: TGMainToolBar)
+    +createSection()
+    +loadIcons()
+    +loadProperties()
+    +updateItems()
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionMarker["TGMainToolBarSectionMarker"] {
+    -add : UIMenuActionItem
+    -first : UIMenuActionItem
+    -last : UIMenuActionItem
+    -list : UIMenuActionItem
+    -menuItem : UIToolMenuItem
+    -next : UIMenuActionItem
+    -previous : UIMenuActionItem
+    +TGMainToolBarSectionMarker(toolBar: TGMainToolBar)
+    +createSection()
+    +loadIcons()
+    +loadProperties()
+    +updateItems()
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionTrack["TGMainToolBarSectionTrack"] {
+    -add : UIToolActionItem
+    -remove : UIToolActionItem
+    +TGMainToolBarSectionTrack(toolBar: TGMainToolBar)
+    +createSection()
+    +loadIcons()
+    +loadProperties()
+    +updateItems()
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionTransport["TGMainToolBarSectionTransport"] {
+    -STATUS_PAUSED : int
+    -STATUS_RUNNING : int
+    -STATUS_STOPPED : int
+    -first : UIToolActionItem
+    -last : UIToolActionItem
+    -next : UIToolActionItem
+    -play : UIToolActionItem
+    -previous : UIToolActionItem
+    -status : int
+    -stop : UIToolActionItem
+    +TGMainToolBarSectionTransport(toolBar: TGMainToolBar)
+    +createSection()
+    +loadIcons()
+    +loadIcons(force: boolean)
+    +loadProperties()
+    +updateItems()
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionView["TGMainToolBarSectionView"] {
+    -menuItem : UIToolMenuItem
+    -showEditToolBar : UIToolCheckableItem
+    -showFretBoard : UIMenuActionItem
+    -showInstruments : UIMenuActionItem
+    -showTrackTable : UIToolCheckableItem
+    -showTransport : UIMenuActionItem
+    +TGMainToolBarSectionView(toolBar: TGMainToolBar)
+    +createSection()
+    +loadIcons()
+    +loadProperties()
+    +updateItems()
+  }
+  java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSection --> java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBar : toolBar
+  java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionComposition --|> java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSection
+  java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionDivider --|> java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSection
+  java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionEdit --|> java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSection
+  java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionFile --|> java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSection
+  java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionLayout --|> java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSection
+  java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionMarker --|> java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSection
+  java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionTrack --|> java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSection
+  java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionTransport --|> java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSection
+  java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSectionView --|> java_org_herac_tuxguitar_app_view_toolbar_main_TGMainToolBarSection

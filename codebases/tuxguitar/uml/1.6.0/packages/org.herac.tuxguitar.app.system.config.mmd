@@ -1,0 +1,187 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_system_config_TGConfig["TGConfig"] {
+    +COLOR_BACKGROUND : UIColorModel
+    +COLOR_FOREGROUND : UIColorModel
+    +COLOR_LINE : UIColorModel
+    +COLOR_LOADING_MESSAGE : UIColorModel
+    +COLOR_LOOP_E_MARKER : UIColorModel
+    +COLOR_LOOP_S_MARKER : UIColorModel
+    +COLOR_MEASURE_NUMBER : UIColorModel
+    +COLOR_PLAY_NOTE : UIColorModel
+    +COLOR_SCORE_NOTE : UIColorModel
+    +COLOR_TAB_NOTE : UIColorModel
+    +COLOR_WIDGET_BACKGROUND : Color
+    -DEFAULT_FONT_NAME : String
+    +FIRST_TRACK_SPACING : int
+    +FONT_CHORD : UIFontModel
+    +FONT_CHORD_FRET : UIFontModel
+    +FONT_DEFAULT : UIFontModel
+    +FONT_GRACE : UIFontModel
+    +FONT_LOADING_MESSAGE : Font
+    +FONT_LYRIC : UIFontModel
+    +FONT_MARKER : UIFontModel
+    +FONT_NOTE : UIFontModel
+    +FONT_TEXT : UIFontModel
+    +FONT_WIDGETS : Font
+    +LANGUAGE : String
+    +LAYOUT_STYLE : int
+    +LOOK_FEEL : String
+    +MIDI_PORT : String
+    +MIDI_SEQUENCER : String
+    +MIN_SCORE_TABLATURE_SPACING : int
+    +SCORE_LINE_SPACING : int
+    +SONG_URL : String
+    +TAB_LINE_SPACING : int
+    +TRACK_SPACING : int
+  }
+  class java_org_herac_tuxguitar_app_system_config_TGConfigDefaults["TGConfigDefaults"] {
+    -DEFAULT_FONT_NAME : String
+    +MODULE : String
+    +RESOURCE : String
+    +createDefaults() TGProperties
+    +loadProperties(properties: TGProperties)
+    -loadProperty(properties: TGProperties, key: String, value: String)
+    -loadProperty(properties: TGProperties, key: String, value: boolean)
+    -loadProperty(properties: TGProperties, key: String, value: float[])
+    -loadProperty(properties: TGProperties, key: String, value: int)
+  }
+  class java_org_herac_tuxguitar_app_system_config_TGConfigDefaultsPropertiesHandler["TGConfigDefaultsPropertiesHandler"] {
+    -DEFAULT_MODULE : String
+    -DEFAULT_RESOURCE_PREFIX : String
+    -DEFAULT_RESOURCE_SUFFIX : String
+    -context : TGContext
+    +TGConfigDefaultsPropertiesHandler(context: TGContext)
+    -readDefaultProperties(properties: TGProperties, module: String)
+    +readProperties(properties: TGProperties, module: String)
+  }
+  class java_org_herac_tuxguitar_app_system_config_TGConfigKeys["TGConfigKeys"] {
+    +BROWSER_LINES_VISIBLE : String
+    +COLOR_BACKGROUND : String
+    +COLOR_CARET_1 : String
+    +COLOR_CARET_2 : String
+    +COLOR_FOREGROUND : String
+    +COLOR_LINE : String
+    +COLOR_LOOP_E_MARKER : String
+    +COLOR_LOOP_S_MARKER : String
+    +COLOR_MEASURE_NUMBER : String
+    +COLOR_PLAY_NOTE : String
+    +COLOR_SCORE_NOTE : String
+    +COLOR_SELECTION : String
+    +COLOR_TAB_NOTE : String
+    +EDITOR_MOUSE_MODE : String
+    +EDITOR_NATURAL_KEY_MODE : String
+    +FONT_ABOUT_DIALOG_TITLE : String
+    +FONT_CHORD : String
+    +FONT_CHORD_FRET : String
+    +FONT_DEFAULT : String
+    +FONT_GRACE : String
+    +FONT_LYRIC : String
+    +FONT_MARKER : String
+    +FONT_NOTE : String
+    +FONT_PRINTER_CHORD : String
+    +FONT_PRINTER_DEFAULT : String
+    +FONT_PRINTER_GRACE : String
+    +FONT_PRINTER_LYRIC : String
+    +FONT_PRINTER_NOTE : String
+    +FONT_PRINTER_TEXT : String
+    +FONT_TEXT : String
+    +FORCE_OS_DEFAULTS : String
+    +FRETBOARD_COLOR_BACKGROUND : String
+    +FRETBOARD_COLOR_FRET_POINT : String
+    +FRETBOARD_COLOR_NOTE : String
+    +FRETBOARD_COLOR_SCALE : String
+    +FRETBOARD_COLOR_STRING : String
+    +FRETBOARD_DIRECTION : String
+    +FRETBOARD_FONT : String
+    +FRETBOARD_STRING_SPACING : String
+    +FRETBOARD_STYLE : String
+    +HEIGHT : String
+    +LANGUAGE : String
+    +LAYOUT_MODE : String
+    +LAYOUT_STYLE : String
+    +MATRIX_COLOR_BORDER : String
+    +MATRIX_COLOR_FOREGROUND : String
+    +MATRIX_COLOR_LINE_1 : String
+    +MATRIX_COLOR_LINE_2 : String
+    +MATRIX_COLOR_LINE_3 : String
+    +MATRIX_COLOR_NOTE : String
+    +MATRIX_COLOR_PLAY_NOTE : String
+    +MATRIX_COLOR_POSITION : String
+    +MATRIX_FONT : String
+    +MATRIX_GRIDS : String
+    +MAXIMIZED : String
+    +MAX_HISTORY_FILES : String
+    +MIDI_PORT : String
+    +MIDI_SEQUENCER : String
+    +PIANO_COLOR_KEY_NATURAL : String
+    +PIANO_COLOR_KEY_NOT_NATURAL : String
+    +PIANO_COLOR_NOTE : String
+    +PIANO_COLOR_SCALE : String
+    +SHOW_EDIT_TOOLBAR : String
+    +SHOW_FRETBOARD : String
+    +SHOW_INSTRUMENTS : String
+    +SHOW_MAIN_TOOLBAR : String
+    +SHOW_MARKERS : String
+    +SHOW_MATRIX : String
+    +SHOW_PIANO : String
+    +SHOW_SPLASH : String
+    +SHOW_TRACKS : String
+    +SHOW_TRANSPORT : String
+    +SKIN : String
+    +STYLE_CHORD_FRET_INDEX_SPACING : String
+    +STYLE_CHORD_FRET_SPACING : String
+    +STYLE_CHORD_LINE_WIDTH : String
+    +STYLE_CHORD_NOTE_SIZE : String
+    +STYLE_CHORD_STRING_SPACING : String
+    +STYLE_CLEF_SPACING : String
+    +STYLE_DIVISION_TYPE_SPACING : String
+    +STYLE_DURATION_WIDTHS : String
+    +STYLE_EFFECT_SPACING : String
+    +STYLE_FIRST_MEASURE_SPACING : String
+    +STYLE_FIRST_NOTE_SPACING : String
+    +STYLE_FIRST_TRACK_SPACING : String
+    +STYLE_KEY_SIGNATURE_SPACING : String
+    +STYLE_LINE_WIDTHS : String
+    +STYLE_LOOP_MARKER_SPACING : String
+    +STYLE_MARKER_SPACING : String
+    +STYLE_MEASURE_LEFT_SPACING : String
+    +STYLE_MEASURE_RIGHT_SPACING : String
+    +STYLE_MIN_BUFFER_SEPARATOR : String
+    +STYLE_MIN_SCORE_TAB_SPACING : String
+    +STYLE_MIN_TOP_SPACING : String
+    +STYLE_REPEAT_ENDING_SPACING : String
+    +STYLE_SCORE_LINE_SPACING : String
+    +STYLE_STRING_SPACING : String
+    +STYLE_TEXT_SPACING : String
+    +STYLE_TIME_SIGNATURE_SPACING : String
+    +STYLE_TRACK_SPACING : String
+    +TABLE_AUTO_SIZE : String
+    +WIDTH : String
+    +WINDOW_TITLE : String
+  }
+  class java_org_herac_tuxguitar_app_system_config_TGConfigManager["TGConfigManager"] {
+    +CONFIGURATION_MODULE : String
+    +TGConfigManager(context: TGContext)
+    +getColorModelConfigValue(key: String) UIColorModel
+    +getFontModelConfigValue(key: String) UIFontModel
+    +getInstance(context: TGContext) TGConfigManager
+    +setValue(key: String, fm: UIFontModel)
+    +setValue(key: String, model: UIColorModel)
+  }
+  class java_org_herac_tuxguitar_app_system_config_TGConfigPropertiesHandler["TGConfigPropertiesHandler"] {
+    -DEFAULT_FILE_PREFIX : String
+    -DEFAULT_FILE_SUFFIX : String
+    -DEFAULT_MODULE : String
+    -DEFAULT_RESOURCE_PREFIX : String
+    -DEFAULT_RESOURCE_SUFFIX : String
+    -PLUGINS_FILE_PREFIX : String
+    -context : TGContext
+    +TGConfigPropertiesHandler(context: TGContext)
+    -getModulePrefix(module: String) String
+    -getModuleSuffix(module: String) String
+    -readDefaultProperties(properties: TGProperties, module: String)
+    +readProperties(properties: TGProperties, module: String)
+    -readStoredProperties(properties: TGProperties, module: String)
+    -storeProperties(properties: TGProperties, module: String)
+    +writeProperties(properties: TGProperties, module: String)
+  }

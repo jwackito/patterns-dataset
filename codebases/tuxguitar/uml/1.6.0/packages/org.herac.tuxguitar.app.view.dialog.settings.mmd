@@ -1,0 +1,34 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_settings_TGSettingsEditor["TGSettingsEditor"] {
+    -config : TGConfigManager
+    -context : TGViewContext
+    -cursorController : TGCursorController
+    -defaults : TGProperties
+    -dialog : UIWindow
+    -options : List<TGSettingsOption>
+    -runnables : List<Runnable>
+    +TGSettingsEditor(context: TGViewContext)
+    +addSyncThread(runnable: Runnable)
+    #applyConfig(force: boolean)
+    #applyConfigWithConfirmation(force: boolean)
+    -createComposites(parent: UILayoutContainer)
+    #dispose()
+    +getConfig() TGConfigManager
+    +getDefaults() TGProperties
+    +getEditor() TablatureEditor
+    +getUIFactory() UIFactory
+    +getViewContext() TGViewContext
+    +getWindow() UIWindow
+    -hideAll()
+    -initOptions(toolBar: UIToolBar, parent: UILayoutContainer)
+    +isDisposed() boolean
+    +loadCursor(cursor: UICursor)
+    +pack()
+    +select(option: TGSettingsOption)
+    #setDefaults()
+    +show()
+    #updateOptions()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_settings_TGSettingsEditorController["TGSettingsEditorController"] {
+    +openView(context: TGViewContext)
+  }

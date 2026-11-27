@@ -1,0 +1,32 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_file_TGFileChooserDialog["TGFileChooserDialog"] {
+    +ATTRIBUTE_CHOOSER_PATH : String
+    +ATTRIBUTE_DEFAULT_EXTENSION : String
+    +ATTRIBUTE_FILE_FORMATS : String
+    +ATTRIBUTE_FILE_NAME : String
+    +ATTRIBUTE_HANDLER : String
+    +ATTRIBUTE_STYLE : String
+    +STYLE_OPEN : Integer
+    +STYLE_SAVE : Integer
+    +createChooser(factory: UIFactory, parent: UIWindow, style: Integer) UIFileChooser
+    +createSupportedFormats(formats: List<TGFileFormat>) List<UIFileChooserFormat>
+    +createUpdateFileNameRunnable(context: TGViewContext, fileName: String) Runnable
+    +handleFileName(context: TGViewContext, fileName: String)
+    +show(context: TGViewContext)
+    +updateFileName(context: TGViewContext, fileName: String)
+    +updateFileNameInNewThread(context: TGViewContext, fileName: String)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_file_TGFileChooserDialogController["TGFileChooserDialogController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_file_TGFileChooserHandler["TGFileChooserHandler"] {
+    <<interface>>
+    ~updateFileName(fileName: String)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_file_TGOpenUrlDialog["TGOpenUrlDialog"] {
+    +openUrl(context: TGContext, url: URL)
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_file_TGOpenUrlDialogController["TGOpenUrlDialogController"] {
+    +openView(context: TGViewContext)
+  }

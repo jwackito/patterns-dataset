@@ -1,0 +1,184 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_track_TGTrackPropertiesDialog["TGTrackPropertiesDialog"] {
+    -MINIMUM_BUTTON_HEIGHT : float
+    -MINIMUM_BUTTON_WIDTH : float
+    -MINIMUM_LEFT_CONTROLS_WIDTH : float
+    -NOTE_NAMES : String[]
+    -channelSelect : UIDropDownSelect<Integer>
+    -colorButton : UIButton
+    -colorButtonBg : UIColor
+    -context : TGViewContext
+    -dialog : UIWindow
+    -nameText : UITextField
+    -tuningText : UIReadOnlyTextField
+    -updateItemsProcess : TGProcess
+    +TGTrackPropertiesDialog(context: TGViewContext)
+    +addListeners()
+    +createOpenViewAction(actionId: String) TGActionProcessorListener
+    +createSyncProcesses()
+    -disposeColorButtonBackground()
+    +findSong() TGSong
+    +findSongManager() TGSongManager
+    +findTrack() TGTrack
+    -getSelectedChannelId() int
+    +getUIFactory() UIFactory
+    -hasChannelChanges(channelId: int) boolean
+    -hasInfoChanges(name: String, color: TGColor) boolean
+    -initButtons()
+    -initListeners()
+    -initTrackInfo(track: TGTrack)
+    -isPercussionChannel() boolean
+    +processEvent(event: TGEvent)
+    +processUpdateEvent(event: TGEvent)
+    +removeListeners()
+    +show()
+    -updateChannelSelect()
+    -updateColorButton()
+    +updateItems()
+    -updateTrackChannel()
+    -updateTrackColor(selection: UIColorModel)
+    -updateTrackInfo(name: String, color: TGColor)
+    -updateTrackName()
+    -updateTuningText()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_track_TGTrackPropertiesDialogController["TGTrackPropertiesDialogController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_track_TGTrackStringCountDialog["TGTrackStringCountDialog"] {
+    +show(context: TGViewContext)
+    +updateTrackTuning(context: TGContext, track: TGTrack, count: Integer)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_track_TGTrackStringCountDialogController["TGTrackStringCountDialogController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningChooserDialog["TGTrackTuningChooserDialog"] {
+    -tuningDialog : TGTrackTuningDialog
+    +TGTrackTuningChooserDialog(tuningDialog: TGTrackTuningDialog)
+    -getValueLabel(value: Integer) String
+    -getValueLabels() String[]
+    +handleSelection(handler: TGTrackTuningChooserHandler, dialog: UIWindow, value: UIDropDownSelect<Integer>) boolean
+    +select(handler: TGTrackTuningChooserHandler)
+    +select(handler: TGTrackTuningChooserHandler, model: TGTrackTuningModel)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningChooserHandler["TGTrackTuningChooserHandler"] {
+    <<interface>>
+    ~handleSelection(model: TGTrackTuningModel)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningDialog["TGTrackTuningDialog"] {
+    -MAX_NOTES : int
+    -MAX_OCTAVES : int
+    -MINIMUM_BUTTON_HEIGHT : float
+    -MINIMUM_BUTTON_WIDTH : float
+    -NOTE_NAMES : String[]
+    -buttonDelete : UIButton
+    -buttonEdit : UIButton
+    -buttonMoveDown : UIButton
+    -buttonMoveUp : UIButton
+    -context : TGViewContext
+    -customPresetItem : UISelectItem<TGTrackTuningGroupEntryModel>
+    -dialog : UIWindow
+    -initialTuning : List<TGTrackTuningModel>
+    -offsetSpinner : UISpinner
+    -stringTransposition : UICheckBox
+    -stringTranspositionApplyToChords : UICheckBox
+    -stringTranspositionTryKeepString : UICheckBox
+    -tuning : List<TGTrackTuningModel>
+    -tuningPresetSelects : List<UIDropDownSelect<TGTrackTuningGroupEntryModel>>
+    -tuningPresets : List<TGTrackTuningPresetModel>
+    -tuningTable : UITable<TGTrackTuningModel>
+    +TGTrackTuningDialog(context: TGViewContext)
+    -addTuningModel(model: TGTrackTuningModel)
+    -areTuningsEqual(a: List<TGTrackTuningModel>, b: List<TGTrackTuningModel>) boolean
+    -createTuningGroupModels(group: TuningGroup) TGTrackTuningGroupModel
+    +createTuningPreset(tuning: TuningPreset) TGTrackTuningPresetModel
+    +createTuningPresetLabel(tuningPreset: TGTrackTuningPresetModel) String
+    +findSong() TGSong
+    +findSongManager() TGSongManager
+    +findTrack() TGTrack
+    +getContext() TGViewContext
+    +getDialog() UIWindow
+    -getTuningFromTrack(track: TGTrack) List<TGTrackTuningModel>
+    +getUIFactory() UIFactory
+    +getValueLabel(value: Integer) String
+    +getValueLabel(value: Integer, octave: boolean) String
+    +getValueLabels() String[]
+    -hasTuningChanges(track: TGTrack, newStrings: List<TGString>) boolean
+    -initButtons(parent: UILayoutContainer)
+    -initTuningOptions(parent: UILayoutContainer, track: TGTrack)
+    -initTuningTable(parent: UILayoutContainer)
+    -isUsingPreset(preset: TGTrackTuningPresetModel) boolean
+    -moveString(delta: int)
+    -onAddTuningModel()
+    -onEditTuningModel()
+    -onRemoveTuningModel()
+    -onSelectPreset(select: UIDropDownSelect<TGTrackTuningGroupEntryModel>)
+    -populatePresetDropDown(select: UIDropDownSelect<TGTrackTuningGroupEntryModel>, group: TGTrackTuningGroupModel)
+    -removeTuningModel(model: TGTrackTuningModel)
+    -shouldTransposeStrings(track: TGTrack, selectedChannelId: int) boolean
+    +show()
+    -updateButtons()
+    -updateTrackTuning() boolean
+    -updateTuningControls()
+    -updateTuningFromPreset(preset: TGTrackTuningModel[])
+    -updateTuningModels(models: List<TGTrackTuningModel>)
+    -updateTuningPresetSelection()
+    -updateTuningTable()
+    -validateTrackTuning(strings: List<TGString>) boolean
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningDialogController["TGTrackTuningDialogController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningGroupEntryModel["TGTrackTuningGroupEntryModel"] {
+    -group : TGTrackTuningGroupModel
+    -parent : TGTrackTuningGroupModel
+    -preset : TGTrackTuningPresetModel
+    +getGroup() TGTrackTuningGroupModel
+    +getParent() TGTrackTuningGroupModel
+    +getPreset() TGTrackTuningPresetModel
+    +setGroup(group: TGTrackTuningGroupModel)
+    +setParent(parent: TGTrackTuningGroupModel)
+    +setPreset(preset: TGTrackTuningPresetModel)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningGroupModel["TGTrackTuningGroupModel"] {
+    -children : TGTrackTuningGroupEntryModel[]
+    -entry : TGTrackTuningGroupEntryModel
+    -name : String
+    +getChildren() TGTrackTuningGroupEntryModel[]
+    +getEntry() TGTrackTuningGroupEntryModel
+    +getName() String
+    +setChildren(children: TGTrackTuningGroupEntryModel[])
+    +setEntry(entry: TGTrackTuningGroupEntryModel)
+    +setName(name: String)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningModel["TGTrackTuningModel"] {
+    -value : Integer
+    +TGTrackTuningModel()
+    +getValue() Integer
+    +setValue(value: Integer)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningPresetModel["TGTrackTuningPresetModel"] {
+    -entry : TGTrackTuningGroupEntryModel
+    -name : String
+    -values : TGTrackTuningModel[]
+    +TGTrackTuningPresetModel()
+    +getEntry() TGTrackTuningGroupEntryModel
+    +getName() String
+    +getValues() TGTrackTuningModel[]
+    +setEntry(entry: TGTrackTuningGroupEntryModel)
+    +setName(name: String)
+    +setValues(values: TGTrackTuningModel[])
+  }
+  java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningChooserDialog --> java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningDialog : tuningDialog
+  java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningDialog --> java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningGroupEntryModel : customPresetItem
+  java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningDialog --> java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningGroupEntryModel : tuningPresetSelects
+  java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningDialog --> java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningModel : initialTuning
+  java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningDialog --> java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningModel : tuning
+  java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningDialog --> java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningModel : tuningTable
+  java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningDialog --> java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningPresetModel : tuningPresets
+  java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningGroupEntryModel --> java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningGroupModel : group
+  java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningGroupEntryModel --> java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningGroupModel : parent
+  java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningGroupEntryModel --> java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningPresetModel : preset
+  java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningGroupModel --> java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningGroupEntryModel : children
+  java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningGroupModel --> java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningGroupEntryModel : entry
+  java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningPresetModel --> java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningGroupEntryModel : entry
+  java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningPresetModel --> java_org_herac_tuxguitar_app_view_dialog_track_TGTrackTuningModel : values

@@ -1,0 +1,42 @@
+classDiagram
+  class java_org_herac_tuxguitar_song_helpers_tuning_TuningGroup["TuningGroup"] {
+    -groups : List<TuningGroup>
+    -name : String
+    -parent : TuningGroup
+    -tunings : List<TuningPreset>
+    +TuningGroup()
+    +TuningGroup(parent: TuningGroup, name: String)
+    +TuningGroup(parent: TuningGroup, name: String, tunings: List<TuningPreset>, groups: List<TuningGroup>)
+    +TuningGroup(tunings: List<TuningPreset>, groups: List<TuningGroup>)
+    +getGroups() List<TuningGroup>
+    +getName() String
+    +getParent() TuningGroup
+    +getTunings() List<TuningPreset>
+  }
+  class java_org_herac_tuxguitar_song_helpers_tuning_TuningManager["TuningManager"] {
+    -allTunings : List<TGTuning>
+    -context : TGContext
+    -treeDepth : int
+    -tuningsRoot : TuningGroup
+    -TuningManager(context: TGContext)
+    -addTuningsToAll(depth: int, prefix: String, group: TuningGroup)
+    +getAllTunings() List<TGTuning>
+    +getInstance(context: TGContext) TuningManager
+    +getTreeDepth() int
+    +getTuningsRoot() TuningGroup
+    -loadTunings()
+  }
+  class java_org_herac_tuxguitar_song_helpers_tuning_TuningPreset["TuningPreset"] {
+    -name : String
+    -parent : TuningGroup
+    -values : int[]
+    +TuningPreset(parent: TuningGroup, name: String, values: int[])
+    +getName() String
+    +getParent() TuningGroup
+    +getValues() int[]
+  }
+  java_org_herac_tuxguitar_song_helpers_tuning_TuningGroup --> java_org_herac_tuxguitar_song_helpers_tuning_TuningGroup : groups
+  java_org_herac_tuxguitar_song_helpers_tuning_TuningGroup --> java_org_herac_tuxguitar_song_helpers_tuning_TuningGroup : parent
+  java_org_herac_tuxguitar_song_helpers_tuning_TuningGroup --> java_org_herac_tuxguitar_song_helpers_tuning_TuningPreset : tunings
+  java_org_herac_tuxguitar_song_helpers_tuning_TuningManager --> java_org_herac_tuxguitar_song_helpers_tuning_TuningGroup : tuningsRoot
+  java_org_herac_tuxguitar_song_helpers_tuning_TuningPreset --> java_org_herac_tuxguitar_song_helpers_tuning_TuningGroup : parent

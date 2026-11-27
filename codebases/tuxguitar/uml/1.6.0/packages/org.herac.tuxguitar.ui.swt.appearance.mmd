@@ -1,0 +1,10 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_swt_appearance_SWTAppearance["SWTAppearance"] {
+    -colorMap : Map<UIColorAppearance, UIColorModel>
+    -display : Display
+    +SWTAppearance(display: Display)
+    +createColorModel(style1: int, style2: int) UIColorModel
+    +createColorModel(style: int) UIColorModel
+    +createColorResolvers()
+    +getColorModel(colorAppearance: UIColorAppearance) UIColorModel
+  }

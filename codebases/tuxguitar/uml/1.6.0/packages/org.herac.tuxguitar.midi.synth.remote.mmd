@@ -1,0 +1,95 @@
+classDiagram
+  class java_org_herac_tuxguitar_midi_synth_remote_TGAbstractCommand["TGAbstractCommand"] {
+    <<abstract>>
+    -CHARSET : Charset
+    -connection : TGConnection
+    +TGAbstractCommand(connection: TGConnection)
+    +getConnection() TGConnection
+    +readBoolean() Boolean
+    +readBytes(buffer: byte[])
+    +readBytes(length: int) byte[]
+    +readFloat() Float
+    +readInteger() Integer
+    +readString() String
+    +safeProcess() T
+    +safeProcess(defaultValue: T) T
+    +writeBoolean(value: Boolean)
+    +writeBytes(bytes: byte[])
+    +writeFloat(value: float)
+    +writeInteger(value: Integer)
+    +writeString(value: String)
+  }
+  class java_org_herac_tuxguitar_midi_synth_remote_TGClientProcess["TGClientProcess"] {
+    -context : TGContext
+    -process : Process
+    +TGClientProcess(context: TGContext)
+    +isAlive() boolean
+    +printIOStream(printStream: PrintStream, inputStream: InputStream)
+    +startIOStreamLoop()
+    +startIOStreamThread()
+    +startProcess(starter: TGClientStarter, sessionId: Integer, serverPort: Integer)
+    +startSession(starter: TGClientStarter, sessionId: Integer, serverPort: Integer)
+  }
+  class java_org_herac_tuxguitar_midi_synth_remote_TGClientStarter["TGClientStarter"] {
+    <<interface>>
+    ~createClientCommand(sessionId: Integer, serverPort: Integer) String[]
+    ~getWorkingDir() String
+  }
+  class java_org_herac_tuxguitar_midi_synth_remote_TGCommand["TGCommand"] {
+    <<interface>>
+    ~process() T
+  }
+  class java_org_herac_tuxguitar_midi_synth_remote_TGConnection["TGConnection"] {
+    -closed : boolean
+    -inputStream : InputStream
+    -outputStream : OutputStream
+    -socket : Socket
+    +TGConnection(socket: Socket)
+    +close()
+    +getInputStream() InputStream
+    +getOutputStream() OutputStream
+    +getSocket() Socket
+    +isClosed() boolean
+  }
+  class java_org_herac_tuxguitar_midi_synth_remote_TGRemoteException["TGRemoteException"] {
+    -serialVersionUID : long
+    +TGRemoteException()
+    +TGRemoteException(cause: Throwable)
+    +TGRemoteException(message: String)
+    +TGRemoteException(message: String, cause: Throwable)
+  }
+  class java_org_herac_tuxguitar_midi_synth_remote_TGRemoteHost["TGRemoteHost"] {
+    -connections : Map<Integer, TGSession>
+    -context : TGContext
+    -lock : Object
+    -serverSocket : ServerSocket
+    +TGRemoteHost(context: TGContext)
+    +createSession(starter: TGClientStarter) TGSession
+    +fireServerSocket()
+    +getDefaultSocketPort() Integer
+    +getInstance(context: TGContext) TGRemoteHost
+    +getNextSessionId() Integer
+    +getSession(sessionId: Integer) TGSession
+    +getSocketHost() InetAddress
+    +isServerSocketOpen() boolean
+    +processClientSocket(clientSocket: Socket)
+    +processServerSocket()
+  }
+  class java_org_herac_tuxguitar_midi_synth_remote_TGSession["TGSession"] {
+    -connection : TGConnection
+    -id : Integer
+    +TGSession(id: Integer, connection: TGConnection)
+    +close()
+    +getConnection() TGConnection
+    +getId() Integer
+    +isClosed() boolean
+  }
+  class java_org_herac_tuxguitar_midi_synth_remote_TGStartSessionCommand["TGStartSessionCommand"] {
+    +TGStartSessionCommand(connection: TGConnection)
+    +process() TGSession
+  }
+  java_org_herac_tuxguitar_midi_synth_remote_TGAbstractCommand --> java_org_herac_tuxguitar_midi_synth_remote_TGConnection : connection
+  java_org_herac_tuxguitar_midi_synth_remote_TGAbstractCommand ..|> java_org_herac_tuxguitar_midi_synth_remote_TGCommand
+  java_org_herac_tuxguitar_midi_synth_remote_TGRemoteHost --> java_org_herac_tuxguitar_midi_synth_remote_TGSession : connections
+  java_org_herac_tuxguitar_midi_synth_remote_TGSession --> java_org_herac_tuxguitar_midi_synth_remote_TGConnection : connection
+  java_org_herac_tuxguitar_midi_synth_remote_TGStartSessionCommand --|> java_org_herac_tuxguitar_midi_synth_remote_TGAbstractCommand

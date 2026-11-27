@@ -1,0 +1,28 @@
+classDiagram
+  class java_org_herac_tuxguitar_cocoa_menu_MacMenu["MacMenu"] {
+    -context : TGContext
+    -enabled : boolean
+    -kAboutMenuItem : long
+    -kPreferencesMenuItem : long
+    -sel_aboutMenuItemSelected_ : long
+    -sel_preferencesMenuItemSelected_ : long
+    +MacMenu(context: TGContext)
+    +callbackProc(id: long, sel: long, arg0: long) long
+    +callbackProc32(id: int, sel: int, arg0: int) int
+    +callbackProc64(id: long, sel: long, arg0: long) long
+    -executeAction(actionId: String)
+    +handleAboutCommand() long
+    +handlePreferencesCommand() long
+    +handleQuitCommand() long
+    +init()
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+  }
+  class java_org_herac_tuxguitar_cocoa_menu_MacMenuPlugin["MacMenuPlugin"] {
+    -macMenu : MacMenu
+    +connect(context: TGContext)
+    +disconnect(context: TGContext)
+    +getModuleId() String
+    +setEnabled(context: TGContext, enabled: boolean)
+  }
+  java_org_herac_tuxguitar_cocoa_menu_MacMenuPlugin --> java_org_herac_tuxguitar_cocoa_menu_MacMenu : macMenu

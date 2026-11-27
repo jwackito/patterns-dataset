@@ -1,0 +1,159 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBar["TGEditToolBar"] {
+    -SCROLL_INCREMENT : int
+    -control : UIScrollBarPanel
+    -sectionContainer : UIPanel
+    -TGEditToolBar(context: TGContext)
+    +createSection(section: TGEditToolBarSection)
+    +createSections()
+    +createToolBar(parent: UIContainer, visible: boolean)
+    +getControl() UIScrollBarPanel
+    +getInstance(context: TGContext) TGEditToolBar
+    +onFocusGained(event: UIFocusEvent)
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarController["TGEditToolBarController"] {
+    +toggleView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSection["TGEditToolBarSection"] {
+    <<abstract>>
+    -sectionTitle : String
+    -toolBar : TGEditToolBar
+    -toolBarContainer : UILegendPanel
+    +TGEditToolBarSection(toolBar: TGEditToolBar, sectionTitle: String)
+    +createActionProcessor(actionId: String) TGActionProcessorListener
+    +createSection(container: UIContainer) UIControl
+    +createSectionToolBars()
+    +createToolBar() UIToolBar
+    +getIconManager() TGIconManager
+    +getSong() TGSong
+    +getTablature() Tablature
+    +getText(key: String) String
+    +getToolBar() TGEditToolBar
+    +loadIcons()
+    +loadProperties()
+    +loadSectionIcons()
+    +loadSectionProperties()
+    +updateItems()
+    +updateSectionItems()
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSectionBeat["TGEditToolBarSectionBeat"] {
+    -SECTION_TITLE : String
+    -chordMenu : UIToolActionMenuItem
+    -strokeDown : UIToolCheckableItem
+    -strokeUp : UIToolCheckableItem
+    -text : UIToolCheckableItem
+    +TGEditToolBarSectionBeat(toolBar: TGEditToolBar)
+    +createSectionToolBars()
+    +loadSectionIcons()
+    +loadSectionProperties()
+    +processInsertChordAction(chord: TGChord)
+    +updateMenuItems()
+    +updateSectionItems()
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSectionComposition["TGEditToolBarSectionComposition"] {
+    -SECTION_TITLE : String
+    -repeatAlternative : UIToolCheckableItem
+    -repeatClose : UIToolCheckableItem
+    -repeatOpen : UIToolCheckableItem
+    -tempo : UIToolActionItem
+    -timeSignature : UIToolActionItem
+    +TGEditToolBarSectionComposition(toolBar: TGEditToolBar)
+    +createSectionToolBars()
+    +loadSectionIcons()
+    +loadSectionProperties()
+    +updateSectionItems()
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSectionDuration["TGEditToolBarSectionDuration"] {
+    -DURATION_VALUE : String
+    -SECTION_TITLE : String
+    -divisionTypeItem : UIToolActionMenuItem
+    -divisionTypeMenuItems : List<UIMenuCheckableItem>
+    -dotted : UIToolCheckableItem
+    -doubleDotted : UIToolCheckableItem
+    -durationActions : Map<Integer, String>
+    -durationNameKeys : Map<Integer, String>
+    -durationToolItems : List<UIToolCheckableItem>
+    -tiedNote : UIToolCheckableItem
+    +TGEditToolBarSectionDuration(toolBar: TGEditToolBar)
+    -createDivisionType(tgDivisionTypeSrc: TGDivisionType) TGDivisionType
+    -createDivisionTypeAction(tgDivisionType: TGDivisionType) TGActionProcessorListener
+    -createDivisionTypeMenuItem(divisionType: TGDivisionType) UIMenuCheckableItem
+    -createDurationActions()
+    -createDurationNames()
+    -createDurationToolItem(toolBar: UIToolBar, value: int) UIToolCheckableItem
+    +createSectionToolBars()
+    -findDurationAction(value: int) String
+    -findDurationIcon(value: int) UIImage
+    -findDurationNameKey(value: int) String
+    -loadDivisionTypeMenuProperties()
+    -loadDurationToolIcons()
+    -loadDurationToolProperties(selection: int)
+    +loadSectionIcons()
+    +loadSectionProperties()
+    -toggleDivisionType()
+    -updateDivisionTypeMenuItems(selection: TGDivisionType, running: boolean)
+    -updateDurationToolItems(selection: int, running: boolean)
+    +updateSectionItems()
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSectionDynamic["TGEditToolBarSectionDynamic"] {
+    -SECTION_TITLE : String
+    -VELOCITY_VALUE : String
+    -dynamicNameKeys : Map<Integer, String>
+    -menuItems : List<UIToolCheckableItem>
+    +TGEditToolBarSectionDynamic(toolBar: TGEditToolBar)
+    +createChangeVelocityAction(velocity: Integer) TGActionProcessorListener
+    +createSectionToolBars()
+    -createToolItem(toolBar: UIToolBar, velocity: int) UIToolCheckableItem
+    -getDynamicIcon(velocity: int) UIImage
+    -getNameKey(velocity: int) String
+    +loadSectionIcons()
+    +loadSectionProperties()
+    +updateSectionItems()
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSectionEdit["TGEditToolBarSectionEdit"] {
+    -SECTION_TITLE : String
+    -modeEdition : UIToolCheckableItem
+    -modeSelection : UIToolCheckableItem
+    -notNaturalKey : UIToolCheckableItem
+    -voice1 : UIToolCheckableItem
+    -voice2 : UIToolCheckableItem
+    +TGEditToolBarSectionEdit(toolBar: TGEditToolBar)
+    +createSectionToolBars()
+    +loadSectionIcons()
+    +loadSectionProperties()
+    +updateSectionItems()
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSectionEffect["TGEditToolBarSectionEffect"] {
+    -SECTION_TITLE : String
+    -accentuatedNote : UIToolCheckableItem
+    -bend : UIToolCheckableItem
+    -deadNote : UIToolCheckableItem
+    -fadeIn : UIToolCheckableItem
+    -ghostNote : UIToolCheckableItem
+    -graceNote : UIToolCheckableItem
+    -hammer : UIToolCheckableItem
+    -harmonicNote : UIToolCheckableItem
+    -heavyAccentuatedNote : UIToolCheckableItem
+    -palmMute : UIToolCheckableItem
+    -popping : UIToolCheckableItem
+    -slapping : UIToolCheckableItem
+    -slide : UIToolCheckableItem
+    -staccato : UIToolCheckableItem
+    -tapping : UIToolCheckableItem
+    -tremoloBar : UIToolCheckableItem
+    -tremoloPicking : UIToolCheckableItem
+    -trill : UIToolCheckableItem
+    -vibrato : UIToolCheckableItem
+    +TGEditToolBarSectionEffect(toolBar: TGEditToolBar)
+    +createSectionToolBars()
+    +loadSectionIcons()
+    +loadSectionProperties()
+    +updateSectionItems()
+  }
+  java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSection --> java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBar : toolBar
+  java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSectionBeat --|> java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSection
+  java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSectionComposition --|> java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSection
+  java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSectionDuration --|> java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSection
+  java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSectionDynamic --|> java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSection
+  java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSectionEdit --|> java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSection
+  java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSectionEffect --|> java_org_herac_tuxguitar_app_view_toolbar_edit_TGEditToolBarSection

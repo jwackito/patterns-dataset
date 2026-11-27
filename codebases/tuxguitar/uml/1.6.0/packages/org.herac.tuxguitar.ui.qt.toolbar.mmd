@@ -1,0 +1,145 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_qt_toolbar_QTToolAbstractButtonItem["QTToolAbstractButtonItem"] {
+    -image : UIImage
+    +QTToolAbstractButtonItem(button: T, parent: QTToolBar)
+    +getImage() UIImage
+    +getText() String
+    +setImage(image: UIImage)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_qt_toolbar_QTToolActionItem["QTToolActionItem"] {
+    -selectionListener : QTSelectionListenerManager
+    +QTToolActionItem(parent: QTToolBar)
+    +addSelectionListener(listener: UISelectionListener)
+    +removeSelectionListener(listener: UISelectionListener)
+  }
+  class java_org_herac_tuxguitar_ui_qt_toolbar_QTToolActionMenuItem["QTToolActionMenuItem"] {
+    -ARROW_WIDTH : int
+    -actionItem : QTToolActionItem
+    -menuItem : QTToolMenuItem
+    +QTToolActionMenuItem(parent: QTToolBar)
+    +addSelectionListener(listener: UISelectionListener)
+    +getImage() UIImage
+    +getMenu() UIMenu
+    +getText() String
+    +getToolTipText() String
+    +isEnabled() boolean
+    +removeSelectionListener(listener: UISelectionListener)
+    +setEnabled(enabled: boolean)
+    +setImage(image: UIImage)
+    +setText(text: String)
+    +setToolTipText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_qt_toolbar_QTToolBar["QTToolBar"] {
+    +ITEM_MARGIN : int
+    +MANAGED : String
+    -controlAttributes : Map<UIControl, UILayoutAttributes>
+    +QTToolBar(container: QTContainer, orientation: Orientation)
+    +addChild(uiControl: QTWidget<? extends QWidget>)
+    +computeIconSize()
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +createActionItem() UIToolActionItem
+    +createActionMenuItem() UIToolActionMenuItem
+    +createCheckItem() UIToolCheckableItem
+    +createCustomItem() UIToolCustomItem
+    +createMenuItem() UIToolMenuItem
+    +createSeparator() UIComponent
+    -findHeight(r: UISize) float
+    -findSize(r: QRect) int
+    -findSize(r: UISize) float
+    +get(control: UIControl, key: String) T
+    +get(control: UIControl, key: String, defaultValue: T) T
+    +getContainerControl() QWidget
+    +getControlAttributes(control: UIControl) UILayoutAttributes
+    +hasWidget(widget: QWidget) boolean
+    +isHorizontal() boolean
+    +layout()
+    +layout(bounds: UIRectangle)
+    +set(control: UIControl, key: String, value: T)
+    +setBounds(bounds: UIRectangle)
+  }
+  class java_org_herac_tuxguitar_ui_qt_toolbar_QTToolCheckableItem["QTToolCheckableItem"] {
+    +QTToolCheckableItem(parent: QTToolBar)
+    +isChecked() boolean
+    +setChecked(checked: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_qt_toolbar_QTToolCustomItem["QTToolCustomItem"] {
+    -control : QTWidget<? extends QWidget>
+    +QTToolCustomItem(parent: QTToolBar)
+    +addChild(uiControl: QTWidget<? extends QWidget>)
+    +addDisposeListener(listener: UIDisposeListener)
+    +addFocusGainedListener(listener: UIFocusGainedListener)
+    +addFocusLostListener(listener: UIFocusLostListener)
+    +addKeyPressedListener(listener: UIKeyPressedListener)
+    +addKeyReleasedListener(listener: UIKeyReleasedListener)
+    +addMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    +addMouseDownListener(listener: UIMouseDownListener)
+    +addMouseDragListener(listener: UIMouseDragListener)
+    +addMouseEnterListener(listener: UIMouseEnterListener)
+    +addMouseExitListener(listener: UIMouseExitListener)
+    +addMouseMoveListener(listener: UIMouseMoveListener)
+    +addMouseUpListener(listener: UIMouseUpListener)
+    +addMouseWheelListener(listener: UIMouseWheelListener)
+    +addResizeListener(listener: UIResizeListener)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +dispose()
+    +getBgColor() UIColor
+    +getChildren() List<UIControl>
+    +getContainerControl() QWidget
+    +getCursor() UICursor
+    +getData(key: String) Data
+    +getFgColor() UIColor
+    +getFont() UIFont
+    +getLayoutAttribute(key: String) T
+    +getPopupMenu() UIPopupMenu
+    +redraw()
+    +removeChild(uiControl: QTWidget<? extends QWidget>)
+    +removeDisposeListener(listener: UIDisposeListener)
+    +removeFocusGainedListener(listener: UIFocusGainedListener)
+    +removeFocusLostListener(listener: UIFocusLostListener)
+    +removeKeyPressedListener(listener: UIKeyPressedListener)
+    +removeKeyReleasedListener(listener: UIKeyReleasedListener)
+    +removeMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    +removeMouseDownListener(listener: UIMouseDownListener)
+    +removeMouseDragListener(listener: UIMouseDragListener)
+    +removeMouseEnterListener(listener: UIMouseEnterListener)
+    +removeMouseExitListener(listener: UIMouseExitListener)
+    +removeMouseMoveListener(listener: UIMouseMoveListener)
+    +removeMouseUpListener(listener: UIMouseUpListener)
+    +removeMouseWheelListener(listener: UIMouseWheelListener)
+    +removeResizeListener(listener: UIResizeListener)
+    +setBgColor(color: UIColor)
+    +setBounds(bounds: UIRectangle)
+    +setCursor(cursor: UICursor)
+    +setData(key: String, data: Data)
+    +setFgColor(color: UIColor)
+    +setFocus()
+    +setFont(font: UIFont)
+    +setLayoutAttribute(key: String, value: T)
+    +setPopupMenu(menu: UIPopupMenu)
+  }
+  class java_org_herac_tuxguitar_ui_qt_toolbar_QTToolItem["QTToolItem"] {
+    <<abstract>>
+    +QTToolItem(control: T, toolBar: QTToolBar)
+    +getToolBar() QTToolBar
+  }
+  class java_org_herac_tuxguitar_ui_qt_toolbar_QTToolMenuItem["QTToolMenuItem"] {
+    -menu : UIPopupMenu
+    +QTToolMenuItem(parent: QTToolBar)
+    +getMenu() UIMenu
+    +openMenu()
+  }
+  class java_org_herac_tuxguitar_ui_qt_toolbar_QTToolSeparatorItem["QTToolSeparatorItem"] {
+    -action : QAction
+    +QTToolSeparatorItem(parent: QTToolBar)
+    +QTToolSeparatorItem(parent: QTToolBar, action: QAction)
+    +dispose()
+  }
+  java_org_herac_tuxguitar_ui_qt_toolbar_QTToolAbstractButtonItem --|> java_org_herac_tuxguitar_ui_qt_toolbar_QTToolItem
+  java_org_herac_tuxguitar_ui_qt_toolbar_QTToolActionItem --|> java_org_herac_tuxguitar_ui_qt_toolbar_QTToolAbstractButtonItem
+  java_org_herac_tuxguitar_ui_qt_toolbar_QTToolActionMenuItem --> java_org_herac_tuxguitar_ui_qt_toolbar_QTToolActionItem : actionItem
+  java_org_herac_tuxguitar_ui_qt_toolbar_QTToolActionMenuItem --> java_org_herac_tuxguitar_ui_qt_toolbar_QTToolMenuItem : menuItem
+  java_org_herac_tuxguitar_ui_qt_toolbar_QTToolCheckableItem --|> java_org_herac_tuxguitar_ui_qt_toolbar_QTToolActionItem
+  java_org_herac_tuxguitar_ui_qt_toolbar_QTToolCustomItem --|> java_org_herac_tuxguitar_ui_qt_toolbar_QTToolItem
+  java_org_herac_tuxguitar_ui_qt_toolbar_QTToolMenuItem --|> java_org_herac_tuxguitar_ui_qt_toolbar_QTToolAbstractButtonItem
+  java_org_herac_tuxguitar_ui_qt_toolbar_QTToolSeparatorItem --|> java_org_herac_tuxguitar_ui_qt_toolbar_QTToolItem

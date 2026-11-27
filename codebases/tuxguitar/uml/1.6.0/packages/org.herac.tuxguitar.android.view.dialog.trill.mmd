@@ -1,0 +1,25 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_trill_TGTrillDialog["TGTrillDialog"] {
+    +TGTrillDialog()
+    +cleanEffect()
+    +createFretValues() TGSelectableItem[]
+    +createTrill() TGEffectTrill
+    +fillDuration(id: int, value: int, selection: int)
+    +fillDurations()
+    +fillFret()
+    +findSelectedDuration() int
+    +findSelectedFret() int
+    +getBeat() TGBeat
+    +getMeasure() TGMeasure
+    +getNote() TGNote
+    +getSongManager() TGSongManager
+    +getString() TGString
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +updateEffect()
+    +updateEffect(effect: TGEffectTrill)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_trill_TGTrillDialogController["TGTrillDialogController"] {
+    +createNewInstance() TGTrillDialog
+  }

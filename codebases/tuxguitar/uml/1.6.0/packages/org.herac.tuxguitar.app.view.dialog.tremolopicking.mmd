@@ -1,0 +1,13 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_tremolopicking_TGTremoloPickingDialog["TGTremoloPickingDialog"] {
+    -eighthButton : UIRadioButton
+    -sixTeenthButton : UIRadioButton
+    -thirtySecondButton : UIRadioButton
+    +TGTremoloPickingDialog()
+    +changeTremoloPicking(context: TGContext, noteRange: TGNoteRange, effect: TGEffectTremoloPicking)
+    +getTremoloPicking() TGEffectTremoloPicking
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_tremolopicking_TGTremoloPickingDialogController["TGTremoloPickingDialogController"] {
+    +openView(context: TGViewContext)
+  }

@@ -1,0 +1,108 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_action_TGActionAdapterManager_124a0505["TGActionAdapterManager"] {
+    -actionContextFactory : TGActionContextFactory
+    -context : TGContext
+    -disableOnPlayInterceptor : TGDisableOnPlayInterceptor
+    -errorHandler : TGActionErrorHandler
+    -keyBindingActionIds : List<String>
+    -lockableActionListener : TGLockableActionListener
+    -syncThreadInterceptor : TGSyncThreadInterceptor
+    -updatableActionListener : TGUpdateListener
+    -TGActionAdapterManager(context: TGContext)
+    +getContext() TGContext
+    +getDisableOnPlayInterceptor() TGDisableOnPlayInterceptor
+    +getInstance(context: TGContext) TGActionAdapterManager
+    +getKeyBindingActionIds() List<String>
+    +getLockableActionListener() TGLockableActionListener
+    +getSyncThreadInterceptor() TGSyncThreadInterceptor
+    +getUpdatableActionListener() TGUpdateListener
+    +initialize()
+    -initializeDefaultActions()
+    -initializeHandlers()
+  }
+  class java_org_herac_tuxguitar_app_action_TGActionAdapterManager_b74adeb9["TGActionAdapterManager"] {
+    -actionContextFactory : TGActionContextFactory
+    -context : TGContext
+    -disableOnPlayInterceptor : TGDisableOnPlayInterceptor
+    -documentModifierListener : TGDocumentModifierListener
+    -errorHandler : TGActionErrorHandler
+    -keyBindingActionIds : TGActionIdList
+    -lockableActionListener : TGLockableActionListener
+    -stopTransportInterceptor : TGStopTransportInterceptor
+    -syncThreadInterceptor : TGSyncThreadInterceptor
+    -undoableActionListener : TGUndoableActionListener
+    -unsavedDocumentInterceptor : TGUnsavedDocumentInterceptor
+    -updatableActionListener : TGUpdateListener
+    -TGActionAdapterManager(context: TGContext)
+    +getContext() TGContext
+    +getDisableOnPlayInterceptor() TGDisableOnPlayInterceptor
+    +getDocumentModifierListener() TGDocumentModifierListener
+    +getInstance(context: TGContext) TGActionAdapterManager
+    +getKeyBindingActionIds() TGActionIdList
+    +getLockableActionListener() TGLockableActionListener
+    +getStopTransportInterceptor() TGStopTransportInterceptor
+    +getSyncThreadInterceptor() TGSyncThreadInterceptor
+    +getUndoableActionListener() TGUndoableActionListener
+    +getUnsavedDocumentInterceptor() TGUnsavedDocumentInterceptor
+    +getUpdatableActionListener() TGUpdateListener
+    +initialize()
+    -initializeDefaultActions()
+    -initializeHandlers()
+  }
+  class java_org_herac_tuxguitar_app_action_TGActionContextFactoryImpl_9b23eeb3["TGActionContextFactoryImpl"] {
+    +createActionContext() TGActionContext
+  }
+  class java_org_herac_tuxguitar_app_action_TGActionContextFactoryImpl_eaec66b9["TGActionContextFactoryImpl"] {
+    +createActionContext() TGActionContext
+  }
+  class java_org_herac_tuxguitar_app_action_TGActionContextImpl_939fd49c["TGActionContextImpl"] {
+    +TGActionContextImpl()
+  }
+  class java_org_herac_tuxguitar_app_action_TGActionContextImpl_a25ca4e9["TGActionContextImpl"] {
+    +TGActionContextImpl()
+  }
+  class java_org_herac_tuxguitar_app_action_TGActionIdList["TGActionIdList"] {
+    -actionIds : List<String>
+    +TGActionIdList()
+    +addActionId(actionId: String)
+    +addActionIds(actionIds: String[])
+    +getActionIds() List<String>
+    +hasActionId(actionId: String) boolean
+    +removeActionId(actionId: String)
+  }
+  class java_org_herac_tuxguitar_app_action_TGActionMap_1e1b7fce["TGActionMap"] {
+    -map : Map<String, T>
+    +TGActionMap()
+    +get(actionId: String) T
+    +set(actionId: String, value: T)
+  }
+  class java_org_herac_tuxguitar_app_action_TGActionMap_f09b76ff["TGActionMap"] {
+    -map : Map<String, T>
+    +TGActionMap()
+    +get(actionId: String) T
+    +set(actionId: String, value: T)
+  }
+  class java_org_herac_tuxguitar_app_action_TGActionProcessorListener_5e94698b["TGActionProcessorListener"] {
+    +PROPERTY_ACTION_ATTRIBUTES : String
+    +PROPERTY_UI_EVENT : String
+    +TGActionProcessorListener(context: TGContext, actionName: String)
+    +createWidgetAttributes(event: UIEvent) Map<String, Object>
+    +onClose(event: UICloseEvent)
+    +onMouseDoubleClick(event: UIMouseEvent)
+    +onMouseDown(event: UIMouseEvent)
+    +onMouseUp(event: UIMouseEvent)
+    +onSelect(event: UISelectionEvent)
+    +processEvent(event: UIEvent)
+  }
+  class java_org_herac_tuxguitar_app_action_TGActionProcessorListener_9a7e02a7["TGActionProcessorListener"] {
+    +TGActionProcessorListener(context: TGContext, actionName: String)
+    +actionPerformed(e: ActionEvent)
+    +createRealTimeAttributes(e: AWTEvent) Map<String, Object>
+    +mouseClicked(e: MouseEvent)
+    +mouseEntered(e: MouseEvent)
+    +mouseExited(e: MouseEvent)
+    +mousePressed(e: MouseEvent)
+    +mouseReleased(e: MouseEvent)
+    +processEvent(e: AWTEvent)
+  }
+  java_org_herac_tuxguitar_app_action_TGActionAdapterManager_b74adeb9 --> java_org_herac_tuxguitar_app_action_TGActionIdList : keyBindingActionIds

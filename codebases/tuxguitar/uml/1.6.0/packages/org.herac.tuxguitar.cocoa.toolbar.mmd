@@ -1,0 +1,32 @@
+classDiagram
+  class java_org_herac_tuxguitar_cocoa_toolbar_MacToolbar["MacToolbar"] {
+    -NSWindowToolbarButton : long
+    -SWT_OBJECT : byte[]
+    -delegate : MacToolbarDelegate
+    -delegateRef : long
+    -enabled : boolean
+    -sel_toolbarButtonClicked_ : long
+    +MacToolbar()
+    +callbackProc(id: long, sel: long, arg0: long) long
+    +callbackProc32(id: int, sel: int, arg0: int) int
+    +callbackProc64(id: long, sel: long, arg0: long) long
+    +finalize()
+    +handleToogleToolbarCommand() long
+    +init(shell: Shell)
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+  }
+  class java_org_herac_tuxguitar_cocoa_toolbar_MacToolbarAction["MacToolbarAction"] {
+    #toogleToolbar()
+  }
+  class java_org_herac_tuxguitar_cocoa_toolbar_MacToolbarDelegate["MacToolbarDelegate"] {
+    +MacToolbarDelegate()
+  }
+  class java_org_herac_tuxguitar_cocoa_toolbar_MacToolbarPlugin["MacToolbarPlugin"] {
+    -macToolbar : MacToolbar
+    +connect(context: TGContext)
+    +disconnect(context: TGContext)
+    +getModuleId() String
+  }
+  java_org_herac_tuxguitar_cocoa_toolbar_MacToolbar --> java_org_herac_tuxguitar_cocoa_toolbar_MacToolbarDelegate : delegate
+  java_org_herac_tuxguitar_cocoa_toolbar_MacToolbarPlugin --> java_org_herac_tuxguitar_cocoa_toolbar_MacToolbar : macToolbar

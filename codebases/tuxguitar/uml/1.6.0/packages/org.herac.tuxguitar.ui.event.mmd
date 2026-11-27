@@ -1,0 +1,402 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_event_UICheckTableSelectionEvent["UICheckTableSelectionEvent"] {
+    -selectedItem : UITableItem<T>
+    +UICheckTableSelectionEvent(control: UIComponent, selectedItem: UITableItem<T>)
+    +getSelectedItem() UITableItem<T>
+  }
+  class java_org_herac_tuxguitar_ui_event_UICheckTableSelectionListener["UICheckTableSelectionListener"] {
+    <<interface>>
+    ~onSelect(event: UICheckTableSelectionEvent<T>)
+  }
+  class java_org_herac_tuxguitar_ui_event_UICheckTableSelectionListenerManager["UICheckTableSelectionListenerManager"] {
+    -listeners : List<UICheckTableSelectionListener<T>>
+    +UICheckTableSelectionListenerManager()
+    +addListener(listener: UICheckTableSelectionListener<T>)
+    +isEmpty() boolean
+    +onSelect(event: UICheckTableSelectionEvent<T>)
+    +removeListener(listener: UICheckTableSelectionListener<T>)
+  }
+  class java_org_herac_tuxguitar_ui_event_UICloseEvent["UICloseEvent"] {
+    +UICloseEvent(control: UIComponent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UICloseListener["UICloseListener"] {
+    <<interface>>
+    ~onClose(event: UICloseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UICloseListenerManager["UICloseListenerManager"] {
+    -listeners : List<UICloseListener>
+    +UICloseListenerManager()
+    +addListener(listener: UICloseListener)
+    +isEmpty() boolean
+    +onClose(event: UICloseEvent)
+    +removeListener(listener: UICloseListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIDisposeEvent["UIDisposeEvent"] {
+    +UIDisposeEvent(control: UIComponent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIDisposeListener["UIDisposeListener"] {
+    <<interface>>
+    ~onDispose(event: UIDisposeEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIDisposeListenerManager["UIDisposeListenerManager"] {
+    -listeners : List<UIDisposeListener>
+    +UIDisposeListenerManager()
+    +addListener(listener: UIDisposeListener)
+    +isEmpty() boolean
+    +onDispose(event: UIDisposeEvent)
+    +removeListener(listener: UIDisposeListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIEvent["UIEvent"] {
+    -control : UIComponent
+    +UIEvent(control: UIComponent)
+    +getComponent() UIComponent
+  }
+  class java_org_herac_tuxguitar_ui_event_UIFocusEvent["UIFocusEvent"] {
+    +UIFocusEvent(control: UIComponent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIFocusGainedListener["UIFocusGainedListener"] {
+    <<interface>>
+    ~onFocusGained(event: UIFocusEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIFocusGainedListenerManager["UIFocusGainedListenerManager"] {
+    -listeners : List<UIFocusGainedListener>
+    +UIFocusGainedListenerManager()
+    +addListener(listener: UIFocusGainedListener)
+    +isEmpty() boolean
+    +onFocusGained(event: UIFocusEvent)
+    +removeListener(listener: UIFocusGainedListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIFocusLostListener["UIFocusLostListener"] {
+    <<interface>>
+    ~onFocusLost(event: UIFocusEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIFocusLostListenerManager["UIFocusLostListenerManager"] {
+    -listeners : List<UIFocusLostListener>
+    +UIFocusLostListenerManager()
+    +addListener(listener: UIFocusLostListener)
+    +isEmpty() boolean
+    +onFocusLost(event: UIFocusEvent)
+    +removeListener(listener: UIFocusLostListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIKeyEvent["UIKeyEvent"] {
+    -keyCombination : UIKeyCombination
+    +UIKeyEvent(control: UIComponent, keyCombination: UIKeyCombination)
+    +getKeyCombination() UIKeyCombination
+  }
+  class java_org_herac_tuxguitar_ui_event_UIKeyPressedListener["UIKeyPressedListener"] {
+    <<interface>>
+    ~onKeyPressed(event: UIKeyEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIKeyPressedListenerManager["UIKeyPressedListenerManager"] {
+    -listeners : List<UIKeyPressedListener>
+    +UIKeyPressedListenerManager()
+    +addListener(listener: UIKeyPressedListener)
+    +isEmpty() boolean
+    +onKeyPressed(event: UIKeyEvent)
+    +removeListener(listener: UIKeyPressedListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIKeyReleasedListener["UIKeyReleasedListener"] {
+    <<interface>>
+    ~onKeyReleased(event: UIKeyEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIKeyReleasedListenerManager["UIKeyReleasedListenerManager"] {
+    -listeners : List<UIKeyReleasedListener>
+    +UIKeyReleasedListenerManager()
+    +addListener(listener: UIKeyReleasedListener)
+    +isEmpty() boolean
+    +onKeyReleased(event: UIKeyEvent)
+    +removeListener(listener: UIKeyReleasedListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UILinkEvent["UILinkEvent"] {
+    -link : String
+    +UILinkEvent(control: UIComponent, link: String)
+    +getLink() String
+  }
+  class java_org_herac_tuxguitar_ui_event_UILinkListener["UILinkListener"] {
+    <<interface>>
+    ~onLinkSelect(event: UILinkEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UILinkListenerManager["UILinkListenerManager"] {
+    -listeners : List<UILinkListener>
+    +UILinkListenerManager()
+    +addListener(listener: UILinkListener)
+    +isEmpty() boolean
+    +onLinkSelect(event: UILinkEvent)
+    +removeListener(listener: UILinkListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMenuEvent["UIMenuEvent"] {
+    +UIMenuEvent(control: UIComponent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMenuHideListener["UIMenuHideListener"] {
+    <<interface>>
+    ~onMenuHide(event: UIMenuEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMenuHideListenerManager["UIMenuHideListenerManager"] {
+    -listeners : List<UIMenuHideListener>
+    +UIMenuHideListenerManager()
+    +addListener(listener: UIMenuHideListener)
+    +isEmpty() boolean
+    +onMenuHide(event: UIMenuEvent)
+    +removeListener(listener: UIMenuHideListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMenuShowListener["UIMenuShowListener"] {
+    <<interface>>
+    ~onMenuShow(event: UIMenuEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMenuShowListenerManager["UIMenuShowListenerManager"] {
+    -listeners : List<UIMenuShowListener>
+    +UIMenuShowListenerManager()
+    +addListener(listener: UIMenuShowListener)
+    +isEmpty() boolean
+    +onMenuShow(event: UIMenuEvent)
+    +removeListener(listener: UIMenuShowListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIModifyEvent["UIModifyEvent"] {
+    +UIModifyEvent(control: UIComponent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIModifyListener["UIModifyListener"] {
+    <<interface>>
+    ~onModify(event: UIModifyEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIModifyListenerManager["UIModifyListenerManager"] {
+    -listeners : List<UIModifyListener>
+    +UIModifyListenerManager()
+    +addListener(listener: UIModifyListener)
+    +isEmpty() boolean
+    +onModify(event: UIModifyEvent)
+    +removeListener(listener: UIModifyListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseDoubleClickListener["UIMouseDoubleClickListener"] {
+    <<interface>>
+    ~onMouseDoubleClick(event: UIMouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseDoubleClickListenerManager["UIMouseDoubleClickListenerManager"] {
+    -listeners : List<UIMouseDoubleClickListener>
+    +UIMouseDoubleClickListenerManager()
+    +addListener(listener: UIMouseDoubleClickListener)
+    +isEmpty() boolean
+    +onMouseDoubleClick(event: UIMouseEvent)
+    +removeListener(listener: UIMouseDoubleClickListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseDownListener["UIMouseDownListener"] {
+    <<interface>>
+    ~onMouseDown(event: UIMouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseDownListenerManager["UIMouseDownListenerManager"] {
+    -listeners : List<UIMouseDownListener>
+    +UIMouseDownListenerManager()
+    +addListener(listener: UIMouseDownListener)
+    +isEmpty() boolean
+    +onMouseDown(event: UIMouseEvent)
+    +removeListener(listener: UIMouseDownListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseDragListener["UIMouseDragListener"] {
+    <<interface>>
+    ~onMouseDrag(event: UIMouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseDragListenerManager["UIMouseDragListenerManager"] {
+    -listeners : List<UIMouseDragListener>
+    +UIMouseDragListenerManager()
+    +addListener(listener: UIMouseDragListener)
+    +isEmpty() boolean
+    +onMouseDrag(event: UIMouseEvent)
+    +removeListener(listener: UIMouseDragListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseEnterListener["UIMouseEnterListener"] {
+    <<interface>>
+    ~onMouseEnter(event: UIMouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseEnterListenerManager["UIMouseEnterListenerManager"] {
+    -listeners : List<UIMouseEnterListener>
+    +UIMouseEnterListenerManager()
+    +addListener(listener: UIMouseEnterListener)
+    +isEmpty() boolean
+    +onMouseEnter(event: UIMouseEvent)
+    +removeListener(listener: UIMouseEnterListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseEvent["UIMouseEvent"] {
+    -button : Integer
+    -isShiftDown : Boolean
+    -position : UIPosition
+    +UIMouseEvent(control: UIComponent, position: UIPosition, button: Integer, isShiftDown: Boolean)
+    +getButton() Integer
+    +getPosition() UIPosition
+    +isShiftDown() Boolean
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseExitListener["UIMouseExitListener"] {
+    <<interface>>
+    ~onMouseExit(event: UIMouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseExitListenerManager["UIMouseExitListenerManager"] {
+    -listeners : List<UIMouseExitListener>
+    +UIMouseExitListenerManager()
+    +addListener(listener: UIMouseExitListener)
+    +isEmpty() boolean
+    +onMouseExit(event: UIMouseEvent)
+    +removeListener(listener: UIMouseExitListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseMoveListener["UIMouseMoveListener"] {
+    <<interface>>
+    ~onMouseMove(event: UIMouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseMoveListenerManager["UIMouseMoveListenerManager"] {
+    -listeners : List<UIMouseMoveListener>
+    +UIMouseMoveListenerManager()
+    +addListener(listener: UIMouseMoveListener)
+    +isEmpty() boolean
+    +onMouseMove(event: UIMouseEvent)
+    +removeListener(listener: UIMouseMoveListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseUpListener["UIMouseUpListener"] {
+    <<interface>>
+    ~onMouseUp(event: UIMouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseUpListenerManager["UIMouseUpListenerManager"] {
+    -listeners : List<UIMouseUpListener>
+    +UIMouseUpListenerManager()
+    +addListener(listener: UIMouseUpListener)
+    +isEmpty() boolean
+    +onMouseUp(event: UIMouseEvent)
+    +removeListener(listener: UIMouseUpListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseWheelEvent["UIMouseWheelEvent"] {
+    -value : Integer
+    +UIMouseWheelEvent(control: UIComponent, position: UIPosition, button: Integer, value: Integer, isShiftDown: Boolean)
+    +getValue() Integer
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseWheelListener["UIMouseWheelListener"] {
+    <<interface>>
+    ~onMouseWheel(event: UIMouseWheelEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIMouseWheelListenerManager["UIMouseWheelListenerManager"] {
+    -listeners : List<UIMouseWheelListener>
+    +UIMouseWheelListenerManager()
+    +addListener(listener: UIMouseWheelListener)
+    +isEmpty() boolean
+    +onMouseWheel(event: UIMouseWheelEvent)
+    +removeListener(listener: UIMouseWheelListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIPaintEvent["UIPaintEvent"] {
+    -painter : UIPainter
+    +UIPaintEvent(control: UIComponent, painter: UIPainter)
+    +getPainter() UIPainter
+  }
+  class java_org_herac_tuxguitar_ui_event_UIPaintListener["UIPaintListener"] {
+    <<interface>>
+    ~onPaint(event: UIPaintEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIPaintListenerManager["UIPaintListenerManager"] {
+    -listeners : List<UIPaintListener>
+    +UIPaintListenerManager()
+    +addListener(listener: UIPaintListener)
+    +isEmpty() boolean
+    +onPaint(event: UIPaintEvent)
+    +removeListener(listener: UIPaintListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIResizeEvent["UIResizeEvent"] {
+    +UIResizeEvent(control: UIComponent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIResizeListener["UIResizeListener"] {
+    <<interface>>
+    ~onResize(event: UIResizeEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIResizeListenerManager["UIResizeListenerManager"] {
+    -listeners : List<UIResizeListener>
+    +UIResizeListenerManager()
+    +addListener(listener: UIResizeListener)
+    +isEmpty() boolean
+    +onResize(event: UIResizeEvent)
+    +removeListener(listener: UIResizeListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UISelectionEvent["UISelectionEvent"] {
+    +UISelectionEvent(control: UIComponent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UISelectionListener["UISelectionListener"] {
+    <<interface>>
+    ~onSelect(event: UISelectionEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UISelectionListenerManager["UISelectionListenerManager"] {
+    -listeners : List<UISelectionListener>
+    +UISelectionListenerManager()
+    +addListener(listener: UISelectionListener)
+    +isEmpty() boolean
+    +onSelect(event: UISelectionEvent)
+    +removeListener(listener: UISelectionListener)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIZoomEvent["UIZoomEvent"] {
+    -value : Integer
+    +UIZoomEvent(control: UIComponent, value: Integer)
+    +getValue() Integer
+  }
+  class java_org_herac_tuxguitar_ui_event_UIZoomListener["UIZoomListener"] {
+    <<interface>>
+    ~onZoom(event: UIZoomEvent)
+  }
+  class java_org_herac_tuxguitar_ui_event_UIZoomListenerManager["UIZoomListenerManager"] {
+    -listeners : List<UIZoomListener>
+    +UIZoomListenerManager()
+    +addListener(listener: UIZoomListener)
+    +isEmpty() boolean
+    +onZoom(event: UIZoomEvent)
+    +removeListener(listener: UIZoomListener)
+  }
+  java_org_herac_tuxguitar_ui_event_UICheckTableSelectionEvent --|> java_org_herac_tuxguitar_ui_event_UISelectionEvent
+  java_org_herac_tuxguitar_ui_event_UICheckTableSelectionListenerManager --> java_org_herac_tuxguitar_ui_event_UICheckTableSelectionListener : listeners
+  java_org_herac_tuxguitar_ui_event_UICheckTableSelectionListenerManager ..|> java_org_herac_tuxguitar_ui_event_UICheckTableSelectionListener
+  java_org_herac_tuxguitar_ui_event_UICloseEvent --|> java_org_herac_tuxguitar_ui_event_UIEvent
+  java_org_herac_tuxguitar_ui_event_UICloseListenerManager --> java_org_herac_tuxguitar_ui_event_UICloseListener : listeners
+  java_org_herac_tuxguitar_ui_event_UICloseListenerManager ..|> java_org_herac_tuxguitar_ui_event_UICloseListener
+  java_org_herac_tuxguitar_ui_event_UIDisposeEvent --|> java_org_herac_tuxguitar_ui_event_UIEvent
+  java_org_herac_tuxguitar_ui_event_UIDisposeListenerManager --> java_org_herac_tuxguitar_ui_event_UIDisposeListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIDisposeListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIDisposeListener
+  java_org_herac_tuxguitar_ui_event_UIFocusEvent --|> java_org_herac_tuxguitar_ui_event_UIEvent
+  java_org_herac_tuxguitar_ui_event_UIFocusGainedListenerManager --> java_org_herac_tuxguitar_ui_event_UIFocusGainedListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIFocusGainedListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIFocusGainedListener
+  java_org_herac_tuxguitar_ui_event_UIFocusLostListenerManager --> java_org_herac_tuxguitar_ui_event_UIFocusLostListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIFocusLostListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIFocusLostListener
+  java_org_herac_tuxguitar_ui_event_UIKeyEvent --|> java_org_herac_tuxguitar_ui_event_UIEvent
+  java_org_herac_tuxguitar_ui_event_UIKeyPressedListenerManager --> java_org_herac_tuxguitar_ui_event_UIKeyPressedListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIKeyPressedListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIKeyPressedListener
+  java_org_herac_tuxguitar_ui_event_UIKeyReleasedListenerManager --> java_org_herac_tuxguitar_ui_event_UIKeyReleasedListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIKeyReleasedListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIKeyReleasedListener
+  java_org_herac_tuxguitar_ui_event_UILinkEvent --|> java_org_herac_tuxguitar_ui_event_UIEvent
+  java_org_herac_tuxguitar_ui_event_UILinkListenerManager --> java_org_herac_tuxguitar_ui_event_UILinkListener : listeners
+  java_org_herac_tuxguitar_ui_event_UILinkListenerManager ..|> java_org_herac_tuxguitar_ui_event_UILinkListener
+  java_org_herac_tuxguitar_ui_event_UIMenuEvent --|> java_org_herac_tuxguitar_ui_event_UIEvent
+  java_org_herac_tuxguitar_ui_event_UIMenuHideListenerManager --> java_org_herac_tuxguitar_ui_event_UIMenuHideListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIMenuHideListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIMenuHideListener
+  java_org_herac_tuxguitar_ui_event_UIMenuShowListenerManager --> java_org_herac_tuxguitar_ui_event_UIMenuShowListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIMenuShowListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIMenuShowListener
+  java_org_herac_tuxguitar_ui_event_UIModifyEvent --|> java_org_herac_tuxguitar_ui_event_UIEvent
+  java_org_herac_tuxguitar_ui_event_UIModifyListenerManager --> java_org_herac_tuxguitar_ui_event_UIModifyListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIModifyListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIModifyListener
+  java_org_herac_tuxguitar_ui_event_UIMouseDoubleClickListenerManager --> java_org_herac_tuxguitar_ui_event_UIMouseDoubleClickListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIMouseDoubleClickListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIMouseDoubleClickListener
+  java_org_herac_tuxguitar_ui_event_UIMouseDownListenerManager --> java_org_herac_tuxguitar_ui_event_UIMouseDownListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIMouseDownListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIMouseDownListener
+  java_org_herac_tuxguitar_ui_event_UIMouseDragListenerManager --> java_org_herac_tuxguitar_ui_event_UIMouseDragListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIMouseDragListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIMouseDragListener
+  java_org_herac_tuxguitar_ui_event_UIMouseEnterListenerManager --> java_org_herac_tuxguitar_ui_event_UIMouseEnterListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIMouseEnterListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIMouseEnterListener
+  java_org_herac_tuxguitar_ui_event_UIMouseEvent --|> java_org_herac_tuxguitar_ui_event_UIEvent
+  java_org_herac_tuxguitar_ui_event_UIMouseExitListenerManager --> java_org_herac_tuxguitar_ui_event_UIMouseExitListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIMouseExitListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIMouseExitListener
+  java_org_herac_tuxguitar_ui_event_UIMouseMoveListenerManager --> java_org_herac_tuxguitar_ui_event_UIMouseMoveListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIMouseMoveListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIMouseMoveListener
+  java_org_herac_tuxguitar_ui_event_UIMouseUpListenerManager --> java_org_herac_tuxguitar_ui_event_UIMouseUpListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIMouseUpListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIMouseUpListener
+  java_org_herac_tuxguitar_ui_event_UIMouseWheelEvent --|> java_org_herac_tuxguitar_ui_event_UIMouseEvent
+  java_org_herac_tuxguitar_ui_event_UIMouseWheelListenerManager --> java_org_herac_tuxguitar_ui_event_UIMouseWheelListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIMouseWheelListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIMouseWheelListener
+  java_org_herac_tuxguitar_ui_event_UIPaintEvent --|> java_org_herac_tuxguitar_ui_event_UIEvent
+  java_org_herac_tuxguitar_ui_event_UIPaintListenerManager --> java_org_herac_tuxguitar_ui_event_UIPaintListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIPaintListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIPaintListener
+  java_org_herac_tuxguitar_ui_event_UIResizeEvent --|> java_org_herac_tuxguitar_ui_event_UIEvent
+  java_org_herac_tuxguitar_ui_event_UIResizeListenerManager --> java_org_herac_tuxguitar_ui_event_UIResizeListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIResizeListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIResizeListener
+  java_org_herac_tuxguitar_ui_event_UISelectionEvent --|> java_org_herac_tuxguitar_ui_event_UIEvent
+  java_org_herac_tuxguitar_ui_event_UISelectionListenerManager --> java_org_herac_tuxguitar_ui_event_UISelectionListener : listeners
+  java_org_herac_tuxguitar_ui_event_UISelectionListenerManager ..|> java_org_herac_tuxguitar_ui_event_UISelectionListener
+  java_org_herac_tuxguitar_ui_event_UIZoomEvent --|> java_org_herac_tuxguitar_ui_event_UIEvent
+  java_org_herac_tuxguitar_ui_event_UIZoomListenerManager --> java_org_herac_tuxguitar_ui_event_UIZoomListener : listeners
+  java_org_herac_tuxguitar_ui_event_UIZoomListenerManager ..|> java_org_herac_tuxguitar_ui_event_UIZoomListener

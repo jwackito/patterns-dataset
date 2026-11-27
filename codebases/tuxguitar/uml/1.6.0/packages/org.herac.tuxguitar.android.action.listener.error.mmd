@@ -1,0 +1,19 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_action_listener_error_TGActionErrorHandler["TGActionErrorHandler"] {
+    +ATTRIBUTE_ACTION_LEVEL : String
+    +ATTRIBUTE_ERROR_HANDLED : String
+    +ATTRIBUTE_ERROR_HANDLER : String
+    -ERROR_EVENTS : String[]
+    -POST_EXEC_EVENTS : String[]
+    -PRE_EXEC_EVENTS : String[]
+    -context : TGContext
+    +TGActionErrorHandler(context: TGContext)
+    +decrementLevel(context: TGActionContext)
+    +findActionContext(event: TGEvent) TGActionContext
+    +getLevel(context: TGActionContext) Integer
+    +incrementLevel(context: TGActionContext)
+    +isEventType(event: TGEvent, eventTypes: String[]) boolean
+    +processError(throwable: Throwable, errorHandler: TGErrorHandler)
+    +processErrorEvent(event: TGEvent)
+    +processEvent(event: TGEvent)
+  }

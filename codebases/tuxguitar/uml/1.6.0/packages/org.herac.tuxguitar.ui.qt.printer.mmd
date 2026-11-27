@@ -1,0 +1,22 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_qt_printer_QTPrinter["QTPrinter"] {
+    -resourceFactory : UIResourceFactory
+    +QTPrinter(control: QPrinter)
+    +createJob(name: String) UIPrinterJob
+    +getBounds() UIRectangle
+    +getDpiFontScale() Float
+    +getDpiScale() Float
+    +getEndPage() Integer
+    +getResourceFactory() UIResourceFactory
+    +getStartPage() Integer
+  }
+  class java_org_herac_tuxguitar_ui_qt_printer_QTPrinterJob["QTPrinterJob"] {
+    -painter : QTPainter
+    +QTPrinterJob(control: QTPrinter)
+    +createPage() UIPrinterPage
+    +dispose()
+  }
+  class java_org_herac_tuxguitar_ui_qt_printer_QTPrinterPage["QTPrinterPage"] {
+    +QTPrinterPage(control: QTPainter)
+    +getPainter() UIPainter
+  }

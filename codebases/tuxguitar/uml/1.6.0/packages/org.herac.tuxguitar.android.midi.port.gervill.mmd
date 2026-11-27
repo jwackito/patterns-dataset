@@ -1,0 +1,88 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_midi_port_gervill_MidiOutputPortImpl["MidiOutputPortImpl"] {
+    -context : TGContext
+    -soundBankName : String
+    -soundBankResource : String
+    -synthManager : MidiSynthesizerManager
+    +MidiOutputPortImpl(context: TGContext, soundBankResource: String, soundBankName: String)
+    +check()
+    +close()
+    +getKey() String
+    +getName() String
+    +getReceiver() GMReceiver
+    +open()
+  }
+  class java_org_herac_tuxguitar_android_midi_port_gervill_MidiOutputPortProviderImpl["MidiOutputPortProviderImpl"] {
+    -context : TGContext
+    -ports : List<MidiOutputPort>
+    +MidiOutputPortProviderImpl(context: TGContext)
+    +closeAll()
+    +listPorts() List<MidiOutputPort>
+  }
+  class java_org_herac_tuxguitar_android_midi_port_gervill_MidiOutputPortProviderPlugin["MidiOutputPortProviderPlugin"] {
+    -MODULE_ID : String
+    +MidiOutputPortProviderPlugin()
+    +connect(context: TGContext)
+    #createProvider(context: TGContext) MidiOutputPortProvider
+    +disconnect(context: TGContext)
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_android_midi_port_gervill_MidiReceiverImpl["MidiReceiverImpl"] {
+    -synthManager : MidiSynthesizerManager
+    +MidiReceiverImpl(synthManager: MidiSynthesizerManager)
+    +sendAllNotesOff()
+    +sendControlChange(channel: int, controller: int, value: int)
+    +sendNoteOff(channel: int, key: int, velocity: int)
+    +sendNoteOn(channel: int, key: int, velocity: int)
+    +sendPitchBend(channel: int, value: int)
+    +sendProgramChange(channel: int, value: int)
+    +sendSystemReset()
+  }
+  class java_org_herac_tuxguitar_android_midi_port_gervill_MidiSettings["MidiSettings"] {
+    -MIDI_SOUNDBANK_PREFIX : String
+    -config : TGConfigManager
+    -context : TGContext
+    +MidiSettings(context: TGContext)
+    +getConfig() TGConfigManager
+    +getSoundBankCount() int
+    +getSoundBankName(index: int) String
+    +getSoundBankResource(index: int) String
+    +save()
+  }
+  class java_org_herac_tuxguitar_android_midi_port_gervill_MidiSynthesizerManager["MidiSynthesizerManager"] {
+    -DEFAULT_INSTRUMENT_BANK : int
+    -DEFAULT_PERCUSSION_PROGRAM : int
+    -PERCUSSION_BANK : int
+    -PERCUSSION_CHANNEL : int
+    -channels : MidiChannel[]
+    -context : TGContext
+    -receiver : GMReceiver
+    -resource : String
+    -synth : AudioSynthesizer
+    -synthesizerLoaded : boolean
+    +MidiSynthesizerManager(context: TGContext, resource: String)
+    +close()
+    +findCurrentBank(channel: int) int
+    +findCurrentPatch(channel: int) Patch
+    +findCurrentProgram(channel: int) int
+    +findInstrument(patch: Patch) Instrument
+    +findResource(patch: Patch) InputStream
+    +getChannel(index: int) MidiChannel
+    +getChannels() MidiChannel[]
+    +getReceiver() GMReceiver
+    +getSynth() Synthesizer
+    +isLoadedInstrument(patch: Patch) boolean
+    +isOrphanInstrument(patch: Patch) boolean
+    -isSamePatch(p1: Patch, p2: Patch) boolean
+    +isSynthesizerLoaded() boolean
+    +loadInstrument(patch: Patch)
+    +open()
+    -setInstrumentPatch(instrument: Instrument, patch: Patch)
+    -toDefaultPatch(patch: Patch) Patch
+    -toModelPatch(patch: Patch) ModelPatch
+    +toPatch(bank: int, program: int) Patch
+    +unloadAllInstruments()
+    +unloadOrphanInstruments()
+  }
+  java_org_herac_tuxguitar_android_midi_port_gervill_MidiOutputPortImpl --> java_org_herac_tuxguitar_android_midi_port_gervill_MidiSynthesizerManager : synthManager
+  java_org_herac_tuxguitar_android_midi_port_gervill_MidiReceiverImpl --> java_org_herac_tuxguitar_android_midi_port_gervill_MidiSynthesizerManager : synthManager

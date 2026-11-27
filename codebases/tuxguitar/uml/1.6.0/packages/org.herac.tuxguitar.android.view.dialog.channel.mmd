@@ -1,0 +1,78 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_channel_TGChannelEditDialog["TGChannelEditDialog"] {
+    -eventListener : TGEventListener
+    -instrumentPrograms : ArrayAdapter<TGSelectableItem>
+    -percussionPrograms : ArrayAdapter<TGSelectableItem>
+    +TGChannelEditDialog()
+    +appendListeners()
+    -createBalanceChangeListener() OnSeekBarChangeListener
+    +createBankSelectedListener() OnItemSelectedListener
+    +createBankValues() List<TGSelectableItem>
+    -createChorusChangeListener() OnSeekBarChangeListener
+    +createInstrumentPrograms() List<TGSelectableItem>
+    +createNameFocusChangeListener() View.OnFocusChangeListener
+    +createPercussionChangeListener() OnCheckedChangeListener
+    -createPhaserChangeListener() OnSeekBarChangeListener
+    +createProgramSelectedListener() OnItemSelectedListener
+    -createReverbChangeListener() OnSeekBarChangeListener
+    -createShortLevelChangeListener(attribute: String) OnSeekBarChangeListener
+    -createTremoloChangeListener() OnSeekBarChangeListener
+    +createUnamedPrograms() List<TGSelectableItem>
+    +createUpdateAttributteAction(attributeName: String, attributeValue: Object) TGActionProcessor
+    +createUpdateBankAction() TGActionProcessor
+    +createUpdateChannelAction() TGActionProcessor
+    +createUpdatePercussionAction() TGActionProcessor
+    +createUpdateProgramAction() TGActionProcessor
+    -createVolumeChangeListener() OnSeekBarChangeListener
+    +fillBalanceValue()
+    +fillBankValue()
+    +fillBanks()
+    +fillChorusValue()
+    +fillNameValue()
+    +fillPercussionValue()
+    +fillPhaserValue()
+    +fillProgramAdapters()
+    +fillProgramValue()
+    +fillPrograms()
+    +fillReverbValue()
+    +fillTremoloValue()
+    +fillVolumeValue()
+    +findNameValue() String
+    +findPercussionValue() Boolean
+    +findSelectedBank() short
+    +findSelectedProgram() short
+    +getChannel() TGChannel
+    +getCheckBoxValue(id: int) Boolean
+    +getSeekBarValue(id: int) Integer
+    +getSpinnerValue(id: int) TGSelectableItem
+    +getTextFieldValue(id: int) String
+    +isChannelNameUpdated() boolean
+    +isSameValue(v1: Object, v2: Object) boolean
+    +onHideView()
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +onShowView()
+    +removeListeners()
+    +setCheckBoxValue(id: int, value: Boolean)
+    +setSeekBarValue(id: int, value: Integer)
+    +setSpinnerValue(id: int, selectedItem: TGSelectableItem)
+    +setTextFieldValue(id: int, value: String)
+    +setViewEnabled(id: int, enabled: boolean)
+    +updateItems()
+    +updateSpinnerAdapter(id: int, adapter: ArrayAdapter<TGSelectableItem>)
+    +updateSpinnerValue(id: int, value: Object)
+    +updateStates()
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_channel_TGChannelEditDialogController["TGChannelEditDialogController"] {
+    +TGChannelEditDialogController()
+    +createNewInstance() TGChannelEditDialog
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_channel_TGChannelEditEventListener["TGChannelEditEventListener"] {
+    -handle : TGChannelEditDialog
+    -updateItems : TGProcess
+    +TGChannelEditEventListener(handle: TGChannelEditDialog)
+    +createSyncProcesses()
+    +processEvent(event: TGEvent)
+    +processUpdateEvent(event: TGEvent)
+  }
+  java_org_herac_tuxguitar_android_view_dialog_channel_TGChannelEditEventListener --> java_org_herac_tuxguitar_android_view_dialog_channel_TGChannelEditDialog : handle

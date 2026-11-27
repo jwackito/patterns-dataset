@@ -1,0 +1,104 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_action_installer_TGActionConfig_aee7c05a["TGActionConfig"] {
+    -disableOnPlaying : boolean
+    -documentModifier : boolean
+    -lockableAction : boolean
+    -shortcutAvailable : boolean
+    -stopTransport : boolean
+    -syncThread : boolean
+    -undoableController : TGUndoableActionController
+    -unsavedInterceptor : boolean
+    -updateController : TGUpdateController
+    +TGActionConfig()
+    +getUndoableController() TGUndoableActionController
+    +getUpdateController() TGUpdateController
+    +isDisableOnPlaying() boolean
+    +isDocumentModifier() boolean
+    +isLockableAction() boolean
+    +isShortcutAvailable() boolean
+    +isStopTransport() boolean
+    +isSyncThread() boolean
+    +isUnsavedInterceptor() boolean
+    +setDisableOnPlaying(disableOnPlaying: boolean)
+    +setDocumentModifier(documentModifier: boolean)
+    +setLockableAction(lockableAction: boolean)
+    +setShortcutAvailable(shortcutAvailable: boolean)
+    +setStopTransport(stopTransport: boolean)
+    +setSyncThread(syncThread: boolean)
+    +setUndoableController(undoableController: TGUndoableActionController)
+    +setUnsavedInterceptor(unsavedInterceptor: boolean)
+    +setUpdateController(updateController: TGUpdateController)
+  }
+  class java_org_herac_tuxguitar_app_action_installer_TGActionConfig_eb60979b["TGActionConfig"] {
+    -disableOnPlaying : boolean
+    -lockableAction : boolean
+    -shortcutAvailable : boolean
+    -syncThread : boolean
+    -updateController : TGUpdateController
+    +TGActionConfig()
+    +getUpdateController() TGUpdateController
+    +isDisableOnPlaying() boolean
+    +isLockableAction() boolean
+    +isShortcutAvailable() boolean
+    +isSyncThread() boolean
+    +setDisableOnPlaying(disableOnPlaying: boolean)
+    +setLockableAction(lockableAction: boolean)
+    +setShortcutAvailable(shortcutAvailable: boolean)
+    +setSyncThread(syncThread: boolean)
+    +setUpdateController(updateController: TGUpdateController)
+  }
+  class java_org_herac_tuxguitar_app_action_installer_TGActionConfigMap_9728a80d["TGActionConfigMap"] {
+    +DISABLE_ON_PLAY : int
+    +LOCKABLE : int
+    +SAVE_BEFORE : int
+    +SHORTCUT : int
+    +STOP_TRANSPORT : int
+    +SYNC_THREAD : int
+    -UPDATE_ITEMS_CTL : TGUpdateController
+    -UPDATE_SONG_CTL : TGUpdateController
+    +TGActionConfigMap()
+    +createConfigMap()
+    -map(actionId: String, flags: int, updateController: TGUpdateController)
+    -map(actionId: String, flags: int, updateController: TGUpdateController, undoableController: TGUndoableActionController)
+  }
+  class java_org_herac_tuxguitar_app_action_installer_TGActionConfigMap_aedbc379["TGActionConfigMap"] {
+    +DISABLE_ON_PLAY : int
+    +LOCKABLE : int
+    +SAVE_BEFORE : int
+    +SHORTCUT : int
+    +STOP_TRANSPORT : int
+    +SYNC_THREAD : int
+    -UNDOABLE_BEAT_RANGE_GENERIC : TGUndoableActionController
+    -UNDOABLE_CHANNEL_GENERIC : TGUndoableActionController
+    -UNDOABLE_MEASURE_GENERIC : TGUndoableActionController
+    -UNDOABLE_NOTE_RANGE : TGUndoableActionController
+    -UNDOABLE_SONG_GENERIC : TGUndoableActionController
+    -UNDOABLE_TRACK_GENERIC : TGUndoableActionController
+    -UPDATE_BEAT_RANGE_CTL : TGUpdateController
+    -UPDATE_CHANNELS_CTL : TGUpdateController
+    -UPDATE_ITEMS_CTL : TGUpdateController
+    -UPDATE_MEASURE_CTL : TGUpdateController
+    -UPDATE_NOTE_RANGE_CTL : TGUpdateController
+    -UPDATE_SONG_CTL : TGUpdateController
+    -UPDATE_SONG_LOADED_CTL : TGUpdateController
+    -UPDATE_SONG_SAVED_CTL : TGUpdateController
+    +TGActionConfigMap()
+    +createConfigMap()
+    -map(actionId: String, flags: int)
+    -map(actionId: String, flags: int, updateController: TGUpdateController)
+    -map(actionId: String, flags: int, updateController: TGUpdateController, undoableController: TGUndoableActionController)
+  }
+  class java_org_herac_tuxguitar_app_action_installer_TGActionInstaller_6466c390["TGActionInstaller"] {
+    -configMap : TGActionConfigMap
+    -manager : TGActionAdapterManager
+    +TGActionInstaller(manager: TGActionAdapterManager)
+    +installAction(action: TGActionBase)
+    +installDefaultActions()
+  }
+  class java_org_herac_tuxguitar_app_action_installer_TGActionInstaller_92ad01b0["TGActionInstaller"] {
+    -configMap : TGActionConfigMap
+    -manager : TGActionAdapterManager
+    +TGActionInstaller(manager: TGActionAdapterManager)
+    +installAction(action: TGActionBase)
+    +installDefaultActions()
+  }

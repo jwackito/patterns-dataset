@@ -1,0 +1,116 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_layout_UIAbstractLayout["UIAbstractLayout"] {
+    <<abstract>>
+    +MAXIMUM_PACKED_HEIGHT : String
+    +MAXIMUM_PACKED_WIDTH : String
+    +MINIMUM_PACKED_HEIGHT : String
+    +MINIMUM_PACKED_WIDTH : String
+    +PACKED_HEIGHT : String
+    +PACKED_WIDTH : String
+    -attributes : UILayoutAttributes
+    -controlAttributes : Map<UIControl, UILayoutAttributes>
+    +UIAbstractLayout()
+    +computeChildPackedSize(control: UIControl)
+    +computeChildrenPackedSize(container: UILayoutContainer)
+    +computePackedSize(container: UILayoutContainer) UISize
+    +get(control: UIControl, key: String) T
+    +get(control: UIControl, key: String, defaultValue: T) T
+    +get(key: String) T
+    +get(key: String, defaultValue: T) T
+    +getAttributes() UILayoutAttributes
+    +getComputedPackedSize(container: UILayoutContainer) UISize
+    +getControlAttributes(control: UIControl) UILayoutAttributes
+    +getPreferredControlSize(control: UIControl) UISize
+    +set(control: UIControl, key: String, value: T)
+    +set(key: String, value: T)
+  }
+  class java_org_herac_tuxguitar_ui_layout_UILayout["UILayout"] {
+    <<interface>>
+    ~computePackedSize(container: UILayoutContainer) UISize
+    ~get(control: UIControl, key: String) T
+    ~get(key: String) T
+    ~set(control: UIControl, key: String, value: T)
+    ~set(key: String, value: T)
+    ~setBounds(container: UILayoutContainer, bounds: UIRectangle)
+  }
+  class java_org_herac_tuxguitar_ui_layout_UILayoutAttributes["UILayoutAttributes"] {
+    -attributes : Map<String, Object>
+    +UILayoutAttributes()
+    +clear()
+    +contains(key: String) boolean
+    +get(key: String) T
+    +remove(key: String)
+    +set(key: String, value: T)
+  }
+  class java_org_herac_tuxguitar_ui_layout_UIScrollBarPanelLayout["UIScrollBarPanelLayout"] {
+    +DYNAMIC_PACKED_HEIGHT : String
+    +DYNAMIC_PACKED_WIDTH : String
+    +FILL_HEIGHT : String
+    +FILL_WIDTH : String
+    +H_SCROLL : String
+    +V_SCROLL : String
+    +UIScrollBarPanelLayout(hScroll: boolean, vScroll: boolean, fillWidth: boolean, fillHeight: boolean, dynamicPackedWidth: boolean, dynamicPackedHeight: boolean)
+    +getComputedPackedSize(container: UILayoutContainer) UISize
+    +getPackedContentSize(container: UILayoutContainer) UISize
+    +setBounds(container: UILayoutContainer, bounds: UIRectangle)
+  }
+  class java_org_herac_tuxguitar_ui_layout_UITableLayout["UITableLayout"] {
+    +ALIGN_BEGINNING : Integer
+    +ALIGN_BOTTOM : Integer
+    +ALIGN_CENTER : Integer
+    +ALIGN_ENDING : Integer
+    +ALIGN_FILL : Integer
+    +ALIGN_LEFT : Integer
+    +ALIGN_RIGHT : Integer
+    +ALIGN_TOP : Integer
+    +ALIGN_X : String
+    +ALIGN_Y : String
+    +COL : String
+    +COL_SPAN : String
+    +DEFAULT_CONTROL_MARGIN : Float
+    +DEFAULT_GLOBAL_MARGIN : Float
+    +FILL_X : String
+    +FILL_Y : String
+    +IGNORE_INVISIBLE : String
+    +MARGIN : String
+    +MARGIN_BOTTOM : String
+    +MARGIN_LEFT : String
+    +MARGIN_RIGHT : String
+    +MARGIN_TOP : String
+    +ROW : String
+    +ROW_SPAN : String
+    -xSizes : List<UITableCellSize>
+    -ySizes : List<UITableCellSize>
+    +UITableLayout()
+    +UITableLayout(margin: Float)
+    +computeChildrenPackedSizes(container: UILayoutContainer)
+    +computeControlPackedHeight(control: UIControl)
+    +computeControlPackedWidth(control: UIControl)
+    +getAlignedArea(control: UIControl, cellArea: UIRectangle) UIRectangle
+    +getChildArea(bounds: UIRectangle, marginTop: float, marginBottom: float, marginLeft: float, marginRight: float) UIRectangle
+    +getChildArea(control: UIControl, cellBounds: UIRectangle) UIRectangle
+    +getComputedPackedSize(container: UILayoutContainer) UISize
+    +getExcessSize(sizes: List<UITableCellSize>, size: float, packedSize: float) float
+    +getFillSizeCount(sizes: List<UITableCellSize>) int
+    +getPosition(sizes: List<UITableCellSize>, size: UITableCellSize) float
+    +getPreferredControlSize(control: UIControl) UISize
+    +getSizes(sizes: List<UITableCellSize>, control: UIControl, positionAttribute: String, spanAttribute: String) List<UITableCellSize>
+    +getSizes(sizes: List<UITableCellSize>, startIndex: int, count: int) List<UITableCellSize>
+    +set(control: UIControl, row: Integer, col: Integer, alignX: Integer, alignY: Integer, fillX: Boolean, fillY: Boolean)
+    +set(control: UIControl, row: Integer, col: Integer, alignX: Integer, alignY: Integer, fillX: Boolean, fillY: Boolean, rowSpan: Integer, colSpan: Integer)
+    +set(control: UIControl, row: Integer, col: Integer, alignX: Integer, alignY: Integer, fillX: Boolean, fillY: Boolean, rowSpan: Integer, colSpan: Integer, minPackedWidth: Float, minPackedHeight: Float, margin: Float)
+    +setBounds(container: UILayoutContainer, bounds: UIRectangle)
+    +updateSizes(sizes: List<UITableCellSize>, excessSize: float)
+  }
+  class java_org_herac_tuxguitar_ui_layout_UITableLayout_UITableCellSize["UITableLayout.UITableCellSize"] {
+    -fillSize : boolean
+    -packedSize : float
+    -size : float
+  }
+  java_org_herac_tuxguitar_ui_layout_UIAbstractLayout --> java_org_herac_tuxguitar_ui_layout_UILayoutAttributes : attributes
+  java_org_herac_tuxguitar_ui_layout_UIAbstractLayout --> java_org_herac_tuxguitar_ui_layout_UILayoutAttributes : controlAttributes
+  java_org_herac_tuxguitar_ui_layout_UIAbstractLayout ..|> java_org_herac_tuxguitar_ui_layout_UILayout
+  java_org_herac_tuxguitar_ui_layout_UIScrollBarPanelLayout --|> java_org_herac_tuxguitar_ui_layout_UIAbstractLayout
+  java_org_herac_tuxguitar_ui_layout_UITableLayout --> java_org_herac_tuxguitar_ui_layout_UITableLayout_UITableCellSize : xSizes
+  java_org_herac_tuxguitar_ui_layout_UITableLayout --> java_org_herac_tuxguitar_ui_layout_UITableLayout_UITableCellSize : ySizes
+  java_org_herac_tuxguitar_ui_layout_UITableLayout --|> java_org_herac_tuxguitar_ui_layout_UIAbstractLayout

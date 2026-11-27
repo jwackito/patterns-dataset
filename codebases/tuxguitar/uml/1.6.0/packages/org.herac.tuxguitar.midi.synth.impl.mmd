@@ -1,0 +1,131 @@
+classDiagram
+  class java_org_herac_tuxguitar_midi_synth_impl_GervillExtensionPlugin["GervillExtensionPlugin"] {
+    +MODULE_ID : String
+    +createExtensions(context: TGContext) List<TGSynthExtension<?>>
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_midi_synth_impl_GervillProcessor["GervillProcessor"] {
+    -SYNTH_CHANNEL_MODE_PARAM : String
+    -SYNTH_LOAD_DEFAULT_SOUNDBANK_PARAM : String
+    -SYNTH_MIDI_CHANNELS_PARAM : String
+    -SYNTH_PROGRAM_PARAM : String
+    -SYNTH_SOUNDBANK_PATH_PARAM : String
+    -buffer : byte[]
+    -context : TGContext
+    -outputs : float[][]
+    -program : GervillProgram
+    -receiver : Receiver
+    -soundbankFactory : GervillSoundbankFactory
+    -stream : AudioInputStream
+    -synth : AudioSynthesizer
+    +GervillProcessor(context: TGContext)
+    +close()
+    +createSynthInfo() Map<String, Object>
+    +fillBuffer(buffer: TGAudioBuffer)
+    +finalize()
+    +getProgram() GervillProgram
+    +isBusy() boolean
+    +isOpen() boolean
+    +loadInstrument()
+    +loadInstrument(instrument: Instrument)
+    +loadProgram(program: GervillProgram)
+    +resolveChannel(voice: int, bendMode: boolean) int
+    +restoreParameters(parameters: Map<String, String>)
+    +sendControlChange(controller: int, value: int)
+    +sendNoteOff(key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendNoteOn(key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendPitchBend(value: int, voice: int, bendMode: boolean)
+    +storeParameters(parameters: Map<String, String>)
+  }
+  class java_org_herac_tuxguitar_midi_synth_impl_GervillProcessorFactory["GervillProcessorFactory"] {
+    +TYPE : String
+    -context : TGContext
+    +GervillProcessorFactory(context: TGContext)
+    +createProcessor() TGMidiProcessor
+    +getType() String
+  }
+  class java_org_herac_tuxguitar_midi_synth_impl_GervillProcessorUI["GervillProcessorUI"] {
+    -DATA_SOUNDBANK_PATH : String
+    -bank : UIDropDownSelect<Integer>
+    -callback : TGAudioProcessorUICallback
+    -channelModeBend : UIRadioButton
+    -channelModeSingle : UIRadioButton
+    -channelModeVoice : UIRadioButton
+    -context : TGContext
+    -customSoundbankName : UIReadOnlyTextField
+    -dialog : UIWindow
+    -processor : GervillProcessor
+    -program : UIDropDownSelect<Integer>
+    +GervillProcessorUI(context: TGContext, processor: GervillProcessor, callback: TGAudioProcessorUICallback)
+    +chooseSoundbank(parent: UIWindow)
+    +close()
+    +focus()
+    +getLabel() String
+    +isOpen() boolean
+    +onModify(event: UIModifyEvent)
+    +onSelect(event: UISelectionEvent)
+    +open(parent: UIWindow)
+    +updateItem(button: UIRadioButton, selected: boolean)
+    +updateItem(select: UIDropDownSelect<Integer>, value: Integer)
+    +updateItems()
+    +updateProgram()
+    +updateSoundbank(soundbankPath: String)
+    +updateSoundbankItem(text: UIReadOnlyTextField, value: String)
+  }
+  class java_org_herac_tuxguitar_midi_synth_impl_GervillProcessorUIFactory["GervillProcessorUIFactory"] {
+    +TYPE : String
+    -context : TGContext
+    +GervillProcessorUIFactory(context: TGContext)
+    +create(processor: TGAudioProcessor, callback: TGAudioProcessorUICallback) TGAudioProcessorUI
+    +getType() String
+  }
+  class java_org_herac_tuxguitar_midi_synth_impl_GervillProgram["GervillProgram"] {
+    +CHANNEL_MODE_BEND : int
+    +CHANNEL_MODE_SINGLE : int
+    +CHANNEL_MODE_VOICE : int
+    -bank : int
+    -channelMode : int
+    -program : int
+    -soundbankPath : String
+    +GervillProgram()
+    +copyFrom(program: GervillProgram)
+    +equals(obj: Object) boolean
+    +getBank() int
+    +getChannelMode() int
+    +getProgram() int
+    +getSoundbankPath() String
+    +setBank(bank: int)
+    +setChannelMode(channelMode: int)
+    +setProgram(program: int)
+    +setSoundbankPath(soundbankPath: String)
+  }
+  class java_org_herac_tuxguitar_midi_synth_impl_GervillSettings["GervillSettings"] {
+    -GERVILL_SOUNDBANK_FOLDER : String
+    -GERVILL_SOUNDBANK_PATH : String
+    -config : TGConfigManager
+    -context : TGContext
+    +GervillSettings(context: TGContext)
+    +getConfig() TGConfigManager
+    +getSoundbankFolder() String
+    +getSoundbankPath() String
+    +save()
+    +setSoundbankFolder(soundbankFolder: String)
+    +setSoundbankPath(soundbankPath: String)
+  }
+  class java_org_herac_tuxguitar_midi_synth_impl_GervillSoundbankCallback["GervillSoundbankCallback"] {
+    <<interface>>
+    ~onCreate(instrument: Instrument)
+  }
+  class java_org_herac_tuxguitar_midi_synth_impl_GervillSoundbankFactory["GervillSoundbankFactory"] {
+    -defaultInstruments : Instrument[][]
+    -locks : int
+    +create(context: TGContext, program: GervillProgram, callback: GervillSoundbankCallback)
+    -createInstrument(context: TGContext, program: GervillProgram) Instrument
+    -createInstrument(context: TGContext, program: GervillProgram, callback: GervillSoundbankCallback)
+    -createSoundbank(context: TGContext, soundbankPath: String) Soundbank
+    -getDefaultInstrument(context: TGContext, program: GervillProgram) Instrument
+    +isBusy() boolean
+  }
+  java_org_herac_tuxguitar_midi_synth_impl_GervillProcessor --> java_org_herac_tuxguitar_midi_synth_impl_GervillProgram : program
+  java_org_herac_tuxguitar_midi_synth_impl_GervillProcessor --> java_org_herac_tuxguitar_midi_synth_impl_GervillSoundbankFactory : soundbankFactory
+  java_org_herac_tuxguitar_midi_synth_impl_GervillProcessorUI --> java_org_herac_tuxguitar_midi_synth_impl_GervillProcessor : processor

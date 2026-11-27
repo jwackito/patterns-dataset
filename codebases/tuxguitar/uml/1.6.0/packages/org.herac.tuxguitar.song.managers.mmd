@@ -1,0 +1,297 @@
+classDiagram
+  class java_org_herac_tuxguitar_song_managers_TGMeasureManager["TGMeasureManager"] {
+    -songManager : TGSongManager
+    +TGMeasureManager(songManager: TGSongManager)
+    +addBeat(measure: TGMeasure, beat: TGBeat)
+    +addChord(beat: TGBeat, chord: TGChord)
+    +addChord(measure: TGMeasure, start: long, chord: TGChord)
+    +addNote(beat: TGBeat, note: TGNote, duration: TGDuration, start: long, voice: int)
+    +addNote(beat: TGBeat, note: TGNote, duration: TGDuration, voice: int)
+    +addNote(measure: TGMeasure, start: long, note: TGNote, duration: TGDuration, voice: int)
+    +addSilence(beat: TGBeat, duration: TGDuration, start: long, voice: int)
+    +addSilence(beat: TGBeat, duration: TGDuration, voice: int)
+    +addSilence(measure: TGMeasure, start: long, duration: TGDuration, voice: int)
+    +addText(beat: TGBeat, text: TGText)
+    +addText(measure: TGMeasure, start: long, text: TGText)
+    +autoCompleteSilences(measure: TGMeasure)
+    +canMoveSemitoneDown(measure: TGMeasure, start: long, string: int) boolean
+    +canMoveSemitoneUp(measure: TGMeasure, start: long, string: int) boolean
+    +canShiftIndividualNoteDown(measure: TGMeasure, start: long, string: int) boolean
+    +canShiftIndividualNoteUp(measure: TGMeasure, start: long, string: int) boolean
+    +changeDeadNote(note: TGNote)
+    +changeDuration(measure: TGMeasure, beat: TGBeat, duration: TGDuration, voice: int, tryMove: boolean)
+    +changeTieNote(measure: TGMeasure, start: long, string: int)
+    +changeTieNote(note: TGNote)
+    +changeVelocity(velocity: int, note: TGNote)
+    +changeVoiceDirection(voice: TGVoice, direction: int)
+    +cleanBeat(beat: TGBeat)
+    +cleanBeatNotes(beat: TGBeat)
+    +cleanBeatNotes(measure: TGMeasure, start: long)
+    +cleanMeasure(measure: TGMeasure)
+    +cleanVoiceNotes(voice: TGVoice)
+    +createDurations(factory: TGFactory, time: long) List<TGDuration>
+    -createSilences(measure: TGMeasure, start: long, length: long, voiceIndex: int)
+    +getBeat(measure: TGMeasure, start: long) TGBeat
+    +getBeat(track: TGTrack, start: long) TGBeat
+    +getBeatIn(measure: TGMeasure, start: long) TGBeat
+    +getBeatsBeetween(beats: List<TGBeat>, p1: long, p2: long) List<TGBeat>
+    +getBeatsBeforeEnd(beats: List<TGBeat>, fromStart: long) List<TGBeat>
+    +getChord(measure: TGMeasure, start: long) TGChord
+    +getFirstBeat(components: List<TGBeat>) TGBeat
+    +getFirstVoice(beats: List<TGBeat>, index: int) TGVoice
+    +getLastBeat(components: List<TGBeat>) TGBeat
+    +getLastVoice(beats: List<TGBeat>, index: int) TGVoice
+    +getMinimumDuration(beat: TGBeat) TGDuration
+    +getNextBeat(beats: List<TGBeat>, beat: TGBeat) TGBeat
+    +getNextNote(measure: TGMeasure, start: long, voiceIndex: int, string: int) TGNote
+    +getNextRestVoice(beats: List<TGBeat>, voice: TGVoice) TGVoice
+    +getNextVoice(beats: List<TGBeat>, beat: TGBeat, index: int) TGVoice
+    +getNote(beat: TGBeat, string: int) TGNote
+    +getNote(measure: TGMeasure, start: long, string: int) TGNote
+    +getNote(voice: TGVoice, string: int) TGNote
+    +getNotes(beat: TGBeat) List<TGNote>
+    +getNotes(measure: TGMeasure, start: long) List<TGNote>
+    +getPreviousBeat(beats: List<TGBeat>, beat: TGBeat) TGBeat
+    +getPreviousNote(measure: TGMeasure, start: long, voiceIndex: int, string: int) TGNote
+    +getPreviousVoice(beats: List<TGBeat>, beat: TGBeat, index: int) TGVoice
+    +getRealNoteValue(note: TGNote) int
+    +getRealStart(measure: TGMeasure, currStart: long) long
+    +getSongManager() TGSongManager
+    +getSortedStringsByValue(track: TGTrack, direction: int) List<TGString>
+    +getText(measure: TGMeasure, start: long) TGText
+    +getVoiceIn(measure: TGMeasure, start: long, voiceIndex: int) TGVoice
+    +getVoicesBeforeEnd(beats: List<TGBeat>, fromStart: long, index: int) List<TGVoice>
+    +isUniqueVoice(voice: TGVoice, ignoreRests: boolean) boolean
+    +locateBeat(beat: TGBeat, track: TGTrack, newMeasureAlsoForRestBeats: boolean)
+    +moveAllBeats(measure: TGMeasure, theMove: long)
+    -moveBeat(beat: TGBeat, theMove: long)
+    -moveBeats(beats: List<TGBeat>, theMove: long)
+    +moveBeats(measure: TGMeasure, start: long, theMove: long)
+    +moveBeatsInMeasure(measure: TGMeasure, start: long, theMove: long, fillDuration: TGDuration) boolean
+    +moveOutOfBoundsBeatsToNewMeasure(measure: TGMeasure)
+    +moveOutOfBoundsBeatsToNewMeasure(measure: TGMeasure, newMeasureAlsoForRestBeats: boolean)
+    -moveSemitone(measure: TGMeasure, start: long, string: int, semitones: int, doAction: boolean) boolean
+    +moveSemitoneDown(measure: TGMeasure, start: long, string: int) boolean
+    +moveSemitoneUp(measure: TGMeasure, start: long, string: int) boolean
+    +moveVoice(voice: TGVoice, beat: TGBeat)
+    +moveVoice(voice: TGVoice, theMove: long)
+    +moveVoices(measure: TGMeasure, start: long, theMove: long, voiceIndex: int, fillDuration: TGDuration) boolean
+    -moveVoices(voices: List<TGVoice>, theMove: long)
+    +orderBeats(measure: TGMeasure)
+    +removeBeat(beat: TGBeat)
+    +removeBeat(beat: TGBeat, moveNextBeats: boolean)
+    +removeBeat(measure: TGMeasure, start: long, moveNextComponents: boolean)
+    +removeBeatsBeforeEnd(measure: TGMeasure, fromStart: long)
+    +removeBeatsBetween(measure: TGMeasure, p1: long, p2: long)
+    +removeChord(measure: TGMeasure, start: long)
+    +removeEmptyBeats(measure: TGMeasure)
+    +removeMeasureVoices(measure: TGMeasure, index: int)
+    +removeNote(measure: TGMeasure, start: long, voiceIndex: int, string: int)
+    +removeNote(measure: TGMeasure, start: long, voiceIndex: int, string: int, checkRestBeat: boolean)
+    +removeNote(note: TGNote)
+    +removeNote(note: TGNote, checkRestBeat: boolean)
+    +removeNotesAfterString(measure: TGMeasure, string: int)
+    +removeText(beat: TGBeat)
+    +removeText(measure: TGMeasure, start: long) boolean
+    +removeVoice(measure: TGMeasure, start: long, index: int, moveNextComponents: boolean)
+    +removeVoice(voice: TGVoice)
+    +removeVoice(voice: TGVoice, moveNextVoices: boolean)
+    +removeVoicesOutOfTime(measure: TGMeasure)
+    +setAccentuatedNote(note: TGNote, value: boolean)
+    +setBendNote(note: TGNote, bend: TGEffectBend)
+    +setDeadNote(note: TGNote, value: boolean)
+    +setFadeIn(note: TGNote, value: boolean)
+    +setGhostNote(note: TGNote, value: boolean)
+    +setGraceNote(note: TGNote, grace: TGEffectGrace)
+    +setHammerNote(note: TGNote, value: boolean)
+    +setHarmonicNote(note: TGNote, harmonic: TGEffectHarmonic)
+    +setHeavyAccentuatedNote(note: TGNote, value: boolean)
+    +setLetRing(note: TGNote, value: boolean)
+    +setPalmMute(note: TGNote, value: boolean)
+    +setPopping(note: TGNote, value: boolean)
+    +setSlapping(note: TGNote, value: boolean)
+    +setSlideNote(note: TGNote, value: boolean)
+    +setStaccato(note: TGNote, value: boolean)
+    +setStroke(measure: TGMeasure, start: long, value: int, direction: int) boolean
+    +setTapping(note: TGNote, value: boolean)
+    +setTremoloBar(note: TGNote, tremoloBar: TGEffectTremoloBar)
+    +setTremoloPicking(note: TGNote, tremoloPicking: TGEffectTremoloPicking)
+    +setTrillNote(note: TGNote, trill: TGEffectTrill)
+    +setVibrato(note: TGNote, value: boolean)
+    -shiftNote(measure: TGMeasure, start: long, string: int, move: int, testIndividualNote: boolean) int
+    +shiftNoteDown(measure: TGMeasure, start: long, string: int) int
+    +shiftNoteUp(measure: TGMeasure, start: long, string: int) int
+    -transposeChordNote(chord: TGChord, chordString: int, strings: List<TGString>, transposition: int, tryKeepString: boolean, forceChangeString: boolean) boolean
+    -transposeNote(note: TGNote, notes: List<TGNote>, strings: List<TGString>, transposition: int, tryKeepString: boolean, forceChangeString: boolean) boolean
+    +transposeNotes(beat: TGBeat, strings: List<TGString>, transposition: int, tryKeepString: boolean, applyToChord: boolean, applyToString: int)
+    +transposeNotes(measure: TGMeasure, transposition: int, tryKeepString: boolean, applyToChords: boolean, applyToString: int)
+    +transposeNotes(measure: TGMeasure, transpositionStrings: int[], tryKeepString: boolean, applyToChords: boolean)
+    +tryChangeSilenceAfter(measure: TGMeasure, voice: TGVoice)
+    +validateDuration(measure: TGMeasure, beat: TGBeat, voice: int, duration: TGDuration, moveNextBeats: boolean, setCurrentDuration: boolean) boolean
+  }
+  class java_org_herac_tuxguitar_song_managers_TGSongManager["TGSongManager"] {
+    +DEFAULT_TUNING_VALUES : int[][]
+    +MAX_CHANNELS : short
+    -factory : TGFactory
+    -measureManager : TGMeasureManager
+    -trackManager : TGTrackManager
+    +TGSongManager()
+    +TGSongManager(factory: TGFactory)
+    +addChannel(song: TGSong, tgChannel: TGChannel) TGChannel
+    +addChannel(tgSong: TGSong) TGChannel
+    +addMeasureHeader(song: TGSong, index: int, measure: TGMeasureHeader)
+    +addMeasureHeader(song: TGSong, measure: TGMeasureHeader)
+    +addNewMeasure(song: TGSong, number: int)
+    +addNewMeasureBeforeEnd(song: TGSong) TGMeasureHeader
+    +addPercussionChannel(tgSong: TGSong) TGChannel
+    +addTrack(song: TGSong) TGTrack
+    +addTrack(song: TGSong, trackToAdd: TGTrack)
+    +autoCompleteSilences(song: TGSong)
+    +changeAlternativeRepeat(song: TGSong, start: long, repeatAlternative: int)
+    +changeCloseRepeat(song: TGSong, start: long, repeatClose: int)
+    +changeOpenRepeat(song: TGSong, start: long)
+    +changeTempo(header: TGMeasureHeader, tempo: TGTempo)
+    +changeTempos(song: TGSong, header: TGMeasureHeader, tempo: TGTempo, toEnd: boolean)
+    +changeTempos(song: TGSong, start: long, tempo: TGTempo, toEnd: boolean)
+    +changeTempos(song: TGSong, tempos: List<TGTempo>)
+    +changeTimeSignature(song: TGSong, header: TGMeasureHeader, timeSignature: TGTimeSignature, toEnd: boolean)
+    +changeTimeSignature(song: TGSong, start: long, timeSignature: TGTimeSignature, toEnd: boolean)
+    +changeTripletFeel(song: TGSong, header: TGMeasureHeader, tripletFeel: int, toEnd: boolean)
+    +changeTripletFeel(song: TGSong, start: long, tripletFeel: int, toEnd: boolean)
+    +clearSong(song: TGSong)
+    +cloneTrack(song: TGSong, track: TGTrack) TGTrack
+    +copyMeasureHeaderFrom(song: TGSong, header: TGMeasureHeader, from: TGMeasureHeader)
+    +copySongFrom(song: TGSong, from: TGSong)
+    +copyTrackFrom(song: TGSong, track: TGTrack, from: TGTrack)
+    +createChannel() TGChannel
+    +createChannelName(song: TGSong, channel: TGChannel, prefix: String) String
+    +createChannelNameFromProgram(song: TGSong, channel: TGChannel) String
+    +createDefaultChannelName(song: TGSong, channel: TGChannel) String
+    +createDefaultInstrumentStrings() List<TGString>
+    +createDefaultInstrumentStrings(stringCount: int) List<TGString>
+    +createDefaultPercussionStrings() List<TGString>
+    +createPercussionStrings(stringCount: int) List<TGString>
+    +createStrings(stringCount: int, defaultTunings: int[][]) List<TGString>
+    -createTrack(song: TGSong) TGTrack
+    +ensurePercussionChannel(song: TGSong)
+    +fillSong(song: TGSong)
+    +findChannelsByName(song: TGSong, name: String) List<TGChannel>
+    +getChannel(song: TGSong, channelId: int) TGChannel
+    +getChannels(song: TGSong) List<TGChannel>
+    +getDefaultTrackName(tgTrack: TGTrack) String
+    +getDivisionLength(header: TGMeasureHeader) long
+    +getFactory() TGFactory
+    +getFirstMarker(song: TGSong) TGMarker
+    +getFirstMeasureHeader(song: TGSong) TGMeasureHeader
+    +getFirstTrack(song: TGSong) TGTrack
+    +getLastMarker(song: TGSong) TGMarker
+    +getLastMeasureHeader(song: TGSong) TGMeasureHeader
+    +getLastTrack(song: TGSong) TGTrack
+    +getMarker(song: TGSong, number: int) TGMarker
+    +getMarkers(song: TGSong) List<TGMarker>
+    +getMeasureHeader(song: TGSong, number: int) TGMeasureHeader
+    +getMeasureHeaderAt(song: TGSong, start: long) TGMeasureHeader
+    +getMeasureHeaderIndex(song: TGSong, mh: TGMeasureHeader) int
+    +getMeasureHeadersAfter(song: TGSong, number: int) List<TGMeasureHeader>
+    +getMeasureHeadersBeforeEnd(song: TGSong, fromStart: long) List<TGMeasureHeader>
+    +getMeasureHeadersBetween(song: TGSong, p1: long, p2: long) List<TGMeasureHeader>
+    +getMeasureManager() TGMeasureManager
+    +getMeasures(song: TGSong, start: long) List<TGMeasure>
+    +getNextChannelId(song: TGSong) int
+    +getNextMarker(song: TGSong, from: int) TGMarker
+    +getNextMeasureHeader(song: TGSong, header: TGMeasureHeader) TGMeasureHeader
+    +getNextTrackNumber(song: TGSong) int
+    +getPrevMeasureHeader(song: TGSong, header: TGMeasureHeader) TGMeasureHeader
+    +getPreviousMarker(song: TGSong, from: int) TGMarker
+    +getTrack(song: TGSong, number: int) TGTrack
+    +getTrackManager() TGTrackManager
+    +isAnyPercussionChannel(song: TGSong) boolean
+    +isAnyTrackConnectedToChannel(song: TGSong, channelId: int) boolean
+    +isAtPosition(header: TGMeasureHeader, start: long) boolean
+    +isPercussionChannel(song: TGSong, channelId: int) boolean
+    +moveMeasureComponents(song: TGSong, header: TGMeasureHeader, theMove: long)
+    +moveMeasureHeader(header: TGMeasureHeader, theMove: long, numberMove: int)
+    +moveMeasureHeaders(song: TGSong, headers: List<TGMeasureHeader>, theMove: long, numberMove: int, moveComponents: boolean)
+    +moveOutOfBoundsBeatsToNewMeasure(song: TGSong, start: long)
+    +moveTrackDown(song: TGSong, track: TGTrack) boolean
+    +moveTrackUp(song: TGSong, track: TGTrack) boolean
+    +newSong() TGSong
+    +newString(factory: TGFactory, number: int, value: int) TGString
+    +orderBeats(song: TGSong)
+    -orderTracks(song: TGSong)
+    +removeAllChannels(song: TGSong)
+    +removeAllMarkers(song: TGSong)
+    +removeChannel(song: TGSong, channel: TGChannel)
+    +removeChannel(song: TGSong, channelId: int)
+    +removeLastMeasure(song: TGSong)
+    +removeLastMeasureHeader(song: TGSong)
+    +removeMarker(song: TGSong, marker: TGMarker)
+    +removeMarker(song: TGSong, number: int)
+    +removeMeasure(song: TGSong, number: int)
+    +removeMeasure(song: TGSong, start: long)
+    +removeMeasureHeader(song: TGSong, header: TGMeasureHeader)
+    +removeMeasureHeader(song: TGSong, number: int)
+    +removeMeasureHeader(song: TGSong, start: long)
+    +removeMeasureHeaders(song: TGSong, n1: int, n2: int)
+    +removeTrack(song: TGSong, number: int)
+    +removeTrack(song: TGSong, track: TGTrack)
+    +replaceMeasureHeader(song: TGSong, newHeader: TGMeasureHeader) TGMeasureHeader
+    +replaceTrack(song: TGSong, track: TGTrack) TGTrack
+    +setFactory(factory: TGFactory)
+    +setProperties(song: TGSong, name: String, artist: String, album: String, author: String, date: String, copyright: String, writer: String, transcriber: String, comments: String)
+    +setSongName(song: TGSong, name: String)
+    +updateChannel(song: TGSong, source: TGChannel) TGChannel
+    +updateMarker(song: TGSong, marker: TGMarker) TGMarker
+    +updateMarker(song: TGSong, measure: int, title: String, color: TGColor) TGMarker
+  }
+  class java_org_herac_tuxguitar_song_managers_TGTrackManager["TGTrackManager"] {
+    -songManager : TGSongManager
+    +TGTrackManager(songManager: TGSongManager)
+    +addBeats(track: TGTrack, beats: TGStoredBeatList, start: long) List<TGBeat>
+    +addMeasure(track: TGTrack, index: int, measure: TGMeasure)
+    +addMeasure(track: TGTrack, measure: TGMeasure)
+    +addNewMeasure(track: TGTrack, header: TGMeasureHeader)
+    +addNewMeasureAfter(track: TGTrack, header: TGMeasureHeader, measure: TGMeasure)
+    +addNewMeasureBeforeEnd(track: TGTrack, header: TGMeasureHeader)
+    +autoCompleteSilences(track: TGTrack)
+    +changeChannel(track: TGTrack, channel: TGChannel)
+    +changeChannel(track: TGTrack, channelId: int)
+    +changeClef(track: TGTrack, measure: TGMeasure, clef: int, toEnd: boolean)
+    +changeClef(track: TGTrack, start: long, clef: int, toEnd: boolean)
+    +changeInfo(track: TGTrack, name: String, color: TGColor, offset: int)
+    +changeInstrumentStrings(track: TGTrack, strings: List<TGString>)
+    +changeKeySignature(track: TGTrack, measure: TGMeasure, keySignature: int, toEnd: boolean)
+    +changeKeySignature(track: TGTrack, start: long, keySignature: int, toEnd: boolean)
+    +changeMute(track: TGTrack, mute: boolean)
+    +changeOffset(track: TGTrack, offset: int)
+    +changeSolo(track: TGTrack, solo: boolean)
+    +changeStringCount(track: TGTrack, count: int)
+    +copyMeasureFrom(measure: TGMeasure, from: TGMeasure)
+    +getFirstMeasure(track: TGTrack) TGMeasure
+    +getLastMeasure(track: TGTrack) TGMeasure
+    +getMeasure(track: TGTrack, number: int) TGMeasure
+    +getMeasureAt(track: TGTrack, start: long) TGMeasure
+    +getMeasuresBeforeEnd(track: TGTrack, fromStart: long) List<TGMeasure>
+    +getMeasuresBetween(track: TGTrack, p1: long, p2: long) List<TGMeasure>
+    +getMeasuresFrom(track: TGTrack, fromStart: long) List<TGMeasure>
+    +getNextMeasure(measure: TGMeasure) TGMeasure
+    +getPrevMeasure(measure: TGMeasure) TGMeasure
+    +getSongManager() TGSongManager
+    +isFirstMeasure(measure: TGMeasure) boolean
+    +isLastMeasure(measure: TGMeasure) boolean
+    +moveMeasure(measure: TGMeasure, theMove: long)
+    +moveOutOfBoundsBeatsToNewMeasure(track: TGTrack, start: long)
+    +moveTrackBeats(track: TGTrack, measureStart: long, moveStart: long, theMove: long)
+    +orderBeats(track: TGTrack)
+    +removeLastMeasure(track: TGTrack)
+    +removeMeasure(measure: TGMeasure)
+    +removeMeasure(track: TGTrack, start: long)
+    +removeNotesAfterString(track: TGTrack, string: int)
+    +replaceMeasure(track: TGTrack, newMeasure: TGMeasure) TGMeasure
+    +transposeNotes(track: TGTrack, transposition: int, tryKeepString: boolean, applyToChords: boolean, applyToString: int)
+    +transposeNotes(track: TGTrack, transpositionStrings: int[], tryKeepString: boolean, applyToChords: boolean)
+  }
+  java_org_herac_tuxguitar_song_managers_TGMeasureManager --> java_org_herac_tuxguitar_song_managers_TGSongManager : songManager
+  java_org_herac_tuxguitar_song_managers_TGSongManager --> java_org_herac_tuxguitar_song_managers_TGMeasureManager : measureManager
+  java_org_herac_tuxguitar_song_managers_TGSongManager --> java_org_herac_tuxguitar_song_managers_TGTrackManager : trackManager
+  java_org_herac_tuxguitar_song_managers_TGTrackManager --> java_org_herac_tuxguitar_song_managers_TGSongManager : songManager

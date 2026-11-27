@@ -1,0 +1,94 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_browser_saf_TGSafBrowser["TGSafBrowser"] {
+    -context : TGContext
+    -data : TGSafBrowserSettings
+    -element : TGSafBrowserElement
+    -root : DocumentFile
+    +TGSafBrowser(context: TGContext, data: TGSafBrowserSettings)
+    +cdElement(cb: TGBrowserCallBack<Object>, element: TGBrowserElement)
+    +cdRoot(cb: TGBrowserCallBack<Object>)
+    +cdUp(cb: TGBrowserCallBack<Object>)
+    +close(cb: TGBrowserCallBack<Object>)
+    +createElement(cb: TGBrowserCallBack<TGBrowserElement>, name: String)
+    +getActivity() TGActivity
+    +getInputStream(cb: TGBrowserCallBack<InputStream>, element: TGBrowserElement)
+    +getOutputStream(cb: TGBrowserCallBack<OutputStream>, element: TGBrowserElement)
+    +isWritable() boolean
+    +listElements(cb: TGBrowserCallBack<List<TGBrowserElement>>)
+    +open(cb: TGBrowserCallBack<Object>)
+  }
+  class java_org_herac_tuxguitar_android_browser_saf_TGSafBrowserElement["TGSafBrowserElement"] {
+    -file : DocumentFile
+    -parent : TGSafBrowserElement
+    +TGSafBrowserElement(file: DocumentFile, parent: TGSafBrowserElement)
+    +getFile() DocumentFile
+    +getName() String
+    +getParent() TGSafBrowserElement
+    +isFolder() boolean
+    +isWritable() boolean
+  }
+  class java_org_herac_tuxguitar_android_browser_saf_TGSafBrowserFactory["TGSafBrowserFactory"] {
+    +BROWSER_NAME : String
+    +BROWSER_TYPE : String
+    -context : TGContext
+    +TGSafBrowserFactory(context: TGContext)
+    +createBrowser(handler: TGBrowserFactoryHandler, settings: TGBrowserSettings)
+    +createSettings(handler: TGBrowserFactorySettingsHandler)
+    +createSettingsName(uri: Uri) String
+    +getName() String
+    +getType() String
+  }
+  class java_org_herac_tuxguitar_android_browser_saf_TGSafBrowserPlugin["TGSafBrowserPlugin"] {
+    +MODULE_ID : String
+    +TGSafBrowserPlugin()
+    +connect(context: TGContext)
+    +disconnect(context: TGContext)
+    +getFactory(context: TGContext) TGBrowserFactory
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_android_browser_saf_TGSafBrowserSettings["TGSafBrowserSettings"] {
+    -title : String
+    -uri : Uri
+    +TGSafBrowserSettings(title: String, uri: Uri)
+    +createInstance(settings: TGBrowserSettings) TGSafBrowserSettings
+    +getTitle() String
+    +getUri() Uri
+    +toBrowserSettings() TGBrowserSettings
+  }
+  class java_org_herac_tuxguitar_android_browser_saf_TGSafBrowserUriHandler["TGSafBrowserUriHandler"] {
+    <<interface>>
+    ~onUriAccessGranted(uri: Uri)
+  }
+  class java_org_herac_tuxguitar_android_browser_saf_TGSafBrowserUriRequest["TGSafBrowserUriRequest"] {
+    -EXTRA_SHOW_ADVANCED : String
+    -context : TGContext
+    -handler : TGSafBrowserUriHandler
+    -uri : Uri
+    +TGSafBrowserUriRequest(context: TGContext, handler: TGSafBrowserUriHandler)
+    +TGSafBrowserUriRequest(context: TGContext, handler: TGSafBrowserUriHandler, uri: Uri)
+    +callConfirmableAction(confirmMessage: String, runnable: Runnable)
+    +callStartActivityForResult(intent: Intent, requestCode: Integer)
+    +getActivity() TGActivity
+    +handleOnUriAccessGrantedInCurrentThread()
+    +handleOnUriAccessGrantedInNewThread()
+    +hasUriAccess() boolean
+    +onUriAccessGranted(uri: Uri)
+    +process()
+    +requestUriAccess()
+    +requestUriAccessIntentInCurrentThread()
+    +requestUriAccessIntentInNewThread()
+  }
+  class java_org_herac_tuxguitar_android_browser_saf_TGSafBrowserUriResult["TGSafBrowserUriResult"] {
+    -request : TGSafBrowserUriRequest
+    -requestCode : int
+    +TGSafBrowserUriResult(request: TGSafBrowserUriRequest)
+    +getRequest() TGSafBrowserUriRequest
+    +getRequestCode() int
+    +getResultManager() TGActivityResultManager
+    +onActivityResult(resultCode: int, data: Intent)
+  }
+  java_org_herac_tuxguitar_android_browser_saf_TGSafBrowser --> java_org_herac_tuxguitar_android_browser_saf_TGSafBrowserElement : element
+  java_org_herac_tuxguitar_android_browser_saf_TGSafBrowser --> java_org_herac_tuxguitar_android_browser_saf_TGSafBrowserSettings : data
+  java_org_herac_tuxguitar_android_browser_saf_TGSafBrowserElement --> java_org_herac_tuxguitar_android_browser_saf_TGSafBrowserElement : parent
+  java_org_herac_tuxguitar_android_browser_saf_TGSafBrowserUriRequest --> java_org_herac_tuxguitar_android_browser_saf_TGSafBrowserUriHandler : handler
+  java_org_herac_tuxguitar_android_browser_saf_TGSafBrowserUriResult --> java_org_herac_tuxguitar_android_browser_saf_TGSafBrowserUriRequest : request

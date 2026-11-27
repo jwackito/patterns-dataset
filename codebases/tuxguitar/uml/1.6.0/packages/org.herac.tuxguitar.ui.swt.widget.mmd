@@ -1,0 +1,734 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTButton["SWTButton"] {
+    -image : UIImage
+    -selectionListener : SWTSelectionListenerManager
+    +SWTButton(parent: SWTContainer<? extends Composite>)
+    +addSelectionListener(listener: UISelectionListener)
+    +getImage() UIImage
+    +getText() String
+    +removeSelectionListener(listener: UISelectionListener)
+    +setDefaultButton()
+    +setImage(image: UIImage)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTCanvas["SWTCanvas"] {
+    -selectionListener : SWTPaintListenerManager
+    +SWTCanvas(parent: SWTContainer<? extends Composite>, bordered: boolean)
+    +addPaintListener(listener: UIPaintListener)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +removePaintListener(listener: UIPaintListener)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTCheckBox["SWTCheckBox"] {
+    -image : UIImage
+    -selectionListener : SWTSelectionListenerManager
+    +SWTCheckBox(parent: SWTContainer<? extends Composite>)
+    +addSelectionListener(listener: UISelectionListener)
+    +getImage() UIImage
+    +getText() String
+    +isSelected() boolean
+    +removeSelectionListener(listener: UISelectionListener)
+    +setImage(image: UIImage)
+    +setSelected(selected: boolean)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTCheckTable["SWTCheckTable"] {
+    +CHECK_TABLE_STYLE : int
+    -selectionListener : SWTCheckTableSelectionListenerManager<T>
+    +SWTCheckTable(parent: SWTContainer<? extends Composite>, headerVisible: boolean)
+    +addCheckSelectionListener(listener: UICheckTableSelectionListener<T>)
+    +isCheckedItem(item: UITableItem<T>) boolean
+    +isCheckedValue(value: T) boolean
+    +removeCheckSelectionListener(listener: UICheckTableSelectionListener<T>)
+    +setCheckedItem(item: UITableItem<T>, checked: boolean)
+    +setCheckedValue(value: T, checked: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTContainer["SWTContainer"] {
+    <<interface>>
+    ~addChild(uiControl: UIControl)
+    ~getControl() T
+    ~removeChild(uiControl: UIControl)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTControl["SWTControl"] {
+    <<abstract>>
+    -bgColor : UIColor
+    -cursor : UICursor
+    -disposeListener : SWTDisposeListenerManager
+    -fgColor : UIColor
+    -focusListener : SWTFocusListenerManager
+    -font : UIFont
+    -keyListener : SWTKeyListenerManager
+    -mouseDragListener : SWTMouseDragListenerManager
+    -mouseListener : SWTMouseListenerManager
+    -mouseMoveListener : SWTMouseMoveListenerManager
+    -mouseTrackListener : SWTMouseTrackListenerManager
+    -mouseWheelListener : SWTMouseWheelListenerManager
+    -packedSize : UISize
+    -parent : SWTContainer<? extends Composite>
+    -popupMenu : UIPopupMenu
+    -resizeListener : SWTResizeListenerManager
+    -zoomListener : SWTZoomListenerManager
+    +SWTControl(control: T, parent: SWTContainer<? extends Composite>)
+    +addDisposeListener(listener: UIDisposeListener)
+    +addFocusGainedListener(listener: UIFocusGainedListener)
+    +addFocusLostListener(listener: UIFocusLostListener)
+    +addKeyPressedListener(listener: UIKeyPressedListener)
+    +addKeyReleasedListener(listener: UIKeyReleasedListener)
+    +addMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    +addMouseDownListener(listener: UIMouseDownListener)
+    +addMouseDragListener(listener: UIMouseDragListener)
+    +addMouseEnterListener(listener: UIMouseEnterListener)
+    +addMouseExitListener(listener: UIMouseExitListener)
+    +addMouseMoveListener(listener: UIMouseMoveListener)
+    +addMouseUpListener(listener: UIMouseUpListener)
+    +addMouseWheelListener(listener: UIMouseWheelListener)
+    +addResizeListener(listener: UIResizeListener)
+    +addZoomListener(listener: UIZoomListener)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +dispose()
+    +getBgColor() UIColor
+    +getBounds() UIRectangle
+    +getColor(handle: Color) UIColor
+    +getControlBounds() UIRectangle
+    +getCursor() UICursor
+    +getFgColor() UIColor
+    +getFont() UIFont
+    +getFont(handle: Font) UIFont
+    +getPackedSize() UISize
+    +getParent() UIControl
+    +getPopupMenu() UIPopupMenu
+    +getToolTipText() String
+    +isDisposed() boolean
+    +isEnabled() boolean
+    +isVisible() boolean
+    +redraw()
+    +removeDisposeListener(listener: UIDisposeListener)
+    +removeFocusGainedListener(listener: UIFocusGainedListener)
+    +removeFocusLostListener(listener: UIFocusLostListener)
+    +removeKeyPressedListener(listener: UIKeyPressedListener)
+    +removeKeyReleasedListener(listener: UIKeyReleasedListener)
+    +removeMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    +removeMouseDownListener(listener: UIMouseDownListener)
+    +removeMouseDragListener(listener: UIMouseDragListener)
+    +removeMouseEnterListener(listener: UIMouseEnterListener)
+    +removeMouseExitListener(listener: UIMouseExitListener)
+    +removeMouseMoveListener(listener: UIMouseMoveListener)
+    +removeMouseUpListener(listener: UIMouseUpListener)
+    +removeMouseWheelListener(listener: UIMouseWheelListener)
+    +removeResizeListener(listener: UIResizeListener)
+    +removeZoomListener(listener: UIZoomListener)
+    +setBgColor(color: UIColor)
+    +setBounds(bounds: UIRectangle)
+    +setControlBounds(bounds: UIRectangle)
+    +setCursor(cursor: UICursor)
+    +setEnabled(enabled: boolean)
+    +setFgColor(color: UIColor)
+    +setFocus()
+    +setFont(font: UIFont)
+    +setPackedSize(packedSize: UISize)
+    +setPopupMenu(popupMenu: UIPopupMenu)
+    +setToolTipText(text: String)
+    +setVisible(visible: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTCustomKnob["SWTCustomKnob"] {
+    -DEFAULT_INCREMENT : int
+    -DEFAULT_MAXIMUM : int
+    -DEFAULT_MINIMUM : int
+    -DEFAULT_PACKED_HEIGHT : float
+    -DEFAULT_PACKED_WIDTH : float
+    -MARGIN : float
+    -increment : int
+    -lastDragY : float
+    -maximum : int
+    -minimum : int
+    -selectionHandler : UISelectionListenerManager
+    -value : int
+    +SWTCustomKnob(parent: SWTContainer<? extends Composite>)
+    +addSelectionListener(listener: UISelectionListener)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +fireSelectionEvent()
+    +getIncrement() int
+    +getMaximum() int
+    +getMinimum() int
+    +getValue() int
+    +invalidate()
+    +onMouseDrag(event: UIMouseEvent)
+    +onMouseUp(event: UIMouseEvent)
+    +onMouseWheel(event: UIMouseWheelEvent)
+    +paintControl(e: PaintEvent)
+    +removeSelectionListener(listener: UISelectionListener)
+    +setIncrement(increment: int)
+    +setMaximum(maximum: int)
+    +setMinimum(minimum: int)
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTCustomScale["SWTCustomScale"] {
+    -DEFAULT_INCREMENT : int
+    -DEFAULT_MAXIMUM : int
+    -DEFAULT_MINIMUM : int
+    -DEFAULT_PACKED_HEIGHT : float
+    -DEFAULT_PACKED_WIDTH : float
+    -INDICATOR_WIDTH : float
+    -MARGIN : float
+    -TRACK_WIDTH : float
+    -horizontal : boolean
+    -increment : int
+    -maximum : int
+    -minimum : int
+    -mousePosition : UIPosition
+    -selectionHandler : UISelectionListenerManager
+    -value : int
+    +SWTCustomScale(parent: SWTContainer<? extends Composite>, horizontal: boolean)
+    +addSelectionListener(listener: UISelectionListener)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +fireSelectionEvent()
+    +getIncrement() int
+    +getMaximum() int
+    +getMinimum() int
+    +getTrackBounds() UIRectangle
+    +getValue() int
+    +invalidate()
+    +onMouseDown(event: UIMouseEvent)
+    +onMouseDrag(event: UIMouseEvent)
+    +onMouseWheel(event: UIMouseWheelEvent)
+    +paintControl(e: PaintEvent)
+    +removeSelectionListener(listener: UISelectionListener)
+    +setIncrement(increment: int)
+    +setMaximum(maximum: int)
+    +setMinimum(minimum: int)
+    +setValue(value: int)
+    +updateValueFromPosition(position: UIPosition)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTDivider["SWTDivider"] {
+    -DEFAULT_PACKED_SIZE : float
+    +SWTDivider(parent: SWTContainer<? extends Composite>)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTDropDownSelect["SWTDropDownSelect"] {
+    -selectionListener : SWTSelectionListenerManager
+    -uiItems : List<UISelectItem<T>>
+    +SWTDropDownSelect(parent: SWTContainer<? extends Composite>)
+    +addItem(item: UISelectItem<T>)
+    +addSelectionListener(listener: UISelectionListener)
+    +getItemCount() int
+    +getSelectedItem() UISelectItem<T>
+    +getSelectedValue() T
+    +removeItem(item: UISelectItem<T>)
+    +removeItems()
+    +removeSelectionListener(listener: UISelectionListener)
+    +setSelectedItem(item: UISelectItem<T>)
+    +setSelectedValue(value: T)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTDropDownSelectCCombo["SWTDropDownSelectCCombo"] {
+    -selectionListener : SWTSelectionListenerManager
+    -uiItems : List<UISelectItem<T>>
+    +SWTDropDownSelectCCombo(parent: SWTContainer<? extends Composite>)
+    +addItem(item: UISelectItem<T>)
+    +addSelectionListener(listener: UISelectionListener)
+    +getItemCount() int
+    +getSelectedItem() UISelectItem<T>
+    +getSelectedValue() T
+    +removeItem(item: UISelectItem<T>)
+    +removeItems()
+    +removeSelectionListener(listener: UISelectionListener)
+    +setSelectedItem(item: UISelectItem<T>)
+    +setSelectedValue(value: T)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTDropDownSelectLight["SWTDropDownSelectLight"] {
+    -currentIndex : int
+    -selectionListener : SWTDropDownComboEventListener
+    -uiItems : List<UISelectItem<T>>
+    +SWTDropDownSelectLight(parent: SWTContainer<? extends Composite>)
+    +addItem(item: UISelectItem<T>)
+    +addSelectionListener(listener: UISelectionListener)
+    +getCurrentIndex() int
+    +getItemCount() int
+    +getSelectedItem() UISelectItem<T>
+    +getSelectedValue() T
+    +removeItem(item: UISelectItem<T>)
+    +removeItems()
+    +removeSelectionListener(listener: UISelectionListener)
+    +setCurrentIndex(currentIndex: int)
+    +setSelectedItem(item: UISelectItem<T>)
+    +setSelectedValue(value: T)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTDropDownSelectLight_SWTDropDownComboEventListener["SWTDropDownSelectLight.SWTDropDownComboEventListener"] {
+    +SWTDropDownComboEventListener(control: SWTDropDownSelectLight<?>)
+    +getDropDownControl() SWTDropDownSelectLight<?>
+    +modifyText(e: ModifyEvent)
+    +widgetSelected(e: SelectionEvent)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTEventReceiver["SWTEventReceiver"] {
+    <<abstract>>
+    -ignoreEvents : boolean
+    +SWTEventReceiver(component: T)
+    +isIgnoreEvents() boolean
+    +setIgnoreEvents(ignoreEvents: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTImageView["SWTImageView"] {
+    -image : UIImage
+    +SWTImageView(parent: SWTContainer<? extends Composite>)
+    +getImage() UIImage
+    +setImage(image: UIImage)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTIndeterminateProgressBar["SWTIndeterminateProgressBar"] {
+    +SWTIndeterminateProgressBar(parent: SWTContainer<? extends Composite>)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTLabel["SWTLabel"] {
+    +SWTLabel(parent: SWTContainer<? extends Composite>)
+    +SWTLabel(parent: SWTContainer<? extends Composite>, style: int)
+    +getText() String
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTLayoutContainer["SWTLayoutContainer"] {
+    <<abstract>>
+    -children : List<UIControl>
+    -layout : UILayout
+    -packedContentSize : UISize
+    +SWTLayoutContainer(control: T, parent: SWTContainer<? extends Composite>)
+    +addChild(uiControl: UIControl)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +getChildArea() UIRectangle
+    +getChildren() List<UIControl>
+    +getLayout() UILayout
+    +getPackedContentSize() UISize
+    +layout()
+    +layout(bounds: UIRectangle)
+    +pack()
+    +removeChild(uiControl: UIControl)
+    +setBounds(bounds: UIRectangle)
+    +setLayout(layout: UILayout)
+    +setPackedContentSize(packedContentSize: UISize)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTLegendPanel["SWTLegendPanel"] {
+    +SWTLegendPanel(parent: SWTContainer<? extends Composite>)
+    +getText() String
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTLinkLabel["SWTLinkLabel"] {
+    -linkListener : SWTLinkListenerManager
+    +SWTLinkLabel(parent: SWTContainer<? extends Composite>)
+    +addLinkListener(listener: UILinkListener)
+    +getText() String
+    +removeLinkListener(listener: UILinkListener)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTListBoxSelect["SWTListBoxSelect"] {
+    -selectionListener : SWTSelectionListenerManager
+    -uiItems : List<UISelectItem<T>>
+    +SWTListBoxSelect(parent: SWTContainer<? extends Composite>)
+    +addItem(item: UISelectItem<T>)
+    +addSelectionListener(listener: UISelectionListener)
+    +getItemCount() int
+    +getSelectedItem() UISelectItem<T>
+    +getSelectedValue() T
+    +removeItem(item: UISelectItem<T>)
+    +removeItems()
+    +removeSelectionListener(listener: UISelectionListener)
+    +setSelectedItem(item: UISelectItem<T>)
+    +setSelectedValue(value: T)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTPanel["SWTPanel"] {
+    -backgroundPainter : SWTBackgroundPainter
+    +SWTPanel(parent: SWTContainer<? extends Composite>, bordered: boolean)
+    +setBgColor(color: UIColor)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTPasswordField["SWTPasswordField"] {
+    +SWTPasswordField(parent: SWTContainer<? extends Composite>)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTProgressBar["SWTProgressBar"] {
+    +SWTProgressBar(parent: SWTContainer<? extends Composite>)
+    +getMaximum() int
+    +getMinimum() int
+    +getValue() int
+    +setMaximum(maximum: int)
+    +setMinimum(minimum: int)
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTRadioButton["SWTRadioButton"] {
+    -image : UIImage
+    -selectionListener : SWTSelectionListenerManager
+    +SWTRadioButton(parent: SWTContainer<? extends Composite>)
+    +addSelectionListener(listener: UISelectionListener)
+    +getImage() UIImage
+    +getText() String
+    +isSelected() boolean
+    +removeSelectionListener(listener: UISelectionListener)
+    +setImage(image: UIImage)
+    +setSelected(selected: boolean)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTReadOnlyTextBox["SWTReadOnlyTextBox"] {
+    +SWTReadOnlyTextBox(parent: SWTContainer<? extends Composite>, vScroll: boolean, hScroll: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTReadOnlyTextField["SWTReadOnlyTextField"] {
+    +SWTReadOnlyTextField(parent: SWTContainer<? extends Composite>)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTScale["SWTScale"] {
+    -selectionListener : SWTSelectionListenerManager
+    +SWTScale(parent: SWTContainer<? extends Composite>, orientation: int)
+    +addSelectionListener(listener: UISelectionListener)
+    +getIncrement() int
+    +getMaximum() int
+    +getMinimum() int
+    +getValue() int
+    +parseValue(value: int) int
+    +removeSelectionListener(listener: UISelectionListener)
+    +setIncrement(increment: int)
+    +setMaximum(maximum: int)
+    +setMinimum(minimum: int)
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTScaleKnob["SWTScaleKnob"] {
+    -composite : Composite
+    -increment : int
+    -inverted : boolean
+    -maximum : int
+    -minimum : int
+    -scale : Scale
+    -selectionListener : SWTSelectionListenerManager
+    -shell : Shell
+    -toolTipText : String
+    -type : int
+    -value : int
+    +SWTScaleKnob(parent: SWTContainer<? extends Composite>)
+    +addSelectionListener(listener: UISelectionListener)
+    -createItemDisposeListener() DisposeListener
+    -createItemSelectionListener() SelectionListener
+    -createMoveShellListener() Listener
+    -getGridLayout() GridLayout
+    +getIncrement() int
+    +getMaximum() int
+    +getMinimum() int
+    -getScaleLayoutData() GridData
+    +getToolTipText() String
+    +getType() int
+    +getValue() int
+    +getValueFromScale()
+    +hideShell()
+    +isShellDisposed() boolean
+    +moveShell()
+    +removeSelectionListener(listener: UISelectionListener)
+    +setIncrement(increment: int)
+    +setIncrementToScale()
+    +setMaximum(maximum: int)
+    +setMaximumToScale()
+    +setMinimum(minimum: int)
+    +setMinimumToScale()
+    +setToolTipText(text: String)
+    +setValue(value: int)
+    +setValueToScale()
+    +showHideShell()
+    +showShell()
+    +updateToolTipValue()
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTScrollBar["SWTScrollBar"] {
+    -increment : Integer
+    -maximum : Integer
+    -minimum : Integer
+    -selectionListener : SWTSelectionListenerManager
+    -thumb : Integer
+    +SWTScrollBar(control: ScrollBar)
+    +addSelectionListener(listener: UISelectionListener)
+    +dispose()
+    +getIncrement() int
+    +getMaximum() int
+    +getMinimum() int
+    +getThumb() int
+    +getValue() int
+    +isDisposed() boolean
+    +isEnabled() boolean
+    +isVisible() boolean
+    +removeSelectionListener(listener: UISelectionListener)
+    +setEnabled(enabled: boolean)
+    +setIncrement(increment: int)
+    +setMaximum(maximum: int)
+    +setMinimum(minimum: int)
+    +setThumb(thumb: int)
+    +setValue(value: int)
+    +setVisible(visible: boolean)
+    +updateRangeValues()
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTScrollBarPanel["SWTScrollBarPanel"] {
+    -backgroundPainter : SWTBackgroundPainter
+    -hScrollBar : SWTScrollBar
+    -vScrollBar : SWTScrollBar
+    +SWTScrollBarPanel(parent: SWTContainer<? extends Composite>, vScroll: boolean, hScroll: boolean, bordered: boolean)
+    +getHScroll() UIScrollBar
+    +getVScroll() UIScrollBar
+    +setBgColor(color: UIColor)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTSeparator["SWTSeparator"] {
+    -bounds : UIRectangle
+    -orientationStyle : int
+    +SWTSeparator(parent: SWTContainer<? extends Composite>, orientationStyle: int)
+    +createTargetBounds() UIRectangle
+    +getBounds() UIRectangle
+    +setBounds(bounds: UIRectangle)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTSlider["SWTSlider"] {
+    -selectionListener : SWTSelectionListenerManager
+    +SWTSlider(parent: SWTContainer<? extends Composite>, orientation: int)
+    +addSelectionListener(listener: UISelectionListener)
+    +getIncrement() int
+    +getMaximum() int
+    +getMinimum() int
+    +getThumb() int
+    +getValue() int
+    +removeSelectionListener(listener: UISelectionListener)
+    +setIncrement(increment: int)
+    +setMaximum(maximum: int)
+    +setMinimum(minimum: int)
+    +setThumb(thumb: int)
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTSpinner["SWTSpinner"] {
+    -selectionListener : SWTSelectionListenerManager
+    +SWTSpinner(parent: SWTContainer<? extends Composite>)
+    +addSelectionListener(listener: UISelectionListener)
+    +getIncrement() int
+    +getMaximum() int
+    +getMinimum() int
+    +getValue() int
+    +removeSelectionListener(listener: UISelectionListener)
+    +setIncrement(increment: int)
+    +setMaximum(maximum: int)
+    +setMinimum(minimum: int)
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTSplashWindow["SWTSplashWindow"] {
+    -image : UIImage
+    -splashImage : UIImage
+    +SWTSplashWindow(display: Display)
+    +dispose()
+    +getImage() UIImage
+    +getPreferredBounds() Rectangle
+    +getSplashImage() UIImage
+    +getSplashImageSize() Point
+    +getText() String
+    +isDisposed() boolean
+    +open()
+    +setImage(image: UIImage)
+    +setSplashImage(splashImage: UIImage)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTSplashWindow_SWTPaintListener["SWTSplashWindow.SWTPaintListener"] {
+    -window : SWTSplashWindow
+    +SWTPaintListener(window: SWTSplashWindow)
+    +paintControl(e: PaintEvent)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTTabFolder["SWTTabFolder"] {
+    -TAB_HEIGHT : int
+    -closeListener : UICloseListenerManager
+    -selectionListener : SWTSelectionListenerManager
+    -showClose : boolean
+    -tabs : List<SWTTabItem>
+    +SWTTabFolder(container: SWTContainer<? extends Composite>, showClose: boolean)
+    +addSelectionListener(listener: UISelectionListener)
+    +addTabCloseListener(listener: UICloseListener)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +createTab() UITabItem
+    +dispose(item: SWTTabItem)
+    +findTab(cTabItem: CTabItem) UITabItem
+    +getSelectedIndex() int
+    +getSelectedTab() UITabItem
+    +getTabs() List<UITabItem>
+    +onTabClose(event: CTabFolderEvent)
+    +onTabSelected()
+    +removeSelectionListener(listener: UISelectionListener)
+    +removeTabCloseListener(listener: UICloseListener)
+    +setSelectedIndex(index: int)
+    +setSelectedTab(tab: UITabItem)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTTabItem["SWTTabItem"] {
+    -control : UIControl
+    -item : CTabItem
+    -parent : SWTTabFolder
+    +SWTTabItem(item: CTabItem, parent: SWTTabFolder)
+    +addChild(control: UIControl)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +dispose()
+    +disposeControl()
+    +getBgColor() UIColor
+    +getBounds() UIRectangle
+    +getChildren() List<UIControl>
+    +getFgColor() UIColor
+    +getItem() CTabItem
+    +getPackedSize() UISize
+    +getPopupMenu() UIPopupMenu
+    +getText() String
+    +isControlDisposed() boolean
+    +isEnabled() boolean
+    +isVisible() boolean
+    +layout(bounds: UIRectangle)
+    +onResize()
+    +onSelect()
+    +redraw()
+    +removeChild(uiControl: UIControl)
+    +setBgColor(color: UIColor)
+    +setBounds(bounds: UIRectangle)
+    +setEnabled(enabled: boolean)
+    +setFgColor(color: UIColor)
+    +setPopupMenu(menu: UIPopupMenu)
+    +setText(text: String)
+    +setVisible(visible: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTTable["SWTTable"] {
+    +TABLE_COLUMN_MARGIN : int
+    +TABLE_STYLE : int
+    -selectionListener : SWTSelectionListenerManager
+    -updateManager : SWTTableUpdateManager
+    +SWTTable(parent: SWTContainer<? extends Composite>, headerVisible: boolean)
+    +SWTTable(parent: SWTContainer<? extends Composite>, headerVisible: boolean, style: int)
+    +addItem(item: UITableItem<T>)
+    +addSelectionListener(listener: UISelectionListener)
+    +adjustColumnWidth(column: TableColumn)
+    +adjustColumnsWidth()
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +fillAvailableWidth()
+    +getColumnName(column: int) String
+    +getColumns() int
+    +getItem(index: int) UITableItem<T>
+    +getItemCount() int
+    +getItemValue(index: int) T
+    +getSelectedItem() UITableItem<T>
+    +getSelectedValue() T
+    +getTableItem(item: UITableItem<T>) TableItem
+    +removeItem(item: UITableItem<T>)
+    +removeItems()
+    +removeSelectionListener(listener: UISelectionListener)
+    +setBounds(bounds: UIRectangle)
+    +setColumnName(column: int, name: String)
+    +setColumns(columns: int)
+    +setSelectedItem(item: UITableItem<T>)
+    +setSelectedValue(value: T)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTTable_SWTTableUpdateManager["SWTTable.SWTTableUpdateManager"] {
+    -table : SWTTable<?>
+    -updateRequired : boolean
+    +SWTTableUpdateManager(table: SWTTable<?>)
+    +handleEvent(e: Event)
+    +setUpdateRequired()
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTText["SWTText"] {
+    +SWTText(parent: SWTContainer<? extends Composite>, style: int)
+    +append(text: String)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +getText() String
+    +getTextLimit() Integer
+    +setText(text: String)
+    +setTextLimit(limit: Integer)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTTextArea["SWTTextArea"] {
+    -modifyListener : SWTModifyListenerManager
+    +SWTTextArea(parent: SWTContainer<? extends Composite>, vScroll: boolean, hScroll: boolean)
+    +addModifyListener(listener: UIModifyListener)
+    +removeModifyListener(listener: UIModifyListener)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTTextField["SWTTextField"] {
+    -modifyListener : SWTModifyListenerManager
+    +SWTTextField(parent: SWTContainer<? extends Composite>)
+    +SWTTextField(parent: SWTContainer<? extends Composite>, style: int)
+    +addModifyListener(listener: UIModifyListener)
+    +removeModifyListener(listener: UIModifyListener)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTToggleButton["SWTToggleButton"] {
+    -image : UIImage
+    -selectionListener : SWTSelectionListenerManager
+    +SWTToggleButton(parent: SWTContainer<? extends Composite>)
+    +addSelectionListener(listener: UISelectionListener)
+    +getImage() UIImage
+    +getText() String
+    +isSelected() boolean
+    +removeSelectionListener(listener: UISelectionListener)
+    +setDefaultButton()
+    +setImage(image: UIImage)
+    +setSelected(selected: boolean)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTWindow["SWTWindow"] {
+    -closeListener : SWTCloseListenerManager
+    -image : UIImage
+    -menuBar : UIMenuBar
+    -resizeListener : SWTWindowResizeListener
+    +SWTWindow(display: Display)
+    +SWTWindow(parent: SWTWindow, modal: boolean, resizable: boolean)
+    +SWTWindow(shell: Shell, parent: SWTContainer<? extends Composite>)
+    +addCloseListener(listener: UICloseListener)
+    +close()
+    +getImage() UIImage
+    +getMenuBar() UIMenuBar
+    +getText() String
+    +isMaximized() boolean
+    +maximize()
+    +minimize()
+    +moveToTop()
+    +open()
+    +removeCloseListener(listener: UICloseListener)
+    +setBounds(bounds: UIRectangle)
+    +setImage(image: UIImage)
+    +setMenuBar(menuBar: UIMenuBar)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTWindow_SWTWindowResizeListener["SWTWindow.SWTWindowResizeListener"] {
+    -bounds : UIRectangle
+    -window : SWTWindow
+    +SWTWindowResizeListener(window: SWTWindow)
+    +handleEvent(e: Event)
+    +setBounds(bounds: UIRectangle)
+  }
+  class java_org_herac_tuxguitar_ui_swt_widget_SWTWrapLabel["SWTWrapLabel"] {
+    +SWTWrapLabel(parent: SWTContainer<? extends Composite>)
+  }
+  java_org_herac_tuxguitar_ui_swt_widget_SWTButton --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTCanvas --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTCheckBox --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTCheckTable --|> java_org_herac_tuxguitar_ui_swt_widget_SWTTable
+  java_org_herac_tuxguitar_ui_swt_widget_SWTControl --> java_org_herac_tuxguitar_ui_swt_widget_SWTContainer : parent
+  java_org_herac_tuxguitar_ui_swt_widget_SWTControl --|> java_org_herac_tuxguitar_ui_swt_widget_SWTEventReceiver
+  java_org_herac_tuxguitar_ui_swt_widget_SWTCustomKnob --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTCustomScale --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTDivider --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTDropDownSelect --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTDropDownSelectCCombo --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTDropDownSelectLight --> java_org_herac_tuxguitar_ui_swt_widget_SWTDropDownSelectLight_SWTDropDownComboEventListener : selectionListener
+  java_org_herac_tuxguitar_ui_swt_widget_SWTDropDownSelectLight --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTImageView --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTIndeterminateProgressBar --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTLabel --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTLayoutContainer ..|> java_org_herac_tuxguitar_ui_swt_widget_SWTContainer
+  java_org_herac_tuxguitar_ui_swt_widget_SWTLayoutContainer --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTLegendPanel --|> java_org_herac_tuxguitar_ui_swt_widget_SWTLayoutContainer
+  java_org_herac_tuxguitar_ui_swt_widget_SWTLinkLabel --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTListBoxSelect --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTPanel --|> java_org_herac_tuxguitar_ui_swt_widget_SWTLayoutContainer
+  java_org_herac_tuxguitar_ui_swt_widget_SWTPasswordField --|> java_org_herac_tuxguitar_ui_swt_widget_SWTTextField
+  java_org_herac_tuxguitar_ui_swt_widget_SWTProgressBar --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTRadioButton --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTReadOnlyTextBox --|> java_org_herac_tuxguitar_ui_swt_widget_SWTText
+  java_org_herac_tuxguitar_ui_swt_widget_SWTReadOnlyTextField --|> java_org_herac_tuxguitar_ui_swt_widget_SWTText
+  java_org_herac_tuxguitar_ui_swt_widget_SWTScale --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTScaleKnob --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTScrollBar --|> java_org_herac_tuxguitar_ui_swt_widget_SWTEventReceiver
+  java_org_herac_tuxguitar_ui_swt_widget_SWTScrollBarPanel --> java_org_herac_tuxguitar_ui_swt_widget_SWTScrollBar : hScrollBar
+  java_org_herac_tuxguitar_ui_swt_widget_SWTScrollBarPanel --> java_org_herac_tuxguitar_ui_swt_widget_SWTScrollBar : vScrollBar
+  java_org_herac_tuxguitar_ui_swt_widget_SWTScrollBarPanel --|> java_org_herac_tuxguitar_ui_swt_widget_SWTLayoutContainer
+  java_org_herac_tuxguitar_ui_swt_widget_SWTSeparator --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTSlider --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTSpinner --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTSplashWindow_SWTPaintListener --> java_org_herac_tuxguitar_ui_swt_widget_SWTSplashWindow : window
+  java_org_herac_tuxguitar_ui_swt_widget_SWTTabFolder --> java_org_herac_tuxguitar_ui_swt_widget_SWTTabItem : tabs
+  java_org_herac_tuxguitar_ui_swt_widget_SWTTabFolder --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTTabItem --> java_org_herac_tuxguitar_ui_swt_widget_SWTTabFolder : parent
+  java_org_herac_tuxguitar_ui_swt_widget_SWTTabItem ..|> java_org_herac_tuxguitar_ui_swt_widget_SWTContainer
+  java_org_herac_tuxguitar_ui_swt_widget_SWTTabItem --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTTable --> java_org_herac_tuxguitar_ui_swt_widget_SWTTable_SWTTableUpdateManager : updateManager
+  java_org_herac_tuxguitar_ui_swt_widget_SWTTable --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTTable_SWTTableUpdateManager --> java_org_herac_tuxguitar_ui_swt_widget_SWTTable : table
+  java_org_herac_tuxguitar_ui_swt_widget_SWTText --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTTextArea --|> java_org_herac_tuxguitar_ui_swt_widget_SWTText
+  java_org_herac_tuxguitar_ui_swt_widget_SWTTextField --|> java_org_herac_tuxguitar_ui_swt_widget_SWTText
+  java_org_herac_tuxguitar_ui_swt_widget_SWTToggleButton --|> java_org_herac_tuxguitar_ui_swt_widget_SWTControl
+  java_org_herac_tuxguitar_ui_swt_widget_SWTWindow --> java_org_herac_tuxguitar_ui_swt_widget_SWTWindow_SWTWindowResizeListener : resizeListener
+  java_org_herac_tuxguitar_ui_swt_widget_SWTWindow --|> java_org_herac_tuxguitar_ui_swt_widget_SWTLayoutContainer
+  java_org_herac_tuxguitar_ui_swt_widget_SWTWindow_SWTWindowResizeListener --> java_org_herac_tuxguitar_ui_swt_widget_SWTWindow : window
+  java_org_herac_tuxguitar_ui_swt_widget_SWTWrapLabel --|> java_org_herac_tuxguitar_ui_swt_widget_SWTLabel

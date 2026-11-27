@@ -1,0 +1,38 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_system_language_TGLanguageEvent["TGLanguageEvent"] {
+    +EVENT_TYPE : String
+    +TGLanguageEvent()
+  }
+  class java_org_herac_tuxguitar_app_system_language_TGLanguageManager["TGLanguageManager"] {
+    +EXTENSION : String
+    +PACKAGE : String
+    +PREFIX : String
+    -context : TGContext
+    -languages : String[]
+    -resources : TGResourceBundle
+    +TGLanguageManager(context: TGContext)
+    +addLoader(listener: TGEventListener)
+    -fireChanges()
+    +getLanguage() String
+    +getLanguages() String[]
+    -getLocale(lang: String) Locale
+    +getProperty(key: String) String
+    +getProperty(key: String, arguments: Object[]) String
+    +getProperty(key: String, value: String) String
+    +getProperty(key: String, value: String, arguments: Object[]) String
+    -isSupportedLanguage(lang: String) boolean
+    -loadLanguages()
+    +removeLoader(listener: TGEventListener)
+    +setLanguage(lang: String)
+  }
+  class java_org_herac_tuxguitar_app_system_language_TGResourceBundle["TGResourceBundle"] {
+    -locale : Locale
+    -properties : Properties
+    +TGResourceBundle(locale: Locale, properties: Properties)
+    +getBundle(context: TGContext, baseName: String, locale: Locale) TGResourceBundle
+    +getLocale() Locale
+    +getString(key: String) String
+    -loadResources(context: TGContext, name: String, p: Properties)
+    +setLocale(locale: Locale)
+  }
+  java_org_herac_tuxguitar_app_system_language_TGLanguageManager --> java_org_herac_tuxguitar_app_system_language_TGResourceBundle : resources

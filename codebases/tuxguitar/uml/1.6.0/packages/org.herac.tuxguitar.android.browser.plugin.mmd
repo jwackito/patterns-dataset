@@ -1,0 +1,8 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_browser_plugin_TGBrowserPlugin["TGBrowserPlugin"] {
+    <<abstract>>
+    -factory : TGBrowserFactory
+    +connect(context: TGContext)
+    +disconnect(context: TGContext)
+    #getFactory(context: TGContext) TGBrowserFactory
+  }

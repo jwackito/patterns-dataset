@@ -1,0 +1,148 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_jfx_resource_JFXColor["JFXColor"] {
+    +JFXColor(color: Color)
+    +JFXColor(handle: UIColorModel)
+    +JFXColor(red: int, green: int, blue: int)
+    +getBlue() int
+    +getGreen() int
+    +getHandle() Color
+    +getHandle(opacity: double) Color
+    +getRed() int
+  }
+  class java_org_herac_tuxguitar_ui_jfx_resource_JFXCursor["JFXCursor"] {
+    -CURSOR_MAP : Map<UICursor, Cursor>
+    -JFXCursor()
+    -createCursorMap() Map<UICursor, Cursor>
+    +getCursor(cursor: UICursor) Cursor
+  }
+  class java_org_herac_tuxguitar_ui_jfx_resource_JFXFont["JFXFont"] {
+    -fontMetrics : JFXFontMetrics
+    +JFXFont(font: Font)
+    +JFXFont(model: UIFontModel)
+    +JFXFont(name: String, height: float, bold: boolean, italic: boolean)
+    +checkName(name: String) String
+    +getFontMetrics() JFXFontMetrics
+    +getHandle() Font
+    +getHeight() float
+    +getName() String
+    +isBold() boolean
+    +isItalic() boolean
+  }
+  class java_org_herac_tuxguitar_ui_jfx_resource_JFXFontMetrics["JFXFontMetrics"] {
+    -TEXT : String
+    -text : Text
+    +JFXFontMetrics(font: Font)
+    +getAscent() float
+    +getBaseLine() float
+    +getDescent() float
+    +getHeight() float
+    +getLayoutBounds(text: String) Bounds
+    +getMiddleLine() float
+    +getTopLine() float
+    +getWidth(text: String) float
+  }
+  class java_org_herac_tuxguitar_ui_jfx_resource_JFXImage["JFXImage"] {
+    +JFXImage(component: JFXImageHandle)
+    +JFXImage(handle: Image)
+    +JFXImage(inputStream: InputStream)
+    +JFXImage(width: float, height: float)
+    +createPainter() UIPainter
+    +getHandle() Image
+    +getHeight() float
+    +getWidth() float
+  }
+  class java_org_herac_tuxguitar_ui_jfx_resource_JFXImageHandle["JFXImageHandle"] {
+    -handle : Image
+    -height : float
+    -width : float
+    +JFXImageHandle(width: float, height: float)
+    +getHandle() Image
+    +getHeight() float
+    +getWidth() float
+    +setHandle(handle: Image)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_resource_JFXImagePainter["JFXImagePainter"] {
+    -canvas : Canvas
+    -handle : JFXImageHandle
+    +JFXImagePainter(handle: JFXImageHandle)
+    +JFXImagePainter(handle: JFXImageHandle, canvas: Canvas)
+    +dispose()
+  }
+  class java_org_herac_tuxguitar_ui_jfx_resource_JFXKey["JFXKey"] {
+    -KEY_MAP : JFXKeyMap[]
+    +getCombination(keyEvent: KeyEvent) UIKeyCombination
+    +getKey(keyEvent: KeyEvent) UIKey
+  }
+  class java_org_herac_tuxguitar_ui_jfx_resource_JFXKey_JFXKeyMap["JFXKey.JFXKeyMap"] {
+    -code : KeyCode
+    -key : UIKey
+    +JFXKeyMap(code: KeyCode, key: UIKey)
+    +getCode() KeyCode
+    +getKey() UIKey
+  }
+  class java_org_herac_tuxguitar_ui_jfx_resource_JFXMouseButton["JFXMouseButton"] {
+    -MOUSE_BUTTON_MAP : Map<MouseButton, Integer>
+    -JFXMouseButton()
+    -createMouseButtonMap() Map<MouseButton, Integer>
+    +getMouseButton(mouseButton: MouseButton) Integer
+  }
+  class java_org_herac_tuxguitar_ui_jfx_resource_JFXPainter["JFXPainter"] {
+    -alpha : int
+    -antialias : boolean
+    -background : JFXColor
+    -font : JFXFont
+    -foreground : JFXColor
+    -pathEmpty : boolean
+    -style : int
+    +JFXPainter(handle: GraphicsContext)
+    +addCircle(x: float, y: float, width: float)
+    +addRectangle(x: float, y: float, width: float, height: float)
+    +clearArea(x: float, y: float, width: float, height: float)
+    +closePath()
+    +cubicTo(xc1: float, yc1: float, xc2: float, yc2: float, x1: float, y1: float)
+    +drawImage(image: UIImage, srcX: float, srcY: float, srcWidth: float, srcHeight: float, destX: float, destY: float, destWidth: float, destHeight: float)
+    +drawImage(image: UIImage, x: float, y: float)
+    +drawString(string: String, x: float, y: float)
+    +getFMBaseLine() float
+    +getFMHeight() float
+    +getFMMiddleLine() float
+    +getFMTopLine() float
+    +getFMWidth(text: String) float
+    +getFontSize() float
+    +initPath()
+    +initPath(style: int)
+    +ipx(value: double) double
+    +lineTo(x: float, y: float)
+    +lpx(value: double) double
+    +moveTo(x: float, y: float)
+    +setAdvanced(advanced: boolean)
+    +setAlpha(alpha: int)
+    +setAntialias(antialias: boolean)
+    +setBackground(color: UIColor)
+    +setFont(font: UIFont)
+    +setForeground(color: UIColor)
+    +setLineStyleDash()
+    +setLineStyleDashDot()
+    +setLineStyleDot()
+    +setLineStyleSolid()
+    +setLineWidth(width: float)
+    +toColor(color: UIColor) Color
+    +toFont(font: UIFont) Font
+    +toImage(image: UIImage) Image
+  }
+  class java_org_herac_tuxguitar_ui_jfx_resource_JFXResourceFactory["JFXResourceFactory"] {
+    +JFXResourceFactory()
+    +createColor(model: UIColorModel) UIColor
+    +createColor(red: int, green: int, blue: int) UIColor
+    +createFont(model: UIFontModel) UIFont
+    +createFont(name: String, height: float, bold: boolean, italic: boolean) UIFont
+    +createImage(inputStream: InputStream) UIImage
+    +createImage(width: float, height: float) UIImage
+  }
+  java_org_herac_tuxguitar_ui_jfx_resource_JFXFont --> java_org_herac_tuxguitar_ui_jfx_resource_JFXFontMetrics : fontMetrics
+  java_org_herac_tuxguitar_ui_jfx_resource_JFXImagePainter --> java_org_herac_tuxguitar_ui_jfx_resource_JFXImageHandle : handle
+  java_org_herac_tuxguitar_ui_jfx_resource_JFXImagePainter --|> java_org_herac_tuxguitar_ui_jfx_resource_JFXPainter
+  java_org_herac_tuxguitar_ui_jfx_resource_JFXKey --* java_org_herac_tuxguitar_ui_jfx_resource_JFXKey_JFXKeyMap : KEY_MAP
+  java_org_herac_tuxguitar_ui_jfx_resource_JFXPainter --> java_org_herac_tuxguitar_ui_jfx_resource_JFXColor : background
+  java_org_herac_tuxguitar_ui_jfx_resource_JFXPainter --> java_org_herac_tuxguitar_ui_jfx_resource_JFXColor : foreground
+  java_org_herac_tuxguitar_ui_jfx_resource_JFXPainter --> java_org_herac_tuxguitar_ui_jfx_resource_JFXFont : font

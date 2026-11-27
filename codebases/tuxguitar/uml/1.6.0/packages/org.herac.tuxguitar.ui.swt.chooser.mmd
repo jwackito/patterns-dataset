@@ -1,0 +1,55 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_swt_chooser_SWTColorChooser["SWTColorChooser"] {
+    -defaultModel : UIColorModel
+    -text : String
+    -window : SWTWindow
+    +SWTColorChooser(window: SWTWindow)
+    +choose(selectionHandler: UIColorChooserHandler)
+    +setDefaultModel(defaultModel: UIColorModel)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_swt_chooser_SWTDirectoryChooser["SWTDirectoryChooser"] {
+    -defaultPath : File
+    -text : String
+    -window : SWTWindow
+    +SWTDirectoryChooser(window: SWTWindow)
+    +choose(selectionHandler: UIDirectoryChooserHandler)
+    +setDefaultPath(defaultPath: File)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_swt_chooser_SWTFileChooser["SWTFileChooser"] {
+    -defaultPath : File
+    -style : int
+    -supportedFormats : List<UIFileChooserFormat>
+    -text : String
+    -window : SWTWindow
+    +SWTFileChooser(window: SWTWindow, style: int)
+    +choose(selectionHandler: UIFileChooserHandler)
+    +createFileName() String
+    +createFilterPath() String
+    +setDefaultPath(defaultPath: File)
+    +setSupportedFormats(supportedFormats: List<UIFileChooserFormat>)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_swt_chooser_SWTFileChooser_FilterList["SWTFileChooser.FilterList"] {
+    -filterExtensions : String[]
+    -filterNames : String[]
+    +FilterList(formats: List<UIFileChooserFormat>)
+    -createFilterExtensions(format: UIFileChooserFormat) String
+    +getFilterExtensions() String[]
+    +getFilterNames() String[]
+  }
+  class java_org_herac_tuxguitar_ui_swt_chooser_SWTFontChooser["SWTFontChooser"] {
+    -defaultModel : UIFontModel
+    -text : String
+    -window : SWTWindow
+    +SWTFontChooser(window: SWTWindow)
+    +choose(selectionHandler: UIFontChooserHandler)
+    +setDefaultModel(defaultModel: UIFontModel)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_swt_chooser_SWTPrinterChooser["SWTPrinterChooser"] {
+    -window : SWTWindow
+    +SWTPrinterChooser(window: SWTWindow)
+    +choose(selectionHandler: UIPrinterChooserHandler)
+  }

@@ -1,0 +1,47 @@
+classDiagram
+  class java_org_herac_tuxguitar_tray_TGTray["TGTray"] {
+    -display : Display
+    -icon : TGTrayIcon
+    -menu : TGTrayMenu
+    -tray : Tray
+    -visible : boolean
+    +TGTray(context: TGContext)
+    +addTray()
+    +loadIcons()
+    +loadProperties()
+    +processEvent(event: TGEvent)
+    +removeTray()
+    #setVisible()
+    #setVisible(visible: boolean)
+    #showMenu()
+  }
+  class java_org_herac_tuxguitar_tray_TGTrayIcon["TGTrayIcon"] {
+    -item : TrayItem
+    +TGTrayIcon()
+    +loadImage()
+    +setItem(item: TrayItem)
+  }
+  class java_org_herac_tuxguitar_tray_TGTrayMenu["TGTrayMenu"] {
+    -context : TGContext
+    -exit : MenuItem
+    -menu : Menu
+    -play : MenuItem
+    -stop : MenuItem
+    +TGTrayMenu(context: TGContext)
+    +dispose()
+    +loadIcons()
+    +loadProperties()
+    +make()
+    +show()
+  }
+  class java_org_herac_tuxguitar_tray_TGTrayPlugin["TGTrayPlugin"] {
+    +MODULE_ID : String
+    -tray : TGTray
+    +TGTrayPlugin()
+    +connect(context: TGContext)
+    +disconnect(context: TGContext)
+    +getModuleId() String
+  }
+  java_org_herac_tuxguitar_tray_TGTray --> java_org_herac_tuxguitar_tray_TGTrayIcon : icon
+  java_org_herac_tuxguitar_tray_TGTray --> java_org_herac_tuxguitar_tray_TGTrayMenu : menu
+  java_org_herac_tuxguitar_tray_TGTrayPlugin --> java_org_herac_tuxguitar_tray_TGTray : tray

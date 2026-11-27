@@ -1,0 +1,25 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_helper_TGFileHistory["TGFileHistory"] {
+    -URL_LIMIT : int
+    -changed : boolean
+    -chooserPath : String
+    -context : TGContext
+    -urls : List<URL>
+    -TGFileHistory(context: TGContext)
+    +addURL(url: URL)
+    -checkLimit()
+    +getChooserPath() String
+    +getFilePath(url: URL) String
+    -getHistoryFileName() String
+    +getInstance(context: TGContext) TGFileHistory
+    +getURLs() List<URL>
+    +isChanged() boolean
+    +isReadable(url: URL) boolean
+    +loadHistory()
+    -removeURL(url: URL)
+    +reset(url: URL)
+    +saveHistory()
+    +setChanged(changed: boolean)
+    +setChooserPath(chooserPath: String)
+    +setChooserPath(url: URL)
+  }

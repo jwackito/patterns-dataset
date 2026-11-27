@@ -1,0 +1,108 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_action_track_TGAddNewTrackAction["TGAddNewTrackAction"] {
+    +NAME : String
+    +TGAddNewTrackAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGAddTrackAction["TGAddTrackAction"] {
+    +NAME : String
+    +TGAddTrackAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGChangeTrackMuteAction["TGChangeTrackMuteAction"] {
+    +NAME : String
+    +TGChangeTrackMuteAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGChangeTrackPropertiesAction["TGChangeTrackPropertiesAction"] {
+    +ATTRIBUTE_UPDATE_CHANNEL : String
+    +ATTRIBUTE_UPDATE_INFO : String
+    +ATTRIBUTE_UPDATE_TUNING : String
+    +NAME : String
+    +TGChangeTrackPropertiesAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGChangeTrackSoloAction["TGChangeTrackSoloAction"] {
+    +NAME : String
+    +TGChangeTrackSoloAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGChangeTrackTuningAction["TGChangeTrackTuningAction"] {
+    +ATTRIBUTE_OFFSET : String
+    +ATTRIBUTE_STRINGS : String
+    +ATTRIBUTE_TRANSPOSE_APPLY_TO_CHORDS : String
+    +ATTRIBUTE_TRANSPOSE_STRINGS : String
+    +ATTRIBUTE_TRANSPOSE_TRY_KEEP_STRINGS : String
+    +NAME : String
+    +TGChangeTrackTuningAction(context: TGContext)
+    +createTranspositions(track: TGTrack, newStrings: List<?>) int[]
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGCloneTrackAction["TGCloneTrackAction"] {
+    +NAME : String
+    +TGCloneTrackAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGCopyTrackFromAction["TGCopyTrackFromAction"] {
+    +ATTRIBUTE_FROM : String
+    +NAME : String
+    +TGCopyTrackFromAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGMoveTrackDownAction["TGMoveTrackDownAction"] {
+    +NAME : String
+    +TGMoveTrackDownAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGMoveTrackUpAction["TGMoveTrackUpAction"] {
+    +NAME : String
+    +TGMoveTrackUpAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGRemoveTrackAction["TGRemoveTrackAction"] {
+    +NAME : String
+    +TGRemoveTrackAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGSetTrackChannelAction["TGSetTrackChannelAction"] {
+    +NAME : String
+    +TGSetTrackChannelAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGSetTrackInfoAction["TGSetTrackInfoAction"] {
+    +ATTRIBUTE_TRACK_COLOR : String
+    +ATTRIBUTE_TRACK_NAME : String
+    +ATTRIBUTE_TRACK_OFFSET : String
+    +NAME : String
+    +TGSetTrackInfoAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGSetTrackLyricsAction["TGSetTrackLyricsAction"] {
+    +NAME : String
+    +TGSetTrackLyricsAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGSetTrackMuteAction["TGSetTrackMuteAction"] {
+    +ATTRIBUTE_MUTE : String
+    +NAME : String
+    +TGSetTrackMuteAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGSetTrackNameAction["TGSetTrackNameAction"] {
+    +ATTRIBUTE_TRACK_NAME : String
+    +NAME : String
+    +TGSetTrackNameAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGSetTrackSoloAction["TGSetTrackSoloAction"] {
+    +ATTRIBUTE_SOLO : String
+    +NAME : String
+    +TGSetTrackSoloAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_track_TGSetTrackStringCountAction["TGSetTrackStringCountAction"] {
+    +ATTRIBUTE_STRING_COUNT : String
+    +NAME : String
+    +TGSetTrackStringCountAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }

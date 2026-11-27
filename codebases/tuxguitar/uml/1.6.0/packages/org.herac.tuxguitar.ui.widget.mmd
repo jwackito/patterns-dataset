@@ -1,0 +1,443 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_widget_UIButton["UIButton"] {
+    <<interface>>
+    ~addSelectionListener(listener: UISelectionListener)
+    ~getImage() UIImage
+    ~getText() String
+    ~getToolTipText() String
+    ~removeSelectionListener(listener: UISelectionListener)
+    ~setDefaultButton()
+    ~setImage(image: UIImage)
+    ~setText(text: String)
+    ~setToolTipText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UICanvas["UICanvas"] {
+    <<interface>>
+    ~addPaintListener(listener: UIPaintListener)
+    ~removePaintListener(listener: UIPaintListener)
+    ~setToolTipText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UICheckBox["UICheckBox"] {
+    <<interface>>
+    ~addSelectionListener(listener: UISelectionListener)
+    ~getImage() UIImage
+    ~getText() String
+    ~isSelected() boolean
+    ~removeSelectionListener(listener: UISelectionListener)
+    ~setImage(image: UIImage)
+    ~setSelected(selected: boolean)
+    ~setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UICheckTable["UICheckTable"] {
+    <<interface>>
+    ~addCheckSelectionListener(listener: UICheckTableSelectionListener<T>)
+    ~isCheckedItem(item: UITableItem<T>) boolean
+    ~isCheckedValue(value: T) boolean
+    ~removeCheckSelectionListener(listener: UICheckTableSelectionListener<T>)
+    ~setCheckedItem(item: UITableItem<T>, checked: boolean)
+    ~setCheckedValue(value: T, checked: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIContainer["UIContainer"] {
+    <<interface>>
+    ~getChildren() List<UIControl>
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIControl["UIControl"] {
+    <<interface>>
+    ~addDisposeListener(listener: UIDisposeListener)
+    ~addFocusGainedListener(listener: UIFocusGainedListener)
+    ~addFocusLostListener(listener: UIFocusLostListener)
+    ~addKeyPressedListener(listener: UIKeyPressedListener)
+    ~addKeyReleasedListener(listener: UIKeyReleasedListener)
+    ~addMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    ~addMouseDownListener(listener: UIMouseDownListener)
+    ~addMouseDragListener(listener: UIMouseDragListener)
+    ~addMouseEnterListener(listener: UIMouseEnterListener)
+    ~addMouseExitListener(listener: UIMouseExitListener)
+    ~addMouseMoveListener(listener: UIMouseMoveListener)
+    ~addMouseUpListener(listener: UIMouseUpListener)
+    ~addMouseWheelListener(listener: UIMouseWheelListener)
+    ~addResizeListener(listener: UIResizeListener)
+    ~addZoomListener(listener: UIZoomListener)
+    ~computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    ~getBgColor() UIColor
+    ~getBounds() UIRectangle
+    ~getCursor() UICursor
+    ~getFgColor() UIColor
+    ~getFont() UIFont
+    ~getPackedSize() UISize
+    ~getParent() UIControl
+    ~getPopupMenu() UIPopupMenu
+    ~isEnabled() boolean
+    ~isIgnoreEvents() boolean
+    ~isVisible() boolean
+    ~redraw()
+    ~removeDisposeListener(listener: UIDisposeListener)
+    ~removeFocusGainedListener(listener: UIFocusGainedListener)
+    ~removeFocusLostListener(listener: UIFocusLostListener)
+    ~removeKeyPressedListener(listener: UIKeyPressedListener)
+    ~removeKeyReleasedListener(listener: UIKeyReleasedListener)
+    ~removeMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    ~removeMouseDownListener(listener: UIMouseDownListener)
+    ~removeMouseDragListener(listener: UIMouseDragListener)
+    ~removeMouseEnterListener(listener: UIMouseEnterListener)
+    ~removeMouseExitListener(listener: UIMouseExitListener)
+    ~removeMouseMoveListener(listener: UIMouseMoveListener)
+    ~removeMouseUpListener(listener: UIMouseUpListener)
+    ~removeMouseWheelListener(listener: UIMouseWheelListener)
+    ~removeResizeListener(listener: UIResizeListener)
+    ~removeZoomListener(listener: UIZoomListener)
+    ~setBgColor(color: UIColor)
+    ~setBounds(bounds: UIRectangle)
+    ~setCursor(cursor: UICursor)
+    ~setEnabled(enabled: boolean)
+    ~setFgColor(color: UIColor)
+    ~setFocus()
+    ~setFont(font: UIFont)
+    ~setIgnoreEvents(ignoreEvents: boolean)
+    ~setPopupMenu(menu: UIPopupMenu)
+    ~setVisible(visible: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIDivider["UIDivider"] {
+    <<interface>>
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIDropDownSelect["UIDropDownSelect"] {
+    <<interface>>
+    ~addItem(item: UISelectItem<T>)
+    ~addSelectionListener(listener: UISelectionListener)
+    ~getItemCount() int
+    ~getSelectedItem() UISelectItem<T>
+    ~getSelectedValue() T
+    ~removeItem(item: UISelectItem<T>)
+    ~removeItems()
+    ~removeSelectionListener(listener: UISelectionListener)
+    ~setSelectedItem(item: UISelectItem<T>)
+    ~setSelectedValue(value: T)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIImageView["UIImageView"] {
+    <<interface>>
+    ~getImage() UIImage
+    ~getToolTipText() String
+    ~setImage(image: UIImage)
+    ~setToolTipText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIIndeterminateProgressBar["UIIndeterminateProgressBar"] {
+    <<interface>>
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIKnob["UIKnob"] {
+    <<interface>>
+    ~addSelectionListener(listener: UISelectionListener)
+    ~getIncrement() int
+    ~getMaximum() int
+    ~getMinimum() int
+    ~getToolTipText() String
+    ~getValue() int
+    ~removeSelectionListener(listener: UISelectionListener)
+    ~setIncrement(increment: int)
+    ~setMaximum(maximum: int)
+    ~setMinimum(minimum: int)
+    ~setToolTipText(text: String)
+    ~setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UILabel["UILabel"] {
+    <<interface>>
+    ~getText() String
+    ~getToolTipText() String
+    ~setText(text: String)
+    ~setToolTipText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UILayoutContainer["UILayoutContainer"] {
+    <<interface>>
+    ~getChildArea() UIRectangle
+    ~getLayout() UILayout
+    ~getPackedContentSize() UISize
+    ~layout()
+    ~layout(bounds: UIRectangle)
+    ~pack()
+    ~setLayout(layout: UILayout)
+    ~setPackedContentSize(packedContentSize: UISize)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UILegendPanel["UILegendPanel"] {
+    <<interface>>
+    ~getText() String
+    ~setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UILinkLabel["UILinkLabel"] {
+    <<interface>>
+    ~addLinkListener(listener: UILinkListener)
+    ~removeLinkListener(listener: UILinkListener)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIListBoxSelect["UIListBoxSelect"] {
+    <<interface>>
+    ~addItem(item: UISelectItem<T>)
+    ~addSelectionListener(listener: UISelectionListener)
+    ~getItemCount() int
+    ~getSelectedItem() UISelectItem<T>
+    ~getSelectedValue() T
+    ~removeItem(item: UISelectItem<T>)
+    ~removeItems()
+    ~removeSelectionListener(listener: UISelectionListener)
+    ~setSelectedItem(item: UISelectItem<T>)
+    ~setSelectedValue(value: T)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIPanel["UIPanel"] {
+    <<interface>>
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIPasswordField["UIPasswordField"] {
+    <<interface>>
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIProgressBar["UIProgressBar"] {
+    <<interface>>
+    ~getMaximum() int
+    ~getMinimum() int
+    ~getValue() int
+    ~setMaximum(maximum: int)
+    ~setMinimum(minimum: int)
+    ~setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIRadioButton["UIRadioButton"] {
+    <<interface>>
+    ~addSelectionListener(listener: UISelectionListener)
+    ~getImage() UIImage
+    ~getText() String
+    ~isSelected() boolean
+    ~removeSelectionListener(listener: UISelectionListener)
+    ~setImage(image: UIImage)
+    ~setSelected(selected: boolean)
+    ~setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIReadOnlyTextBox["UIReadOnlyTextBox"] {
+    <<interface>>
+    ~append(text: String)
+    ~getText() String
+    ~setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIReadOnlyTextField["UIReadOnlyTextField"] {
+    <<interface>>
+    ~getText() String
+    ~setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIScale["UIScale"] {
+    <<interface>>
+    ~addSelectionListener(listener: UISelectionListener)
+    ~getIncrement() int
+    ~getMaximum() int
+    ~getMinimum() int
+    ~getToolTipText() String
+    ~getValue() int
+    ~removeSelectionListener(listener: UISelectionListener)
+    ~setIncrement(increment: int)
+    ~setMaximum(maximum: int)
+    ~setMinimum(minimum: int)
+    ~setToolTipText(text: String)
+    ~setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIScrollBar["UIScrollBar"] {
+    <<interface>>
+    ~addSelectionListener(listener: UISelectionListener)
+    ~getIncrement() int
+    ~getMaximum() int
+    ~getMinimum() int
+    ~getThumb() int
+    ~getValue() int
+    ~removeSelectionListener(listener: UISelectionListener)
+    ~setIncrement(increment: int)
+    ~setMaximum(maximum: int)
+    ~setMinimum(minimum: int)
+    ~setThumb(thumb: int)
+    ~setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIScrollBarPanel["UIScrollBarPanel"] {
+    <<interface>>
+    ~getHScroll() UIScrollBar
+    ~getVScroll() UIScrollBar
+  }
+  class java_org_herac_tuxguitar_ui_widget_UISelectItem["UISelectItem"] {
+    -text : String
+    -value : T
+    +UISelectItem(text: String)
+    +UISelectItem(text: String, value: T)
+    +equals(obj: Object) boolean
+    +getText() String
+    +getValue() T
+    +hashCode() int
+    +setText(text: String)
+    +setValue(value: T)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UISeparator["UISeparator"] {
+    <<interface>>
+  }
+  class java_org_herac_tuxguitar_ui_widget_UISlider["UISlider"] {
+    <<interface>>
+    ~addSelectionListener(listener: UISelectionListener)
+    ~getIncrement() int
+    ~getMaximum() int
+    ~getMinimum() int
+    ~getThumb() int
+    ~getValue() int
+    ~removeSelectionListener(listener: UISelectionListener)
+    ~setIncrement(increment: int)
+    ~setMaximum(maximum: int)
+    ~setMinimum(minimum: int)
+    ~setThumb(thumb: int)
+    ~setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UISpinner["UISpinner"] {
+    <<interface>>
+    ~addSelectionListener(listener: UISelectionListener)
+    ~getIncrement() int
+    ~getMaximum() int
+    ~getMinimum() int
+    ~getValue() int
+    ~removeSelectionListener(listener: UISelectionListener)
+    ~setIncrement(increment: int)
+    ~setMaximum(maximum: int)
+    ~setMinimum(minimum: int)
+    ~setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UISplashWindow["UISplashWindow"] {
+    <<interface>>
+    ~getImage() UIImage
+    ~getSplashImage() UIImage
+    ~getText() String
+    ~open()
+    ~setImage(image: UIImage)
+    ~setSplashImage(splashImage: UIImage)
+    ~setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UITabFolder["UITabFolder"] {
+    <<interface>>
+    ~addSelectionListener(listener: UISelectionListener)
+    ~addTabCloseListener(listener: UICloseListener)
+    ~createTab() UITabItem
+    ~getSelectedIndex() int
+    ~getSelectedTab() UITabItem
+    ~getTabs() List<UITabItem>
+    ~removeSelectionListener(listener: UISelectionListener)
+    ~removeTabCloseListener(listener: UICloseListener)
+    ~setSelectedIndex(index: int)
+    ~setSelectedTab(tab: UITabItem)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UITabItem["UITabItem"] {
+    <<interface>>
+    ~getText() String
+    ~setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UITable["UITable"] {
+    <<interface>>
+    ~addItem(item: UITableItem<T>)
+    ~addSelectionListener(listener: UISelectionListener)
+    ~getColumnName(column: int) String
+    ~getColumns() int
+    ~getItem(index: int) UITableItem<T>
+    ~getItemCount() int
+    ~getItemValue(index: int) T
+    ~getSelectedItem() UITableItem<T>
+    ~getSelectedValue() T
+    ~removeItem(item: UITableItem<T>)
+    ~removeItems()
+    ~removeSelectionListener(listener: UISelectionListener)
+    ~setColumnName(column: int, name: String)
+    ~setColumns(columns: int)
+    ~setSelectedItem(item: UITableItem<T>)
+    ~setSelectedValue(value: T)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UITableItem["UITableItem"] {
+    -image : UIImage
+    -texts : List<String>
+    -value : T
+    +UITableItem()
+    +UITableItem(value: T)
+    +equals(obj: Object) boolean
+    +getImage() UIImage
+    +getText(column: int) String
+    +getValue() T
+    +hashCode() int
+    +setImage(image: UIImage)
+    +setText(column: int, text: String)
+    +setValue(value: T)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UITextArea["UITextArea"] {
+    <<interface>>
+    ~addModifyListener(listener: UIModifyListener)
+    ~append(text: String)
+    ~getText() String
+    ~getTextLimit() Integer
+    ~removeModifyListener(listener: UIModifyListener)
+    ~setText(text: String)
+    ~setTextLimit(limit: Integer)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UITextField["UITextField"] {
+    <<interface>>
+    ~addModifyListener(listener: UIModifyListener)
+    ~getText() String
+    ~getTextLimit() Integer
+    ~removeModifyListener(listener: UIModifyListener)
+    ~setText(text: String)
+    ~setTextLimit(limit: Integer)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIToggleButton["UIToggleButton"] {
+    <<interface>>
+    ~addSelectionListener(listener: UISelectionListener)
+    ~getImage() UIImage
+    ~getText() String
+    ~getToolTipText() String
+    ~isSelected() boolean
+    ~removeSelectionListener(listener: UISelectionListener)
+    ~setDefaultButton()
+    ~setImage(image: UIImage)
+    ~setSelected(selected: boolean)
+    ~setText(text: String)
+    ~setToolTipText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIWindow["UIWindow"] {
+    <<interface>>
+    ~addCloseListener(listener: UICloseListener)
+    ~close()
+    ~getImage() UIImage
+    ~getText() String
+    ~isMaximized() boolean
+    ~maximize()
+    ~minimize()
+    ~moveToTop()
+    ~open()
+    ~removeCloseListener(listener: UICloseListener)
+    ~setImage(image: UIImage)
+    ~setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_widget_UIWrapLabel["UIWrapLabel"] {
+    <<interface>>
+  }
+  java_org_herac_tuxguitar_ui_widget_UIButton --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UICanvas --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UICheckBox --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UICheckTable --|> java_org_herac_tuxguitar_ui_widget_UITable
+  java_org_herac_tuxguitar_ui_widget_UIContainer --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UIDivider --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UIDropDownSelect --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UIImageView --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UIIndeterminateProgressBar --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UIKnob --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UILabel --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UILayoutContainer --|> java_org_herac_tuxguitar_ui_widget_UIContainer
+  java_org_herac_tuxguitar_ui_widget_UILegendPanel --|> java_org_herac_tuxguitar_ui_widget_UILayoutContainer
+  java_org_herac_tuxguitar_ui_widget_UILinkLabel --|> java_org_herac_tuxguitar_ui_widget_UIWrapLabel
+  java_org_herac_tuxguitar_ui_widget_UIListBoxSelect --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UIPanel --|> java_org_herac_tuxguitar_ui_widget_UILayoutContainer
+  java_org_herac_tuxguitar_ui_widget_UIPasswordField --|> java_org_herac_tuxguitar_ui_widget_UITextField
+  java_org_herac_tuxguitar_ui_widget_UIProgressBar --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UIRadioButton --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UIReadOnlyTextBox --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UIReadOnlyTextField --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UIScale --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UIScrollBarPanel --|> java_org_herac_tuxguitar_ui_widget_UILayoutContainer
+  java_org_herac_tuxguitar_ui_widget_UISeparator --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UISlider --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UISpinner --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UITabFolder --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UITabItem --|> java_org_herac_tuxguitar_ui_widget_UIContainer
+  java_org_herac_tuxguitar_ui_widget_UITable --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UITextArea --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UITextField --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UIToggleButton --|> java_org_herac_tuxguitar_ui_widget_UIControl
+  java_org_herac_tuxguitar_ui_widget_UIWindow --|> java_org_herac_tuxguitar_ui_widget_UILayoutContainer
+  java_org_herac_tuxguitar_ui_widget_UIWrapLabel --|> java_org_herac_tuxguitar_ui_widget_UILabel

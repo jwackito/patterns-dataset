@@ -1,0 +1,54 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_action_installer_TGActionConfig["TGActionConfig"] {
+    -disableOnPlaying : boolean
+    -documentModifier : boolean
+    -lockableAction : boolean
+    -stopTransport : boolean
+    -syncThread : boolean
+    -undoableController : TGUndoableActionController
+    -updateController : TGUpdateController
+    +TGActionConfig()
+    +getUndoableController() TGUndoableActionController
+    +getUpdateController() TGUpdateController
+    +isDisableOnPlaying() boolean
+    +isDocumentModifier() boolean
+    +isLockableAction() boolean
+    +isStopTransport() boolean
+    +isSyncThread() boolean
+    +setDisableOnPlaying(disableOnPlaying: boolean)
+    +setDocumentModifier(documentModifier: boolean)
+    +setLockableAction(lockableAction: boolean)
+    +setStopTransport(stopTransport: boolean)
+    +setSyncThread(syncThread: boolean)
+    +setUndoableController(undoableController: TGUndoableActionController)
+    +setUpdateController(updateController: TGUpdateController)
+  }
+  class java_org_herac_tuxguitar_android_action_installer_TGActionConfigMap["TGActionConfigMap"] {
+    +DISABLE_ON_PLAY : int
+    +DISABLE_PROCESSING : int
+    +LOCKABLE : int
+    +STOP_TRANSPORT : int
+    +SYNC_THREAD : int
+    -UNDOABLE_CHANNEL_GENERIC : TGUndoableActionController
+    -UNDOABLE_MEASURE_GENERIC : TGUndoableActionController
+    -UNDOABLE_SONG_GENERIC : TGUndoableActionController
+    -UNDOABLE_TRACK_GENERIC : TGUndoableActionController
+    -UPDATE_CHANNELS_CTL : TGUpdateController
+    -UPDATE_ITEMS_CTL : TGUpdateController
+    -UPDATE_MEASURE_CTL : TGUpdateController
+    -UPDATE_SONG_CTL : TGUpdateController
+    -UPDATE_SONG_LOADED_CTL : TGUpdateController
+    -UPDATE_SONG_SAVED_CTL : TGUpdateController
+    +TGActionConfigMap()
+    +createConfigMap()
+    -map(actionId: String, flags: int, updateController: TGUpdateController)
+    -map(actionId: String, flags: int, updateController: TGUpdateController, undoableController: TGUndoableActionController)
+  }
+  class java_org_herac_tuxguitar_android_action_installer_TGActionInstaller["TGActionInstaller"] {
+    -configMap : TGActionConfigMap
+    -manager : TGActionAdapterManager
+    +TGActionInstaller(manager: TGActionAdapterManager)
+    +installAction(action: TGActionBase)
+    +installDefaultActions()
+  }
+  java_org_herac_tuxguitar_android_action_installer_TGActionInstaller --> java_org_herac_tuxguitar_android_action_installer_TGActionConfigMap : configMap

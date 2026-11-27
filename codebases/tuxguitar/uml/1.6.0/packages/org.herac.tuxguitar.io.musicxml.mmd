@@ -1,0 +1,55 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_musicxml_MusicXMLSongWriter["MusicXMLSongWriter"] {
+    +FILE_FORMAT : TGFileFormat
+    +MusicXMLSongWriter()
+    +getFileFormat() TGFileFormat
+    +write(handle: TGSongWriterHandle)
+  }
+  class java_org_herac_tuxguitar_io_musicxml_MusicXMLSongWriterPlugin["MusicXMLSongWriterPlugin"] {
+    +MODULE_ID : String
+    +MusicXMLSongWriterPlugin()
+    #createOutputStream(context: TGContext) TGSongWriter
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_musicxml_MusicXMLWriter["MusicXMLWriter"] {
+    -DURATION_DIVISIONS : int
+    -DURATION_NAMES : String[]
+    -DURATION_VALUES : int[]
+    -NOTE_ALTERATIONS : boolean[]
+    -NOTE_FLATS : int
+    -NOTE_NAMES : String[]
+    -NOTE_SHARPS : int
+    -document : Document
+    -manager : TGSongManager
+    -stream : OutputStream
+    +MusicXMLWriter(stream: OutputStream)
+    -addAttribute(node: Node, name: String, value: String) Node
+    -addNode(parent: Node, name: String) Node
+    -addNode(parent: Node, name: String, content: String) Node
+    -newDocument() Document
+    -saveDocument()
+    -writeBeats(parent: Node, measure: TGMeasure)
+    -writeClef(parent: Node, clef: int)
+    -writeDirection(parent: Node, measure: TGMeasure, previous: TGMeasure)
+    -writeDuration(parent: Node, duration: TGDuration)
+    -writeHeaders(song: TGSong, parent: Node)
+    -writeIdentification(song: TGSong, parent: Node)
+    -writeKeySignature(parent: Node, ks: int)
+    -writeMeasureAttributes(parent: Node, measure: TGMeasure, previous: TGMeasure)
+    -writeMeasureTempo(parent: Node, tempo: TGTempo)
+    -writePartList(song: TGSong, parent: Node)
+    -writeParts(song: TGSong, parent: Node)
+    +writeSong(song: TGSong)
+    -writeSong(song: TGSong, parent: Node)
+    -writeTimeSignature(parent: Node, ts: TGTimeSignature)
+    -writeTuning(parent: Node, track: TGTrack)
+    -writeWork(song: TGSong, parent: Node)
+  }
+  class java_org_herac_tuxguitar_io_musicxml_MusicXMLWriter_TGVoiceJoiner["MusicXMLWriter.TGVoiceJoiner"] {
+    -factory : TGFactory
+    -measure : TGMeasure
+    +TGVoiceJoiner(factory: TGFactory, measure: TGMeasure)
+    +joinBeats()
+    +orderBeats()
+    +process() TGMeasure
+  }

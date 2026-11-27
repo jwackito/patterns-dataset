@@ -1,0 +1,140 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_impl_jsa_midiport_MidiOutputPortProviderPlugin["MidiOutputPortProviderPlugin"] {
+    #createProvider(context: TGContext) MidiOutputPortProvider
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_midiport_MidiPortOut_00131855["MidiPortOut"] {
+    -key : String
+    -name : String
+    -receiver : MidiReceiverImpl
+    +MidiPortOut(device: MidiDevice)
+    +check()
+    +close()
+    +getKey() String
+    +getName() String
+    +getReceiver() GMReceiver
+    +open()
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_midiport_MidiPortOut_f4b2e651["MidiPortOut"] {
+    -key : String
+    -name : String
+    -receiver : MidiReceiverImpl
+    +MidiPortOut(device: MidiDevice)
+    +check()
+    +close()
+    +getKey() String
+    +getName() String
+    +getReceiver() GMReceiver
+    +open()
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_midiport_MidiPortProviderImpl_5b72dda9["MidiPortProviderImpl"] {
+    +MidiPortProviderImpl()
+    +closeAll()
+    +listPorts() List<MidiOutputPort>
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_midiport_MidiPortProviderImpl_e8d46b98["MidiPortProviderImpl"] {
+    -context : TGContext
+    +MidiPortProviderImpl(context: TGContext)
+    +closeAll()
+    +listPorts() List<MidiOutputPort>
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_midiport_MidiPortSynthesizer_0ffd7602["MidiPortSynthesizer"] {
+    -context : TGContext
+    -key : String
+    -name : String
+    -receiver : GMReceiver
+    -soundbankLoaded : boolean
+    -synth : Synthesizer
+    -synthesizerLoaded : boolean
+    +MidiPortSynthesizer(context: TGContext, synthesizer: Synthesizer)
+    +check()
+    +close()
+    +getKey() String
+    +getName() String
+    +getReceiver() GMReceiver
+    +getSynth() Synthesizer
+    +isSoundbankLoaded(checkSynth: boolean) boolean
+    +isSynthesizerLoaded() boolean
+    +loadSoundbank(file: File) boolean
+    +loadSoundbank(sb: Soundbank) boolean
+    +open()
+    +unloadSoundbank()
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_midiport_MidiPortSynthesizer_cb9fc3ab["MidiPortSynthesizer"] {
+    -key : String
+    -name : String
+    -receiver : GMReceiver
+    -soundbankLoaded : boolean
+    -synth : Synthesizer
+    -synthesizerLoaded : boolean
+    +MidiPortSynthesizer(synthesizer: Synthesizer)
+    +check()
+    +close()
+    +getKey() String
+    +getName() String
+    +getReceiver() GMReceiver
+    +getSynth() Synthesizer
+    +isSoundbankLoaded(checkSynth: boolean) boolean
+    +isSynthesizerLoaded() boolean
+    +loadSoundbank(sb: Soundbank) boolean
+    +open()
+    +unloadSoundbank()
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_midiport_MidiPortSynthesizerReceiver_0ffd7602["MidiPortSynthesizerReceiver"] {
+    -channels : MidiChannel[]
+    -port : MidiPortSynthesizer
+    +MidiPortSynthesizerReceiver(port: MidiPortSynthesizer)
+    -getChannels() MidiChannel[]
+    +sendAllNotesOff()
+    +sendControlChange(channel: int, controller: int, value: int)
+    +sendNoteOff(channel: int, key: int, velocity: int)
+    +sendNoteOn(channel: int, key: int, velocity: int)
+    +sendPitchBend(channel: int, value: int)
+    +sendProgramChange(channel: int, value: int)
+    +sendSystemReset()
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_midiport_MidiPortSynthesizerReceiver_cb9fc3ab["MidiPortSynthesizerReceiver"] {
+    -channels : MidiChannel[]
+    -port : MidiPortSynthesizer
+    +MidiPortSynthesizerReceiver(port: MidiPortSynthesizer)
+    -getChannels() MidiChannel[]
+    +sendAllNotesOff()
+    +sendControlChange(channel: int, controller: int, value: int)
+    +sendNoteOff(channel: int, key: int, velocity: int)
+    +sendNoteOn(channel: int, key: int, velocity: int)
+    +sendPitchBend(channel: int, value: int)
+    +sendProgramChange(channel: int, value: int)
+    +sendSystemReset()
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_midiport_MidiReceiverImpl_00131855["MidiReceiverImpl"] {
+    -device : MidiDevice
+    -receiver : Receiver
+    +MidiReceiverImpl(device: MidiDevice)
+    #close()
+    #getReceiver() Receiver
+    #open()
+    +sendAllNotesOff()
+    +sendControlChange(channel: int, controller: int, value: int)
+    +sendNoteOff(channel: int, key: int, velocity: int)
+    +sendNoteOn(channel: int, key: int, velocity: int)
+    +sendPitchBend(channel: int, value: int)
+    +sendProgramChange(channel: int, value: int)
+    +sendSystemReset()
+    #setReceiver(receiver: Receiver)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_midiport_MidiReceiverImpl_f4b2e651["MidiReceiverImpl"] {
+    -device : MidiDevice
+    -receiver : Receiver
+    +MidiReceiverImpl(device: MidiDevice)
+    #close()
+    #getReceiver() Receiver
+    #open()
+    +sendAllNotesOff()
+    +sendControlChange(channel: int, controller: int, value: int)
+    +sendNoteOff(channel: int, key: int, velocity: int)
+    +sendNoteOn(channel: int, key: int, velocity: int)
+    +sendPitchBend(channel: int, value: int)
+    +sendProgramChange(channel: int, value: int)
+    +sendSystemReset()
+    #setReceiver(receiver: Receiver)
+  }

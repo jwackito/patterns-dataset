@@ -1,0 +1,35 @@
+classDiagram
+  class java_org_herac_tuxguitar_document_TGDocumentContextAttributes["TGDocumentContextAttributes"] {
+    +ATTRIBUTE_BEAT : String
+    +ATTRIBUTE_BEAT_RANGE : String
+    +ATTRIBUTE_CHANNEL : String
+    +ATTRIBUTE_CHORD : String
+    +ATTRIBUTE_DURATION : String
+    +ATTRIBUTE_FRET : String
+    +ATTRIBUTE_HEADER : String
+    +ATTRIBUTE_KEEP_SELECTION : String
+    +ATTRIBUTE_LYRIC : String
+    +ATTRIBUTE_MARKER : String
+    +ATTRIBUTE_MEASURE : String
+    +ATTRIBUTE_NOTE : String
+    +ATTRIBUTE_NOTE_RANGE : String
+    +ATTRIBUTE_POSITION : String
+    +ATTRIBUTE_SONG : String
+    +ATTRIBUTE_SONG_MANAGER : String
+    +ATTRIBUTE_STRING : String
+    +ATTRIBUTE_TEMPO : String
+    +ATTRIBUTE_TIME_SIGNATURE : String
+    +ATTRIBUTE_TRACK : String
+    +ATTRIBUTE_VALUE : String
+    +ATTRIBUTE_VELOCITY : String
+    +ATTRIBUTE_VOICE : String
+  }
+  class java_org_herac_tuxguitar_document_TGDocumentManager["TGDocumentManager"] {
+    -song : TGSong
+    -songManager : TGSongManager
+    -TGDocumentManager()
+    +getInstance(context: TGContext) TGDocumentManager
+    +getSong() TGSong
+    +getSongManager() TGSongManager
+    +setSong(song: TGSong)
+  }

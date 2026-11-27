@@ -1,0 +1,67 @@
+classDiagram
+  class java_org_herac_tuxguitar_util_plugin_TGPlugin["TGPlugin"] {
+    <<interface>>
+    ~connect(context: TGContext)
+    ~disconnect(context: TGContext)
+    ~getModuleId() String
+  }
+  class java_org_herac_tuxguitar_util_plugin_TGPluginException["TGPluginException"] {
+    -serialVersionUID : long
+    +TGPluginException()
+    +TGPluginException(cause: Throwable)
+    +TGPluginException(message: String)
+    +TGPluginException(message: String, cause: Throwable)
+  }
+  class java_org_herac_tuxguitar_util_plugin_TGPluginInfo["TGPluginInfo"] {
+    +RESOURCE : String
+    -context : TGContext
+    -properties : TGProperties
+    +TGPluginInfo(context: TGContext, moduleId: String)
+    +getAuthor() String
+    +getDescription() String
+    +getName() String
+    +getProperties() TGProperties
+    +getStringValue(key: String) String
+    +getVersion() String
+    +initialize(moduleId: String)
+    +loadPluginInfo(moduleId: String)
+  }
+  class java_org_herac_tuxguitar_util_plugin_TGPluginManager["TGPluginManager"] {
+    -PLUGIN_ERROR_ON_CONNECT : String
+    -PLUGIN_ERROR_ON_DISCONNECT : String
+    -PLUGIN_ERROR_ON_GET_STATUS : String
+    -PLUGIN_ERROR_ON_LOOKUP : String
+    -PLUGIN_ERROR_ON_SET_STATUS : String
+    -context : TGContext
+    -plugins : List<TGPlugin>
+    -TGPluginManager(context: TGContext)
+    +connectEnabled()
+    +connectPlugin(tgPlugin: TGPlugin)
+    +connectPlugins(moduleId: String)
+    +disconnectAll()
+    +disconnectPlugin(tgPlugin: TGPlugin)
+    +disconnectPlugins(moduleId: String)
+    +getInstance(context: TGContext) TGPluginManager
+    +getPluginInstances(pluginClass: Class<T>) List<T>
+    +getPlugins() List<TGPlugin>
+    +isEnabled(moduleId: String) boolean
+    +lookupPlugins()
+    +updatePluginStatus(moduleId: String, enabled: boolean)
+  }
+  class java_org_herac_tuxguitar_util_plugin_TGPluginProperties["TGPluginProperties"] {
+    -ENABLED_PROPERTY_SUFFIX : String
+    +MODULE : String
+    +RESOURCE : String
+    -context : TGContext
+    -properties : TGProperties
+    -TGPluginProperties(context: TGContext)
+    +createEnabledPropertyKey(moduleId: String) String
+    -getBooleanValue(key: String, defaultValue: boolean) boolean
+    +getInstance(context: TGContext) TGPluginProperties
+    +isEnabled(moduleId: String) boolean
+    +load()
+    +save()
+    -setBooleanValue(key: String, value: boolean)
+    +setEnabled(moduleId: String, enabled: boolean)
+  }
+  java_org_herac_tuxguitar_util_plugin_TGPluginManager --> java_org_herac_tuxguitar_util_plugin_TGPlugin : plugins

@@ -1,0 +1,420 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordCreatorListener["TGChordCreatorListener"] {
+    <<interface>>
+    +notifyChords(process: TGChordCreatorUtil, chords: List<TGChord>)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordCreatorUtil["TGChordCreatorUtil"] {
+    -BASS_INDEX : int
+    -ESSENTIAL_INDEX : int
+    +MAX_FRET_SPAN : int
+    +MAX_STRINGS : int
+    -NOT_ESSENTIAL_INDEX : int
+    -add5 : int
+    -alteration : int
+    -bassTonic : int
+    -chordIndex : int
+    -chordName : String
+    -chordTonic : int
+    -expandingNotes : int[]
+    -listener : TGChordCreatorListener
+    -processId : long
+    -requiredNotes : int[]
+    -runningProcess : long
+    -tuning : int[]
+    -TGChordCreatorUtil(processId: long, listener: TGChordCreatorListener)
+    -checkCombination(combination: List<StringValue>) boolean
+    #checkForOverlapping(checkIt: int) int
+    -checkIfSubset(stringValues: List<StringValue>, betterOnes: List<List<StringValue>>) boolean
+    -combinationBassInBass(stringValueCombination: List<StringValue>) float
+    -combinationChordSemantics(stringValueCombination: List<StringValue>) float
+    -combinationHasAllRequiredNotes(stringValueCombination: List<StringValue>) float
+    -combinationHasGoodFingering(stringValueCombination: List<StringValue>) float
+    -combinationHasSubsequentStrings(stringValueCombination: List<StringValue>) float
+    -createChords(top: List<List<StringValue>>) List<TGChord>
+    -determinePriority(allCombinations: List<List<StringValue>>) List<PriorityItem>
+    -find(stringTone: int, stringIndex: int, fret: int, stringList: List<StringValue>)
+    -getAddNote(type: int, selectionIndex: int) int
+    -getChords() List<TGChord>
+    +getChords(listener: TGChordCreatorListener, tuning: int[], chordIndex: int, alteration: int, plusMinus: int, add: boolean, add5: int, add9: int, add11: int, bassTonic: int, chordTonic: int, sharp: boolean)
+    #getChords(tuning: int[], chordIndex: int, alteration: int, plusMinus: int, add: boolean, add5: int, add9: int, add11: int, bassTonic: int, chordTonic: int, sharp: boolean)
+    +getNewProcess() long
+    +isValidProcess() boolean
+    -makeCombinations(potentialNotes: List<List<StringValue>>) List<List<StringValue>>
+    -makePotentialNotes() List<List<StringValue>>
+    -makeStringCombination(lastLevelCombinationRef: List<List<Integer>>) List<List<Integer>>
+    -makeStringValueCombination(lastLevelCombination: List<List<StringValue>>, notes: List<StringValue>) List<List<StringValue>>
+    -takeBest(priorityItems: List<PriorityItem>) List<List<StringValue>>
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordCreatorUtil_PriorityComparator["TGChordCreatorUtil.PriorityComparator"] {
+    +compare(o1: PriorityItem, o2: PriorityItem) int
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordCreatorUtil_PriorityItem["TGChordCreatorUtil.PriorityItem"] {
+    ~priority : float
+    ~stringValues : List<StringValue>
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordCreatorUtil_StringValue["TGChordCreatorUtil.StringValue"] {
+    #fret : int
+    #requiredNoteIndex : int
+    #string : int
+    +StringValue(string: int, fret: int, requiredNoteIndex: int)
+    +getFret() int
+    +getRequiredNoteIndex() int
+    +getString() int
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordCustomList["TGChordCustomList"] {
+    -MAXIMUM_LIST_PACKED_HEIGHT : float
+    -chords : UIListBoxSelect<Integer>
+    -control : UIPanel
+    -dialog : TGChordDialog
+    +TGChordCustomList(dialog: TGChordDialog, parent: UIContainer)
+    +addCustomChord()
+    +createControl(parent: UIContainer)
+    +getChords() UIListBoxSelect<Integer>
+    +getControl() UIPanel
+    +getDialog() TGChordDialog
+    +loadChords()
+    +removeCustomChord(index: int)
+    +renameCustomChord(index: int)
+    +showChord(index: int)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordCustomNameChooser["TGChordCustomNameChooser"] {
+    -context : TGContext
+    -defaultName : String
+    +TGChordCustomNameChooser(context: TGContext)
+    +choose(parent: UIWindow, handler: TGChordCustomNameChooserHandler)
+    +setDefaultName(defaultName: String)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordCustomNameChooserHandler["TGChordCustomNameChooserHandler"] {
+    <<interface>>
+    ~onSelectName(name: String)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordDatabase["TGChordDatabase"] {
+    -data : ChordInfo[]
+    +get(index: int) ChordInfo
+    +length() int
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordDatabase_ChordInfo["TGChordDatabase.ChordInfo"] {
+    -name : String
+    -requiredNotes : int[]
+    +ChordInfo(name: String, requiredNotes: int[])
+    +cloneRequireds() int[]
+    +getName() String
+    +getRequiredNotes() int[]
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordDialog["TGChordDialog"] {
+    -context : TGViewContext
+    -cursorController : TGCursorController
+    -dialog : UIWindow
+    -editor : TGChordEditor
+    -list : TGChordList
+    -recognizer : TGChordRecognizer
+    -selector : TGChordSelector
+    +TGChordDialog(context: TGViewContext)
+    #findCurrentChord(measure: TGMeasure, start: long) TGChord
+    -findCurrentTuning(track: TGTrack) int[]
+    +getColor(colorId: String) UIColor
+    +getContext() TGViewContext
+    +getEditor() TGChordEditor
+    +getList() TGChordList
+    +getRecognizer() TGChordRecognizer
+    +getSelector() TGChordSelector
+    +getUIFactory() UIFactory
+    +getWindow() UIWindow
+    +insertChord(track: TGTrack, measure: TGMeasure, beat: TGBeat, voice: TGVoice, chord: TGChord)
+    +isDisposed() boolean
+    +loadCursor(cursor: UICursor)
+    +removeChord(measure: TGMeasure, beat: TGBeat)
+    +show()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordDialogController["TGChordDialogController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordEditor["TGChordEditor"] {
+    +FRET_SPACING : int
+    +MAX_FRET : short
+    +MIN_FRET : short
+    +STRING_SPACING : int
+    -canvas : UICanvas
+    -chordName : UITextField
+    -control : UIPanel
+    -currentTrack : TGTrack
+    -dialog : TGChordDialog
+    -firstFrets : boolean[]
+    -fret : short
+    -frets : int[]
+    -height : int
+    -maxStrings : short
+    -points : List<UIPosition>
+    -scrollBarPanel : UIScrollBarPanel
+    -strings : int[]
+    -width : int
+    +TGChordEditor(dialog: TGChordDialog, parent: UIContainer, maxStrings: short)
+    -addPoint(point: UIPosition)
+    +addValue(value: int, string: int)
+    -checkPoint(x: float, y: float)
+    +createControl(parent: UIContainer, maxStrings: short)
+    +getChord() TGChord
+    +getChordName() UITextField
+    +getComposite() UICanvas
+    +getControl() UIPanel
+    +getCurrentTrack() TGTrack
+    +getFret() short
+    -getFretIndex(y: float) int
+    +getHeight() int
+    +getMaxStrings() short
+    -getStringIndex(x: float) int
+    +getValue(string: int) int
+    +getWidth() int
+    -hasPoints(stringIndex: int) boolean
+    +isEmpty() boolean
+    -orderPoints()
+    -paintEditor(painter: UIPainter)
+    +previewChord(chord: TGChord)
+    +redraw()
+    -removePoint(point: UIPosition) boolean
+    -removePointsAtStringLine(x: float)
+    +setChord(chord: TGChord)
+    +setChordName(chordName: String)
+    +setCurrentTrack(track: TGTrack)
+    +setFret(fret: short)
+    -setFret(fret: short, updateScroll: boolean, recognize: boolean)
+    +setMaxStrings(maxStrings: short)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordList["TGChordList"] {
+    -CHORD_FIRST_FRET_SPACING : float
+    -CHORD_FRET_SPACING : float
+    -CHORD_LINE_WIDTH : float
+    -CHORD_NOTE_SIZE : float
+    -CHORD_STRING_SPACING : float
+    -MIN_HEIGHT : float
+    -SCROLL_INCREMENT : int
+    -beat : TGBeat
+    -canvas : UICanvas
+    -control : UIScrollBarPanel
+    -dialog : TGChordDialog
+    -font : UIFont
+    -graphicChords : List<TGChord>
+    -height : float
+    -resourceBuffer : TGResourceBuffer
+    -selectedChord : TGChordImpl
+    +TGChordList(dialog: TGChordDialog, parent: UIContainer, beat: TGBeat)
+    +createControl(parent: UIContainer)
+    +disposeChords()
+    +disposeFont()
+    -fillBackground(painter: UIPainter)
+    -getChord(x: float, y: float, setAsSelected: boolean) TGChordImpl
+    -getChordColor(chord: TGChordImpl) UIColor
+    +getComposite() UICanvas
+    +getControl() UIScrollBarPanel
+    +getDialog() TGChordDialog
+    -getFont() UIFont
+    -paintChords(painter: UIPainter)
+    +redraw()
+    +setChords(chords: List<TGChord>)
+    +updateScroll()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordNamingConvention["TGChordNamingConvention"] {
+    +createChordName(chordTonic: int, chordIndex: int, alteration: int, plusMinus: int, add: boolean, add5: int, add9: int, add11: int, bassTonic: int, sharp: boolean) String
+    -getAdd(number: String, selectionIndex: int) String
+    +getTonic(chordTonic: int, sharp: boolean) String
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordRecognizer["TGChordRecognizer"] {
+    +ADDCHK_INDEX : int
+    +ALTERATION_INDEX : int
+    +BASS_INDEX : int
+    +CHORD_INDEX : int
+    +I11_INDEX : int
+    +I5_INDEX : int
+    +I9_INDEX : int
+    +PLUSMINUS_INDEX : int
+    +TONIC_INDEX : int
+    -control : UIPanel
+    -dialog : TGChordDialog
+    -proposalList : UIListBoxSelect<Integer>
+    -proposalParameters : List<int[]>
+    -runningProcess : long
+    +TGChordRecognizer(dialog: TGChordDialog, parent: UIContainer)
+    +addProposalName(name: String)
+    +addProposalParameters(params: int[])
+    +clearProposals()
+    +createControl(parent: UIContainer)
+    +findChordLogic(current: Proposal)
+    +getAddNote(type: int, selectionIndex: int) int
+    +getChordName(param: int[], sharp: boolean) String
+    +getControl() UIPanel
+    +getDialog() TGChordDialog
+    +isValidProcess(processId: long) boolean
+    #makeProposals(processId: long, chord: TGChord, sharp: boolean, redecorate: boolean, setChordName: boolean)
+    +notifyProposals(processId: long, sharp: boolean, redecorate: boolean, setChordName: boolean, proposalParameters: List<int[]>, proposalNames: List<String>)
+    +recognize(chord: TGChord, redecorate: boolean, setChordName: boolean)
+    +redecorate(params: int)
+    +shellsort(a: List<Proposal>, sortIndex: int)
+    #showChord()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordRecognizer_Proposal["TGChordRecognizer.Proposal"] {
+    ~dontHaveGrade : int
+    ~filled : boolean
+    ~missingCount : int
+    ~missingNotes : int[]
+    ~params : int[]
+    ~plusminusValue : int
+    ~unusualGrade : int
+    -Proposal()
+    +Proposal(notes: List<Integer>)
+    +clone() Object
+    +equals(o: Object) boolean
+    ~foundNote(value: int)
+    ~isExisting(value: int) boolean
+    ~isFound(value: int) boolean
+    ~isNeeded(value: int) boolean
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordSelector["TGChordSelector"] {
+    +KEY_NAMES : String[][]
+    -_11List : UIListBoxSelect<Integer>
+    -_5List : UIListBoxSelect<Integer>
+    -_9List : UIListBoxSelect<Integer>
+    -addCheck : UICheckBox
+    -alterationList : UIListBoxSelect<Integer>
+    -bassCombo : UIDropDownSelect<Integer>
+    -chordList : UIListBoxSelect<Integer>
+    -control : UIPanel
+    -dialog : TGChordDialog
+    -flatButton : UIToggleButton
+    -plusMinusList : UIListBoxSelect<Integer>
+    -refresh : boolean
+    -sharpButton : UIToggleButton
+    -tonicList : UIListBoxSelect<Integer>
+    -tuning : int[]
+    +TGChordSelector(dialog: TGChordDialog, parent: UIContainer, tuning: int[])
+    #adjustWidgetAvailability()
+    +adjustWidgets(tonic: int, chordBasic: int, alteration: int, bass: int, plusMinus: int, addBoolean: int, index5: int, index9: int, index11: int)
+    +createControl(parent: UIContainer)
+    +getAddCheck() UICheckBox
+    +getAlterationList() UIListBoxSelect<Integer>
+    -getAlterationNames() String[]
+    +getBassCombo() UIDropDownSelect<Integer>
+    +getChordList() UIListBoxSelect<Integer>
+    +getControl() UIPanel
+    +getDialog() TGChordDialog
+    +getFlatButton() UIToggleButton
+    -getPlusMinus(text: String) String[]
+    +getPlusMinusList() UIListBoxSelect<Integer>
+    +getRefresh() boolean
+    +getSharpButton() UIToggleButton
+    +getTonicList() UIListBoxSelect<Integer>
+    +getTuning() int[]
+    +get_11List() UIListBoxSelect<Integer>
+    +get_5List() UIListBoxSelect<Integer>
+    +get_9List() UIListBoxSelect<Integer>
+    #initChordWidgets()
+    #insertTonicNames(sharp: boolean)
+    +loadCursor(cursor: UICursor)
+    +setRefresh(refresh: boolean)
+    +setTuning(tuning: int[])
+    #showChord()
+    +toInt(integer: Integer) int
+    +toInt(integer: Integer, nullValue: int) int
+    #updateWidget(widget: UICheckBox, enabled: boolean)
+    #updateWidget(widget: UIListBoxSelect<Integer>, enabled: boolean)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordSettings["TGChordSettings"] {
+    -bassGrade : float
+    -chordTypeIndex : int
+    -chordsToDisplay : int
+    -emptyStringChords : boolean
+    -findChordsMax : int
+    -findChordsMin : int
+    -fingeringGrade : float
+    -goodChordSemanticsGrade : float
+    -howManyIncompleteChords : int
+    -instance : TGChordSettings
+    -manyStringsGrade : float
+    -requiredBasicsGrade : float
+    -subsequentGrade : float
+    -TGChordSettings()
+    +getBassGrade() float
+    +getChordTypeIndex() int
+    +getChordsToDisplay() int
+    +getFindChordsMax() int
+    +getFindChordsMin() int
+    +getFingeringGrade() float
+    +getGoodChordSemanticsGrade() float
+    +getIncompleteChords() int
+    +getManyStringsGrade() float
+    +getRequiredBasicsGrade() float
+    +getSubsequentGrade() float
+    +instance() TGChordSettings
+    +isEmptyStringChords() boolean
+    +setBassGrade(bassGrade: float)
+    +setChordTypeIndex(index: int)
+    +setChordsToDisplay(chordsToDisplay: int)
+    +setEmptyStringChords(emptyStringChords: boolean)
+    +setFindChordsMax(max: int)
+    +setFindChordsMin(min: int)
+    +setFingeringGrade(fingeringGrade: float)
+    +setGoodChordSemanticsGrade(goodChordSemanticsGrade: float)
+    +setIncompleteChords(incomplete: int)
+    +setManyStringsGrade(manyStringsGrade: float)
+    +setRequiredBasicsGrade(requiredBasicsGrade: float)
+    +setSubsequentGrade(subsequentGrade: float)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordSettingsDialog["TGChordSettingsDialog"] {
+    -chordsToDisplay : UISpinner
+    -context : TGContext
+    -dialog : UIWindow
+    -emptyStringChords : UICheckBox
+    -maxFret : UISpinner
+    -minFret : UISpinner
+    -typeCombo : UIDropDownSelect<Integer>
+    +TGChordSettingsDialog(context: TGContext)
+    -checkMaximumFretValue()
+    -checkMinimumFretValue()
+    -dispose()
+    -initChordsToDisplay(factory: UIFactory, parent: UILayoutContainer, row: int)
+    -initEmptyStringChords(factory: UIFactory, parent: UILayoutContainer, row: int)
+    -initFretSearch(factory: UIFactory, parent: UILayoutContainer, row: int)
+    -initTypeCombo(factory: UIFactory, parent: UILayoutContainer, row: int)
+    +open(parent: UIWindow, handler: TGChordSettingsHandler)
+    -update()
+    -updateAndDispose(handler: TGChordSettingsHandler)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordSettingsHandler["TGChordSettingsHandler"] {
+    <<interface>>
+    ~onSettingsUpdated()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGChordStyleAdapter["TGChordStyleAdapter"] {
+    +COLOR_BACKGROUND : String
+    +COLOR_FOREGROUND : String
+    +COLOR_SELECTION : String
+    +COLOR_TONIC : String
+    -TGChordStyleAdapter()
+    +appendColors(context: TGContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_TGCustomChordManager["TGCustomChordManager"] {
+    -chords : List<TGChord>
+    -lastEdit : long
+    +TGCustomChordManager()
+    +addChord(chord: TGChord)
+    +countChords() int
+    +existOtherEqualCustomChord(name: String, index: int) boolean
+    +getChord(index: int) TGChord
+    +getLastEdit() long
+    -getUserFileName() String
+    +removeChord(index: int)
+    +renameChord(index: int, name: String)
+    -setLastEdit()
+    +write()
+  }
+  java_org_herac_tuxguitar_app_view_dialog_chord_TGChordCreatorUtil --> java_org_herac_tuxguitar_app_view_dialog_chord_TGChordCreatorListener : listener
+  java_org_herac_tuxguitar_app_view_dialog_chord_TGChordCreatorUtil_PriorityItem --> java_org_herac_tuxguitar_app_view_dialog_chord_TGChordCreatorUtil_StringValue : stringValues
+  java_org_herac_tuxguitar_app_view_dialog_chord_TGChordCustomList --> java_org_herac_tuxguitar_app_view_dialog_chord_TGChordDialog : dialog
+  java_org_herac_tuxguitar_app_view_dialog_chord_TGChordDatabase --* java_org_herac_tuxguitar_app_view_dialog_chord_TGChordDatabase_ChordInfo : data
+  java_org_herac_tuxguitar_app_view_dialog_chord_TGChordDialog --> java_org_herac_tuxguitar_app_view_dialog_chord_TGChordEditor : editor
+  java_org_herac_tuxguitar_app_view_dialog_chord_TGChordDialog --> java_org_herac_tuxguitar_app_view_dialog_chord_TGChordList : list
+  java_org_herac_tuxguitar_app_view_dialog_chord_TGChordDialog --> java_org_herac_tuxguitar_app_view_dialog_chord_TGChordRecognizer : recognizer
+  java_org_herac_tuxguitar_app_view_dialog_chord_TGChordDialog --> java_org_herac_tuxguitar_app_view_dialog_chord_TGChordSelector : selector
+  java_org_herac_tuxguitar_app_view_dialog_chord_TGChordEditor --> java_org_herac_tuxguitar_app_view_dialog_chord_TGChordDialog : dialog
+  java_org_herac_tuxguitar_app_view_dialog_chord_TGChordList --> java_org_herac_tuxguitar_app_view_dialog_chord_TGChordDialog : dialog
+  java_org_herac_tuxguitar_app_view_dialog_chord_TGChordRecognizer --> java_org_herac_tuxguitar_app_view_dialog_chord_TGChordDialog : dialog
+  java_org_herac_tuxguitar_app_view_dialog_chord_TGChordSelector --> java_org_herac_tuxguitar_app_view_dialog_chord_TGChordDialog : dialog
+  java_org_herac_tuxguitar_app_view_dialog_chord_TGChordSettings --> java_org_herac_tuxguitar_app_view_dialog_chord_TGChordSettings : instance

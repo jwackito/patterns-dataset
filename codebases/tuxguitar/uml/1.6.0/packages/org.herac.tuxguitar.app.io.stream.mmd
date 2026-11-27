@@ -1,0 +1,42 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_io_stream_TGSongStreamActionInterceptor["TGSongStreamActionInterceptor"] {
+    -ATTRIBUTE_DONE : String
+    -ATTRIBUTE_STREAM_CONTEXT : String
+    -ATTRIBUTE_STREAM_PROVIDER : String
+    -INTERCEPTABLE_ACTIONS : String[]
+    -context : TGContext
+    +TGSongStreamActionInterceptor(context: TGContext)
+    +createExecuteActionRunnable(id: String, context: TGActionContext) Runnable
+    +createExecuteActionThread(id: String, context: TGActionContext) Runnable
+    +executeAction(id: String, context: TGActionContext)
+    +getContext() TGContext
+    +intercept(id: String, context: TGActionContext) boolean
+    -isDone(context: TGActionContext) boolean
+    +isInterceptable(id: String) boolean
+    +processSettingsHandler(id: String, actionContext: TGActionContext) boolean
+  }
+  class java_org_herac_tuxguitar_app_io_stream_TGSongStreamAdapterManager["TGSongStreamAdapterManager"] {
+    -context : TGContext
+    -handlers : List<TGSongStreamSettingsHandler>
+    -TGSongStreamAdapterManager(context: TGContext)
+    +addSettingsHandler(handler: TGSongStreamSettingsHandler)
+    +appendListeners()
+    +findSettingsHandler(providerId: String) TGSongStreamSettingsHandler
+    +getContext() TGContext
+    +getInstance(context: TGContext) TGSongStreamAdapterManager
+    +removeSettingsHandler(handler: TGSongStreamSettingsHandler)
+  }
+  class java_org_herac_tuxguitar_app_io_stream_TGSongStreamSettingsHandler["TGSongStreamSettingsHandler"] {
+    <<interface>>
+    ~getProviderId() String
+    ~handleSettings(context: TGSongStreamContext, callback: Runnable)
+  }
+  class java_org_herac_tuxguitar_app_io_stream_TGSongStreamSettingsHandlerPlugin["TGSongStreamSettingsHandlerPlugin"] {
+    <<abstract>>
+    -handler : TGSongStreamSettingsHandler
+    +connect(context: TGContext)
+    #createSettingsHandler(context: TGContext) TGSongStreamSettingsHandler
+    +disconnect(context: TGContext)
+  }
+  java_org_herac_tuxguitar_app_io_stream_TGSongStreamAdapterManager --> java_org_herac_tuxguitar_app_io_stream_TGSongStreamSettingsHandler : handlers
+  java_org_herac_tuxguitar_app_io_stream_TGSongStreamSettingsHandlerPlugin --> java_org_herac_tuxguitar_app_io_stream_TGSongStreamSettingsHandler : handler

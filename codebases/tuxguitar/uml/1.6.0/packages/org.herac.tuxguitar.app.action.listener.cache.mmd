@@ -1,0 +1,98 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_action_listener_cache_TGUpdateBuffer_e14591e5["TGUpdateBuffer"] {
+    -UPDATE_CACHE : Integer
+    -UPDATE_ITEMS : Integer
+    -context : TGContext
+    -updateCache : Integer
+    -updateMeasures : List<Integer>
+    -updateRunnables : List<Runnable>
+    -updateSong : Boolean
+    -updateSongLoaded : Boolean
+    -updateSongSaved : Boolean
+    +TGUpdateBuffer(context: TGContext)
+    +apply(srcContext: TGAbstractContext)
+    +applyUpdateCache(sourceContext: TGAbstractContext)
+    +applyUpdateLoadedSong(sourceContext: TGAbstractContext)
+    +applyUpdateMeasures(sourceContext: TGAbstractContext)
+    +applyUpdateRunnables()
+    +applyUpdateSavedSong(sourceContext: TGAbstractContext)
+    +applyUpdateSong(sourceContext: TGAbstractContext)
+    +clear()
+    +doPostUpdate(runnable: Runnable)
+    +requestUpdateCache(updateItems: Boolean)
+    +requestUpdateLoadedSong()
+    +requestUpdateMeasure(number: Integer)
+    +requestUpdateSavedSong()
+    +requestUpdateSong()
+  }
+  class java_org_herac_tuxguitar_app_action_listener_cache_TGUpdateBuffer_e235db72["TGUpdateBuffer"] {
+    -UPDATE_CACHE : Integer
+    -UPDATE_ITEMS : Integer
+    -updateCache : Integer
+    -updateMeasures : List<Integer>
+    -updateRunnables : List<Runnable>
+    -updateSong : Boolean
+    +TGUpdateBuffer()
+    +apply(srcContext: TGAbstractContext)
+    +applyUpdateCache()
+    +applyUpdateMeasures()
+    +applyUpdateRunnables()
+    +applyUpdateSong()
+    +clear()
+    +doPostUpdate(runnable: Runnable)
+    +requestUpdateCache(updateItems: Boolean)
+    +requestUpdateMeasure(number: Integer)
+    +requestUpdateSong()
+  }
+  class java_org_herac_tuxguitar_app_action_listener_cache_TGUpdateContext_9d25ddc5["TGUpdateContext"] {
+    -buffer : TGUpdateBuffer
+    -level : Integer
+    +TGUpdateContext(context: TGContext)
+    +decrementLevel()
+    +getBuffer() TGUpdateBuffer
+    +getInstance(context: TGContext, actionContext: TGActionContext) TGUpdateContext
+    +getLevel() Integer
+    +incrementLevel()
+  }
+  class java_org_herac_tuxguitar_app_action_listener_cache_TGUpdateContext_ddb1a6ad["TGUpdateContext"] {
+    -buffer : TGUpdateBuffer
+    -level : Integer
+    +TGUpdateContext(context: TGContext)
+    +decrementLevel()
+    +getBuffer() TGUpdateBuffer
+    +getInstance(context: TGContext, actionContext: TGActionContext) TGUpdateContext
+    +getLevel() Integer
+    +incrementLevel()
+  }
+  class java_org_herac_tuxguitar_app_action_listener_cache_TGUpdateController_86791951["TGUpdateController"] {
+    <<interface>>
+    ~update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_listener_cache_TGUpdateController_fbfcfa2b["TGUpdateController"] {
+    <<interface>>
+    ~update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_listener_cache_TGUpdateListener_35299005["TGUpdateListener"] {
+    -controllers : TGActionMap<TGUpdateController>
+    -manager : TGActionAdapterManager
+    +TGUpdateListener(manager: TGActionAdapterManager)
+    +getControllers() TGActionMap<TGUpdateController>
+    +processEvent(event: TGEvent)
+    +processPostExecution(actionId: String, actionContext: TGActionContext)
+    +processPostExecution(event: TGEvent)
+    +processPreExecution(actionId: String, actionContext: TGActionContext)
+    +processPreExecution(event: TGEvent)
+    +processUpdate(actionId: String, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_listener_cache_TGUpdateListener_558169f0["TGUpdateListener"] {
+    -controllers : TGActionMap<TGUpdateController>
+    -manager : TGActionAdapterManager
+    +TGUpdateListener(manager: TGActionAdapterManager)
+    +getControllers() TGActionMap<TGUpdateController>
+    +processEvent(event: TGEvent)
+    +processPostExecution(actionId: String, actionContext: TGActionContext)
+    +processPostExecution(event: TGEvent)
+    +processPreExecution(actionContext: TGActionContext)
+    +processPreExecution(event: TGEvent)
+    +processUpdate(actionId: String, actionContext: TGActionContext)
+  }

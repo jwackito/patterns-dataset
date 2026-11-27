@@ -1,0 +1,46 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_tremolobar_TGTremoloBarDialog["TGTremoloBarDialog"] {
+    -COLOR_BACKGROUND : String
+    -COLOR_BEND_LINE : String
+    -COLOR_BEND_POINT : String
+    -COLOR_BORDER : String
+    -COLOR_LINE_1 : String
+    -COLOR_LINE_2 : String
+    -COLOR_LINE_3 : String
+    -X_LENGTH : int
+    -X_SPACING : int
+    -Y_LENGTH : int
+    -Y_SPACING : int
+    -colorManager : TGColorManager
+    -editor : UICanvas
+    -height : int
+    -points : List<UIPosition>
+    -width : int
+    -x : int[]
+    -y : int[]
+    +TGTremoloBarDialog()
+    -addPoint(point: UIPosition)
+    -addTremoloBarPoint(effect: TGEffectTremoloBar, point: UIPosition)
+    +changeTremoloBar(context: TGContext, noteRange: TGNoteRange, effect: TGEffectTremoloBar)
+    #checkPoint(x: float, y: float)
+    -createPresetItems() List<UISelectItem<TGEffectTremoloBar>>
+    +getHeight() int
+    +getTremoloBar() TGEffectTremoloBar
+    +getWidth() int
+    -getX(pointX: float) float
+    -getY(pointY: float) float
+    -init()
+    +isEmpty() boolean
+    -makePoint(tremoloBarPoint: TGEffectTremoloBar.TremoloBarPoint)
+    -orderPoints()
+    -paintEditor(painter: UIPainter)
+    -removePoint(point: UIPosition) boolean
+    -removePointsAtXLine(x: float)
+    -setStyleX(painter: UIPainter, i: int)
+    -setStyleY(painter: UIPainter, i: int)
+    +setTremoloBar(effect: TGEffectTremoloBar)
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_tremolobar_TGTremoloBarDialogController["TGTremoloBarDialogController"] {
+    +openView(context: TGViewContext)
+  }

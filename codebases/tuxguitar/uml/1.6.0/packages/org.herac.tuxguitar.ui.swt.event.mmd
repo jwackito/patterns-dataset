@@ -1,0 +1,145 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_swt_event_SWTCheckTableSelectionListenerManager["SWTCheckTableSelectionListenerManager"] {
+    -control : SWTEventReceiver<?>
+    +SWTCheckTableSelectionListenerManager(control: SWTEventReceiver<?>)
+    +widgetDefaultSelected(event: SelectionEvent)
+    +widgetSelected(event: SelectionEvent)
+  }
+  class java_org_herac_tuxguitar_ui_swt_event_SWTCloseListenerManager["SWTCloseListenerManager"] {
+    -control : SWTEventReceiver<?>
+    +SWTCloseListenerManager(control: SWTEventReceiver<?>)
+    +shellActivated(e: ShellEvent)
+    +shellClosed(e: ShellEvent)
+    +shellDeactivated(e: ShellEvent)
+    +shellDeiconified(e: ShellEvent)
+    +shellIconified(e: ShellEvent)
+  }
+  class java_org_herac_tuxguitar_ui_swt_event_SWTDisposeListenerManager["SWTDisposeListenerManager"] {
+    -control : SWTEventReceiver<?>
+    +SWTDisposeListenerManager(control: SWTEventReceiver<?>)
+    +widgetDisposed(e: DisposeEvent)
+  }
+  class java_org_herac_tuxguitar_ui_swt_event_SWTFocusListenerManager["SWTFocusListenerManager"] {
+    -control : SWTEventReceiver<?>
+    -focusGainedListener : UIFocusGainedListenerManager
+    -focusLostListener : UIFocusLostListenerManager
+    +SWTFocusListenerManager(control: SWTEventReceiver<?>)
+    +addListener(listener: UIFocusGainedListener)
+    +addListener(listener: UIFocusLostListener)
+    +focusGained(e: FocusEvent)
+    +focusLost(e: FocusEvent)
+    +isEmpty() boolean
+    +removeListener(listener: UIFocusGainedListener)
+    +removeListener(listener: UIFocusLostListener)
+  }
+  class java_org_herac_tuxguitar_ui_swt_event_SWTKeyListenerManager["SWTKeyListenerManager"] {
+    -control : SWTEventReceiver<?>
+    -key : SWTKey
+    -keyPressedListener : UIKeyPressedListenerManager
+    -keyReleasedListener : UIKeyReleasedListenerManager
+    +SWTKeyListenerManager(control: SWTEventReceiver<?>)
+    +addListener(listener: UIKeyPressedListener)
+    +addListener(listener: UIKeyReleasedListener)
+    +isEmpty() boolean
+    +keyPressed(e: KeyEvent)
+    +keyReleased(e: KeyEvent)
+    +removeListener(listener: UIKeyPressedListener)
+    +removeListener(listener: UIKeyReleasedListener)
+  }
+  class java_org_herac_tuxguitar_ui_swt_event_SWTLinkListenerManager["SWTLinkListenerManager"] {
+    -control : SWTEventReceiver<?>
+    +SWTLinkListenerManager(control: SWTEventReceiver<?>)
+    +widgetDefaultSelected(event: SelectionEvent)
+    +widgetSelected(event: SelectionEvent)
+  }
+  class java_org_herac_tuxguitar_ui_swt_event_SWTMenuListenerManager["SWTMenuListenerManager"] {
+    -control : SWTEventReceiver<?>
+    -menuHideListener : UIMenuHideListenerManager
+    -menuShowListener : UIMenuShowListenerManager
+    +SWTMenuListenerManager(control: SWTEventReceiver<?>)
+    +addListener(listener: UIMenuHideListener)
+    +addListener(listener: UIMenuShowListener)
+    +isEmpty() boolean
+    +menuHidden(e: MenuEvent)
+    +menuShown(e: MenuEvent)
+    +removeListener(listener: UIMenuHideListener)
+    +removeListener(listener: UIMenuShowListener)
+  }
+  class java_org_herac_tuxguitar_ui_swt_event_SWTModifyListenerManager["SWTModifyListenerManager"] {
+    -control : SWTEventReceiver<?>
+    +SWTModifyListenerManager(control: SWTEventReceiver<?>)
+    +modifyText(e: ModifyEvent)
+  }
+  class java_org_herac_tuxguitar_ui_swt_event_SWTMouseDragListenerManager["SWTMouseDragListenerManager"] {
+    -control : SWTEventReceiver<?>
+    -startPosition : UIPosition
+    +SWTMouseDragListenerManager(control: SWTEventReceiver<?>)
+    +mouseDoubleClick(e: MouseEvent)
+    +mouseDown(e: MouseEvent)
+    +mouseMove(e: MouseEvent)
+    +mouseUp(e: MouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_swt_event_SWTMouseListenerManager["SWTMouseListenerManager"] {
+    -control : SWTEventReceiver<?>
+    -mouseDoubleClickListener : UIMouseDoubleClickListenerManager
+    -mouseDownListener : UIMouseDownListenerManager
+    -mouseUpListener : UIMouseUpListenerManager
+    +SWTMouseListenerManager(control: SWTEventReceiver<?>)
+    +addListener(listener: UIMouseDoubleClickListener)
+    +addListener(listener: UIMouseDownListener)
+    +addListener(listener: UIMouseUpListener)
+    +isEmpty() boolean
+    +mouseDoubleClick(e: MouseEvent)
+    +mouseDown(e: MouseEvent)
+    +mouseUp(e: MouseEvent)
+    +removeListener(listener: UIMouseDoubleClickListener)
+    +removeListener(listener: UIMouseDownListener)
+    +removeListener(listener: UIMouseUpListener)
+  }
+  class java_org_herac_tuxguitar_ui_swt_event_SWTMouseMoveListenerManager["SWTMouseMoveListenerManager"] {
+    -control : SWTEventReceiver<?>
+    +SWTMouseMoveListenerManager(control: SWTEventReceiver<?>)
+    +mouseMove(e: MouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_swt_event_SWTMouseTrackListenerManager["SWTMouseTrackListenerManager"] {
+    -control : SWTEventReceiver<?>
+    -mouseEnterListener : UIMouseEnterListenerManager
+    -mouseExitListener : UIMouseExitListenerManager
+    +SWTMouseTrackListenerManager(control: SWTEventReceiver<?>)
+    +addListener(listener: UIMouseEnterListener)
+    +addListener(listener: UIMouseExitListener)
+    +isEmpty() boolean
+    +mouseEnter(e: MouseEvent)
+    +mouseExit(e: MouseEvent)
+    +mouseHover(e: MouseEvent)
+    +removeListener(listener: UIMouseEnterListener)
+    +removeListener(listener: UIMouseExitListener)
+  }
+  class java_org_herac_tuxguitar_ui_swt_event_SWTMouseWheelListenerManager["SWTMouseWheelListenerManager"] {
+    -control : SWTEventReceiver<?>
+    +SWTMouseWheelListenerManager(control: SWTEventReceiver<?>)
+    +mouseScrolled(e: MouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_swt_event_SWTPaintListenerManager["SWTPaintListenerManager"] {
+    -control : SWTControl<?>
+    +SWTPaintListenerManager(control: SWTControl<?>)
+    +paintControl(e: PaintEvent)
+  }
+  class java_org_herac_tuxguitar_ui_swt_event_SWTResizeListenerManager["SWTResizeListenerManager"] {
+    -control : SWTEventReceiver<?>
+    +SWTResizeListenerManager(control: SWTEventReceiver<?>)
+    +handleEvent(e: Event)
+  }
+  class java_org_herac_tuxguitar_ui_swt_event_SWTSelectionListenerManager["SWTSelectionListenerManager"] {
+    -control : SWTEventReceiver<?>
+    +SWTSelectionListenerManager(control: SWTEventReceiver<?>)
+    +getControl() SWTEventReceiver<?>
+    +widgetDefaultSelected(event: SelectionEvent)
+    +widgetSelected(e: SelectionEvent)
+  }
+  class java_org_herac_tuxguitar_ui_swt_event_SWTZoomListenerManager["SWTZoomListenerManager"] {
+    +EVENT_TYPE : int
+    -control : SWTEventReceiver<?>
+    +SWTZoomListenerManager(control: SWTEventReceiver<?>)
+    +handleEvent(event: Event)
+  }

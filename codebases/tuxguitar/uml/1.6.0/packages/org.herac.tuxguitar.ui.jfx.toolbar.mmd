@@ -1,0 +1,118 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_jfx_toolbar_JFXToolActionItem["JFXToolActionItem"] {
+    +JFXToolActionItem(parent: JFXToolBar)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_toolbar_JFXToolActionMenuItem["JFXToolActionMenuItem"] {
+    -menu : UIPopupMenu
+    -mouseX : Double
+    -selectionListener : JFXSelectionListenerManager<ActionEvent>
+    +JFXToolActionMenuItem(parent: JFXToolBar)
+    +addSelectionListener(listener: UISelectionListener)
+    +getMenu() UIMenu
+    +handleActionEvent(event: ActionEvent)
+    +handleMouseEvent(event: MouseEvent)
+    +openMenu()
+    +removeSelectionListener(listener: UISelectionListener)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_toolbar_JFXToolBar["JFXToolBar"] {
+    -layout : UILayout
+    -packedContentSize : UISize
+    -toolItems : List<JFXNode<? extends Node>>
+    +JFXToolBar(container: JFXContainer<? extends Region>, orientation: Orientation)
+    +addChild(uiControl: JFXNode<? extends Node>)
+    +computeLayoutPositions()
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +createActionItem() UIToolActionItem
+    +createActionMenuItem() UIToolActionMenuItem
+    +createCheckItem() UIToolCheckableItem
+    +createCustomItem() UIToolCustomItem
+    +createMenuItem() UIToolMenuItem
+    +createSeparator() UIComponent
+    +dispose()
+    +getChildArea() UIRectangle
+    +getChildren() List<UIControl>
+    +getFillAttributeName() String
+    +getLayout() UILayout
+    +getMaximumPackedWidthAttributeName() String
+    +getMinimumPackedWidthAttributeName() String
+    +getPackedContentSize() UISize
+    +getPackedWidthAttributeName() String
+    +getPadding() Insets
+    +layout()
+    +layout(bounds: UIRectangle)
+    +pack()
+    +removeChild(uiControl: JFXNode<? extends Node>)
+    +setBounds(bounds: UIRectangle)
+    +setLayout(layout: UILayout)
+    +setLayoutDefaults(uiControl: UIControl)
+    +setPackedContentSize(packedContentSize: UISize)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_toolbar_JFXToolCheckableItem["JFXToolCheckableItem"] {
+    +JFXToolCheckableItem(parent: JFXToolBar)
+    +isChecked() boolean
+    +setChecked(checked: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_toolbar_JFXToolCustomItem["JFXToolCustomItem"] {
+    -attributeNames : Map<String, String>
+    -control : JFXNode<? extends Node>
+    +JFXToolCustomItem(parent: JFXToolBar)
+    +addChild(uiControl: JFXNode<? extends Node>)
+    +addDisposeListener(listener: UIDisposeListener)
+    +addFocusGainedListener(listener: UIFocusGainedListener)
+    +addFocusLostListener(listener: UIFocusLostListener)
+    +addKeyPressedListener(listener: UIKeyPressedListener)
+    +addKeyReleasedListener(listener: UIKeyReleasedListener)
+    +addMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    +addMouseDownListener(listener: UIMouseDownListener)
+    +addMouseDragListener(listener: UIMouseDragListener)
+    +addMouseEnterListener(listener: UIMouseEnterListener)
+    +addMouseExitListener(listener: UIMouseExitListener)
+    +addMouseMoveListener(listener: UIMouseMoveListener)
+    +addMouseUpListener(listener: UIMouseUpListener)
+    +addMouseWheelListener(listener: UIMouseWheelListener)
+    +addResizeListener(listener: UIResizeListener)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +dispose()
+    +getBgColor() UIColor
+    +getChildren() List<UIControl>
+    +getCursor() UICursor
+    +getData(key: String) Data
+    +getFgColor() UIColor
+    +getFont() UIFont
+    +getLayoutAttribute(key: String) T
+    +getPopupMenu() UIPopupMenu
+    +redraw()
+    +removeChild(uiControl: JFXNode<? extends Node>)
+    +removeDisposeListener(listener: UIDisposeListener)
+    +removeFocusGainedListener(listener: UIFocusGainedListener)
+    +removeFocusLostListener(listener: UIFocusLostListener)
+    +removeKeyPressedListener(listener: UIKeyPressedListener)
+    +removeKeyReleasedListener(listener: UIKeyReleasedListener)
+    +removeMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    +removeMouseDownListener(listener: UIMouseDownListener)
+    +removeMouseDragListener(listener: UIMouseDragListener)
+    +removeMouseEnterListener(listener: UIMouseEnterListener)
+    +removeMouseExitListener(listener: UIMouseExitListener)
+    +removeMouseMoveListener(listener: UIMouseMoveListener)
+    +removeMouseUpListener(listener: UIMouseUpListener)
+    +removeMouseWheelListener(listener: UIMouseWheelListener)
+    +removeResizeListener(listener: UIResizeListener)
+    +setBgColor(color: UIColor)
+    +setBounds(bounds: UIRectangle)
+    +setCursor(cursor: UICursor)
+    +setData(key: String, data: Data)
+    +setFgColor(color: UIColor)
+    +setFocus()
+    +setFont(font: UIFont)
+    +setLayoutAttribute(key: String, value: T)
+    +setPopupMenu(menu: UIPopupMenu)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_toolbar_JFXToolMenuItem["JFXToolMenuItem"] {
+    -menu : UIPopupMenu
+    +JFXToolMenuItem(parent: JFXToolBar)
+    +getMenu() UIMenu
+    +openMenu()
+  }
+  class java_org_herac_tuxguitar_ui_jfx_toolbar_JFXToolSeparatorItem["JFXToolSeparatorItem"] {
+    +JFXToolSeparatorItem(parent: JFXToolBar)
+  }

@@ -1,0 +1,162 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolActionItem["SWTToolActionItem"] {
+    -selectionListener : SWTSelectionListenerManager
+    +SWTToolActionItem(item: ToolItem, parent: SWTToolBar)
+    +addSelectionListener(listener: UISelectionListener)
+    +removeSelectionListener(listener: UISelectionListener)
+  }
+  class java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolActionMenuItem["SWTToolActionMenuItem"] {
+    -menu : UIPopupMenu
+    -selectionListener : SWTSelectionListenerManager
+    +SWTToolActionMenuItem(item: ToolItem, parent: SWTToolBar)
+    +addSelectionListener(listener: UISelectionListener)
+    +getMenu() UIMenu
+    +onSelect(event: SelectionEvent)
+    +openMenu()
+    +removeSelectionListener(listener: UISelectionListener)
+  }
+  class java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolBar["SWTToolBar"] {
+    -horizontal : boolean
+    -toolCustomItems : List<SWTToolCustomItem>
+    -toolItems : List<SWTToolItem>
+    +SWTToolBar(container: SWTContainer<? extends Composite>, orientation: int)
+    +append(item: SWTToolCustomItem) T
+    +append(item: SWTToolItem) T
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +createActionItem() UIToolActionItem
+    +createActionMenuItem() UIToolActionMenuItem
+    +createCheckItem() UIToolCheckableItem
+    +createCustomItem() UIToolCustomItem
+    +createMenuItem() UIToolMenuItem
+    +createSeparator() UIComponent
+    +dispose(item: SWTToolCustomItem)
+    +dispose(item: SWTToolItem)
+    -findClientMargin() int
+    -findFirstItem() ToolItem
+    -findHeight(r: Rectangle) int
+    -findHeight(r: UISize) float
+    -findItemWidth(control: ToolItem) int
+    -findLeftMargin(item: ToolItem) int
+    -findPosition(r: Rectangle) int
+    -findPreviousItem(item: ToolItem) ToolItem
+    -findSize(r: Rectangle) int
+    -findSize(r: UISize) float
+    -getPreferredBounds(bounds: UIRectangle) UIRectangle
+    +setBounds(bounds: UIRectangle)
+  }
+  class java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolCheckableItem["SWTToolCheckableItem"] {
+    +SWTToolCheckableItem(item: ToolItem, parent: SWTToolBar)
+    +isChecked() boolean
+    +setChecked(checked: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolControl["SWTToolControl"] {
+    <<abstract>>
+    -parent : SWTToolBar
+    +SWTToolControl(control: T, parent: SWTToolBar)
+    +disposeControl()
+    +getParent() SWTToolBar
+    +isControlDisposed() boolean
+    +isDisposed() boolean
+  }
+  class java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolCustomItem["SWTToolCustomItem"] {
+    -attributes : Map<String, Object>
+    -control : UIControl
+    -item : ToolItem
+    +SWTToolCustomItem(item: ToolItem, parent: SWTToolBar)
+    +addChild(control: UIControl)
+    +addDisposeListener(listener: UIDisposeListener)
+    +addFocusGainedListener(listener: UIFocusGainedListener)
+    +addFocusLostListener(listener: UIFocusLostListener)
+    +addKeyPressedListener(listener: UIKeyPressedListener)
+    +addKeyReleasedListener(listener: UIKeyReleasedListener)
+    +addMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    +addMouseDownListener(listener: UIMouseDownListener)
+    +addMouseDragListener(listener: UIMouseDragListener)
+    +addMouseEnterListener(listener: UIMouseEnterListener)
+    +addMouseExitListener(listener: UIMouseExitListener)
+    +addMouseMoveListener(listener: UIMouseMoveListener)
+    +addMouseUpListener(listener: UIMouseUpListener)
+    +addMouseWheelListener(listener: UIMouseWheelListener)
+    +addResizeListener(listener: UIResizeListener)
+    +addZoomListener(listener: UIZoomListener)
+    +computePackedSize()
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +dispose()
+    +disposeControl()
+    +getBgColor() UIColor
+    +getBounds() UIRectangle
+    +getChildren() List<UIControl>
+    +getCursor() UICursor
+    +getData(key: String) Data
+    +getFgColor() UIColor
+    +getFont() UIFont
+    +getItem() ToolItem
+    +getItemControl() Control
+    +getLayoutAttribute(key: String) T
+    +getPackedSize() UISize
+    +getPopupMenu() UIPopupMenu
+    +isControlDisposed() boolean
+    +isEnabled() boolean
+    +isIgnoreEvents() boolean
+    +isVisible() boolean
+    +redraw()
+    +removeChild(uiControl: UIControl)
+    +removeDisposeListener(listener: UIDisposeListener)
+    +removeFocusGainedListener(listener: UIFocusGainedListener)
+    +removeFocusLostListener(listener: UIFocusLostListener)
+    +removeKeyPressedListener(listener: UIKeyPressedListener)
+    +removeKeyReleasedListener(listener: UIKeyReleasedListener)
+    +removeMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    +removeMouseDownListener(listener: UIMouseDownListener)
+    +removeMouseDragListener(listener: UIMouseDragListener)
+    +removeMouseEnterListener(listener: UIMouseEnterListener)
+    +removeMouseExitListener(listener: UIMouseExitListener)
+    +removeMouseMoveListener(listener: UIMouseMoveListener)
+    +removeMouseUpListener(listener: UIMouseUpListener)
+    +removeMouseWheelListener(listener: UIMouseWheelListener)
+    +removeResizeListener(listener: UIResizeListener)
+    +removeZoomListener(listener: UIZoomListener)
+    +setBgColor(color: UIColor)
+    +setBounds(bounds: UIRectangle)
+    +setCursor(cursor: UICursor)
+    +setData(key: String, data: Data)
+    +setEnabled(enabled: boolean)
+    +setFgColor(color: UIColor)
+    +setFocus()
+    +setFont(font: UIFont)
+    +setIgnoreEvents(ignoreEvents: boolean)
+    +setLayoutAttribute(key: String, value: T)
+    +setPopupMenu(menu: UIPopupMenu)
+    +setSize(width: int, height: int)
+    +setVisible(visible: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolItem["SWTToolItem"] {
+    -image : UIImage
+    +SWTToolItem(item: ToolItem, parent: SWTToolBar)
+    +dispose()
+    +disposeControl()
+    +getImage() UIImage
+    +getText() String
+    +getToolTipText() String
+    +isControlDisposed() boolean
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+    +setImage(image: UIImage)
+    +setText(text: String)
+    +setToolTipText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolMenuItem["SWTToolMenuItem"] {
+    -menu : UIPopupMenu
+    +SWTToolMenuItem(item: ToolItem, parent: SWTToolBar)
+    +getMenu() UIMenu
+    +openMenu()
+  }
+  java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolActionItem --|> java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolItem
+  java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolActionMenuItem --|> java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolItem
+  java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolBar --> java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolCustomItem : toolCustomItems
+  java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolBar --> java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolItem : toolItems
+  java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolCheckableItem --|> java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolActionItem
+  java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolControl --> java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolBar : parent
+  java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolCustomItem --|> java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolControl
+  java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolItem --|> java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolControl
+  java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolMenuItem --|> java_org_herac_tuxguitar_ui_swt_toolbar_SWTToolItem

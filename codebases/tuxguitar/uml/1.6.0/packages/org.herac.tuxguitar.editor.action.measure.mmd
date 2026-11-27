@@ -1,0 +1,71 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_action_measure_TGAddMeasureAction["TGAddMeasureAction"] {
+    +ATTRIBUTE_MEASURE_NUMBER : String
+    +NAME : String
+    +TGAddMeasureAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_measure_TGAddMeasureListAction["TGAddMeasureListAction"] {
+    +ATTRIBUTE_MEASURE_COUNT : String
+    +ATTRIBUTE_MEASURE_NUMBER : String
+    +NAME : String
+    +TGAddMeasureListAction(context: TGContext)
+    #processAction(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_measure_TGCleanMeasureAction["TGCleanMeasureAction"] {
+    +NAME : String
+    +TGCleanMeasureAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_measure_TGCleanMeasureListAction["TGCleanMeasureListAction"] {
+    +ATTRIBUTE_MEASURE_NUMBER_1 : String
+    +ATTRIBUTE_MEASURE_NUMBER_2 : String
+    +NAME : String
+    +TGCleanMeasureListAction(context: TGContext)
+    #processAction(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_measure_TGCopyMeasureAction["TGCopyMeasureAction"] {
+    +ATTRIBUTE_ALL_TRACKS : String
+    +ATTRIBUTE_MEASURE_NUMBER_1 : String
+    +ATTRIBUTE_MEASURE_NUMBER_2 : String
+    +NAME : String
+    +TGCopyMeasureAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_measure_TGCopyMeasureFromAction["TGCopyMeasureFromAction"] {
+    +ATTRIBUTE_FROM : String
+    +NAME : String
+    +TGCopyMeasureFromAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_measure_TGInsertMeasuresAction["TGInsertMeasuresAction"] {
+    +ATTRIBUTE_FROM_NUMBER : String
+    +ATTRIBUTE_SONG_SEGMENT : String
+    +ATTRIBUTE_THE_MOVE : String
+    +ATTRIBUTE_TO_TRACK : String
+    +NAME : String
+    +TGInsertMeasuresAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_measure_TGPasteMeasureAction["TGPasteMeasureAction"] {
+    +ATTRIBUTE_PASTE_COUNT : String
+    +ATTRIBUTE_PASTE_MODE : String
+    +NAME : String
+    +TRANSFER_TYPE_INSERT : Integer
+    +TRANSFER_TYPE_REPLACE : Integer
+    +TGPasteMeasureAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_measure_TGRemoveMeasureAction["TGRemoveMeasureAction"] {
+    +ATTRIBUTE_MEASURE_NUMBER : String
+    +NAME : String
+    +TGRemoveMeasureAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_measure_TGRemoveMeasureRangeAction["TGRemoveMeasureRangeAction"] {
+    +ATTRIBUTE_MEASURE_NUMBER_1 : String
+    +ATTRIBUTE_MEASURE_NUMBER_2 : String
+    +NAME : String
+    +TGRemoveMeasureRangeAction(context: TGContext)
+    #processAction(tgActionContext: TGActionContext)
+  }

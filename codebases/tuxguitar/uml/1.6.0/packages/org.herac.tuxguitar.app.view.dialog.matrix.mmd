@@ -1,0 +1,167 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_matrix_TGMatrixConfig["TGMatrixConfig"] {
+    -MINIMUM_BUTTON_HEIGHT : float
+    -MINIMUM_BUTTON_WIDTH : float
+    -MINIMUM_CONTROL_WIDTH : float
+    -colorBorder : UIColor
+    -colorForeground : UIColor
+    -colorLines : UIColor[]
+    -colorNote : UIColor
+    -colorPlay : UIColor
+    -colorPosition : UIColor
+    -context : TGContext
+    -font : UIFont
+    +TGMatrixConfig(context: TGContext)
+    #applyChanges()
+    +configure(parent: UIWindow)
+    +createColor(factory: UIFactory, cm: UIColorModel) UIColor
+    +createFont(factory: UIFactory, fm: UIFontModel) UIFont
+    +defaults()
+    +dispose()
+    #dispose(resource: UIResource)
+    #dispose(resources: UIResource[])
+    +getColorBorder() UIColor
+    -getColorChooser(window: UIWindow, parent: UILayoutContainer, title: String, rgb: UIColor, row: int) UIColorModel
+    +getColorForeground() UIColor
+    +getColorLine(index: int) UIColor
+    +getColorLines() UIColor[]
+    +getColorNote() UIColor
+    +getColorPlay() UIColor
+    +getColorPosition() UIColor
+    +getFont() UIFont
+    -getFontChooser(window: UIWindow, parent: UILayoutContainer, title: String, font: UIFont, row: int) UIFontModel
+    +getUIFactory() UIFactory
+    +load()
+    +save(fontData: UIFontModel, rgbForeground: UIColorModel, rgbBorder: UIColorModel, rgbPosition: UIColorModel, rgbNote: UIColorModel, rgbPlay: UIColorModel, rgbLines: UIColorModel)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_matrix_TGMatrixConfig_ButtonColor["TGMatrixConfig.ButtonColor"] {
+    -button : UIButton
+    -color : UIColor
+    -value : UIColorModel
+    -window : UIWindow
+    +ButtonColor(window: UIWindow, parent: UIContainer, text: String)
+    +addListeners()
+    +disposeColor()
+    +getControl() UIControl
+    +getValue() UIColorModel
+    +loadColor(cm: UIColorModel)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_matrix_TGMatrixEditor["TGMatrixEditor"] {
+    -BORDER_HEIGHT : int
+    -DEFAULT_HEIGHT : float
+    -DEFAULT_WIDTH : float
+    -DIVISIONS : int[]
+    -NOTE_NAMES : String[]
+    -PERCUSSIONS : MidiPercussionKey[]
+    -SCROLL_INCREMENT : int
+    -buffer : UIImage
+    -bufferDisposer : BufferDisposer
+    -bufferHeight : float
+    -bufferWidth : float
+    -canvasPanel : UIScrollBarPanel
+    -clientArea : UIRectangle
+    -composite : UIPanel
+    -config : TGMatrixConfig
+    -context : TGContext
+    -decrement : UIButton
+    -dialog : UIWindow
+    -duration : int
+    -durationLabel : UIImageView
+    -editor : UICanvas
+    -goLeft : UIButton
+    -goRight : UIButton
+    -grids : int
+    -gridsLabel : UILabel
+    -height : float
+    -increment : UIButton
+    -leftSpacing : float
+    -lineHeight : float
+    -maxNote : int
+    -minNote : int
+    -selection : int
+    -settings : UIButton
+    -timeWidth : float
+    -toolbar : UIPanel
+    -width : float
+    +TGMatrixEditor(context: TGContext)
+    +addListeners()
+    -addNote(beat: TGBeat, start: long, value: int) boolean
+    -configure()
+    +createControlLayout()
+    -createToolBarLayout()
+    -createToolItemLayout(uiControl: UIControl, column: int)
+    -createToolItemLayout(uiControl: UIControl, column: int, alignX: Integer, alignY: Integer, fillX: Boolean, fillY: Boolean)
+    -createToolSeparator(uiFactory: UIFactory, column: int)
+    +createWindowLayout()
+    +dispose()
+    -disposeAll()
+    -disposeBuffer()
+    -getBuffer() UIImage
+    -getCaret() Caret
+    -getEditor() UICanvas
+    +getGrids() int
+    +getInstance(context: TGContext) TGMatrixEditor
+    -getMeasure() TGMeasure
+    -getStartAt(x: float) long
+    +getUIFactory() UIFactory
+    -getValueAt(y: float) int
+    -hit(x: float, y: float)
+    +initEditor()
+    -initToolBar()
+    +isDisposed() boolean
+    -layout()
+    -loadDurationImage(force: boolean)
+    -loadGrids() int
+    +loadIcons()
+    +loadProperties()
+    -moveTo(beat: TGBeat)
+    -moveTo(beat: TGBeat, string: TGString)
+    -paintBeat(painter: UIPainter, measure: TGMeasure, beat: TGBeat, fromX: float, fromY: float)
+    -paintBorders(painter: UIPainter, fromX: float, fromY: float)
+    -paintEditor(painter: UIPainter)
+    -paintMeasure(painter: UIPainter, fromX: float, fromY: float)
+    -paintPosition(painter: UIPainter, fromX: float, fromY: float)
+    -paintSelection(painter: UIPainter, fromX: float, fromY: float)
+    -play(value: int)
+    +processEvent(event: TGEvent)
+    +processRedrawEvent(event: TGEvent)
+    +redraw()
+    +redrawPlayingMode()
+    +reloadFromConfig()
+    +removeListeners()
+    -removeNote(beat: TGBeat, value: int) boolean
+    -setGrids(grids: int)
+    +show()
+    -updateScroll()
+    -updateSelection(y: float)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_matrix_TGMatrixEditor_BufferDisposer["TGMatrixEditor.BufferDisposer"] {
+    -denominator : int
+    -height : float
+    -numerator : int
+    -percussion : boolean
+    -track : int
+    -width : float
+    +update(width: float, height: float)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_matrix_TGMatrixEditor_DisposeListenerImpl["TGMatrixEditor.DisposeListenerImpl"] {
+    +onDispose(event: UIDisposeEvent)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_matrix_TGMatrixEditor_TGMatrixMouseListener["TGMatrixEditor.TGMatrixMouseListener"] {
+    -context : TGContext
+    +TGMatrixMouseListener(context: TGContext)
+    +onMouseEnter(event: UIMouseEvent)
+    +onMouseExit(event: UIMouseEvent)
+    +onMouseMove(event: UIMouseEvent)
+    +onMouseUp(event: UIMouseEvent)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_matrix_TGMatrixEditor_TGMatrixPainterListener["TGMatrixEditor.TGMatrixPainterListener"] {
+    +TGMatrixPainterListener()
+    +getPaintableControl() UICanvas
+    +paintControl(painter: UIPainter)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_matrix_TGMatrixEditorController["TGMatrixEditorController"] {
+    +toggleView(context: TGViewContext)
+  }
+  java_org_herac_tuxguitar_app_view_dialog_matrix_TGMatrixEditor --> java_org_herac_tuxguitar_app_view_dialog_matrix_TGMatrixConfig : config
+  java_org_herac_tuxguitar_app_view_dialog_matrix_TGMatrixEditor --> java_org_herac_tuxguitar_app_view_dialog_matrix_TGMatrixEditor_BufferDisposer : bufferDisposer

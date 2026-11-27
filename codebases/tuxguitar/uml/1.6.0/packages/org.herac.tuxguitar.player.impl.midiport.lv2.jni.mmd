@@ -1,0 +1,56 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_jni_LV2ControlPortInfo["LV2ControlPortInfo"] {
+    -defaultValue : float
+    -maximumValue : float
+    -minimumValue : float
+    -name : String
+    -toggled : boolean
+    +LV2ControlPortInfo(name: String, toggled: boolean, defaultValue: float, minimumValue: float, maximumValue: float)
+    +getDefaultValue() float
+    +getMaximumValue() float
+    +getMinimumValue() float
+    +getName() String
+    +isToggled() boolean
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_jni_LV2Object["LV2Object"] {
+    -instance : long
+    #LV2Object()
+    #getInstance() long
+    #isInitialized() boolean
+    #setInstance(instance: long)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_jni_LV2Plugin["LV2Plugin"] {
+    +LV2Plugin(instance: long)
+    +LV2Plugin(world: LV2World, lilvPlugin: long)
+    +finalize()
+    -free(instance: long)
+    +getAudioInputPortCount() int
+    -getAudioInputPortCount(instance: long) int
+    +getAudioOutputPortCount() int
+    -getAudioOutputPortCount(instance: long) int
+    +getCategory() String
+    -getCategory(instance: long) String
+    +getControlPortIndices() List<Integer>
+    -getControlPortIndices(instance: long) List<Integer>
+    +getControlPortInfo(index: int) LV2ControlPortInfo
+    -getControlPortInfo(instance: long, index: int) LV2ControlPortInfo
+    +getMidiInputPortCount() int
+    -getMidiInputPortCount(instance: long) int
+    +getName() String
+    -getName(instance: long) String
+    +getUri() String
+    -getUri(instance: long) String
+    -malloc(world: long, lilvPlugin: long) long
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_jni_LV2World["LV2World"] {
+    -plugins : List<LV2Plugin>
+    +LV2World()
+    +finalize()
+    -free(instance: long)
+    -getAllPlugins(instance: long) List<LV2Plugin>
+    +getPlugins() List<LV2Plugin>
+    -malloc() long
+  }
+  java_org_herac_tuxguitar_player_impl_midiport_lv2_jni_LV2Plugin --|> java_org_herac_tuxguitar_player_impl_midiport_lv2_jni_LV2Object
+  java_org_herac_tuxguitar_player_impl_midiport_lv2_jni_LV2World --> java_org_herac_tuxguitar_player_impl_midiport_lv2_jni_LV2Plugin : plugins
+  java_org_herac_tuxguitar_player_impl_midiport_lv2_jni_LV2World --|> java_org_herac_tuxguitar_player_impl_midiport_lv2_jni_LV2Object

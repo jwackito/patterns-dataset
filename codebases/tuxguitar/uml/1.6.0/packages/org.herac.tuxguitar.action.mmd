@@ -1,0 +1,76 @@
+classDiagram
+  class java_org_herac_tuxguitar_action_TGAction["TGAction"] {
+    <<interface>>
+    +execute(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_action_TGActionContext["TGActionContext"] {
+    <<abstract>>
+    +TGActionContext()
+  }
+  class java_org_herac_tuxguitar_action_TGActionContextFactory["TGActionContextFactory"] {
+    <<interface>>
+    +createActionContext() TGActionContext
+  }
+  class java_org_herac_tuxguitar_action_TGActionErrorEvent["TGActionErrorEvent"] {
+    +EVENT_TYPE : String
+    +PROPERTY_ACTION_ERROR : String
+    +TGActionErrorEvent(actionId: String, actionContext: TGActionContext, actionError: Throwable)
+    +TGActionErrorEvent(eventType: String, actionId: String, actionContext: TGActionContext, actionError: Throwable)
+  }
+  class java_org_herac_tuxguitar_action_TGActionEvent["TGActionEvent"] {
+    <<abstract>>
+    +ATTRIBUTE_ACTION_ID : String
+    +TGActionEvent(eventType: String, actionId: String, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_action_TGActionException["TGActionException"] {
+    -serialVersionUID : long
+    +TGActionException(cause: Throwable)
+    +TGActionException(message: String)
+    +TGActionException(message: String, cause: Throwable)
+  }
+  class java_org_herac_tuxguitar_action_TGActionInterceptor["TGActionInterceptor"] {
+    <<interface>>
+    +intercept(id: String, context: TGActionContext) boolean
+  }
+  class java_org_herac_tuxguitar_action_TGActionManager["TGActionManager"] {
+    -actionContextFactory : TGActionContextFactory
+    -actions : Map<String, TGAction>
+    -context : TGContext
+    -interceptors : List<TGActionInterceptor>
+    -TGActionManager(context: TGContext)
+    +addErrorListener(listener: TGEventListener)
+    +addInterceptor(interceptor: TGActionInterceptor)
+    +addPostExecutionListener(listener: TGEventListener)
+    +addPreExecutionListener(listener: TGEventListener)
+    +createActionContext() TGActionContext
+    +doPostExecution(id: String, context: TGActionContext)
+    +doPreExecution(id: String, context: TGActionContext)
+    +execute(id: String)
+    +execute(id: String, context: TGActionContext)
+    +fireErrorEvent(id: String, context: TGActionContext, throwable: Throwable)
+    +getAction(id: String) TGAction
+    +getActions() Map<String, TGAction>
+    +getInstance(context: TGContext) TGActionManager
+    +intercept(id: String, context: TGActionContext) boolean
+    +mapAction(id: String, action: TGAction)
+    +removeErrorListener(listener: TGEventListener)
+    +removeInterceptor(interceptor: TGActionInterceptor)
+    +removePostExecutionListener(listener: TGEventListener)
+    +removePreExecutionListener(listener: TGEventListener)
+    +setActionContextFactory(actionContextFactory: TGActionContextFactory)
+    +unmapAction(id: String)
+  }
+  class java_org_herac_tuxguitar_action_TGActionPostExecutionEvent["TGActionPostExecutionEvent"] {
+    +EVENT_TYPE : String
+    +TGActionPostExecutionEvent(actionId: String, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_action_TGActionPreExecutionEvent["TGActionPreExecutionEvent"] {
+    +EVENT_TYPE : String
+    +TGActionPreExecutionEvent(actionId: String, actionContext: TGActionContext)
+  }
+  java_org_herac_tuxguitar_action_TGActionErrorEvent --|> java_org_herac_tuxguitar_action_TGActionEvent
+  java_org_herac_tuxguitar_action_TGActionManager --> java_org_herac_tuxguitar_action_TGAction : actions
+  java_org_herac_tuxguitar_action_TGActionManager --> java_org_herac_tuxguitar_action_TGActionContextFactory : actionContextFactory
+  java_org_herac_tuxguitar_action_TGActionManager --> java_org_herac_tuxguitar_action_TGActionInterceptor : interceptors
+  java_org_herac_tuxguitar_action_TGActionPostExecutionEvent --|> java_org_herac_tuxguitar_action_TGActionEvent
+  java_org_herac_tuxguitar_action_TGActionPreExecutionEvent --|> java_org_herac_tuxguitar_action_TGActionEvent

@@ -1,0 +1,18 @@
+classDiagram
+  class java_org_herac_tuxguitar_community_TGCommunityPlugin["TGCommunityPlugin"] {
+    +MODULE_ID : String
+    +connect(context: TGContext)
+    +disconnect(context: TGContext)
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_community_TGCommunitySingleton["TGCommunitySingleton"] {
+    -auth : TGCommunityAuth
+    -config : TGConfigManager
+    -context : TGContext
+    -TGCommunitySingleton(context: TGContext)
+    +getAuth() TGCommunityAuth
+    +getConfig() TGConfigManager
+    +getInstance(context: TGContext) TGCommunitySingleton
+    +loadSettings()
+    +saveSettings()
+  }

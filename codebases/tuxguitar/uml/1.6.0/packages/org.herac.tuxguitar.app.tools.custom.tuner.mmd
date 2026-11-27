@@ -1,0 +1,198 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_tools_custom_tuner_TGTuner["TGTuner"] {
+    #ai : double[]
+    #ar : double[]
+    #canceled : boolean
+    #data : byte[]
+    #dataLine : TargetDataLine
+    #fft : FFT
+    #mainWindow : TGTunerListener
+    #maximumFrequency : double
+    #minimumFrequency : double
+    #paused : boolean
+    #queue : TGTunerQueue
+    #rate : double
+    #settings : TGTunerSettings
+    ~TGTuner(mainWindow: TGTunerListener)
+    +closeDataLine()
+    +computeFFT(sign: int, n: int, ar: double[], ai: double[])
+    #computeFFTParams()
+    +getNoteFrequency(midiNote: int) double
+    +getSettings() TGTunerSettings
+    +openDataLine()
+    +pause()
+    +resumeFromPause()
+    +run()
+    +setCanceled(canceled: boolean)
+    +setSettings(settings: TGTunerSettings)
+    +setWantedNote(note: int)
+    +setWantedRange()
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_tuner_TGTuner_TGTunerException["TGTuner.TGTunerException"] {
+    -serialVersionUID : long
+    +TGTunerException(string: String)
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerDialog["TGTunerDialog"] {
+    -allStringButtons : List<TGTuningString>
+    -context : TGContext
+    -currentFrequency : UILabel
+    -dialog : UIWindow
+    -fineTuner : TGTunerFineWidget
+    -roughTuner : TGTunerRoughWidget
+    -tuner : TGTuner
+    -tuning : int[]
+    +TGTunerDialog(context: TGContext, tuning: int[])
+    -createTuningString(factory: UIFactory, parent: UILayoutContainer, index: int)
+    +fireCurrentString(string: int)
+    +fireException(ex: Exception)
+    +fireFrequency(freq: double)
+    +getContext() TGContext
+    +getTuner() TGTuner
+    +getTuning() int[]
+    +getUIFactory() UIFactory
+    +getWindow() UIWindow
+    +show()
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerFineWidget["TGTunerFineWidget"] {
+    -BOTTOM_Y : float
+    #FINE_TUNING_RANGE : float
+    -composite : UICanvas
+    -context : TGContext
+    #currentFrequency : double
+    #currentNoteString : String
+    #currentNoteValue : int
+    #letterFont : UIFont
+    -panel : UIPanel
+    +TGTunerFineWidget(context: TGContext, factory: UIFactory, parent: UILayoutContainer)
+    #getAngleRad() double
+    +getControl() UIControl
+    -getTone(frequency: double) float
+    -init(factory: UIFactory, parent: UILayoutContainer)
+    +isDisposed() boolean
+    +paintWidget(painter: UIPainter)
+    +redraw()
+    +setCurrentFrequency(freq: double)
+    +setWantedTone(tone: int)
+    -stickDistance(diff: double) double
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerListener["TGTunerListener"] {
+    <<interface>>
+    +fireCurrentString(string: int)
+    +fireException(ex: Exception)
+    +fireFrequency(freq: double)
+    +getTuning() int[]
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerPlugin["TGTunerPlugin"] {
+    +MODULE_ID : String
+    #doAction(context: TGContext)
+    #getItemName() String
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerQueue["TGTunerQueue"] {
+    ~QUEUE_SIZE : int
+    #head : int
+    -lowerTolerance : double
+    #queue : double[]
+    -similars : double[]
+    -upperTolerance : double
+    +TGTunerQueue()
+    +add(newValue: double)
+    +clear()
+    +getFreqApproximation() double
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerRoughWidget["TGTunerRoughWidget"] {
+    -CANVAS_PACKED_HEIGHT : float
+    -CANVAS_PACKED_WIDTH : float
+    ~TONESSTRING : String[]
+    -boundaryHeight : int
+    #composite : UICanvas
+    -context : TGContext
+    #currentFrequency : float
+    -endAb : int
+    -markerHeight : int
+    -markerWidth : int
+    -panel : UIPanel
+    -startA : int
+    +TGTunerRoughWidget(context: TGContext, factory: UIFactory, parent: UILayoutContainer)
+    +getControl() UIControl
+    #getTone(frequency: float) int
+    -init(factory: UIFactory, parent: UILayoutContainer)
+    +isDisposed() boolean
+    -paintWidget(painter: UIPainter)
+    +redraw()
+    +setCurrentFrequency(currentFrequency: double)
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerSettings["TGTunerSettings"] {
+    ~CHANNELS_NUMBER : int
+    ~DEFAULT_BUFFER_SIZE : int
+    ~DEFAULT_FFT_SIZE : int
+    #bufferSize : int
+    #deviceName : String
+    #fftSize : int
+    #sampleRate : float
+    #sampleSize : int
+    #threshold : double
+    #waitPeriod : int
+    +getAudioFormat() AudioFormat
+    +getBufferSize() int
+    #getDataLine(settings: TGTunerSettings) TargetDataLine
+    #getDataLineInfo() DataLine.Info
+    +getDefaults() TGTunerSettings
+    +getFFTSize() int
+    +getSampleRate() float
+    +getSampleSize() int
+    +getThreshold() double
+    +getWaitPeriod() int
+    +loadTuxGuitarSettings() TGTunerSettings
+    +setBufferSize(bufferSize: int)
+    +setFFTSize(size: int)
+    +setSampleRate(sampleRate: float)
+    +setSampleSize(sampleSize: int)
+    +setThreshold(nt: double)
+    +setWaitPeriod(time: int)
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerSettingsDialog["TGTunerSettingsDialog"] {
+    -FFTSizeCombo : UIDropDownSelect<Integer>
+    -bufferSizeCombo : UIDropDownSelect<Integer>
+    -noiseGate : UIScale
+    -noiseGateValue : UILabel
+    -sampleRateCombo : UIDropDownSelect<Float>
+    -sampleSizeCombo : UIDropDownSelect<Integer>
+    -settingsInfo : UITextArea
+    -tunerDialog : TGTunerDialog
+    -updated : boolean
+    +TGTunerSettingsDialog(dialog: TGTunerDialog)
+    -checkBufferValues(settings: TGTunerSettings)
+    -dispose(dialog: UIWindow, saveWanted: boolean)
+    -getBufferSize() int
+    -getContext() TGContext
+    -getFFTSize() int
+    -getSampleRate() float
+    -getSampleSize() int
+    -loadSettings(settings: TGTunerSettings, dialog: UIWindow)
+    +show()
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerSettingsDialog_UpdatedListener["TGTunerSettingsDialog.UpdatedListener"] {
+    -getMinimalFrequencyDiff() double
+    -getTimeToFillBuffer() double
+    +onSelect(event: UISelectionEvent)
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_tuner_TGTuningString["TGTuningString"] {
+    -listener : TGTunerListener
+    -string : int
+    -stringButton : UIToggleButton
+    ~TGTuningString(factory: UIFactory, parent: UIContainer, listener: TGTunerListener, string: int)
+    ~addListener()
+    +getString() int
+    +getStringButton() UIToggleButton
+  }
+  java_org_herac_tuxguitar_app_tools_custom_tuner_TGTuner --> java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerListener : mainWindow
+  java_org_herac_tuxguitar_app_tools_custom_tuner_TGTuner --> java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerQueue : queue
+  java_org_herac_tuxguitar_app_tools_custom_tuner_TGTuner --> java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerSettings : settings
+  java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerDialog --> java_org_herac_tuxguitar_app_tools_custom_tuner_TGTuner : tuner
+  java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerDialog --> java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerFineWidget : fineTuner
+  java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerDialog --> java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerRoughWidget : roughTuner
+  java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerDialog --> java_org_herac_tuxguitar_app_tools_custom_tuner_TGTuningString : allStringButtons
+  java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerDialog ..|> java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerListener
+  java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerSettingsDialog --> java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerDialog : tunerDialog
+  java_org_herac_tuxguitar_app_tools_custom_tuner_TGTuningString --> java_org_herac_tuxguitar_app_tools_custom_tuner_TGTunerListener : listener

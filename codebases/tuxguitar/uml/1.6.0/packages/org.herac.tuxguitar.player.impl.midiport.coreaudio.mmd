@@ -1,0 +1,66 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_impl_midiport_coreaudio_JNILibraryLoader["JNILibraryLoader"] {
+    -JNI_EXTENSION : String
+    -loadFromClassPath(filename: String) boolean
+    +loadLibrary(libname: String)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_coreaudio_MidiPortImpl["MidiPortImpl"] {
+    -key : String
+    -name : String
+    -receiver : MidiReceiverImpl
+    +MidiPortImpl(midiOut: MidiReceiverImpl, name: String, key: String)
+    +check()
+    +close()
+    +getKey() String
+    +getName() String
+    +getReceiver() GMReceiver
+    +open()
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_coreaudio_MidiPortReaderCoreAudio["MidiPortReaderCoreAudio"] {
+    -midiOut : MidiReceiverImpl
+    +MidiPortReaderCoreAudio()
+    +closeAll()
+    +listPorts() List<MidiOutputPort>
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_coreaudio_MidiPortReaderPlugin["MidiPortReaderPlugin"] {
+    +MODULE_ID : String
+    #createProvider(context: TGContext) MidiOutputPortProvider
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_coreaudio_MidiReceiverImpl["MidiReceiverImpl"] {
+    -connected : boolean
+    -open : boolean
+    -ports : List<MidiOutputPort>
+    +MidiReceiverImpl()
+    +close()
+    +connect()
+    +disconnect()
+    +isConnected() boolean
+    +isOpen() boolean
+    +listPorts() List<MidiOutputPort>
+    +open()
+    +sendAllNotesOff()
+    +sendControlChange(channel: int, controller: int, value: int)
+    +sendNoteOff(channel: int, key: int, velocity: int)
+    +sendNoteOn(channel: int, key: int, velocity: int)
+    +sendPitchBend(channel: int, value: int)
+    +sendProgramChange(channel: int, value: int)
+    +sendSystemReset()
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_coreaudio_MidiReceiverJNI["MidiReceiverJNI"] {
+    <<abstract>>
+    -JNI_LIBRARY_NAME : String
+    +MidiReceiverJNI()
+    #close()
+    #closeDevice()
+    #controlChange(channel: int, control: int, value: int)
+    #noteOff(channel: int, note: int, velocity: int)
+    #noteOn(channel: int, note: int, velocity: int)
+    #open()
+    #openDevice()
+    #pitchBend(channel: int, value: int)
+    #programChange(channel: int, program: int)
+  }
+  java_org_herac_tuxguitar_player_impl_midiport_coreaudio_MidiPortImpl --> java_org_herac_tuxguitar_player_impl_midiport_coreaudio_MidiReceiverImpl : receiver
+  java_org_herac_tuxguitar_player_impl_midiport_coreaudio_MidiPortReaderCoreAudio --* java_org_herac_tuxguitar_player_impl_midiport_coreaudio_MidiReceiverImpl : midiOut
+  java_org_herac_tuxguitar_player_impl_midiport_coreaudio_MidiReceiverImpl --|> java_org_herac_tuxguitar_player_impl_midiport_coreaudio_MidiReceiverJNI

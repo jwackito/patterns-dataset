@@ -1,0 +1,39 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_processing_TGActionProcessingController["TGActionProcessingController"] {
+    -PROCESSING_DELAY : long
+    -lock : TGLock
+    -model : TGActionProcessingModel
+    -running : boolean
+    -view : TGActionProcessingView
+    +TGActionProcessingController(context: TGContext, activity: TGActivity)
+    +finish()
+    +isFinished() boolean
+    +process()
+    +start()
+    +update(processing: boolean)
+  }
+  class java_org_herac_tuxguitar_android_view_processing_TGActionProcessingModel["TGActionProcessingModel"] {
+    -processing : boolean
+    -processingTime : long
+    +TGActionProcessingModel()
+    +getProcessingTime() long
+    +isProcessing() boolean
+    +update(processing: boolean)
+  }
+  class java_org_herac_tuxguitar_android_view_processing_TGActionProcessingView["TGActionProcessingView"] {
+    -activity : TGActivity
+    -destroyed : boolean
+    -dialog : ProgressDialog
+    -updating : boolean
+    +TGActionProcessingView(activity: TGActivity)
+    -createProgressDialog()
+    +destroy()
+    -dismissProgressDialog()
+    +isDestroyed() boolean
+    +isUpdating() boolean
+    +isVisible() boolean
+    +postUpdateProgressDialog(visible: boolean)
+    -updateProgressDialog(visible: boolean)
+  }
+  java_org_herac_tuxguitar_android_view_processing_TGActionProcessingController --> java_org_herac_tuxguitar_android_view_processing_TGActionProcessingModel : model
+  java_org_herac_tuxguitar_android_view_processing_TGActionProcessingController --> java_org_herac_tuxguitar_android_view_processing_TGActionProcessingView : view

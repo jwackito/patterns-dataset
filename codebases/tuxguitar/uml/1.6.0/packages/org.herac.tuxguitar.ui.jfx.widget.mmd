@@ -1,0 +1,789 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXAbstractScrollBar["JFXAbstractScrollBar"] {
+    <<abstract>>
+    -selectionListener : JFXSelectionListenerChangeManager<Number>
+    -thumb : Integer
+    +JFXAbstractScrollBar(parent: JFXContainer<? extends Region>, orientation: Orientation)
+    +addSelectionListener(listener: UISelectionListener)
+    +getIncrement() int
+    +getMaximum() int
+    +getMinimum() int
+    +getThumb() int
+    +getValue() int
+    +removeSelectionListener(listener: UISelectionListener)
+    +setIncrement(increment: int)
+    +setMaximum(maximum: int)
+    +setMinimum(minimum: int)
+    +setThumb(thumb: int)
+    +setValue(value: int)
+    +updateVisibleAmount()
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXButton["JFXButton"] {
+    -image : UIImage
+    -selectionListener : JFXSelectionListenerManager<ActionEvent>
+    +JFXButton(parent: JFXContainer<? extends Region>)
+    +addSelectionListener(listener: UISelectionListener)
+    +getImage() UIImage
+    +removeSelectionListener(listener: UISelectionListener)
+    +setDefaultButton()
+    +setImage(image: UIImage)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXCanvas["JFXCanvas"] {
+    -paintListener : JFXPaintListenerManager
+    -resizeListener : JFXResizeListenerManager
+    +JFXCanvas(parent: JFXContainer<? extends Region>, bordered: boolean)
+    +addPaintListener(listener: UIPaintListener)
+    +addResizeListener(listener: UIResizeListener)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +createPainter() UIPainter
+    +getBounds() UIRectangle
+    +redraw()
+    +removePaintListener(listener: UIPaintListener)
+    +removeResizeListener(listener: UIResizeListener)
+    +setBounds(bounds: UIRectangle)
+    +setToolTipText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXCheckBox["JFXCheckBox"] {
+    -image : UIImage
+    -selectionListener : JFXSelectionListenerChangeManager<Boolean>
+    +JFXCheckBox(parent: JFXContainer<? extends Region>)
+    +addSelectionListener(listener: UISelectionListener)
+    +getImage() UIImage
+    +getText() String
+    +isSelected() boolean
+    +removeSelectionListener(listener: UISelectionListener)
+    +setImage(image: UIImage)
+    +setSelected(selected: boolean)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXColorPicker["JFXColorPicker"] {
+    -selectionListener : JFXSelectionListenerManager<ActionEvent>
+    +JFXColorPicker(parent: JFXContainer<? extends Region>)
+    +addSelectionListener(listener: UISelectionListener)
+    +getValue() UIColor
+    +removeSelectionListener(listener: UISelectionListener)
+    +setValue(value: UIColor)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXContainer["JFXContainer"] {
+    <<interface>>
+    ~addChild(uiControl: JFXNode<? extends Node>)
+    ~removeChild(uiControl: JFXNode<? extends Node>)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXControl["JFXControl"] {
+    +JFXControl(control: T, parent: JFXContainer<? extends Region>)
+    +setToolTipText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXDivider["JFXDivider"] {
+    -DEFAULT_PACKED_SIZE : float
+    +JFXDivider(parent: JFXContainer<? extends Region>)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXDropDownSelect["JFXDropDownSelect"] {
+    -selectionListener : JFXSelectionListenerChangeManager<JFXDropDownSelectItem<T>>
+    +JFXDropDownSelect(parent: JFXContainer<? extends Region>)
+    +addItem(item: UISelectItem<T>)
+    +addSelectionListener(listener: UISelectionListener)
+    +findItem(item: UISelectItem<T>) JFXDropDownSelectItem<T>
+    +getItemCount() int
+    +getSelectedItem() UISelectItem<T>
+    +getSelectedValue() T
+    +removeItem(item: UISelectItem<T>)
+    +removeItems()
+    +removeSelectionListener(listener: UISelectionListener)
+    +setSelectedItem(item: UISelectItem<T>)
+    +setSelectedValue(value: T)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXDropDownSelectItem["JFXDropDownSelectItem"] {
+    -item : UISelectItem<T>
+    +JFXDropDownSelectItem(item: UISelectItem<T>)
+    +getItem() UISelectItem<T>
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXEditableTextControl["JFXEditableTextControl"] {
+    -modifyListener : JFXModifyListenerManager<String>
+    -textLimit : Integer
+    +JFXEditableTextControl(control: T, parent: JFXContainer<? extends Region>)
+    +addModifyListener(listener: UIModifyListener)
+    +append(text: String)
+    +getText() String
+    +getTextLimit() Integer
+    +removeModifyListener(listener: UIModifyListener)
+    +setText(text: String)
+    +setTextLimit(textLimit: Integer)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXEditableTextControl_JFXModifyListenerManagerWrapper["JFXEditableTextControl.JFXModifyListenerManagerWrapper"] {
+    -control : JFXEditableTextControl<?>
+    +JFXModifyListenerManagerWrapper(control: JFXEditableTextControl<?>)
+    +changed(observable: ObservableValue<? extends String>, oldValue: String, newValue: String)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXEventReceiver["JFXEventReceiver"] {
+    <<abstract>>
+    -ignoreEvents : boolean
+    +JFXEventReceiver(component: T)
+    +isIgnoreEvents() boolean
+    +setIgnoreEvents(ignoreEvents: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXImageView["JFXImageView"] {
+    -image : UIImage
+    -resizeListener : JFXResizeListenerManager
+    +JFXImageView(parent: JFXContainer<? extends Region>)
+    +addResizeListener(listener: UIResizeListener)
+    +getBounds() UIRectangle
+    +getImage() UIImage
+    +redraw()
+    +removeResizeListener(listener: UIResizeListener)
+    +setBounds(bounds: UIRectangle)
+    +setImage(image: UIImage)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXIndeterminateProgressBar["JFXIndeterminateProgressBar"] {
+    +JFXIndeterminateProgressBar(parent: JFXContainer<? extends Region>)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXKnob["JFXKnob"] {
+    -DEFAULT_INCREMENT : int
+    -DEFAULT_MAXIMUM : int
+    -DEFAULT_MINIMUM : int
+    -DEFAULT_PACKED_HEIGHT : int
+    -DEFAULT_PACKED_WIDTH : int
+    -MARGIN : float
+    -increment : int
+    -lastDragY : float
+    -maximum : int
+    -minimum : int
+    -selectionHandler : UISelectionListenerManager
+    -value : int
+    +JFXKnob(parent: JFXContainer<? extends Region>)
+    +addSelectionListener(listener: UISelectionListener)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +fireSelectionEvent()
+    +getIncrement() int
+    +getMaximum() int
+    +getMinimum() int
+    +getValue() int
+    +onMouseDrag(event: UIMouseEvent)
+    +onMouseUp(event: UIMouseEvent)
+    +onMouseWheel(event: UIMouseWheelEvent)
+    +onPaint(event: UIPaintEvent)
+    +removeSelectionListener(listener: UISelectionListener)
+    +setIncrement(increment: int)
+    +setMaximum(maximum: int)
+    +setMinimum(minimum: int)
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXLabel["JFXLabel"] {
+    +JFXLabel(parent: JFXContainer<? extends Region>)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXLabeled["JFXLabeled"] {
+    -fontProperty : JFXFontProperty
+    -textFillProperty : JFXTextFillProperty
+    +JFXLabeled(control: T, parent: JFXContainer<? extends Region>)
+    +getFgColor() UIColor
+    +getFont() UIFont
+    +getText() String
+    +setFgColor(color: UIColor)
+    +setFont(font: UIFont)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXLayoutContainer["JFXLayoutContainer"] {
+    <<abstract>>
+    -children : List<JFXNode<? extends Node>>
+    -layout : UILayout
+    -packedContentSize : UISize
+    +JFXLayoutContainer(control: T, parent: JFXContainer<? extends Region>)
+    +addChild(uiControl: JFXNode<? extends Node>)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +dispose()
+    +getChildArea() UIRectangle
+    +getChildArea(size: UISize) UIRectangle
+    +getChildren() List<UIControl>
+    +getLayout() UILayout
+    +getPackedContentSize() UISize
+    +getPadding() Insets
+    +layout()
+    +layout(bounds: UIRectangle)
+    +pack()
+    +removeChild(uiControl: JFXNode<? extends Node>)
+    +setBounds(bounds: UIRectangle)
+    +setLayout(layout: UILayout)
+    +setPackedContentSize(packedContentSize: UISize)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXLegendPanel["JFXLegendPanel"] {
+    -PADDING_TOP : float
+    +JFXLegendPanel(parent: JFXContainer<? extends Region>)
+    +addChild(uiControl: JFXNode<? extends Node>)
+    +getContentPane() Pane
+    +getPadding() Insets
+    +getText() String
+    +removeChild(uiControl: JFXNode<? extends Node>)
+    +setFocus()
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXLinkLabel["JFXLinkLabel"] {
+    -LINK_PATTERN : String
+    -linkListener : JFXLinkListenerManager
+    -text : String
+    +JFXLinkLabel(parent: JFXContainer<? extends Region>)
+    +addLinkListener(listener: UILinkListener)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +computeWrappedText(fixedWidth: Float, fontMetrics: JFXFontMetrics, textBuffer: StringBuilder, lineBuffer: StringBuilder, text: String) String
+    +createHyperlink(text: String, value: String) Hyperlink
+    +createText(value: String) Text
+    +fireEvent(link: String)
+    +getText() String
+    +removeLinkListener(listener: UILinkListener)
+    +setText(text: String)
+    +updateTextFlow(fixedWidth: Float)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXListBoxSelect["JFXListBoxSelect"] {
+    -DEFAULT_CELL_BOTTOM : float
+    -DEFAULT_CELL_LEFT : float
+    -DEFAULT_CELL_RIGHT : float
+    -DEFAULT_CELL_TOP : float
+    -cellFontMetrics : JFXFontMetrics
+    -cellPadding : Insets
+    -scrollWidth : Float
+    -selectionListener : JFXSelectionListenerChangeManager<JFXListBoxSelectItem<T>>
+    +JFXListBoxSelect(parent: JFXContainer<? extends Region>)
+    +addItem(item: UISelectItem<T>)
+    +addSelectionListener(listener: UISelectionListener)
+    +computeCellFontMetrics() JFXFontMetrics
+    +computeCellHeight(item: JFXListBoxSelectItem<T>) float
+    +computeCellPadding() Insets
+    +computeCellWidth(item: JFXListBoxSelectItem<T>) float
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +findItem(item: UISelectItem<T>) JFXListBoxSelectItem<T>
+    +getItemCount() int
+    +getScrollWidth() Float
+    +getSelectedItem() UISelectItem<T>
+    +getSelectedValue() T
+    +removeItem(item: UISelectItem<T>)
+    +removeItems()
+    +removeSelectionListener(listener: UISelectionListener)
+    +setSelectedItem(item: UISelectItem<T>)
+    +setSelectedValue(value: T)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXListBoxSelectCellFactory["JFXListBoxSelectCellFactory"] {
+    -control : JFXListBoxSelect<T>
+    +JFXListBoxSelectCellFactory(control: JFXListBoxSelect<T>)
+    +call(listView: ListView<JFXListBoxSelectItem<T>>) ListCell<JFXListBoxSelectItem<T>>
+    +getControl() JFXListBoxSelect<T>
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXListBoxSelectItem["JFXListBoxSelectItem"] {
+    -item : UISelectItem<T>
+    +JFXListBoxSelectItem(item: UISelectItem<T>)
+    +getItem() UISelectItem<T>
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXNode["JFXNode"] {
+    <<abstract>>
+    -bgColor : UIColor
+    -cursor : UICursor
+    -disposeListener : JFXDisposeListenerManager
+    -fgColor : UIColor
+    -focusListener : JFXFocusListenerManager
+    -font : UIFont
+    -keyPressedListener : JFXKeyPressedListenerManager
+    -keyReleasedListener : JFXKeyReleasedListenerManager
+    -mouseDoubleClickListener : JFXMouseDoubleClickListenerManager
+    -mouseDownListener : JFXMouseDownListenerManager
+    -mouseDragListener : JFXMouseDragListenerManager
+    -mouseEnterListener : JFXMouseEnterListenerManager
+    -mouseExitListener : JFXMouseExitListenerManager
+    -mouseMoveListener : JFXMouseMoveListenerManager
+    -mouseUpListener : JFXMouseUpListenerManager
+    -mouseWheelListener : JFXMouseWheelListenerManager
+    -packedSize : UISize
+    -parent : JFXContainer<? extends Region>
+    -popupMenu : UIPopupMenu
+    ~snapshotDone : boolean
+    -toolTipText : String
+    -zoomListener : JFXZoomListenerManager
+    +JFXNode(control: T, parent: JFXContainer<? extends Region>)
+    +addDisposeListener(listener: UIDisposeListener)
+    +addFocusGainedListener(listener: UIFocusGainedListener)
+    +addFocusLostListener(listener: UIFocusLostListener)
+    +addKeyPressedListener(listener: UIKeyPressedListener)
+    +addKeyReleasedListener(listener: UIKeyReleasedListener)
+    +addMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    +addMouseDownListener(listener: UIMouseDownListener)
+    +addMouseDragListener(listener: UIMouseDragListener)
+    +addMouseEnterListener(listener: UIMouseEnterListener)
+    +addMouseExitListener(listener: UIMouseExitListener)
+    +addMouseMoveListener(listener: UIMouseMoveListener)
+    +addMouseUpListener(listener: UIMouseUpListener)
+    +addMouseWheelListener(listener: UIMouseWheelListener)
+    +addZoomListener(listener: UIZoomListener)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +dispose()
+    +getBgColor() UIColor
+    +getCursor() UICursor
+    +getFgColor() UIColor
+    +getFont() UIFont
+    +getPackedSize() UISize
+    +getParent() UIControl
+    +getPopupMenu() UIPopupMenu
+    +getToolTipText() String
+    +isEnabled() boolean
+    +isVisible() boolean
+    +removeDisposeListener(listener: UIDisposeListener)
+    +removeFocusGainedListener(listener: UIFocusGainedListener)
+    +removeFocusLostListener(listener: UIFocusLostListener)
+    +removeKeyPressedListener(listener: UIKeyPressedListener)
+    +removeKeyReleasedListener(listener: UIKeyReleasedListener)
+    +removeMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    +removeMouseDownListener(listener: UIMouseDownListener)
+    +removeMouseDragListener(listener: UIMouseDragListener)
+    +removeMouseEnterListener(listener: UIMouseEnterListener)
+    +removeMouseExitListener(listener: UIMouseExitListener)
+    +removeMouseMoveListener(listener: UIMouseMoveListener)
+    +removeMouseUpListener(listener: UIMouseUpListener)
+    +removeMouseWheelListener(listener: UIMouseWheelListener)
+    +removeZoomListener(listener: UIZoomListener)
+    +setBgColor(color: UIColor)
+    +setCursor(cursor: UICursor)
+    +setEnabled(enabled: boolean)
+    +setFgColor(color: UIColor)
+    +setFocus()
+    +setFont(font: UIFont)
+    +setPackedSize(packedSize: UISize)
+    +setPopupMenu(popupMenu: UIPopupMenu)
+    +setToolTipText(toolTipText: String)
+    +setVisible(visible: boolean)
+    +showPopupMenu(x: double, y: double)
+    +updateClippingArea(childArea: UIRectangle)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXPaneContainer["JFXPaneContainer"] {
+    <<abstract>>
+    +JFXPaneContainer(control: T, parent: JFXContainer<? extends Region>)
+    +addChild(uiControl: JFXNode<? extends Node>)
+    +removeChild(uiControl: JFXNode<? extends Node>)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXPanel["JFXPanel"] {
+    +JFXPanel(parent: JFXContainer<? extends Region>, bordered: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXPasswordField["JFXPasswordField"] {
+    +JFXPasswordField(parent: JFXContainer<? extends Region>)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXProgressBar["JFXProgressBar"] {
+    -maximum : int
+    -minimum : int
+    -value : int
+    +JFXProgressBar(parent: JFXContainer<? extends Region>)
+    +getMaximum() int
+    +getMinimum() int
+    +getValue() int
+    +setMaximum(maximum: int)
+    +setMinimum(minimum: int)
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXRadioButton["JFXRadioButton"] {
+    -image : UIImage
+    -selectionListener : JFXSelectionListenerChangeManager<Boolean>
+    +JFXRadioButton(parent: JFXContainer<? extends Region>)
+    +addSelectionListener(listener: UISelectionListener)
+    +findToggleGroup() ToggleGroup
+    +getImage() UIImage
+    +getText() String
+    +isSelected() boolean
+    +removeSelectionListener(listener: UISelectionListener)
+    +setImage(image: UIImage)
+    +setSelected(selected: boolean)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXReadOnlyTextBox["JFXReadOnlyTextBox"] {
+    -DEFAULT_HEIGHT : float
+    -DEFAULT_WIDTH : float
+    +JFXReadOnlyTextBox(parent: JFXContainer<? extends Region>, vScroll: boolean, hScroll: boolean)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXReadOnlyTextField["JFXReadOnlyTextField"] {
+    +JFXReadOnlyTextField(parent: JFXContainer<? extends Region>)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXRegion["JFXRegion"] {
+    <<abstract>>
+    -backgroundProperty : JFXBackgroundProperty
+    -resizeListener : JFXResizeListenerManager
+    +JFXRegion(control: T, parent: JFXContainer<? extends Region>)
+    +addResizeListener(listener: UIResizeListener)
+    +getBgColor() UIColor
+    +getBounds() UIRectangle
+    +redraw()
+    +removeResizeListener(listener: UIResizeListener)
+    +setBgColor(color: UIColor)
+    +setBounds(bounds: UIRectangle)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXScale["JFXScale"] {
+    -selectionListener : JFXSelectionListenerChangeManager<Number>
+    +JFXScale(parent: JFXContainer<? extends Region>, orientation: Orientation)
+    +addSelectionListener(listener: UISelectionListener)
+    +getIncrement() int
+    +getMaximum() int
+    +getMinimum() int
+    +getValue() int
+    +removeSelectionListener(listener: UISelectionListener)
+    +setIncrement(increment: int)
+    +setMaximum(maximum: int)
+    +setMinimum(minimum: int)
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXScrollBar["JFXScrollBar"] {
+    +JFXScrollBar(parent: JFXContainer<? extends Region>, orientation: Orientation)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXScrollBarPanel["JFXScrollBarPanel"] {
+    -hScrollBar : JFXScrollBar
+    -vScrollBar : JFXScrollBar
+    +JFXScrollBarPanel(parent: JFXContainer<? extends Region>, vScroll: boolean, hScroll: boolean, bordered: boolean)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +createScrollBar(orientation: Orientation) JFXScrollBar
+    +getHScroll() UIScrollBar
+    +getPadding() Insets
+    +getVScroll() UIScrollBar
+    +onScroll(scrollValue: int)
+    +setBounds(bounds: UIRectangle)
+    +updateChildrenClippingArea(childArea: UIRectangle)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXScrollBarPanel_JFXScrollBarPanelScrollListener["JFXScrollBarPanel.JFXScrollBarPanelScrollListener"] {
+    -control : JFXScrollBarPanel
+    +JFXScrollBarPanelScrollListener(control: JFXScrollBarPanel)
+    +handle(event: ScrollEvent)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXSeparator["JFXSeparator"] {
+    +JFXSeparator(parent: JFXContainer<? extends Region>, orientation: Orientation)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXSlider["JFXSlider"] {
+    +JFXSlider(parent: JFXContainer<? extends Region>, orientation: Orientation)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXSpinner["JFXSpinner"] {
+    -selectionListener : JFXSelectionListenerChangeManager<Number>
+    -valueFactory : SpinnerValueFactory.IntegerSpinnerValueFactory
+    +JFXSpinner(parent: JFXContainer<? extends Region>)
+    +addSelectionListener(listener: UISelectionListener)
+    +getIncrement() int
+    +getMaximum() int
+    +getMinimum() int
+    +getValue() int
+    +removeSelectionListener(listener: UISelectionListener)
+    +setIncrement(increment: int)
+    +setMaximum(maximum: int)
+    +setMinimum(minimum: int)
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXSplashWindow["JFXSplashWindow"] {
+    -image : UIImage
+    -splashImage : UIImage
+    +JFXSplashWindow(parent: Stage)
+    +dispose()
+    +getImage() UIImage
+    +getSplashImage() UIImage
+    +getText() String
+    +open()
+    +setImage(image: UIImage)
+    +setSplashImage(splashImage: UIImage)
+    +setText(text: String)
+    +waitUntilShow()
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXTabFolder["JFXTabFolder"] {
+    -closeListener : UICloseListenerManager
+    -selectionListener : UISelectionListenerManager
+    -tabs : List<JFXTabItem>
+    +JFXTabFolder(parent: JFXContainer<? extends Region>, showClose: boolean)
+    +addSelectionListener(listener: UISelectionListener)
+    +addTab(tabItem: JFXTabItem)
+    +addTabCloseListener(listener: UICloseListener)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +createTab() UITabItem
+    +dispose()
+    +findTab(item: Tab) UITabItem
+    +getSelectedIndex() int
+    +getSelectedTab() UITabItem
+    +getTabs() List<UITabItem>
+    +onTabSelected()
+    +removeSelectionListener(listener: UISelectionListener)
+    +removeTab(tabItem: JFXTabItem)
+    +removeTabCloseListener(listener: UICloseListener)
+    +setOnSelectionChanged(tabItem: JFXTabItem)
+    +setOnTabCloseRequest(tabItem: JFXTabItem)
+    +setSelectedIndex(index: int)
+    +setSelectedTab(tab: UITabItem)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXTabItem["JFXTabItem"] {
+    -control : UIControl
+    -item : Tab
+    -parent : JFXTabFolder
+    +JFXTabItem(parent: JFXTabFolder)
+    +addChild(control: JFXNode<? extends Node>)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +dispose()
+    +getBgColor() UIColor
+    +getBounds() UIRectangle
+    +getChildren() List<UIControl>
+    +getFgColor() UIColor
+    +getItem() Tab
+    +getPackedSize() UISize
+    +getPopupMenu() UIPopupMenu
+    +getText() String
+    +isDisposed() boolean
+    +isEnabled() boolean
+    +isVisible() boolean
+    +layout(bounds: UIRectangle)
+    +onResize()
+    +onSelect()
+    +redraw()
+    +removeChild(control: JFXNode<? extends Node>)
+    +setBgColor(color: UIColor)
+    +setBounds(bounds: UIRectangle)
+    +setEnabled(enabled: boolean)
+    +setFgColor(color: UIColor)
+    +setFocus()
+    +setPopupMenu(menu: UIPopupMenu)
+    +setText(text: String)
+    +setVisible(visible: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXTable["JFXTable"] {
+    -DEFAULT_CELL_LEFT : float
+    -DEFAULT_CELL_RIGHT : float
+    -cellFactory : JFXTableCellFactory<T>
+    -cellFontMetrics : JFXFontMetrics
+    -cellValueFactory : JFXTableCellValueFactory<T>
+    -checkSelectionListener : JFXCheckTableSelectionListenerManager<T>
+    -scrollWidth : Float
+    -selectionListener : JFXSelectionListenerChangeManager<UITableItem<T>>
+    +JFXTable(parent: JFXContainer<? extends Region>, headerVisible: boolean, checkable: boolean)
+    +addCheckSelectionListener(listener: UICheckTableSelectionListener<T>)
+    +addItem(item: UITableItem<T>)
+    +addSelectionListener(listener: UISelectionListener)
+    +computeCellFontMetrics() JFXFontMetrics
+    +computeCellTextWidth(text: String) float
+    +computeColumnsPackedWidth()
+    +computeHeaderCellFontMetrics() JFXFontMetrics
+    +computeHeaderCellTextWidth(text: String) float
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +computeScrollWidth() float
+    +fillAvailableWidth()
+    +findFirstCell(item: UITableItem<T>) JFXTableCellValue<T>
+    +getColumnName(column: int) String
+    +getColumns() int
+    +getItem(index: int) UITableItem<T>
+    +getItemCount() int
+    +getItemValue(index: int) T
+    +getSelectedItem() UITableItem<T>
+    +getSelectedValue() T
+    +isCheckedItem(item: UITableItem<T>) boolean
+    +isCheckedValue(value: T) boolean
+    +onCellChecked(cell: JFXTableCellValue<T>)
+    +removeCheckSelectionListener(listener: UICheckTableSelectionListener<T>)
+    +removeItem(item: UITableItem<T>)
+    +removeItems()
+    +removeSelectionListener(listener: UISelectionListener)
+    +setCheckedItem(item: UITableItem<T>, checked: boolean)
+    +setCheckedValue(value: T, checked: boolean)
+    +setColumnName(column: int, name: String)
+    +setColumns(count: int)
+    +setSelectedItem(item: UITableItem<T>)
+    +setSelectedValue(value: T)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXTableCellFactory["JFXTableCellFactory"] {
+    -checkable : boolean
+    -control : JFXTable<T>
+    +JFXTableCellFactory(control: JFXTable<T>, checkable: boolean)
+    +call(param: TableColumn<UITableItem<T>, JFXTableCellValue<T>>) TableCell<UITableItem<T>, JFXTableCellValue<T>>
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXTableCellValue["JFXTableCellValue"] {
+    -checked : BooleanProperty
+    -column : Integer
+    +JFXTableCellValue(item: UITableItem<T>, column: Integer)
+    +checkedProperty() BooleanProperty
+    +equals(obj: Object) boolean
+    +getImage() UIImage
+    +getText() String
+    +hashCode() int
+    +isChecked() boolean
+    +isFirstColumn() boolean
+    +setChecked(checked: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXTableCellValueFactory["JFXTableCellValueFactory"] {
+    -cells : List<JFXTableCellValue<T>>
+    +JFXTableCellValueFactory()
+    +call(cdf: CellDataFeatures<UITableItem<T>, JFXTableCellValue<T>>) ObservableValue<JFXTableCellValue<T>>
+    +findOrCreateCell(item: UITableItem<T>, column: int) JFXTableCellValue<T>
+    +removeCells()
+    +removeCells(item: UITableItem<T>)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXTextArea["JFXTextArea"] {
+    -DEFAULT_HEIGHT : float
+    -DEFAULT_WIDTH : float
+    +JFXTextArea(parent: JFXContainer<? extends Region>, vScroll: boolean, hScroll: boolean)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXTextControl["JFXTextControl"] {
+    -fontProperty : JFXFontProperty
+    +JFXTextControl(control: T, parent: JFXContainer<? extends Region>)
+    +append(text: String)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +getFont() UIFont
+    +getText() String
+    +setFont(font: UIFont)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXTextField["JFXTextField"] {
+    +JFXTextField(parent: JFXContainer<? extends Region>)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXToggleButton["JFXToggleButton"] {
+    -image : UIImage
+    -selectionListener : JFXSelectionListenerManager<ActionEvent>
+    +JFXToggleButton(parent: JFXContainer<? extends Region>)
+    +addSelectionListener(listener: UISelectionListener)
+    +getImage() UIImage
+    +isSelected() boolean
+    +removeSelectionListener(listener: UISelectionListener)
+    +setDefaultButton()
+    +setImage(image: UIImage)
+    +setSelected(selected: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow["JFXWindow"] {
+    -DEFAULT_WINDOW_HEIGHT : float
+    -DEFAULT_WINDOW_WIDTH : float
+    -closeListener : JFXCloseListenerManager
+    -image : UIImage
+    -layoutProcess : JFXSyncProcess
+    -margin : UIInset
+    -menuBar : UIMenuBar
+    -packing : boolean
+    -sceneResizeListener : JFXSceneResizeListener
+    -stage : Stage
+    -stageResizeListener : JFXStageResizeListener
+    +JFXWindow(parent: JFXWindow, modal: boolean, resizable: boolean)
+    +JFXWindow(stage: Stage, parent: JFXContainer<? extends Pane>)
+    +addChild(uiControl: JFXNode<? extends Node>)
+    +addCloseListener(listener: UICloseListener)
+    +close()
+    +computeMargin()
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +dispose()
+    +getBounds() UIRectangle
+    +getChildArea() UIRectangle
+    +getImage() UIImage
+    +getMargin() UIInset
+    +getMenuBar() UIMenuBar
+    +getPadding() Insets
+    +getSceneBounds() UIRectangle
+    +getStage() Stage
+    +getText() String
+    +isMaximized() boolean
+    +isVisible() boolean
+    +maximize()
+    +minimize()
+    +moveToTop()
+    +open()
+    +pack()
+    +removeCloseListener(listener: UICloseListener)
+    +repack()
+    +setBounds(bounds: UIRectangle)
+    +setImage(image: UIImage)
+    +setImageFromParent()
+    +setMargin(margin: UIInset)
+    +setMenuBar(menuBar: UIMenuBar)
+    +setText(text: String)
+    +setVisible(visible: boolean)
+    +syncLayout()
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow_JFXLayoutProcess["JFXWindow.JFXLayoutProcess"] {
+    -window : JFXWindow
+    +JFXLayoutProcess(window: JFXWindow)
+    +run()
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow_JFXMenuResizeListener["JFXWindow.JFXMenuResizeListener"] {
+    -window : JFXWindow
+    +JFXMenuResizeListener(window: JFXWindow)
+    +changed(observableValue: ObservableValue<? extends Number>, oldSize: Number, newSize: Number)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow_JFXSceneResizeListener["JFXWindow.JFXSceneResizeListener"] {
+    -bounds : UIRectangle
+    -window : JFXWindow
+    +JFXSceneResizeListener(window: JFXWindow)
+    +changed(observableValue: ObservableValue<? extends Number>, oldSize: Number, newSize: Number)
+    +setSceneBounds(bounds: UIRectangle)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow_JFXStageResizeListener["JFXWindow.JFXStageResizeListener"] {
+    -window : JFXWindow
+    +JFXStageResizeListener(window: JFXWindow)
+    +changed(observableValue: ObservableValue<? extends Number>, oldSize: Number, newSize: Number)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow_JFXWindowCloseListener["JFXWindow.JFXWindowCloseListener"] {
+    -window : JFXWindow
+    +JFXWindowCloseListener(window: JFXWindow)
+    +handle(event: WindowEvent)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_widget_JFXWrapLabel["JFXWrapLabel"] {
+    -text : String
+    +JFXWrapLabel(parent: JFXContainer<? extends Region>)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +computeWrappedText(fixedWidth: Float)
+    +getText() String
+    +setText(text: String)
+  }
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXAbstractScrollBar --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXButton --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXLabeled
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXCanvas --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXNode
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXCheckBox --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXColorPicker --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXControl --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXRegion
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXDivider --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXRegion
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXDropDownSelect --> java_org_herac_tuxguitar_ui_jfx_widget_JFXDropDownSelectItem : selectionListener
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXDropDownSelect --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXEditableTextControl --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXTextControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXEditableTextControl_JFXModifyListenerManagerWrapper --> java_org_herac_tuxguitar_ui_jfx_widget_JFXEditableTextControl : control
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXImageView --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXNode
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXIndeterminateProgressBar --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXKnob --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXCanvas
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXLabel --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXLabeled
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXLabeled --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXLayoutContainer --> java_org_herac_tuxguitar_ui_jfx_widget_JFXNode : children
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXLayoutContainer ..|> java_org_herac_tuxguitar_ui_jfx_widget_JFXContainer
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXLayoutContainer --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXRegion
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXLegendPanel --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXLayoutContainer
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXLinkLabel --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXRegion
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXListBoxSelect --> java_org_herac_tuxguitar_ui_jfx_widget_JFXListBoxSelectItem : selectionListener
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXListBoxSelect --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXListBoxSelectCellFactory --> java_org_herac_tuxguitar_ui_jfx_widget_JFXListBoxSelect : control
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXNode --> java_org_herac_tuxguitar_ui_jfx_widget_JFXContainer : parent
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXNode --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXEventReceiver
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXPaneContainer --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXLayoutContainer
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXPanel --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXPaneContainer
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXPasswordField --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXEditableTextControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXProgressBar --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXRadioButton --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXReadOnlyTextBox --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXTextControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXReadOnlyTextField --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXTextControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXRegion --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXNode
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXScale --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXScrollBar --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXAbstractScrollBar
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXScrollBarPanel --> java_org_herac_tuxguitar_ui_jfx_widget_JFXScrollBar : hScrollBar
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXScrollBarPanel --> java_org_herac_tuxguitar_ui_jfx_widget_JFXScrollBar : vScrollBar
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXScrollBarPanel --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXPanel
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXScrollBarPanel_JFXScrollBarPanelScrollListener --> java_org_herac_tuxguitar_ui_jfx_widget_JFXScrollBarPanel : control
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXSeparator --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXSlider --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXAbstractScrollBar
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXSpinner --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXTabFolder --> java_org_herac_tuxguitar_ui_jfx_widget_JFXTabItem : tabs
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXTabFolder --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXTabItem --> java_org_herac_tuxguitar_ui_jfx_widget_JFXTabFolder : parent
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXTabItem ..|> java_org_herac_tuxguitar_ui_jfx_widget_JFXContainer
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXTabItem --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXRegion
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXTable --> java_org_herac_tuxguitar_ui_jfx_widget_JFXTableCellFactory : cellFactory
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXTable --> java_org_herac_tuxguitar_ui_jfx_widget_JFXTableCellValueFactory : cellValueFactory
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXTable --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXTableCellFactory --> java_org_herac_tuxguitar_ui_jfx_widget_JFXTable : control
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXTableCellValueFactory --> java_org_herac_tuxguitar_ui_jfx_widget_JFXTableCellValue : cells
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXTextArea --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXEditableTextControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXTextControl --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXTextField --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXEditableTextControl
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXToggleButton --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXLabeled
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow --> java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow_JFXSceneResizeListener : sceneResizeListener
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow --> java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow_JFXStageResizeListener : stageResizeListener
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXPaneContainer
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow_JFXLayoutProcess --> java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow : window
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow_JFXMenuResizeListener --> java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow : window
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow_JFXSceneResizeListener --> java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow : window
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow_JFXStageResizeListener --> java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow : window
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow_JFXWindowCloseListener --> java_org_herac_tuxguitar_ui_jfx_widget_JFXWindow : window
+  java_org_herac_tuxguitar_ui_jfx_widget_JFXWrapLabel --|> java_org_herac_tuxguitar_ui_jfx_widget_JFXLabel

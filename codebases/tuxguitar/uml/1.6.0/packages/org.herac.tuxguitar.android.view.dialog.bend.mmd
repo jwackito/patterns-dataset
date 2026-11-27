@@ -1,0 +1,87 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_bend_TGBendDialog["TGBendDialog"] {
+    +TGBendDialog()
+    +appendListeners()
+    +cleanEffect()
+    +createBend() TGEffectBend
+    +createPresets() List<TGBendPreset>
+    +createSelectablePresets(presets: List<TGBendPreset>) TGSelectableItem[]
+    +fillSelectablePresets(presets: List<TGBendPreset>, selection: TGBendPreset)
+    +findDefaultBend(defaultPreset: TGBendPreset) TGEffectBend
+    +findDefaultPreset(presets: List<TGBendPreset>) TGBendPreset
+    +findSelectedPreset() TGBendPreset
+    +getBeat() TGBeat
+    +getMeasure() TGMeasure
+    +getNote() TGNote
+    +getSongManager() TGSongManager
+    +getString() TGString
+    +loadBend(bend: TGEffectBend)
+    +loadSelectedPreset()
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +updateEffect()
+    +updateEffect(effect: TGEffectBend)
+    +updateSelectedPreset(selection: TGBendPreset)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_bend_TGBendDialogController["TGBendDialogController"] {
+    +createNewInstance() TGBendDialog
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_bend_TGBendEditor["TGBendEditor"] {
+    -X_LENGTH : int
+    -Y_LENGTH : int
+    -gestureDetector : TGBendEditorGestureDetector
+    -listener : TGBendEditorListener
+    -points : List<UIPosition>
+    -x : float[]
+    -xSpacing : float
+    -y : float[]
+    -ySpacing : float
+    +TGBendEditor(context: Context, attrs: AttributeSet)
+    +addBendPointFromPoint(effect: TGEffectBend, point: UIPosition)
+    +addPoint(point: UIPosition)
+    +addPointFromBendPoint(bendPoint: TGEffectBend.BendPoint)
+    +checkPoint(x: float, y: float)
+    +createBend(factory: TGFactory) TGEffectBend
+    +createPainter(canvas: Canvas) UIPainter
+    +editPoint(x: float, y: float)
+    +getListener() TGBendEditorListener
+    +getX(pointX: float) float
+    +getY(pointY: float) float
+    +isEmpty() boolean
+    +loadBend(effect: TGEffectBend)
+    +notifyChanged()
+    #onDraw(canvas: Canvas)
+    #onMeasure(widthMeasureSpec: int, heightMeasureSpec: int)
+    +onTouchEvent(event: MotionEvent) boolean
+    +orderPoints()
+    +paintEditor(painter: UIPainter)
+    +removePoint(point: UIPosition) boolean
+    +removePointsAtXLine(x: float)
+    +setListener(listener: TGBendEditorListener)
+    +setStyleX(painter: UIPainter, i: int)
+    +setStyleY(painter: UIPainter, i: int)
+    +updateDimensions(expectedWidth: float)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_bend_TGBendEditorGestureDetector["TGBendEditorGestureDetector"] {
+    -bendEditor : TGBendEditor
+    -gestureDetector : GestureDetectorCompat
+    +TGBendEditorGestureDetector(context: Context, bendEditor: TGBendEditor)
+    +onDown(e: MotionEvent) boolean
+    +onSingleTapUp(e: MotionEvent) boolean
+    +processTouchEvent(event: MotionEvent) boolean
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_bend_TGBendEditorListener["TGBendEditorListener"] {
+    <<interface>>
+    ~onChange()
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_bend_TGBendPreset["TGBendPreset"] {
+    -bend : TGEffectBend
+    -name : String
+    +TGBendPreset(name: String, bend: TGEffectBend)
+    +getBend() TGEffectBend
+    +getName() String
+  }
+  java_org_herac_tuxguitar_android_view_dialog_bend_TGBendEditor --> java_org_herac_tuxguitar_android_view_dialog_bend_TGBendEditorGestureDetector : gestureDetector
+  java_org_herac_tuxguitar_android_view_dialog_bend_TGBendEditor --> java_org_herac_tuxguitar_android_view_dialog_bend_TGBendEditorListener : listener
+  java_org_herac_tuxguitar_android_view_dialog_bend_TGBendEditorGestureDetector --> java_org_herac_tuxguitar_android_view_dialog_bend_TGBendEditor : bendEditor

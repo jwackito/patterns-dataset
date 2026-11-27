@@ -1,0 +1,121 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_gervill_MidiMessageUtils["MidiMessageUtils"] {
+    +TICK_MOVE : byte
+    +controlChange(channel: int, controller: int, value: int) MidiMessage
+    -fixChannel(channel: int) int
+    -fixValue(value: int) int
+    +noteOff(channel: int, note: int, velocity: int) MidiMessage
+    +noteOn(channel: int, note: int, velocity: int) MidiMessage
+    +pitchBend(channel: int, value: int) MidiMessage
+    +programChange(channel: int, instrument: int) MidiMessage
+    +systemReset() MidiMessage
+    +tempoInUSQ(usq: int) MidiMessage
+    +timeSignature(ts: TGTimeSignature) MidiMessage
+    +trackName(name: String) MidiMessage
+  }
+  class java_org_herac_tuxguitar_io_gervill_MidiSequenceHandlerImpl["MidiSequenceHandlerImpl"] {
+    -events : List<MidiEvent>
+    -router : GMChannelRouter
+    +MidiSequenceHandlerImpl(tracks: int, router: GMChannelRouter)
+    +addControlChange(tick: long, track: int, channelId: int, controller: int, value: int)
+    +addNoteOff(tick: long, track: int, channelId: int, note: int, velocity: int, voice: int, bendMode: boolean)
+    +addNoteOn(tick: long, track: int, channelId: int, note: int, velocity: int, voice: int, bendMode: boolean)
+    +addPitchBend(tick: long, track: int, channelId: int, value: int, voice: int, bendMode: boolean)
+    +addProgramChange(tick: long, track: int, channelId: int, instrument: int)
+    +addTempoInUSQ(tick: long, track: int, usq: int)
+    +addTimeSignature(tick: long, track: int, ts: TGTimeSignature)
+    +addTrackName(tick: long, track: int, name: String)
+    +getEvents() List<MidiEvent>
+    +notifyFinish()
+    -resolveChannel(gmChannel: GMChannelRoute, bendMode: boolean) int
+  }
+  class java_org_herac_tuxguitar_io_gervill_MidiToAudioFormat["MidiToAudioFormat"] {
+    +MidiToAudioFormat()
+    +MidiToAudioFormat(settings: MidiToAudioSettings)
+  }
+  class java_org_herac_tuxguitar_io_gervill_MidiToAudioSettings["MidiToAudioSettings"] {
+    +DEFAULT_FORMAT : AudioFormat
+    +DEFAULT_SOUNDBANK_PATH : String
+    +DEFAULT_TYPE : AudioFileFormat.Type
+    -format : AudioFormat
+    -soundbankPath : String
+    -type : AudioFileFormat.Type
+    +MidiToAudioSettings()
+    +getFormat() AudioFormat
+    +getSoundbankPath() String
+    +getType() AudioFileFormat.Type
+    +setFormat(format: AudioFormat)
+    +setSoundbankPath(soundbankPath: String)
+    +setType(type: AudioFileFormat.Type)
+  }
+  class java_org_herac_tuxguitar_io_gervill_MidiToAudioSettingsDialog["MidiToAudioSettingsDialog"] {
+    -context : TGContext
+    +MidiToAudioSettingsDialog(context: TGContext)
+    +getAvailableFormats() List<MidiToAudioFormat>
+    -getSupportedSoundbankFormats() List<TGFileFormat>
+    +isSameEncoding(f1: AudioFormat, f2: AudioFormat) boolean
+    +open(settings: MidiToAudioSettings, onSuccess: Runnable)
+    -updateTypesCombo(settings: MidiToAudioSettings, encodings: List<MidiToAudioFormat>, eCombo: UIDropDownSelect<MidiToAudioFormat>, tCombo: UIDropDownSelect<AudioFileFormat.Type>)
+  }
+  class java_org_herac_tuxguitar_io_gervill_MidiToAudioSettingsDialog_MidiToAudioFormat["MidiToAudioSettingsDialog.MidiToAudioFormat"] {
+    -format : AudioFormat
+    -types : AudioFileFormat.Type[]
+    +MidiToAudioFormat(format: AudioFormat, types: AudioFileFormat.Type[])
+    +getFormat() AudioFormat
+    +getTypes() AudioFileFormat.Type[]
+  }
+  class java_org_herac_tuxguitar_io_gervill_MidiToAudioSettingsHandler["MidiToAudioSettingsHandler"] {
+    -context : TGContext
+    +MidiToAudioSettingsHandler(context: TGContext)
+    +getFileFormat() TGFileFormat
+    +getMode() TGPersistenceSettingsMode
+    +handleSettings(context: TGSongStreamContext, callback: Runnable)
+  }
+  class java_org_herac_tuxguitar_io_gervill_MidiToAudioSettingsHandlerPlugin["MidiToAudioSettingsHandlerPlugin"] {
+    +createSettingsHandler(context: TGContext) TGPersistenceSettingsHandler
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_gervill_MidiToAudioSongWriter["MidiToAudioSongWriter"] {
+    +FILE_FORMAT : TGFileFormat
+    +MidiToAudioSongWriter()
+    +getFileFormat() TGFileFormat
+    +write(handle: TGSongWriterHandle)
+  }
+  class java_org_herac_tuxguitar_io_gervill_MidiToAudioSongWriterPlugin["MidiToAudioSongWriterPlugin"] {
+    +MODULE_ID : String
+    -available : boolean
+    +MidiToAudioSongWriterPlugin()
+    +connect(context: TGContext)
+    #createOutputStream(context: TGContext) TGSongWriter
+    +disconnect(context: TGContext)
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_gervill_MidiToAudioSynth["MidiToAudioSynth"] {
+    -MODEL_PATCH_CLASSNAME : String
+    -SRC_FORMAT : AudioFormat
+    -SYNTHESIZER_CLASSNAME : String
+    -SYNTHESIZER_LOAD_DEFAULT_SOUNDBANK_PARAM : String
+    -SYNTHESIZER_OPEN_STREAM_METHOD : String
+    -instance : MidiToAudioSynth
+    -receiver : Receiver
+    -stream : AudioInputStream
+    -synthesizer : Synthesizer
+    -MidiToAudioSynth()
+    +closeSynth()
+    -createModelPatch(bank: int, program: int, percussion: boolean) Patch
+    -createSynthesizer() Synthesizer
+    -getDefaultInfo() Map<String, Object>
+    +getReceiver() Receiver
+    +getStream() AudioInputStream
+    +instance() MidiToAudioSynth
+    -invokeOpenStream(synthesizer: Synthesizer, audioFormat: AudioFormat, map: Map<String, Object>) AudioInputStream
+    +isAvailable() boolean
+    +loadSoundbank(patchList: List<Patch>, soundbankPath: String)
+    +openSynth()
+  }
+  class java_org_herac_tuxguitar_io_gervill_MidiToAudioWriter["MidiToAudioWriter"] {
+    -getPatchs(events: List<MidiEvent>) List<Patch>
+    -sort(events: List<MidiEvent>)
+    +write(out: OutputStream, events: List<MidiEvent>, settings: MidiToAudioSettings)
+  }
+  java_org_herac_tuxguitar_io_gervill_MidiToAudioSynth --> java_org_herac_tuxguitar_io_gervill_MidiToAudioSynth : instance

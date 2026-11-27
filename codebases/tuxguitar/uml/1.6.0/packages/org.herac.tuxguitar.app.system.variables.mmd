@@ -1,0 +1,79 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_system_variables_TGConfigPath["TGConfigPath"] {
+    +NAME : String
+    +TGConfigPath()
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_app_system_variables_TGHomePath["TGHomePath"] {
+    +NAME : String
+    +TGHomePath()
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_app_system_variables_TGPluginConfigPath["TGPluginConfigPath"] {
+    +NAME : String
+    +TGPluginConfigPath()
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_app_system_variables_TGUserSharePath["TGUserSharePath"] {
+    +NAME : String
+    +TGUserSharePath()
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_app_system_variables_TGVarAdapter["TGVarAdapter"] {
+    +initialize(context: TGContext)
+  }
+  class java_org_herac_tuxguitar_app_system_variables_TGVarAppName["TGVarAppName"] {
+    +NAME : String
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_app_system_variables_TGVarAppVersion["TGVarAppVersion"] {
+    +NAME : String
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_app_system_variables_TGVarColorAppearance["TGVarColorAppearance"] {
+    -colorAppearance : UIColorAppearance
+    -context : TGContext
+    +TGVarColorAppearance(context: TGContext, colorAppearance: UIColorAppearance)
+    +createVars(context: TGContext) List<TGVarColorAppearance>
+    +getName() String
+    +getValue() UIColorModel
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_app_system_variables_TGVarFileName["TGVarFileName"] {
+    +NAME : String
+    -context : TGContext
+    +TGVarFileName(context: TGContext)
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_app_system_variables_TGVarFilePath["TGVarFilePath"] {
+    +DEFAULT_VALUE : String
+    +NAME : String
+    -context : TGContext
+    +TGVarFilePath(context: TGContext)
+    +getValue() String
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_app_system_variables_TGVarSongAlbum["TGVarSongAlbum"] {
+    +NAME : String
+    -context : TGContext
+    +TGVarSongAlbum(context: TGContext)
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_app_system_variables_TGVarSongArtist["TGVarSongArtist"] {
+    +NAME : String
+    -context : TGContext
+    +TGVarSongArtist(context: TGContext)
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_app_system_variables_TGVarSongAuthor["TGVarSongAuthor"] {
+    +NAME : String
+    -context : TGContext
+    +TGVarSongAuthor(context: TGContext)
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_app_system_variables_TGVarSongName["TGVarSongName"] {
+    +NAME : String
+    -context : TGContext
+    +TGVarSongName(context: TGContext)
+    +toString() String
+  }

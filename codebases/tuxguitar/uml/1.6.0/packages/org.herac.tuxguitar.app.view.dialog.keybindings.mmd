@@ -1,0 +1,39 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_keybindings_TGKeyBindingEditor["TGKeyBindingEditor"] {
+    -context : TGViewContext
+    -dialog : UIWindow
+    -kbActions : List<KeyBindingAction>
+    -table : UITable<KeyBindingAction>
+    +TGKeyBindingEditor(context: TGViewContext)
+    +createKeyBindingActions(keyBindingActions: List<KeyBindingAction>)
+    +exists(kb: UIKeyCombination) boolean
+    +findKeyBinding(keyBindingActions: List<KeyBindingAction>, actionId: String) UIKeyCombination
+    +findKeyBindingAction(kb: UIKeyCombination) KeyBindingAction
+    +getContext() TGViewContext
+    +isDisposed() boolean
+    +loadCurrentKeyBindingActions()
+    +loadDefaultKeyBindingActions()
+    +removeKeyBindingAction(kb: UIKeyCombination)
+    +save()
+    +show()
+    +updateTableItems()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_keybindings_TGKeyBindingEditorController["TGKeyBindingEditorController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_keybindings_TGKeyBindingSelector["TGKeyBindingSelector"] {
+    +ATTRIBUTE_EDITOR : String
+    +ATTRIBUTE_KB_ACTION : String
+    -editor : TGKeyBindingEditor
+    -handler : TGKeyBindingSelectorHandler
+    -keyBindingAction : KeyBindingAction
+    +TGKeyBindingSelector(editor: TGKeyBindingEditor, keyBindingAction: KeyBindingAction, handler: TGKeyBindingSelectorHandler)
+    +handleSelection(kb: UIKeyCombination)
+    +select(parent: UIWindow)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_keybindings_TGKeyBindingSelectorHandler["TGKeyBindingSelectorHandler"] {
+    <<interface>>
+    ~handleSelection(kb: UIKeyCombination)
+  }
+  java_org_herac_tuxguitar_app_view_dialog_keybindings_TGKeyBindingSelector --> java_org_herac_tuxguitar_app_view_dialog_keybindings_TGKeyBindingEditor : editor
+  java_org_herac_tuxguitar_app_view_dialog_keybindings_TGKeyBindingSelector --> java_org_herac_tuxguitar_app_view_dialog_keybindings_TGKeyBindingSelectorHandler : handler

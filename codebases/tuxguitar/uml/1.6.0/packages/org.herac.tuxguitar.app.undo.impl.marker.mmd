@@ -1,0 +1,19 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_undo_impl_marker_TGUndoableMarkerGeneric["TGUndoableMarkerGeneric"] {
+    -doAction : int
+    -redoMarker : TGMarker
+    -undoMarker : TGMarker
+    -TGUndoableMarkerGeneric(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +endUndo(marker: TGMarker) TGUndoableMarkerGeneric
+    +redo(actionContext: TGActionContext)
+    +removeMarker(context: TGActionContext, song: TGSong, marker: TGMarker)
+    +startUndo(context: TGContext, marker: TGMarker) TGUndoableMarkerGeneric
+    +undo(actionContext: TGActionContext)
+    +updateMarker(context: TGActionContext, song: TGSong, marker: TGMarker)
+  }
+  class java_org_herac_tuxguitar_app_undo_impl_marker_TGUndoableMarkerGenericController["TGUndoableMarkerGenericController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }

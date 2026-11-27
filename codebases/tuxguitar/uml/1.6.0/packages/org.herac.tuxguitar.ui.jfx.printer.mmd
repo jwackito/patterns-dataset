@@ -1,0 +1,53 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_jfx_printer_AWTPrinter["AWTPrinter"] {
+    -resourceFactory : UIResourceFactory
+    +AWTPrinter(control: PrinterJob)
+    +createJob(name: String) UIPrinterJob
+    +getBounds() UIRectangle
+    +getDpiFontScale() Float
+    +getDpiScale() Float
+    +getEndPage() Integer
+    +getResourceFactory() UIResourceFactory
+    +getStartPage() Integer
+  }
+  class java_org_herac_tuxguitar_ui_jfx_printer_AWTPrinterJob["AWTPrinterJob"] {
+    -pages : List<AWTPrinterPage>
+    +AWTPrinterJob(control: AWTPrinter)
+    +createPage() UIPrinterPage
+    +dispose()
+    +print(graphics: Graphics, pageFormat: PageFormat, pageIndex: int) int
+  }
+  class java_org_herac_tuxguitar_ui_jfx_printer_AWTPrinterPage["AWTPrinterPage"] {
+    -buffer : AWTBufferedPainter
+    +AWTPrinterPage()
+    +dispose()
+    +getBuffer() AWTBufferedPainter
+    +getPainter() UIPainter
+  }
+  class java_org_herac_tuxguitar_ui_jfx_printer_JFXPrinter["JFXPrinter"] {
+    -resourceFactory : UIResourceFactory
+    +JFXPrinter(control: PrinterJob)
+    +createJob(name: String) UIPrinterJob
+    +dispose()
+    +getBounds() UIRectangle
+    +getDpiFontScale() Float
+    +getDpiScale() Float
+    +getEndPage() Integer
+    +getResourceFactory() UIResourceFactory
+    +getStartPage() Integer
+  }
+  class java_org_herac_tuxguitar_ui_jfx_printer_JFXPrinterJob["JFXPrinterJob"] {
+    +JFXPrinterJob(control: JFXPrinter)
+    +createPage() UIPrinterPage
+  }
+  class java_org_herac_tuxguitar_ui_jfx_printer_JFXPrinterPage["JFXPrinterPage"] {
+    -painter : JFXPainter
+    -printerJob : JFXPrinterJob
+    +JFXPrinterPage(printerJob: JFXPrinterJob)
+    +JFXPrinterPage(printerJob: JFXPrinterJob, size: UISize)
+    +dispose()
+    +getPainter() UIPainter
+    +isDisposed() boolean
+  }
+  java_org_herac_tuxguitar_ui_jfx_printer_AWTPrinterJob --> java_org_herac_tuxguitar_ui_jfx_printer_AWTPrinterPage : pages
+  java_org_herac_tuxguitar_ui_jfx_printer_JFXPrinterPage --> java_org_herac_tuxguitar_ui_jfx_printer_JFXPrinterJob : printerJob

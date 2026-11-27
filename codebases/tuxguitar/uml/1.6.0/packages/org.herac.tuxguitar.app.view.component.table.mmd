@@ -1,0 +1,330 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_component_table_TGTable["TGTable"] {
+    -DIVIDER_WIDTH : float
+    -columnCanvas : TGTableHeaderMeasures
+    -columnControl : UIPanel
+    -columnInstrument : TGTableHeaderLabel
+    -columnName : TGTableHeaderLabel
+    -columnNumber : TGTableHeaderLabel
+    -columnSoloMute : TGTableHeaderLabel
+    -context : TGContext
+    -rowControl : UIPanel
+    -rows : List<TGTableRow>
+    -table : UIPanel
+    -viewer : TGTableViewer
+    +TGTable(context: TGContext, viewer: TGTableViewer, parent: UILayoutContainer)
+    +appendListeners(control: UIControl)
+    +createColumnDividerLayout(uiLayout: UITableLayout, divider: UIDivider, columnIndex: int)
+    -createColumnHeaderLayout(uiLayout: UITableLayout, column: TGTableHeader, columnIndex: int, fillX: Boolean, minimumPackedWidth: Float)
+    +createColumnLayout()
+    +createRow()
+    +createTableLayout()
+    +getColumnCanvas() TGTableHeaderMeasures
+    +getColumnControl() UIPanel
+    +getColumnInstrument() TGTableHeaderLabel
+    +getColumnName() TGTableHeaderLabel
+    +getColumnNumber() TGTableHeaderLabel
+    +getColumnSoloMute() TGTableHeaderLabel
+    +getContext() TGContext
+    +getControl() UIPanel
+    +getMinHeight() float
+    +getRow(index: int) TGTableRow
+    +getRowControl() UIPanel
+    +getRowCount() int
+    +getRowHeight() float
+    +getRowIndex(row: TGTableRow) int
+    +getUIFactory() UIFactory
+    +getViewer() TGTableViewer
+    +newTable(parent: UILayoutContainer)
+    +removeRowsAfter(index: int)
+    +rowsAreInitialized() boolean
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableBodyLayout["TGTableBodyLayout"] {
+    -initialized : boolean
+    -rowHeight : float
+    +TGTableBodyLayout()
+    +computeChildrenPackedSize(container: UILayoutContainer)
+    +getRowHeight() float
+    +isInitialized() boolean
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableCanvasPainter["TGTableCanvasPainter"] {
+    -COLOR_BLACK : UIColorModel
+    -SELECTION_ALPHA : int
+    -track : TGTrack
+    -viewer : TGTableViewer
+    +TGTableCanvasPainter(viewer: TGTableViewer, track: TGTrack)
+    -isRestMeasure(measure: TGMeasureImpl) boolean
+    #paintTrack(row: TGTableRow, painter: UIPainter)
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableColorModel["TGTableColorModel"] {
+    -backgrounds : UIColorModel[]
+    -foregrounds : UIColorModel[]
+    +TGTableColorModel()
+    +createBackground(context: TGContext, index: int) UIColor
+    +createBackgrounds(context: TGContext) UIColor[]
+    +createForeground(context: TGContext, index: int) UIColor
+    +createForegrounds(context: TGContext) UIColor[]
+    +resetColors(context: TGContext)
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableDividerHelper["TGTableDividerHelper"] {
+    -table : TGTable
+    +TGTableDividerHelper(table: TGTable)
+    +createDivider(leftColumn: TGTableHeader, rightColumn: TGTableHeader) UIDivider
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableDividerListener["TGTableDividerListener"] {
+    +LEFT_CONTROL : String
+    +RIGHT_CONTROL : String
+    -leftColumn : TGTableHeader
+    -rightColumn : TGTableHeader
+    -table : TGTable
+    +TGTableDividerListener(table: TGTable, leftColumn: TGTableHeader, rightColumn: TGTableHeader)
+    -computeWidth(control: UIControl, move: float) Float
+    +onMouseDrag(event: UIMouseEvent)
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableHeader["TGTableHeader"] {
+    <<interface>>
+    ~getControl() UIControl
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableHeaderLabel["TGTableHeaderLabel"] {
+    -column : UIPanel
+    -label : UILabel
+    +TGTableHeaderLabel(table: TGTable)
+    +getControl() UIPanel
+    +setTitle(title: String)
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableHeaderMeasures["TGTableHeaderMeasures"] {
+    -canvas : UICanvas
+    -imgMarker : UIImage
+    -table : TGTable
+    +TGTableHeaderMeasures(table: TGTable)
+    +getControl() UICanvas
+    -getMeasureHeaderAt(x: float) TGMeasureHeader
+    +getPaintableControl() UICanvas
+    -headerClicked(event: UIMouseEvent)
+    -headerMouseExit(event: UIMouseEvent)
+    -headerMouseOver(event: UIMouseEvent)
+    +loadIcons()
+    +paintControl(painter: UIPainter)
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableRow["TGTableRow"] {
+    -instrument : TGTableRowTextCell
+    -mouseDoubleClickListenerCanvas : UIMouseDoubleClickListener
+    -mouseDoubleClickListenerLabel : UIMouseDoubleClickListener
+    -mouseDownListenerCanvas : UIMouseDownListener
+    -mouseDownListenerLabel : UIMouseDownListener
+    -mouseUpListenerCanvas : UIMouseUpListener
+    -mouseUpListenerLabel : UIMouseUpListener
+    -name : TGTableRowTextCell
+    -number : TGTableRowTextCell
+    -paintListenerCanvas : TGTableCanvasPainter
+    -painter : UICanvas
+    -row : UIPanel
+    -soloMute : TGTableRowButtonsCell
+    -table : TGTable
+    +TGTableRow(table: TGTable)
+    +dispose()
+    +getControl() UIPanel
+    +getInstrument() TGTableRowTextCell
+    +getMouseDoubleClickListenerCanvas() UIMouseDoubleClickListener
+    +getMouseDoubleClickListenerLabel() UIMouseDoubleClickListener
+    +getMouseDownListenerCanvas() UIMouseDownListener
+    +getMouseDownListenerLabel() UIMouseDownListener
+    +getMouseUpListenerCanvas() UIMouseUpListener
+    +getMouseUpListenerLabel() UIMouseUpListener
+    +getName() TGTableRowTextCell
+    +getNumber() TGTableRowTextCell
+    +getPaintListenerCanvas() TGTableCanvasPainter
+    +getPainter() UICanvas
+    +getSoloMute() TGTableRowButtonsCell
+    +getTable() TGTable
+    +init()
+    +setBgColor(background: UIColor)
+    +setFgColor(foreground: UIColor)
+    +setMouseDoubleClickListenerCanvas(mouseDoubleClickListenerCanvas: UIMouseDoubleClickListener)
+    +setMouseDoubleClickListenerLabel(mouseDoubleClickListenerLabel: UIMouseDoubleClickListener)
+    +setMouseDownListenerCanvas(mouseDownListenerCanvas: UIMouseDownListener)
+    +setMouseDownListenerLabel(mouseDownListenerLabel: UIMouseDownListener)
+    +setMouseUpListenerCanvas(mouseUpListenerCanvas: UIMouseUpListener)
+    +setMouseUpListenerLabel(mouseUpListenerLabel: UIMouseUpListener)
+    +setPaintListenerCanvas(paintListenerCanvas: TGTableCanvasPainter)
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableRow_MouseListenerCanvas["TGTableRow.MouseListenerCanvas"] {
+    +MouseListenerCanvas()
+    +onMouseDoubleClick(event: UIMouseEvent)
+    +onMouseDown(event: UIMouseEvent)
+    +onMouseUp(event: UIMouseEvent)
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableRow_MouseListenerLabel["TGTableRow.MouseListenerLabel"] {
+    +MouseListenerLabel()
+    +onMouseDoubleClick(event: UIMouseEvent)
+    +onMouseDown(event: UIMouseEvent)
+    +onMouseUp(event: UIMouseEvent)
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableRow_TGTableRowPaintHandle["TGTableRow.TGTableRowPaintHandle"] {
+    +TGTableRowPaintHandle()
+    +getPaintableControl() UICanvas
+    +paintControl(painter: UIPainter)
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableRowButtonsCell["TGTableRowButtonsCell"] {
+    -context : TGContext
+    -muteButton : TGIconCheckButton
+    -soloButton : TGIconCheckButton
+    +TGTableRowButtonsCell(row: TGTableRow)
+    +addMouseDownListener(listener: UIMouseDownListener)
+    +addMouseUpListener(listener: UIMouseUpListener)
+    -createClickListener(action: String) UISelectionListener
+    +loadIcons()
+    -loadProperties()
+    +setBgColor(background: UIColor)
+    +setFgColor(foreground: UIColor)
+    +setMenu(menu: UIPopupMenu)
+    +setMute(mute: boolean)
+    +setSolo(solo: boolean)
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableRowCell["TGTableRowCell"] {
+    <<abstract>>
+    -cell : UIPanel
+    -layout : UITableLayout
+    -row : TGTableRow
+    +TGTableRowCell(row: TGTableRow)
+    +addMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    +addMouseDownListener(listener: UIMouseDownListener)
+    +addMouseUpListener(listener: UIMouseUpListener)
+    +dispose()
+    +getControl() UIPanel
+    +getData(key: String) T
+    +getLayout() UITableLayout
+    #getRow() TGTableRow
+    +setBgColor(background: UIColor)
+    +setData(key: String, data: Object)
+    +setFgColor(foreground: UIColor)
+    +setMenu(menu: UIPopupMenu)
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableRowLayout["TGTableRowLayout"] {
+    -row : TGTableRow
+    +TGTableRowLayout(row: TGTableRow)
+    +getComputedPackedSize(container: UILayoutContainer) UISize
+    +setBounds(column: TGTableHeader, cell: TGTableRowCell, rowHeight: float)
+    +setBounds(column: TGTableHeader, cell: UIControl, rowHeight: float)
+    +setBounds(container: UILayoutContainer, bounds: UIRectangle)
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableRowTextCell["TGTableRowTextCell"] {
+    -label : UILabel
+    +TGTableRowTextCell(row: TGTableRow)
+    +addMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    +addMouseDownListener(listener: UIMouseDownListener)
+    +addMouseUpListener(listener: UIMouseUpListener)
+    +setBgColor(background: UIColor)
+    +setFgColor(foreground: UIColor)
+    +setMenu(menu: UIPopupMenu)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableViewer["TGTableViewer"] {
+    -autoSizeEnabled : boolean
+    -backgrounds : UIColor[]
+    -colorModel : TGTableColorModel
+    -composite : UIScrollBarPanel
+    -context : TGContext
+    -followScroll : boolean
+    -foregrounds : UIColor[]
+    -hScroll : UIScrollBar
+    -loadIconsProcess : TGProcess
+    -loadPropertiesProcess : TGProcess
+    -menu : TrackMenu
+    -redrawPlayModeProcess : TGProcess
+    -redrawProcess : TGProcess
+    -resetColors : boolean
+    -resetTexts : boolean
+    -selectedMeasure : int
+    -selectedTrack : int
+    -table : TGTable
+    -trackCount : int
+    -update : boolean
+    -updateMenuItemsProcess : TGProcess
+    -vScroll : UIScrollBar
+    +TGTableViewer(context: TGContext)
+    -addColorModel()
+    -addHScroll()
+    -addLayout()
+    +addListeners()
+    -addTable()
+    -addVScroll()
+    +createSyncProcesses()
+    +createTrackMenu()
+    +dispose()
+    +disposeColors()
+    +disposeMenu()
+    +disposeResources(resources: UIResource[])
+    +fireUpdate(newSong: boolean)
+    -followHorizontalScroll(selectedMeasure: int, nbMeasuresMargin: int)
+    +getColorModel() TGTableColorModel
+    +getContext() TGContext
+    +getControl() UIScrollBarPanel
+    +getEditor() TablatureEditor
+    +getHScrollSelection() int
+    +getInstance(context: TGContext) TGTableViewer
+    -getInstrument(track: TGTrack) String
+    #getSelectedTrack() int
+    +getTable() TGTable
+    +getUIFactory() UIFactory
+    +init(parent: UIContainer, visible: boolean)
+    +isDisposed() boolean
+    +isVisible() boolean
+    +loadConfig()
+    +loadIcons()
+    -loadMenuIcons()
+    -loadMenuProperties()
+    +loadProperties()
+    -mouseFocusListener() UIMouseUpListener
+    +processEvent(event: TGEvent)
+    +processRedrawEvent(event: TGEvent)
+    +processUpdateEvent(event: TGEvent)
+    +redraw()
+    +redrawPlayingMode()
+    -redrawRows(selectedTrack: int)
+    -resetColors() List<UIResource>
+    -resetTextsValues()
+    -resizeTable(trackCount: int) boolean
+    +toggleVisibility()
+    +updateHScroll()
+    +updateItems()
+    -updateMenuItems()
+    -updateTable()
+    -updateTableButtonsRow(cell: TGTableRowButtonsCell, track: TGTrack)
+    -updateTableMenu()
+    -updateTableRow(cell: TGTableRowCell, track: TGTrack)
+    -updateTableTextRow(cell: TGTableRowTextCell, track: TGTrack, label: String)
+    +updateVScroll()
+    +updateVisibility(visible: boolean)
+  }
+  class java_org_herac_tuxguitar_app_view_component_table_TGTableViewerController["TGTableViewerController"] {
+    +toggleView(context: TGViewContext)
+  }
+  java_org_herac_tuxguitar_app_view_component_table_TGTable --> java_org_herac_tuxguitar_app_view_component_table_TGTableHeaderLabel : columnInstrument
+  java_org_herac_tuxguitar_app_view_component_table_TGTable --> java_org_herac_tuxguitar_app_view_component_table_TGTableHeaderLabel : columnName
+  java_org_herac_tuxguitar_app_view_component_table_TGTable --> java_org_herac_tuxguitar_app_view_component_table_TGTableHeaderLabel : columnNumber
+  java_org_herac_tuxguitar_app_view_component_table_TGTable --> java_org_herac_tuxguitar_app_view_component_table_TGTableHeaderLabel : columnSoloMute
+  java_org_herac_tuxguitar_app_view_component_table_TGTable --> java_org_herac_tuxguitar_app_view_component_table_TGTableHeaderMeasures : columnCanvas
+  java_org_herac_tuxguitar_app_view_component_table_TGTable --> java_org_herac_tuxguitar_app_view_component_table_TGTableRow : rows
+  java_org_herac_tuxguitar_app_view_component_table_TGTable --> java_org_herac_tuxguitar_app_view_component_table_TGTableViewer : viewer
+  java_org_herac_tuxguitar_app_view_component_table_TGTableCanvasPainter --> java_org_herac_tuxguitar_app_view_component_table_TGTableViewer : viewer
+  java_org_herac_tuxguitar_app_view_component_table_TGTableDividerHelper --> java_org_herac_tuxguitar_app_view_component_table_TGTable : table
+  java_org_herac_tuxguitar_app_view_component_table_TGTableDividerListener --> java_org_herac_tuxguitar_app_view_component_table_TGTable : table
+  java_org_herac_tuxguitar_app_view_component_table_TGTableDividerListener --> java_org_herac_tuxguitar_app_view_component_table_TGTableHeader : leftColumn
+  java_org_herac_tuxguitar_app_view_component_table_TGTableDividerListener --> java_org_herac_tuxguitar_app_view_component_table_TGTableHeader : rightColumn
+  java_org_herac_tuxguitar_app_view_component_table_TGTableHeaderLabel ..|> java_org_herac_tuxguitar_app_view_component_table_TGTableHeader
+  java_org_herac_tuxguitar_app_view_component_table_TGTableHeaderMeasures --> java_org_herac_tuxguitar_app_view_component_table_TGTable : table
+  java_org_herac_tuxguitar_app_view_component_table_TGTableHeaderMeasures ..|> java_org_herac_tuxguitar_app_view_component_table_TGTableHeader
+  java_org_herac_tuxguitar_app_view_component_table_TGTableRow --> java_org_herac_tuxguitar_app_view_component_table_TGTable : table
+  java_org_herac_tuxguitar_app_view_component_table_TGTableRow --> java_org_herac_tuxguitar_app_view_component_table_TGTableCanvasPainter : paintListenerCanvas
+  java_org_herac_tuxguitar_app_view_component_table_TGTableRow --> java_org_herac_tuxguitar_app_view_component_table_TGTableRowButtonsCell : soloMute
+  java_org_herac_tuxguitar_app_view_component_table_TGTableRow --> java_org_herac_tuxguitar_app_view_component_table_TGTableRowTextCell : instrument
+  java_org_herac_tuxguitar_app_view_component_table_TGTableRow --> java_org_herac_tuxguitar_app_view_component_table_TGTableRowTextCell : name
+  java_org_herac_tuxguitar_app_view_component_table_TGTableRow --> java_org_herac_tuxguitar_app_view_component_table_TGTableRowTextCell : number
+  java_org_herac_tuxguitar_app_view_component_table_TGTableRowButtonsCell --|> java_org_herac_tuxguitar_app_view_component_table_TGTableRowCell
+  java_org_herac_tuxguitar_app_view_component_table_TGTableRowCell --> java_org_herac_tuxguitar_app_view_component_table_TGTableRow : row
+  java_org_herac_tuxguitar_app_view_component_table_TGTableRowLayout --> java_org_herac_tuxguitar_app_view_component_table_TGTableRow : row
+  java_org_herac_tuxguitar_app_view_component_table_TGTableRowTextCell --|> java_org_herac_tuxguitar_app_view_component_table_TGTableRowCell
+  java_org_herac_tuxguitar_app_view_component_table_TGTableViewer --> java_org_herac_tuxguitar_app_view_component_table_TGTable : table
+  java_org_herac_tuxguitar_app_view_component_table_TGTableViewer --> java_org_herac_tuxguitar_app_view_component_table_TGTableColorModel : colorModel

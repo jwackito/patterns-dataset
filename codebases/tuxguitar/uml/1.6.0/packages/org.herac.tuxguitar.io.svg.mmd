@@ -1,0 +1,158 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_svg_SVGColor["SVGColor"] {
+    -handle : UIColorModel
+    +SVGColor(red: int, green: int, blue: int)
+    +dispose()
+    +getBlue() int
+    +getGreen() int
+    +getHandle() UIColorModel
+    -getHexValue(value: int) String
+    +getRed() int
+    +isDisposed() boolean
+    +toHexString() String
+  }
+  class java_org_herac_tuxguitar_io_svg_SVGController["SVGController"] {
+    -tgLayout : TGLayoutVertical
+    -tgResourceBuffer : TGResourceBuffer
+    -tgResourceFactory : UIResourceFactory
+    -tgSong : TGSong
+    -tgSongManager : TGSongManager
+    -tgStyles : SVGStyles
+    +SVGController(tgStyles: SVGStyles)
+    +getResourceBuffer() TGResourceBuffer
+    +getResourceFactory() UIResourceFactory
+    +getSong() TGSong
+    +getSongManager() TGSongManager
+    +getStyles() TGLayoutStyles
+    +getTrackSelection() int
+    +isLoopEHeader(measureHeader: TGMeasureHeader) boolean
+    +isLoopSHeader(measureHeader: TGMeasureHeader) boolean
+    +isRunning(beat: TGBeat) boolean
+    +isRunning(measure: TGMeasure) boolean
+    +load(song: TGSong)
+    +write(svgBuffer: StringBuffer)
+  }
+  class java_org_herac_tuxguitar_io_svg_SVGFont["SVGFont"] {
+    -handle : UIFontModel
+    +SVGFont(name: String, height: float, bold: boolean, italic: boolean)
+    +dispose()
+    +getHeight() float
+    +getName() String
+    +isBold() boolean
+    +isDisposed() boolean
+    +isItalic() boolean
+  }
+  class java_org_herac_tuxguitar_io_svg_SVGImage["SVGImage"] {
+    -buffer : StringBuffer
+    -disposed : boolean
+    -height : float
+    -width : float
+    +SVGImage(width: float, height: float)
+    +applyTransparency(background: UIColor)
+    +createPainter() UIPainter
+    +dispose()
+    +getBuffer() StringBuffer
+    +getHeight() float
+    +getWidth() float
+    +isDisposed() boolean
+  }
+  class java_org_herac_tuxguitar_io_svg_SVGPainter["SVGPainter"] {
+    +SVG_THINNEST_LINE_WIDTH : float
+    -disposed : boolean
+    -svgBackground : SVGColor
+    -svgBuffer : StringBuffer
+    -svgFont : SVGFont
+    -svgForeground : SVGColor
+    -svgPath : StringBuffer
+    -svgPathStyle : int
+    -svgStrokeWidth : float
+    +SVGPainter(svgBuffer: StringBuffer)
+    +addCircle(x: float, y: float, w: float)
+    +addRectangle(x: float, y: float, width: float, height: float)
+    +closePath()
+    +cubicTo(cx1: float, cy1: float, cx2: float, cy2: float, x: float, y: float)
+    +dispose()
+    +drawImage(image: UIImage, srcX: float, srcY: float, srcWidth: float, srcHeight: float, destX: float, destY: float, destWidth: float, destHeight: float)
+    +drawImage(image: UIImage, x: float, y: float)
+    +drawString(string: String, x: float, y: float)
+    +getFMAscent() float
+    +getFMBaseLine() float
+    +getFMDescent() float
+    +getFMHeight() float
+    +getFMMiddleLine() float
+    +getFMTopLine() float
+    +getFMWidth(text: String) float
+    +getFontSize() float
+    +initPath()
+    +initPath(style: int)
+    +isDisposed() boolean
+    +lineTo(x: float, y: float)
+    +moveTo(x: float, y: float)
+    +setAdvanced(advanced: boolean)
+    +setAlpha(alpha: int)
+    +setAntialias(enabled: boolean)
+    +setBackground(color: UIColor)
+    +setFont(font: UIFont)
+    +setForeground(color: UIColor)
+    +setLineStyleDash()
+    +setLineStyleDashDot()
+    +setLineStyleDot()
+    +setLineStyleSolid()
+    +setLineWidth(width: float)
+  }
+  class java_org_herac_tuxguitar_io_svg_SVGResourceFactory["SVGResourceFactory"] {
+    +createColor(colorModel: UIColorModel) UIColor
+    +createColor(red: int, green: int, blue: int) UIColor
+    +createFont(fontModel: UIFontModel) UIFont
+    +createFont(name: String, height: float, bold: boolean, italic: boolean) UIFont
+    +createImage(inputStream: InputStream) UIImage
+    +createImage(width: float, height: float) UIImage
+  }
+  class java_org_herac_tuxguitar_io_svg_SVGSongWriter["SVGSongWriter"] {
+    +FILE_FORMAT : TGFileFormat
+    +SVGSongWriter()
+    +getFileFormat() TGFileFormat
+    +write(handle: TGSongWriterHandle)
+  }
+  class java_org_herac_tuxguitar_io_svg_SVGSongWriterPlugin["SVGSongWriterPlugin"] {
+    +MODULE_ID : String
+    +SVGSongWriterPlugin()
+    #createOutputStream(context: TGContext) TGSongWriter
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_svg_SVGStyles["SVGStyles"] {
+    -flags : int
+    -styles : TGLayoutStyles
+    -track : int
+    +SVGStyles()
+    +configure()
+    +configureWithDefaults()
+    +getFlags() int
+    +getStyles() TGLayoutStyles
+    +getTrack() int
+    +setFlags(flags: int)
+    +setTrack(track: int)
+  }
+  class java_org_herac_tuxguitar_io_svg_SVGStylesDialog["SVGStylesDialog"] {
+    -context : TGContext
+    +SVGStylesDialog(context: TGContext)
+    +configure(onSuccess: Runnable)
+    +configure(track: int, showScore: boolean, showTablature: boolean, showChordName: boolean, showChordDiagram: boolean)
+  }
+  class java_org_herac_tuxguitar_io_svg_SVGStylesHandler["SVGStylesHandler"] {
+    -context : TGContext
+    +SVGStylesHandler(context: TGContext)
+    +getFileFormat() TGFileFormat
+    +getMode() TGPersistenceSettingsMode
+    +handleSettings(context: TGSongStreamContext, callback: Runnable)
+  }
+  class java_org_herac_tuxguitar_io_svg_SVGStylesHandlerPlugin["SVGStylesHandlerPlugin"] {
+    +createSettingsHandler(context: TGContext) TGPersistenceSettingsHandler
+    +getModuleId() String
+  }
+  java_org_herac_tuxguitar_io_svg_SVGController --> java_org_herac_tuxguitar_io_svg_SVGStyles : tgStyles
+  java_org_herac_tuxguitar_io_svg_SVGPainter --> java_org_herac_tuxguitar_io_svg_SVGColor : svgBackground
+  java_org_herac_tuxguitar_io_svg_SVGPainter --> java_org_herac_tuxguitar_io_svg_SVGColor : svgForeground
+  java_org_herac_tuxguitar_io_svg_SVGPainter --> java_org_herac_tuxguitar_io_svg_SVGFont : svgFont
+  java_org_herac_tuxguitar_io_svg_SVGPainter --|> java_org_herac_tuxguitar_io_svg_SVGResourceFactory
+  java_org_herac_tuxguitar_io_svg_SVGStylesDialog --|> java_org_herac_tuxguitar_io_svg_SVGStyles

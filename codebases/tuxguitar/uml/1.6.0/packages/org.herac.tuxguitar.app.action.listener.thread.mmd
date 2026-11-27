@@ -1,0 +1,35 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_action_listener_thread_TGSyncThreadAction_6419cd83["TGSyncThreadAction"] {
+    <<abstract>>
+    -context : TGContext
+    +TGSyncThreadAction(context: TGContext)
+    +executeInterceptedAction(actionId: String, context: TGActionContext)
+    +getContext() TGContext
+    +isUiThread() boolean
+    +runInUiThread(id: String, context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_listener_thread_TGSyncThreadAction_c700ab4e["TGSyncThreadAction"] {
+    <<abstract>>
+    -context : TGContext
+    +TGSyncThreadAction(context: TGContext)
+    +executeInterceptedAction(actionId: String, context: TGActionContext)
+    +getContext() TGContext
+    +isUiThread() boolean
+    +runInUiThread(id: String, context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_listener_thread_TGSyncThreadInterceptor_a28fab40["TGSyncThreadInterceptor"] {
+    -actionIds : List<String>
+    +TGSyncThreadInterceptor(context: TGContext)
+    +addActionId(id: String)
+    +containsActionId(id: String) boolean
+    +intercept(id: String, context: TGActionContext) boolean
+    +removeActionId(id: String)
+  }
+  class java_org_herac_tuxguitar_app_action_listener_thread_TGSyncThreadInterceptor_f723291c["TGSyncThreadInterceptor"] {
+    -actionIds : List<String>
+    +TGSyncThreadInterceptor(context: TGContext)
+    +addActionId(id: String)
+    +containsActionId(id: String) boolean
+    +intercept(id: String, context: TGActionContext) boolean
+    +removeActionId(id: String)
+  }

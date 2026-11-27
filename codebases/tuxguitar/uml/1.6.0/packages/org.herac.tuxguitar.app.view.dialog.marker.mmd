@@ -1,0 +1,61 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_marker_TGMarkerEditor["TGMarkerEditor"] {
+    -MINIMUM_BUTTON_HEIGHT : float
+    -MINIMUM_BUTTON_WIDTH : float
+    -MINIMUM_CONTROL_WIDTH : float
+    -colorButton : UIButton
+    -colorButtonValue : UIColor
+    -context : TGViewContext
+    -dialog : UIWindow
+    -marker : TGMarker
+    -measureSpinner : UISpinner
+    -titleText : UITextField
+    +TGMarkerEditor(context: TGViewContext)
+    -createEditableMarker()
+    -disposeButtonColor()
+    -setButtonColor(factory: UIFactory)
+    +show()
+    -updateMarker()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_marker_TGMarkerEditorController["TGMarkerEditorController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_marker_TGMarkerList["TGMarkerList"] {
+    -buttonAdd : UIButton
+    -buttonClose : UIButton
+    -buttonDelete : UIButton
+    -buttonEdit : UIButton
+    -buttonGo : UIButton
+    -compositeButtons : UIPanel
+    -compositeTable : UIPanel
+    -context : TGContext
+    -dialog : UIWindow
+    -loadIconsProcess : TGProcess
+    -loadPropertiesProcess : TGProcess
+    -markers : List<TGMarker>
+    -table : UITable<TGMarker>
+    -updateProcess : TGProcess
+    -TGMarkerList(context: TGContext)
+    +addListeners()
+    +createSyncProcesses()
+    +dispose()
+    +fireUpdateProcess()
+    +getInstance(context: TGContext) TGMarkerList
+    #getSelectedMarker() TGMarker
+    +goToSelectedMarker()
+    +isDisposed() boolean
+    +loadIcons()
+    +loadProperties()
+    +loadProperties(layout: boolean)
+    #loadTableItems()
+    +openMarkerEditor(marker: TGMarker)
+    +processEvent(event: TGEvent)
+    +processUpdateEvent(event: TGEvent)
+    +removeListeners()
+    +removeMarker(marker: TGMarker)
+    +show(context: TGViewContext)
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_marker_TGMarkerListController["TGMarkerListController"] {
+    +toggleView(context: TGViewContext)
+  }

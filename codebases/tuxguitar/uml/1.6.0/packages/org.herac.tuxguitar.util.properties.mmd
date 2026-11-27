@@ -1,0 +1,67 @@
+classDiagram
+  class java_org_herac_tuxguitar_util_properties_TGProperties["TGProperties"] {
+    <<interface>>
+    +clear()
+    +getValue(key: String) String
+    +remove(key: String)
+    +setValue(key: String, value: String)
+    +update(newProperties: Properties)
+  }
+  class java_org_herac_tuxguitar_util_properties_TGPropertiesException["TGPropertiesException"] {
+    -serialVersionUID : long
+    +TGPropertiesException(cause: Throwable)
+    +TGPropertiesException(message: String)
+    +TGPropertiesException(message: String, cause: Throwable)
+  }
+  class java_org_herac_tuxguitar_util_properties_TGPropertiesFactory["TGPropertiesFactory"] {
+    <<interface>>
+    +createProperties() TGProperties
+  }
+  class java_org_herac_tuxguitar_util_properties_TGPropertiesManager["TGPropertiesManager"] {
+    -propertiesFactory : TGPropertiesFactory
+    -propertiesReaders : Map<String, TGPropertiesReader>
+    -propertiesWriters : Map<String, TGPropertiesWriter>
+    -TGPropertiesManager()
+    +addPropertiesReader(resource: String, propertiesReader: TGPropertiesReader)
+    +addPropertiesWriter(resource: String, propertiesWriter: TGPropertiesWriter)
+    +createProperties() TGProperties
+    +getInstance(context: TGContext) TGPropertiesManager
+    +getPropertiesFactory() TGPropertiesFactory
+    +readProperties(properties: TGProperties, resource: String, module: String)
+    +removePropertiesReader(resource: String)
+    +removePropertiesWriter(resource: String)
+    +setPropertiesFactory(propertiesFactory: TGPropertiesFactory)
+    +writeProperties(properties: TGProperties, resource: String, module: String)
+  }
+  class java_org_herac_tuxguitar_util_properties_TGPropertiesReader["TGPropertiesReader"] {
+    <<interface>>
+    +readProperties(properties: TGProperties, module: String)
+  }
+  class java_org_herac_tuxguitar_util_properties_TGPropertiesUtil["TGPropertiesUtil"] {
+    -ARRAY_SEPARATOR : String
+    +getBooleanValue(properties: TGProperties, key: String) boolean
+    +getBooleanValue(properties: TGProperties, key: String, defaultValue: boolean) boolean
+    +getDoubleValue(properties: TGProperties, key: String) double
+    +getDoubleValue(properties: TGProperties, key: String, defaultValue: double) double
+    +getFloatArrayValue(properties: TGProperties, key: String) float[]
+    +getFloatArrayValue(properties: TGProperties, key: String, defaultValue: float[]) float[]
+    +getFloatValue(properties: TGProperties, key: String) float
+    +getFloatValue(properties: TGProperties, key: String, defaultValue: float) float
+    +getIntegerValue(properties: TGProperties, key: String) int
+    +getIntegerValue(properties: TGProperties, key: String, defaultValue: int) int
+    +getStringValue(properties: TGProperties, key: String) String
+    +getStringValue(properties: TGProperties, key: String, defaultValue: String) String
+    +setValue(properties: TGProperties, key: String, value: String)
+    +setValue(properties: TGProperties, key: String, value: boolean)
+    +setValue(properties: TGProperties, key: String, value: double)
+    +setValue(properties: TGProperties, key: String, value: float)
+    +setValue(properties: TGProperties, key: String, value: int)
+    +setValue(properties: TGProperties, key: String, values: float[])
+  }
+  class java_org_herac_tuxguitar_util_properties_TGPropertiesWriter["TGPropertiesWriter"] {
+    <<interface>>
+    +writeProperties(properties: TGProperties, module: String)
+  }
+  java_org_herac_tuxguitar_util_properties_TGPropertiesManager --> java_org_herac_tuxguitar_util_properties_TGPropertiesFactory : propertiesFactory
+  java_org_herac_tuxguitar_util_properties_TGPropertiesManager --> java_org_herac_tuxguitar_util_properties_TGPropertiesReader : propertiesReaders
+  java_org_herac_tuxguitar_util_properties_TGPropertiesManager --> java_org_herac_tuxguitar_util_properties_TGPropertiesWriter : propertiesWriters
