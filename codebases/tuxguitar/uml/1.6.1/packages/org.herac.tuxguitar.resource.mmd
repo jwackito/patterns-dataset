@@ -1,0 +1,38 @@
+classDiagram
+  class java_org_herac_tuxguitar_resource_TGResourceBundle["TGResourceBundle"] {
+    -locale : Locale
+    -properties : Properties
+    +TGResourceBundle(locale: Locale, properties: Properties)
+    +getBundle(context: TGContext, baseName: String, locale: Locale) TGResourceBundle
+    +getLocale() Locale
+    +getString(key: String) String
+    -loadResources(context: TGContext, name: String, p: Properties)
+    +setLocale(locale: Locale)
+  }
+  class java_org_herac_tuxguitar_resource_TGResourceException["TGResourceException"] {
+    -serialVersionUID : long
+    +TGResourceException()
+    +TGResourceException(cause: Throwable)
+    +TGResourceException(message: String)
+    +TGResourceException(message: String, cause: Throwable)
+  }
+  class java_org_herac_tuxguitar_resource_TGResourceLoader["TGResourceLoader"] {
+    <<interface>>
+    ~getResource(name: String) URL
+    ~getResourceAsStream(name: String) InputStream
+    ~getResources(name: String) Enumeration<URL>
+    ~loadClass(name: String) Class<T>
+  }
+  class java_org_herac_tuxguitar_resource_TGResourceManager["TGResourceManager"] {
+    -resourceLoader : TGResourceLoader
+    -TGResourceManager()
+    +getInstance(context: TGContext) TGResourceManager
+    +getResource(name: String) URL
+    +getResourceAsStream(name: String) InputStream
+    +getResourceLoader() TGResourceLoader
+    +getResources(name: String) Enumeration<URL>
+    +loadClass(name: String) Class<T>
+    +setResourceLoader(resourceLoader: TGResourceLoader)
+  }
+  java_org_herac_tuxguitar_resource_TGResourceManager --> java_org_herac_tuxguitar_resource_TGResourceLoader : resourceLoader
+  java_org_herac_tuxguitar_resource_TGResourceManager ..|> java_org_herac_tuxguitar_resource_TGResourceLoader

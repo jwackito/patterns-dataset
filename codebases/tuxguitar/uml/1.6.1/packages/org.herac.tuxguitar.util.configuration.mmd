@@ -1,0 +1,33 @@
+classDiagram
+  class java_org_herac_tuxguitar_util_configuration_TGConfigManager["TGConfigManager"] {
+    +RESOURCE : String
+    -context : TGContext
+    -module : String
+    -properties : TGProperties
+    +TGConfigManager(context: TGContext, module: String)
+    +clear()
+    +getBooleanValue(key: String) boolean
+    +getBooleanValue(key: String, defaultValue: boolean) boolean
+    +getContext() TGContext
+    +getDoubleValue(key: String) double
+    +getDoubleValue(key: String, defaultValue: double) double
+    +getFloatArrayValue(key: String) float[]
+    +getFloatArrayValue(key: String, defaultValue: float[]) float[]
+    +getFloatValue(key: String) float
+    +getFloatValue(key: String, defaultValue: float) float
+    +getIntegerValue(key: String) int
+    +getIntegerValue(key: String, defaultValue: int) int
+    +getProperties() TGProperties
+    +getStringValue(key: String) String
+    +getStringValue(key: String, defaultValue: String) String
+    +initialize()
+    +load()
+    +remove(key: String)
+    +save()
+    +setValue(key: String, value: String)
+    +setValue(key: String, value: boolean)
+    +setValue(key: String, value: double)
+    +setValue(key: String, value: float)
+    +setValue(key: String, value: float[])
+    +setValue(key: String, value: int)
+  }

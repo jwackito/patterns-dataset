@@ -1,0 +1,38 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_action_channel_TGAddChannelAction["TGAddChannelAction"] {
+    +NAME : String
+    +TGAddChannelAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_channel_TGAddNewChannelAction["TGAddNewChannelAction"] {
+    +NAME : String
+    +TGAddNewChannelAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_channel_TGRemoveChannelAction["TGRemoveChannelAction"] {
+    +NAME : String
+    +TGRemoveChannelAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_channel_TGSetChannelsAction["TGSetChannelsAction"] {
+    +ATTRIBUTE_CHANNELS : String
+    +NAME : String
+    +TGSetChannelsAction(context: TGContext)
+    #processAction(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_channel_TGUpdateChannelAction["TGUpdateChannelAction"] {
+    +ATTRIBUTE_BALANCE : String
+    +ATTRIBUTE_BANK : String
+    +ATTRIBUTE_CHORUS : String
+    +ATTRIBUTE_NAME : String
+    +ATTRIBUTE_PARAMETERS : String
+    +ATTRIBUTE_PHASER : String
+    +ATTRIBUTE_PROGRAM : String
+    +ATTRIBUTE_REVERB : String
+    +ATTRIBUTE_TREMOLO : String
+    +ATTRIBUTE_VOLUME : String
+    +NAME : String
+    +TGUpdateChannelAction(context: TGContext)
+    -findAttribute(context: TGActionContext, attribute: String, defaultValue: Object) Object
+    #processAction(context: TGActionContext)
+  }

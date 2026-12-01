@@ -1,0 +1,70 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_swt_menu_SWTMenu["SWTMenu"] {
+    -menuItems : List<UIMenuItem>
+    +SWTMenu(shell: Shell, style: int)
+    +append(item: UIMenuItem) T
+    +createActionItem() UIMenuActionItem
+    +createCheckItem() UIMenuCheckableItem
+    +createRadioItem() UIMenuCheckableItem
+    +createSeparator() UIComponent
+    +createSubMenuItem() UIMenuSubMenuItem
+    +dispose()
+    +dispose(item: SWTMenuItem)
+    +getItem(index: int) UIMenuItem
+    +getItemCount() Integer
+    +getItems() List<UIMenuItem>
+    +isDisposed() boolean
+  }
+  class java_org_herac_tuxguitar_ui_swt_menu_SWTMenuActionItem["SWTMenuActionItem"] {
+    -selectionListener : SWTSelectionListenerManager
+    +SWTMenuActionItem(item: MenuItem, parent: SWTMenu)
+    +addSelectionListener(listener: UISelectionListener)
+    +removeSelectionListener(listener: UISelectionListener)
+  }
+  class java_org_herac_tuxguitar_ui_swt_menu_SWTMenuBar["SWTMenuBar"] {
+    +SWTMenuBar(window: SWTWindow)
+  }
+  class java_org_herac_tuxguitar_ui_swt_menu_SWTMenuCheckableItem["SWTMenuCheckableItem"] {
+    +SWTMenuCheckableItem(item: MenuItem, parent: SWTMenu)
+    +isChecked() boolean
+    +setChecked(checked: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_swt_menu_SWTMenuItem["SWTMenuItem"] {
+    -image : UIImage
+    -keyCombination : UIKeyCombination
+    -parent : SWTMenu
+    +SWTMenuItem(item: MenuItem, parent: SWTMenu)
+    +dispose()
+    +getImage() UIImage
+    +getKeyCombination() UIKeyCombination
+    +getParent() SWTMenu
+    +getText() String
+    +isDisposed() boolean
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+    +setImage(image: UIImage)
+    +setKeyCombination(keyCombination: UIKeyCombination)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_swt_menu_SWTMenuSubMenuItem["SWTMenuSubMenuItem"] {
+    -subMenu : SWTMenu
+    +SWTMenuSubMenuItem(item: MenuItem, parent: SWTMenu)
+    +getMenu() UIMenu
+  }
+  class java_org_herac_tuxguitar_ui_swt_menu_SWTPopupMenu["SWTPopupMenu"] {
+    -menuListener : SWTMenuListenerManager
+    +SWTPopupMenu(shell: Shell)
+    +SWTPopupMenu(window: SWTWindow)
+    +addMenuHideListener(listener: UIMenuHideListener)
+    +addMenuShowListener(listener: UIMenuShowListener)
+    +open(position: UIPosition)
+    +removeMenuHideListener(listener: UIMenuHideListener)
+    +removeMenuShowListener(listener: UIMenuShowListener)
+  }
+  java_org_herac_tuxguitar_ui_swt_menu_SWTMenuActionItem --|> java_org_herac_tuxguitar_ui_swt_menu_SWTMenuItem
+  java_org_herac_tuxguitar_ui_swt_menu_SWTMenuBar --|> java_org_herac_tuxguitar_ui_swt_menu_SWTMenu
+  java_org_herac_tuxguitar_ui_swt_menu_SWTMenuCheckableItem --|> java_org_herac_tuxguitar_ui_swt_menu_SWTMenuActionItem
+  java_org_herac_tuxguitar_ui_swt_menu_SWTMenuItem --> java_org_herac_tuxguitar_ui_swt_menu_SWTMenu : parent
+  java_org_herac_tuxguitar_ui_swt_menu_SWTMenuSubMenuItem --> java_org_herac_tuxguitar_ui_swt_menu_SWTMenu : subMenu
+  java_org_herac_tuxguitar_ui_swt_menu_SWTMenuSubMenuItem --|> java_org_herac_tuxguitar_ui_swt_menu_SWTMenuItem
+  java_org_herac_tuxguitar_ui_swt_menu_SWTPopupMenu --|> java_org_herac_tuxguitar_ui_swt_menu_SWTMenu

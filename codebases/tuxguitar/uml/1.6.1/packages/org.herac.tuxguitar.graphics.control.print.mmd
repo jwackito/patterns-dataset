@@ -1,0 +1,129 @@
+classDiagram
+  class java_org_herac_tuxguitar_graphics_control_print_TGPrintController["TGPrintController"] {
+    -resourceBuffer : TGResourceBuffer
+    -resourceFactory : UIResourceFactory
+    -song : TGSong
+    -songManager : TGSongManager
+    -styles : TGLayoutStyles
+    +TGPrintController(song: TGSong, songManager: TGSongManager, resourceFactory: UIResourceFactory, styles: TGLayoutStyles)
+    +getResourceBuffer() TGResourceBuffer
+    +getResourceFactory() UIResourceFactory
+    +getSong() TGSong
+    +getSongManager() TGSongManager
+    +getStyles() TGLayoutStyles
+    +getTrackSelection() int
+    +isLoopEHeader(measureHeader: TGMeasureHeader) boolean
+    +isLoopSHeader(measureHeader: TGMeasureHeader) boolean
+    +isRunning(beat: TGBeat) boolean
+    +isRunning(measure: TGMeasure) boolean
+  }
+  class java_org_herac_tuxguitar_graphics_control_print_TGPrintDocument["TGPrintDocument"] {
+    <<interface>>
+    ~finish()
+    ~getMargins() UIInset
+    ~getPainter() UIPainter
+    ~getSize() UISize
+    ~isPaintable(page: int) boolean
+    ~isTransparentBackground() boolean
+    ~pageFinish()
+    ~pageStart()
+    ~start()
+  }
+  class java_org_herac_tuxguitar_graphics_control_print_TGPrintLayout["TGPrintLayout"] {
+    -document : TGPrintDocument
+    -page : int
+    -settings : TGPrintSettings
+    -songAuthorFont : UIFont
+    -songNameFont : UIFont
+    -trackNameFont : UIFont
+    +TGPrintLayout(controller: TGController, settings: TGPrintSettings)
+    -addToTempLine(line: TempLine, ts: TGTrackSpacing, measure: TGMeasureImpl, measureIdx: int)
+    -closePage()
+    +disposeLayout()
+    +fillBackground(painter: UIPainter)
+    +fillBackground(painter: UIPainter, area: UIRectangle)
+    -getBottom(painter: UIPainter, text: String) float
+    -getCenter(painter: UIPainter, text: String) float
+    +getMaxHeight() float
+    +getMaxWidth() float
+    +getMode() int
+    -getRight(painter: UIPainter, text: String) float
+    -getSkippedBeats(track: TGTrack) int
+    +getSongAuthorFont() UIFont
+    +getSongNameFont() UIFont
+    -getTempLines(track: TGTrack, fromIndex: int, ts: TGTrackSpacing) TempLine
+    +getTrackNameFont() UIFont
+    +isFirstMeasure(mh: TGMeasureHeader) boolean
+    +isLastMeasure(mh: TGMeasureHeader) boolean
+    +isPlayModeEnabled() boolean
+    -makeDocument()
+    +makeDocument(document: TGPrintDocument)
+    -openPage()
+    -paintFooter(painter: UIPainter)
+    +paintHeader(painter: UIPainter, track: TGTrack) float
+    +paintLine(track: TGTrackImpl, line: TempLine, painter: UIPainter, fromX: float, fromY: float, ts: TGTrackSpacing)
+    +paintSong(painter: UIPainter, clientArea: UIRectangle, fromX: float, fromY: float)
+  }
+  class java_org_herac_tuxguitar_graphics_control_print_TGPrintLayout_TempLine["TGPrintLayout.TempLine"] {
+    #fullLine : boolean
+    #lastIndex : int
+    #maxY : float
+    #measures : List<Integer>
+    #minY : float
+    #tempWith : float
+    +TempLine()
+    +addMeasure(index: int)
+  }
+  class java_org_herac_tuxguitar_graphics_control_print_TGPrintPainter["TGPrintPainter"] {
+    -handle : UIPainter
+    +TGPrintPainter()
+    +addCircle(x: float, y: float, width: float)
+    +addRectangle(x: float, y: float, width: float, height: float)
+    +closePath()
+    +cubicTo(arg0: float, arg1: float, arg2: float, arg3: float, arg4: float, arg5: float)
+    +dispose()
+    +drawImage(image: UIImage, srcX: float, srcY: float, srcWidth: float, srcHeight: float, destX: float, destY: float, destWidth: float, destHeight: float)
+    +drawImage(image: UIImage, x: float, y: float)
+    +drawString(string: String, x: float, y: float)
+    +getFMBaseLine() float
+    +getFMHeight() float
+    +getFMMiddleLine() float
+    +getFMTopLine() float
+    +getFMWidth(text: String) float
+    +getFontSize() float
+    +initPath()
+    +initPath(style: int)
+    +isDisposed() boolean
+    +lineTo(arg0: float, arg1: float)
+    +moveTo(arg0: float, arg1: float)
+    +setAlpha(alpha: int)
+    +setAntialias(enabled: boolean)
+    +setBackground(color: UIColor)
+    +setFont(font: UIFont)
+    +setForeground(color: UIColor)
+    +setHandle(handle: UIPainter)
+    +setLineStyleDash()
+    +setLineStyleDashDot()
+    +setLineStyleDot()
+    +setLineStyleSolid()
+    +setLineWidth(lineWidth: float)
+  }
+  class java_org_herac_tuxguitar_graphics_control_print_TGPrintSettings["TGPrintSettings"] {
+    +ALL_TRACKS : int
+    -fromMeasure : int
+    -style : int
+    -toMeasure : int
+    -trackNumber : int
+    +TGPrintSettings()
+    +TGPrintSettings(trackNumber: int, fromMeasure: int, toMeasure: int, style: int)
+    +getFromMeasure() int
+    +getStyle() int
+    +getToMeasure() int
+    +getTrackNumber() int
+    +setFromMeasure(fromMeasure: int)
+    +setStyle(style: int)
+    +setToMeasure(toMeasure: int)
+    +setTrackNumber(trackNumber: int)
+  }
+  java_org_herac_tuxguitar_graphics_control_print_TGPrintLayout --> java_org_herac_tuxguitar_graphics_control_print_TGPrintDocument : document
+  java_org_herac_tuxguitar_graphics_control_print_TGPrintLayout --> java_org_herac_tuxguitar_graphics_control_print_TGPrintSettings : settings

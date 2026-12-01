@@ -1,0 +1,163 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_lilypond_LilypondOutputStream["LilypondOutputStream"] {
+    -INDENT : String
+    -LILYPOND_FLAT_NOTES : String[]
+    -LILYPOND_KEY_SIGNATURES : String[]
+    -LILYPOND_SHARP_NOTES : String[]
+    -MAX_PITCH : int
+    -manager : TGSongManager
+    -settings : LilypondSettings
+    -temp : LilypondTempData
+    -writer : PrintWriter
+    +LilypondOutputStream(stream: OutputStream, settings: LilypondSettings)
+    -addBeat(key: int, beat: TGBeat, voice: TGVoice)
+    -addClef(clef: int, indent: int)
+    -addCommands()
+    -addComponents(measure: TGMeasure, vIndex: int)
+    -addDuration(duration: TGDuration)
+    -addEffectsBeforeBeat(voice: TGVoice)
+    -addEffectsBeforeNote(note: TGNote)
+    -addEffectsOnBeat(voice: TGVoice)
+    -addEffectsOnDuration(voice: TGVoice)
+    -addEffectsOnNote(effect: TGNoteEffect)
+    -addFunctions()
+    -addHeader(song: TGSong, instrument: String, indent: int)
+    -addKey(keySignature: int, value: int)
+    -addKeySignature(keySignature: int, indent: int)
+    -addLayout()
+    -addLyrics(track: TGTrack, id: String)
+    -addMeasure(song: TGSong, measure: TGMeasure, previous: TGMeasure, voice: int, indent: int, isLast: boolean)
+    -addMeasureComponents(measure: TGMeasure, voice: int, indent: int)
+    -addMeasureVoice(measure: TGMeasure, voice: int, force: boolean, indent: int)
+    -addMusic(song: TGSong, track: TGTrack, id: String)
+    -addOttava(ottava: int)
+    -addPaper(song: TGSong)
+    -addRepeatAlternativeClose(indent: int)
+    -addRepeatAlternativeOpen(indent: int)
+    -addRepeatClose(indent: int)
+    -addRepeatOpen(song: TGSong, measure: TGMeasureHeader, indent: int)
+    -addScoreStaff(track: TGTrack, id: String)
+    -addSong(song: TGSong)
+    -addSongDefinitions(song: TGSong)
+    -addStaffGroup(track: TGTrack, id: String)
+    -addString(string: int)
+    -addTabStaff(track: TGTrack, id: String)
+    -addTempo(tempo: TGTempo, indent: int)
+    -addTimeSignature(ts: TGTimeSignature, indent: int)
+    -addTrackTitleOnGroup(song: TGSong) boolean
+    -addVersion()
+    -checkRepeatCount(song: TGSong, header: TGMeasureHeader)
+    -getLilypondBoolean(value: boolean) String
+    -getLilypondChordFret(value: int) String
+    -getLilypondDuration(value: TGDuration) String
+    -getLilypondKey(keySignature: int, value: int) String
+    -getLilypondPitch(value: int) String
+    -getLilypondTuning(track: TGTrack) String
+    -getLilypondVoice(voice: int) String
+    -hasMultipleVoices(measure: TGMeasure) boolean
+    -indent(level: int) String
+    -isAnyTiedTo(note: TGNote) boolean
+    -isVoiceAvailable(measure: TGMeasure, voice: int) boolean
+    -isVoiceAvailable(track: TGTrack, voice: int) boolean
+    -toBase26(value: int) String
+    -trackID(index: int, suffix: String) String
+    -trackVoiceID(index: int, prefix: String, suffix: String) String
+    +writeSong(song: TGSong)
+  }
+  class java_org_herac_tuxguitar_io_lilypond_LilypondOutputStream_LilypondTempData["LilypondOutputStream.LilypondTempData"] {
+    -divisionTypeOpen : boolean
+    -multipleVoices : boolean
+    -repeatAlternativeNumber : int
+    -repeatAlternativeOpen : boolean
+    -repeatCount : int
+    -repeatOpen : boolean
+    -skippedLyricBeats : List<String>
+    #LilypondTempData()
+    +addSkippedLyricBeat(duration: String)
+    +getRepeatAlternativeNumber() int
+    +getRepeatCount() int
+    +getSkippedLyricBeats() List<String>
+    +isDivisionTypeOpen() boolean
+    +isMultipleVoices() boolean
+    +isRepeatAlternativeOpen() boolean
+    +isRepeatOpen() boolean
+    +reset()
+    +setDivisionTypeOpen(divisionTypeOpen: boolean)
+    +setMultipleVoices(multipleVoices: boolean)
+    +setRepeatAlternativeNumber(repeatAlternativeNumber: int)
+    +setRepeatAlternativeOpen(repeatAlternativeOpen: boolean)
+    +setRepeatCount(repeatCount: int)
+    +setRepeatOpen(repeatOpen: boolean)
+  }
+  class java_org_herac_tuxguitar_io_lilypond_LilypondSettings["LilypondSettings"] {
+    +ALL_TRACKS : int
+    +FIRST_MEASURE : int
+    +LAST_MEASURE : int
+    -chordDiagramEnabled : boolean
+    -lilypondVersion : String
+    -lyricsEnabled : boolean
+    -measureFrom : int
+    -measureTo : int
+    -scoreEnabled : boolean
+    -tablatureEnabled : boolean
+    -textEnabled : boolean
+    -track : int
+    -trackGroupEnabled : boolean
+    -trackNameEnabled : boolean
+    +LilypondSettings()
+    +check()
+    +getDefaults() LilypondSettings
+    +getLilypondVersion() String
+    +getMeasureFrom() int
+    +getMeasureTo() int
+    +getTrack() int
+    +isChordDiagramEnabled() boolean
+    +isLyricsEnabled() boolean
+    +isScoreEnabled() boolean
+    +isTablatureEnabled() boolean
+    +isTextEnabled() boolean
+    +isTrackGroupEnabled() boolean
+    +isTrackNameEnabled() boolean
+    +setChordDiagramEnabled(chordDiagramEnabled: boolean)
+    +setLilypondVersion(lilypondVersion: String)
+    +setLyricsEnabled(lyricsEnabled: boolean)
+    +setMeasureFrom(measureFrom: int)
+    +setMeasureTo(measureTo: int)
+    +setScoreEnabled(scoreEnabled: boolean)
+    +setTablatureEnabled(tablatureEnabled: boolean)
+    +setTextEnabled(textEnabled: boolean)
+    +setTrack(track: int)
+    +setTrackGroupEnabled(trackGroupEnabled: boolean)
+    +setTrackNameEnabled(trackNameEnabled: boolean)
+  }
+  class java_org_herac_tuxguitar_io_lilypond_LilypondSettingsDialog["LilypondSettingsDialog"] {
+    -context : TGContext
+    -song : TGSong
+    +LilypondSettingsDialog(context: TGContext, song: TGSong)
+    +open(settings: LilypondSettings, onSuccess: Runnable)
+  }
+  class java_org_herac_tuxguitar_io_lilypond_LilypondSettingsHandler["LilypondSettingsHandler"] {
+    -context : TGContext
+    +LilypondSettingsHandler(context: TGContext)
+    +getFileFormat() TGFileFormat
+    +getMode() TGPersistenceSettingsMode
+    +handleSettings(context: TGSongStreamContext, callback: Runnable)
+  }
+  class java_org_herac_tuxguitar_io_lilypond_LilypondSettingsHandlerPlugin["LilypondSettingsHandlerPlugin"] {
+    +createSettingsHandler(context: TGContext) TGPersistenceSettingsHandler
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_lilypond_LilypondSongWriter["LilypondSongWriter"] {
+    +FILE_FORMAT : TGFileFormat
+    +LilypondSongWriter()
+    +getFileFormat() TGFileFormat
+    +write(handle: TGSongWriterHandle)
+  }
+  class java_org_herac_tuxguitar_io_lilypond_LilypondSongWriterPlugin["LilypondSongWriterPlugin"] {
+    +MODULE_ID : String
+    +LilypondSongWriterPlugin()
+    #createOutputStream(context: TGContext) TGSongWriter
+    +getModuleId() String
+  }
+  java_org_herac_tuxguitar_io_lilypond_LilypondOutputStream --> java_org_herac_tuxguitar_io_lilypond_LilypondOutputStream_LilypondTempData : temp
+  java_org_herac_tuxguitar_io_lilypond_LilypondOutputStream --> java_org_herac_tuxguitar_io_lilypond_LilypondSettings : settings

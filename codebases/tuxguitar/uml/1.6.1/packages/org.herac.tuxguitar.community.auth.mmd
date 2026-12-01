@@ -1,0 +1,30 @@
+classDiagram
+  class java_org_herac_tuxguitar_community_auth_TGCommunityAuth["TGCommunityAuth"] {
+    -STRING_SEPARATOR : String
+    -authCode : String
+    -password : String
+    -username : String
+    +TGCommunityAuth()
+    +getAuthCode() String
+    +getPassword() String
+    +getUsername() String
+    +isEmpty() boolean
+    +load(config: TGConfigManager)
+    +save(config: TGConfigManager)
+    +setPassword(password: String)
+    +setUsername(username: String)
+    +update()
+  }
+  class java_org_herac_tuxguitar_community_auth_TGCommunityAuthDialog["TGCommunityAuthDialog"] {
+    -auth : TGCommunityAuth
+    -context : TGContext
+    -onCancel : Runnable
+    -onSuccess : Runnable
+    +TGCommunityAuthDialog(context: TGContext, onSuccess: Runnable, onCancel: Runnable)
+    +getContext() TGContext
+    +onFinish(dialog: UIWindow, runnable: Runnable)
+    +open()
+    +open(parent: UIWindow)
+    +update(username: String, password: String)
+  }
+  java_org_herac_tuxguitar_community_auth_TGCommunityAuthDialog --> java_org_herac_tuxguitar_community_auth_TGCommunityAuth : auth

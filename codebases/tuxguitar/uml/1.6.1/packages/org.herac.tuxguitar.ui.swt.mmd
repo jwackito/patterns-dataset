@@ -1,0 +1,114 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_swt_SWTApplication["SWTApplication"] {
+    -appearance : UIAppearance
+    -factory : UIFactory
+    +SWTApplication(name: String)
+    -createDisplay(name: String) Display
+    +dispose()
+    +getAppearance() UIAppearance
+    +getDisplay() Display
+    +getFactory() UIFactory
+    +isDisposed() boolean
+    +isInUiThread() boolean
+    +openUrl(url: URL)
+    +runInUiThread(runnable: Runnable)
+    +start(runnable: Runnable)
+  }
+  class java_org_herac_tuxguitar_ui_swt_SWTApplicationFactory["SWTApplicationFactory"] {
+    +createApplication(name: String) UIApplication
+  }
+  class java_org_herac_tuxguitar_ui_swt_SWTComponent["SWTComponent"] {
+    <<abstract>>
+    -component : T
+    -data : Map<String, Object>
+    +SWTComponent(component: T)
+    +getControl() T
+    +getData() Map<String, Object>
+    +getData(key: String) Data
+    +setData(key: String, data: Data)
+  }
+  class java_org_herac_tuxguitar_ui_swt_SWTEnvironment["SWTEnvironment"] {
+    -PLATFORM_COCOA : String
+    -PLATFORM_GTK : String
+    -PLATFORM_WIN32 : String
+    -defaultFontName : String
+    -display : Display
+    -dropDownSelectAlternative : String
+    -horizontalScaleAlternative : String
+    -instance : SWTEnvironment
+    -knobAlternative : String
+    -toolItemResizeAvailable : Boolean
+    -verticalScaleAlternative : String
+    -SWTEnvironment()
+    +getDefaultFontName() String
+    +getDropDownSelectAlternative() String
+    +getEnvValue(property: String) String
+    +getHorizontalScaleAlternative() String
+    +getInstance() SWTEnvironment
+    +getKnobAlternative() String
+    +getToolItemWidth(control: ToolItem) int
+    +getVerticalScaleAlternative() String
+    +isToolItemResizeAvailable() boolean
+    +start(display: Display)
+  }
+  class java_org_herac_tuxguitar_ui_swt_SWTFactory["SWTFactory"] {
+    -display : Display
+    -resourceFactory : UIResourceFactory
+    +SWTFactory(display: Display)
+    +createBrowser(parent: UIWindow) UIBrowser
+    +createButton(parent: UIContainer) UIButton
+    +createCanvas(parent: UIContainer, bordered: boolean) UICanvas
+    +createCheckBox(parent: UIContainer) UICheckBox
+    +createCheckTable(parent: UIContainer, headerVisible: boolean) UICheckTable<T>
+    +createColor(model: UIColorModel) UIColor
+    +createColor(red: int, green: int, blue: int) UIColor
+    +createColorChooser(parent: UIWindow) UIColorChooser
+    +createDirectoryChooser(parent: UIWindow) UIDirectoryChooser
+    +createDropDownSelect(parent: UIContainer) UIDropDownSelect<T>
+    +createFont(model: UIFontModel) UIFont
+    +createFont(name: String, height: float, bold: boolean, italic: boolean) UIFont
+    +createFontChooser(parent: UIWindow) UIFontChooser
+    +createHorizontalDivider(parent: UIContainer) UIDivider
+    +createHorizontalScale(parent: UIContainer) UIScale
+    +createHorizontalSeparator(parent: UIContainer) UISeparator
+    +createHorizontalSlider(parent: UIContainer) UISlider
+    +createHorizontalToolBar(parent: UIContainer) UIToolBar
+    +createImage(inputStream: InputStream) UIImage
+    +createImage(width: float, height: float) UIImage
+    +createImageView(parent: UIContainer) UIImageView
+    +createIndeterminateProgressBar(parent: UIContainer) UIIndeterminateProgressBar
+    +createKnob(parent: UIContainer) UIKnob
+    +createLabel(parent: UIContainer) UILabel
+    +createLegendPanel(parent: UIContainer) UILegendPanel
+    +createLinkLabel(parent: UIContainer) UILinkLabel
+    +createListBoxSelect(parent: UIContainer) UIListBoxSelect<T>
+    +createMenuBar(parent: UIWindow) UIMenuBar
+    +createOpenFileChooser(parent: UIWindow) UIFileChooser
+    +createPanel(parent: UIContainer, bordered: boolean) UIPanel
+    +createPasswordField(parent: UIContainer) UIPasswordField
+    +createPopupMenu(parent: UIWindow) UIPopupMenu
+    +createPrinterChooser(parent: UIWindow) UIPrinterChooser
+    +createProgressBar(parent: UIContainer) UIProgressBar
+    +createRadioButton(parent: UIContainer) UIRadioButton
+    +createReadOnlyTextBox(parent: UIContainer, vScroll: boolean, hScroll: boolean) UIReadOnlyTextBox
+    +createReadOnlyTextField(parent: UIContainer) UIReadOnlyTextField
+    +createSaveFileChooser(parent: UIWindow) UIFileChooser
+    +createScrollBarPanel(parent: UIContainer, vScroll: boolean, hScroll: boolean, bordered: boolean) UIScrollBarPanel
+    +createSpinner(parent: UIContainer) UISpinner
+    +createSplashWindow() UISplashWindow
+    +createTabFolder(parent: UIContainer, showClose: boolean) UITabFolder
+    +createTable(parent: UIContainer, headerVisible: boolean) UITable<T>
+    +createTextArea(parent: UIContainer, vScroll: boolean, hScroll: boolean) UITextArea
+    +createTextField(parent: UIContainer) UITextField
+    +createToggleButton(parent: UIContainer) UIToggleButton
+    +createVerticalDivider(parent: UIContainer) UIDivider
+    +createVerticalScale(parent: UIContainer) UIScale
+    +createVerticalSeparator(parent: UIContainer) UISeparator
+    +createVerticalSlider(parent: UIContainer) UISlider
+    +createVerticalToolBar(parent: UIContainer) UIToolBar
+    +createWindow() UIWindow
+    +createWindow(parent: UIWindow, modal: boolean, resizable: boolean) UIWindow
+    +createWrapLabel(parent: UIContainer) UIWrapLabel
+  }
+  java_org_herac_tuxguitar_ui_swt_SWTApplication --|> java_org_herac_tuxguitar_ui_swt_SWTComponent
+  java_org_herac_tuxguitar_ui_swt_SWTEnvironment --> java_org_herac_tuxguitar_ui_swt_SWTEnvironment : instance

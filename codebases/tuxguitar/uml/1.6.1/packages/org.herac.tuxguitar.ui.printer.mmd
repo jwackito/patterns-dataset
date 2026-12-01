@@ -1,0 +1,19 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_printer_UIPrinter["UIPrinter"] {
+    <<interface>>
+    ~createJob(name: String) UIPrinterJob
+    ~getBounds() UIRectangle
+    ~getDpiFontScale() Float
+    ~getDpiScale() Float
+    ~getEndPage() Integer
+    ~getResourceFactory() UIResourceFactory
+    ~getStartPage() Integer
+  }
+  class java_org_herac_tuxguitar_ui_printer_UIPrinterJob["UIPrinterJob"] {
+    <<interface>>
+    ~createPage() UIPrinterPage
+  }
+  class java_org_herac_tuxguitar_ui_printer_UIPrinterPage["UIPrinterPage"] {
+    <<interface>>
+    ~getPainter() UIPainter
+  }

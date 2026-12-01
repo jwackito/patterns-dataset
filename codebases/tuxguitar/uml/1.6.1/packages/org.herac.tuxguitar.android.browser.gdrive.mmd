@@ -1,0 +1,108 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_browser_gdrive_TGDriveBrowser["TGDriveBrowser"] {
+    -ROOT_FOLDER : String
+    -context : TGContext
+    -drive : Drive
+    -folder : TGDriveBrowserFile
+    -httpTransport : HttpTransport
+    -settings : TGDriveBrowserSettings
+    +TGDriveBrowser(context: TGContext, settings: TGDriveBrowserSettings)
+    +cdElement(cb: TGBrowserCallBack<Object>, element: TGBrowserElement)
+    +cdRoot(cb: TGBrowserCallBack<Object>)
+    +cdUp(cb: TGBrowserCallBack<Object>)
+    +close(cb: TGBrowserCallBack<Object>)
+    +createElement(cb: TGBrowserCallBack<TGBrowserElement>, name: String)
+    +findActivity() TGActivity
+    +getInputStream(cb: TGBrowserCallBack<InputStream>, element: TGBrowserElement)
+    +getOutputStream(cb: TGBrowserCallBack<OutputStream>, element: TGBrowserElement)
+    +isWritable() boolean
+    +listElements(cb: TGBrowserCallBack<List<TGBrowserElement>>)
+    +open(cb: TGBrowserCallBack<Object>)
+  }
+  class java_org_herac_tuxguitar_android_browser_gdrive_TGDriveBrowserFactory["TGDriveBrowserFactory"] {
+    +BROWSER_NAME : String
+    +BROWSER_TYPE : String
+    +PERMISSIONS : String[]
+    -context : TGContext
+    +TGDriveBrowserFactory(context: TGContext)
+    +createBrowser(handler: TGBrowserFactoryHandler, data: TGBrowserSettings)
+    +createSettings(handler: TGBrowserFactorySettingsHandler)
+    +getName() String
+    +getType() String
+    +runWithPermissions(runnable: Runnable)
+  }
+  class java_org_herac_tuxguitar_android_browser_gdrive_TGDriveBrowserFile["TGDriveBrowserFile"] {
+    +FILE_MIME_TYPE : String
+    +FOLDER_MIME_TYPE : String
+    -file : File
+    -parent : TGDriveBrowserFile
+    +TGDriveBrowserFile(file: File, parent: TGDriveBrowserFile)
+    +getFile() File
+    +getName() String
+    +getParent() TGDriveBrowserFile
+    +isFolder() boolean
+    +isWritable() boolean
+  }
+  class java_org_herac_tuxguitar_android_browser_gdrive_TGDriveBrowserLogin["TGDriveBrowserLogin"] {
+    -accountRequestCode : int
+    -accountRequestResultHandler : TGActivityResultHandler
+    -activity : TGActivity
+    -authRequestCode : int
+    -authRequestResultHandler : TGActivityResultHandler
+    -callback : TGBrowserCallBack<GoogleAccountCredential>
+    -credential : GoogleAccountCredential
+    -settings : TGDriveBrowserSettings
+    +TGDriveBrowserLogin(activity: TGActivity, settings: TGDriveBrowserSettings, callback: TGBrowserCallBack<GoogleAccountCredential>)
+    -createAccountRequestResultHandler() TGActivityResultHandler
+    -createAuthRequestResultHandler() TGActivityResultHandler
+    -createToken()
+    -createTokenAsyncTask() AsyncTask<Void, Void, Void>
+    -getDefaultAccount() String
+    -handleError(throwable: Throwable)
+    -onSuccess()
+    +process()
+    -processAccountRequestResult(resultCode: int, data: Intent)
+    -processAuthRequestResult(resultCode: int)
+    -removeResultHandlers()
+  }
+  class java_org_herac_tuxguitar_android_browser_gdrive_TGDriveBrowserOutputStream["TGDriveBrowserOutputStream"] {
+    -closed : boolean
+    -onFinish : Runnable
+    +TGDriveBrowserOutputStream(out: OutputStream, onFinish: Runnable)
+    +close()
+  }
+  class java_org_herac_tuxguitar_android_browser_gdrive_TGDriveBrowserPlugin["TGDriveBrowserPlugin"] {
+    +MODULE_ID : String
+    #getFactory(context: TGContext) TGBrowserFactory
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_android_browser_gdrive_TGDriveBrowserSettings["TGDriveBrowserSettings"] {
+    +DEFAULT_ACCOUNT : String
+    +DEFAULT_TITLE : String
+    -account : String
+    -title : String
+    +TGDriveBrowserSettings()
+    +TGDriveBrowserSettings(title: String, account: String)
+    +createInstance(settings: TGBrowserSettings) TGDriveBrowserSettings
+    +equals(o: Object) boolean
+    +getAccount() String
+    +getTitle() String
+    +hashCode() int
+    +isDefaultAccount() boolean
+    +toBrowserSettings() TGBrowserSettings
+  }
+  class java_org_herac_tuxguitar_android_browser_gdrive_TGDriveBrowserSettingsFactory["TGDriveBrowserSettingsFactory"] {
+    -activity : TGActivity
+    -context : TGContext
+    -handler : TGBrowserFactorySettingsHandler
+    -requestCode : int
+    +TGDriveBrowserSettingsFactory(context: TGContext, handler: TGBrowserFactorySettingsHandler)
+    +createSettings()
+    +onActivityResult(resultCode: int, data: Intent)
+    +showErrorMessage(message: String)
+    +showErrorMessage(title: String, message: String)
+  }
+  java_org_herac_tuxguitar_android_browser_gdrive_TGDriveBrowser --> java_org_herac_tuxguitar_android_browser_gdrive_TGDriveBrowserFile : folder
+  java_org_herac_tuxguitar_android_browser_gdrive_TGDriveBrowser --> java_org_herac_tuxguitar_android_browser_gdrive_TGDriveBrowserSettings : settings
+  java_org_herac_tuxguitar_android_browser_gdrive_TGDriveBrowserFile --> java_org_herac_tuxguitar_android_browser_gdrive_TGDriveBrowserFile : parent
+  java_org_herac_tuxguitar_android_browser_gdrive_TGDriveBrowserLogin --> java_org_herac_tuxguitar_android_browser_gdrive_TGDriveBrowserSettings : settings

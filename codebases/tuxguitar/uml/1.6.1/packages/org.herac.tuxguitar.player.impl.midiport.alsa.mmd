@@ -1,0 +1,79 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_impl_midiport_alsa_MidiOutputPortImpl["MidiOutputPortImpl"] {
+    -client : int
+    -clientName : String
+    -port : int
+    -receiver : MidiReceiverImpl
+    +MidiOutputPortImpl(midiSystem: MidiSystem, clientName: String, client: int, port: int)
+    +check()
+    +close()
+    +getClient() int
+    +getKey() String
+    +getName() String
+    +getPort() int
+    +getReceiver() GMReceiver
+    +open()
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_alsa_MidiOutputPortProviderImpl["MidiOutputPortProviderImpl"] {
+    -midiSystem : MidiSystem
+    +MidiOutputPortProviderImpl()
+    +closeAll()
+    +listPorts() List<MidiOutputPort>
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_alsa_MidiOutputPortProviderPlugin["MidiOutputPortProviderPlugin"] {
+    -MODULE_ID : String
+    #createProvider(context: TGContext) MidiOutputPortProvider
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_alsa_MidiReceiverImpl["MidiReceiverImpl"] {
+    -connected : boolean
+    -midiPort : MidiOutputPortImpl
+    -midiSystem : MidiSystem
+    +MidiReceiverImpl(midiPort: MidiOutputPortImpl, midiSystem: MidiSystem)
+    +connect()
+    +disconnect()
+    +isConnected() boolean
+    +sendAllNotesOff()
+    +sendControlChange(channel: int, controller: int, value: int)
+    +sendNoteOff(channel: int, key: int, velocity: int)
+    +sendNoteOn(channel: int, key: int, velocity: int)
+    +sendPitchBend(channel: int, value: int)
+    +sendProgramChange(channel: int, value: int)
+    +sendSystemReset()
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_alsa_MidiSystem["MidiSystem"] {
+    -JNI_LIBRARY_NAME : String
+    -instance : long
+    -open : boolean
+    -ports : List<MidiOutputPort>
+    +MidiSystem()
+    #addPort(name: String, client: int, port: int)
+    +close()
+    -close(instance: long)
+    +closePort()
+    -closePort(instance: long)
+    +controlChange(channel: int, control: int, value: int)
+    -controlChange(instance: long, channel: int, control: int, value: int)
+    +finalize()
+    +findPorts() List<MidiOutputPort>
+    -findPorts(instance: long)
+    -free(instance: long)
+    +isOpen() boolean
+    -malloc() long
+    +noteOff(channel: int, note: int, velocity: int)
+    -noteOff(instance: long, channel: int, note: int, velocity: int)
+    +noteOn(channel: int, note: int, velocity: int)
+    -noteOn(instance: long, channel: int, note: int, velocity: int)
+    +open()
+    -open(instance: long)
+    +openPort(client: int, port: int)
+    -openPort(instance: long, client: int, port: int)
+    +pitchBend(channel: int, value: int)
+    -pitchBend(instance: long, channel: int, value: int)
+    +programChange(channel: int, program: int)
+    -programChange(instance: long, channel: int, program: int)
+  }
+  java_org_herac_tuxguitar_player_impl_midiport_alsa_MidiOutputPortImpl --> java_org_herac_tuxguitar_player_impl_midiport_alsa_MidiReceiverImpl : receiver
+  java_org_herac_tuxguitar_player_impl_midiport_alsa_MidiOutputPortProviderImpl --> java_org_herac_tuxguitar_player_impl_midiport_alsa_MidiSystem : midiSystem
+  java_org_herac_tuxguitar_player_impl_midiport_alsa_MidiReceiverImpl --> java_org_herac_tuxguitar_player_impl_midiport_alsa_MidiOutputPortImpl : midiPort
+  java_org_herac_tuxguitar_player_impl_midiport_alsa_MidiReceiverImpl --> java_org_herac_tuxguitar_player_impl_midiport_alsa_MidiSystem : midiSystem

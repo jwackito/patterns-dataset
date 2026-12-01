@@ -1,0 +1,49 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_io_persistence_TGPersistenceSettingsHandler["TGPersistenceSettingsHandler"] {
+    <<interface>>
+    ~getFileFormat() TGFileFormat
+    ~getMode() TGPersistenceSettingsMode
+    ~handleSettings(context: TGSongStreamContext, callback: Runnable)
+  }
+  class java_org_herac_tuxguitar_app_io_persistence_TGPersistenceSettingsHandlerPlugin["TGPersistenceSettingsHandlerPlugin"] {
+    <<abstract>>
+    -handler : TGPersistenceSettingsHandler
+    +connect(context: TGContext)
+    #createSettingsHandler(context: TGContext) TGPersistenceSettingsHandler
+    +disconnect(context: TGContext)
+  }
+  class java_org_herac_tuxguitar_app_io_persistence_TGPersistenceSettingsInterceptor["TGPersistenceSettingsInterceptor"] {
+    -ATTRIBUTE_DONE : String
+    -ATTRIBUTE_FILE_FORMAT : String
+    -ATTRIBUTE_STREAM_CONTEXT : String
+    -INTERCEPTABLE_READ_ACTIONS : String[]
+    -INTERCEPTABLE_WRITE_ACTIONS : String[]
+    -context : TGContext
+    +TGPersistenceSettingsInterceptor(context: TGContext)
+    +createCallBackRunnable(id: String, context: TGActionContext) Runnable
+    +createCallBackThread(id: String, context: TGActionContext) Runnable
+    +executeAction(id: String, context: TGActionContext)
+    +getContext() TGContext
+    +intercept(id: String, context: TGActionContext) boolean
+    -isDone(context: TGActionContext) boolean
+    +isInterceptable(id: String, actionIds: String[]) boolean
+    +overrideAttribute(streamContext: TGSongStreamContext, actionContext: TGActionContext, attribute: String)
+    +overrideAttributes(actionContext: TGActionContext)
+    +processSettingsHandler(id: String, actionContext: TGActionContext, mode: TGPersistenceSettingsMode) boolean
+  }
+  class java_org_herac_tuxguitar_app_io_persistence_TGPersistenceSettingsManager["TGPersistenceSettingsManager"] {
+    -context : TGContext
+    -handlers : List<TGPersistenceSettingsHandler>
+    -TGPersistenceSettingsManager(context: TGContext)
+    +addSettingsHandler(handler: TGPersistenceSettingsHandler)
+    +appendListeners()
+    +findSettingsHandler(fileFormat: TGFileFormat, mode: TGPersistenceSettingsMode) TGPersistenceSettingsHandler
+    +getContext() TGContext
+    +getInstance(context: TGContext) TGPersistenceSettingsManager
+    +removeSettingsHandler(handler: TGPersistenceSettingsHandler)
+  }
+  class java_org_herac_tuxguitar_app_io_persistence_TGPersistenceSettingsMode["TGPersistenceSettingsMode"] {
+    +supports(mode: TGPersistenceSettingsMode) boolean
+  }
+  java_org_herac_tuxguitar_app_io_persistence_TGPersistenceSettingsHandlerPlugin --> java_org_herac_tuxguitar_app_io_persistence_TGPersistenceSettingsHandler : handler
+  java_org_herac_tuxguitar_app_io_persistence_TGPersistenceSettingsManager --> java_org_herac_tuxguitar_app_io_persistence_TGPersistenceSettingsHandler : handlers

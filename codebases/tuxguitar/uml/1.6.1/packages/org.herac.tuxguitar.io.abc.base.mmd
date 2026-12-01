@@ -1,0 +1,637 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_abc_base_ABCChord["ABCChord"] {
+    -GCHORDNOTESET : String
+    -chordnote : String[]
+    -data : ChordInfo[]
+    -gchordnote : int[]
+    -name : String
+    -size : int
+    -strings : byte[]
+    +ABCChord(name: String)
+    +getGchordChar(value: int) char
+    +getName() String
+    +getNote(c: char) String
+    +getStrings() byte[]
+    -initChord(info: ChordInfo, base: String, root: String)
+    -plotChord(name: String)
+    +size() int
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCComponent["ABCComponent"] {
+    <<abstract>>
+    -measure : int
+    -position : int
+    -string : int
+    +ABCComponent(position: int, measure: int, string: int)
+    +getMeasure() int
+    +getPosition() int
+    +getString() int
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCComponentChord["ABCComponentChord"] {
+    -chord : int
+    +ABCComponentChord(position: int, measure: int, string: int, chord: int)
+    +getChord() int
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCComponentNote["ABCComponentNote"] {
+    -duration : int
+    -dynamic : int
+    -effect : int
+    -fret : int
+    +ABCComponentNote(position: int, measure: int, string: int, fret: int, duration: int, dynamic: int, effect: int)
+    +getDuration() int
+    +getDynamic() int
+    +getEffect() int
+    +getFret() int
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCEvent["ABCEvent"] {
+    +ACCENT : int
+    +ALCODA : int
+    +ALFINE : int
+    +ANNOTATION : int
+    +ARPEGGIO : int
+    +BAR : int
+    +BAR_BAR : int
+    +BAR_FATBAR : int
+    +BASSPROG : int
+    +BASSVOL : int
+    +BREATH : int
+    +CHORDPROG : int
+    +CHORDVOL : int
+    +CHORD_BEGIN : int
+    +CHORD_CLOSE : int
+    +CHORD_SYMBOL : int
+    +CODA : int
+    +DACAPO : int
+    +DACODA : int
+    +DC : int
+    +DECORATION : int
+    +DOWNBOW : int
+    +DRONE : int
+    +DRONEOFF : int
+    +DRONEON : int
+    +DRUM : int
+    +DRUMOFF : int
+    +DRUMON : int
+    +DS : int
+    +DSS : int
+    +ENDCRESCENDO : int
+    +ENDDIMINUENDO : int
+    +ENDTRILL : int
+    +F : int
+    +FATBAR_BAR : int
+    +FERMATA : int
+    +FF : int
+    +FFF : int
+    +FFFF : int
+    +FINE : int
+    +FINGERING_0 : int
+    +FINGERING_1 : int
+    +FINGERING_2 : int
+    +FINGERING_3 : int
+    +FINGERING_4 : int
+    +FINGERING_5 : int
+    +GCHORD : int
+    +GCHORDOFF : int
+    +GCHORDON : int
+    +INVERTEDFERMATA : int
+    +INVERTEDTURN : int
+    +INVERTEDTURNX : int
+    +LINE_BREAK : int
+    +LONGPHRASE : int
+    +LOWERMORDENT : int
+    +MEDIUMPHRASE : int
+    +MF : int
+    +MP : int
+    +NOTE : int
+    +NOT_RELEVANT : int
+    +OPEN : int
+    +P : int
+    +PLUS : int
+    +PP : int
+    +PPP : int
+    +PPPP : int
+    +REPEAT_BEGIN : int
+    +REPEAT_END : int
+    +REPEAT_END_AND_START : int
+    +REST : int
+    +ROLL : int
+    +SEGNO : int
+    +SFZ : int
+    +SHORTPHRASE : int
+    +SLIDE : int
+    +STACATODOT : int
+    +STARTCRESCENDO : int
+    +STARTDIMINUENDO : int
+    +STARTTRILL : int
+    +TEMPO : int
+    +TENUTO : int
+    +THUMB : int
+    +TIME : int
+    +TOCODA : int
+    +TRILL : int
+    +TURN : int
+    +TURNX : int
+    +UPBOW : int
+    +UPPERMORDENT : int
+    +VARIANT : int
+    +WEDGE : int
+    -fret : int
+    -grace : boolean
+    -legato : boolean
+    -lyrics : ArrayList<String>
+    -name : String
+    -pitch : int
+    -sequence : int
+    -stacato : boolean
+    -string : int
+    -ticks : int
+    -tied : boolean
+    -triplet : boolean
+    -tripletP : int
+    -tripletQ : int
+    -tripletR : int
+    -type : int
+    -velocity : int
+    +ABCEvent(song: ABCSong, name: String)
+    +ABCEvent(type: int, parm: String, value: int)
+    +alterString(string: int, strings: int[])
+    +clone() Object
+    +compareTo(e: ABCEvent) int
+    -decoration(d: String) int
+    +getChordnum() int
+    +getDecoration() int
+    +getDenominator() int
+    +getFret() int
+    +getLyrics() String[]
+    +getName() String
+    +getNumerator() int
+    +getParm() String
+    +getPitch() int
+    +getSequence() int
+    +getString() int
+    +getTicks() int
+    +getTripletP() int
+    +getTripletQ() int
+    +getTripletR() int
+    +getType() int
+    +getValue() int
+    +getVariant() int
+    +getVelocity() int
+    +isGrace() boolean
+    +isLegato() boolean
+    +isStacato() boolean
+    +isTied() boolean
+    +isToEnd() boolean
+    +isTriplet() boolean
+    +setDenominator(d: int)
+    +setGrace(b: boolean)
+    +setLegato(legato: boolean)
+    +setLyrics(lyrics: String)
+    +setNumerator(value: int)
+    +setPitchStringAndFret(pitch: int, strings: int[])
+    +setSequence(sequence: int)
+    +setStacato(stacato: boolean)
+    +setTicks(ticks: int)
+    +setTied(b: boolean)
+    +setToEnd(b: boolean)
+    +setTriplet(p: int, q: int, r: int)
+    +setTriplet(triplet: boolean)
+    +setTripletP(tripletP: int)
+    +setTripletQ(tripletQ: int)
+    +setTripletR(tripletR: int)
+    +setType(type: int)
+    +setValue(value: int)
+    +setVelocity(velocity: int)
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCInfo["ABCInfo"] {
+    -area : String
+    -artist : String
+    -book : String
+    -comments : String
+    -componist : String
+    -discography : String
+    -filename : String
+    -group : String
+    -history : List<String>
+    -information : String
+    -note : List<String>
+    -origin : String
+    -source : String
+    -subtitle : String
+    -title : String
+    -transcriptor : String
+    +ABCInfo(title: String, subtitle: String, comments: String)
+    +addHistory(string: String)
+    +addNote(string: String)
+    +getArea() String
+    +getArtist() String
+    +getBook() String
+    +getComments() String
+    +getComponist() String
+    +getDiscography() String
+    +getFilename() String
+    +getGroup() String
+    +getHistory() List<String>
+    +getInformation() String
+    +getNotes() String
+    +getOrigin() String
+    +getSource() String
+    +getSubtitle() String
+    +getTitle() String
+    +getTranscriptor() String
+    +setArea(string: String)
+    +setArtist(string: String)
+    +setBook(string: String)
+    +setComments(comments: String)
+    +setComponist(string: String)
+    +setDiscography(string: String)
+    +setFilename(string: String)
+    +setGroup(string: String)
+    +setInformation(string: String)
+    +setOrigin(string: String)
+    +setSource(string: String)
+    +setSubtitle(subtitle: String)
+    +setTitle(title: String)
+    +setTranscriptor(string: String)
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCLocation["ABCLocation"] {
+    -chord : ABCChord
+    -event : ABCEvent
+    -legato : int
+    -measure : int
+    -part : String
+    -tempo : int
+    -ticks : int
+    -tied : boolean
+    -track : int
+    +ABCLocation(part: String, track: int, measure: int, ticks: int, chord: ABCChord, event: ABCEvent)
+    +compareTo(e: ABCLocation) int
+    +getChord() ABCChord
+    +getEvent() ABCEvent
+    +getLegato() int
+    +getMeasure() int
+    +getPart() String
+    +getTempo() int
+    +getTicks() int
+    +getTrack() int
+    +isTied() boolean
+    +setChord(chord: ABCChord)
+    +setLegato(legato: int)
+    +setMeasure(measure: int)
+    +setPart(part: String)
+    +setTempo(tempo: int)
+    +setTicks(ticks: int)
+    +setTied(tied: boolean)
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCMacro["ABCMacro"] {
+    -N_SCALE : String
+    -len : String
+    -n : char
+    -name : String
+    -nmatch : String
+    -symbol : String
+    -targetlen : int
+    -valid : boolean
+    +ABCMacro(string: String)
+    +execute(line: String) String
+    +getName() String
+    -invoke(note: char) String
+    +isValid() boolean
+    -replacement(c: char, note: char) String
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCOctaveDatabase["ABCOctaveDatabase"] {
+    -database : Properties
+    +ABCOctaveDatabase()
+    +recall(pitch: int) int
+    +reset()
+    +store(i: int, pitch: int)
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCRepeat["ABCRepeat"] {
+    -data1 : int
+    -data2 : int
+    +ABCRepeat(data1: int, data2: int)
+    +getData1() int
+    +getData2() int
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCSong["ABCSong"] {
+    -BASE : String
+    -CHORDS : String
+    -DRONE : String
+    -DRUMS : String
+    -NOT : int
+    -OCTAVE : int
+    -PITCH : int
+    +TICKS_PER_QUART : int
+    -basevoice : int
+    -bassprog : int
+    -bassvol : int
+    -beat : int[]
+    -beatstring : String
+    -chord : ABCChord
+    -chordMeasure : int
+    -chordTicks : int
+    -chordprog : int
+    -chords : ABCChord[]
+    -chordsList : List<ABCChord>
+    -chordvoice : int
+    -chordvol : int
+    -defaultNoteLength : ABCTimeSignature
+    -drone : String
+    -dronenotes : ABCEvent[]
+    -droneon : boolean
+    -dronevoice : int
+    -drum : String
+    -drumnotes : ABCEvent[]
+    -drumon : boolean
+    -drumvoice : int
+    -events : List<ABCLocation>
+    -gchord : String
+    -gchordon : boolean
+    -info : ABCInfo
+    -instrumentOffset : int
+    -key : String
+    -keySignature : int
+    -legato : int
+    -lineloc : int
+    -lyrics : List<String>
+    -macro : List<ABCMacro>
+    -measure : int
+    -measures : int
+    -octaveDatabase : ABCOctaveDatabase
+    -part : String
+    -parts : String
+    -propagate_accidentals : int
+    -redefinable : List<ABCSymbol>
+    -remarks : List<String>
+    -repeats : ABCRepeat[]
+    -rhythm : String
+    -scale : String
+    -sorted : boolean
+    -strings : int
+    -symbols : List<String>
+    -tempo : int
+    -texts : ABCText[]
+    -ticks : int
+    -ticksperbar : int
+    -tickspergchord : int
+    -tied : boolean
+    -timeSignature : ABCTimeSignature
+    -tmpsChanges : List<ABCTempoChange>
+    -track : int
+    -tracks : ABCTrack[]
+    -tsChanges : List<ABCTimeSignatureChange>
+    -voice : List<ABCTrack>
+    -voiceloc : List<ABCLocation>
+    -words : List<String>
+    -x : int
+    +ABCSong()
+    +addChord(name: String) int
+    +addHistory(string: String)
+    +addLyrics(string: String)
+    +addMacro(string: String)
+    +addMusic(line: String)
+    +addNote(string: String)
+    +addRedefinable(string: String)
+    +addRemarks(string: String)
+    +addSymbols(string: String)
+    +addTempoChange(tChange: ABCTempoChange)
+    +addTimeSignatureChange(tsChange: ABCTimeSignatureChange)
+    +addVoice(string: String)
+    +addWords(string: String)
+    -advancedroneticks(t: int)
+    -advancedrumticks(t: int)
+    -advancegchordticks(t: int)
+    -alignTicks()
+    -baseTrack(t: int) int
+    -beatVolume() int
+    -buddyTrack(t: int, type: String, strings: int, cleftype: int, instrument: int) int
+    -chordTrack(t: int) int
+    +computePitch(event: ABCEvent, a: char[]) int
+    +directive(line: String)
+    -droneTrack(t: int) int
+    -drumTrack(t: int) int
+    -generatechordnotes(t: int, g: char[], i: int)
+    -generatechordtracks(sz: int)
+    -generatedronetrack(sz: int)
+    -generatedrumtrack(sz: int)
+    +getBarkey() String
+    +getBassprog() int
+    +getBassvol() int
+    +getChordprog() int
+    +getChords() ABCChord[]
+    +getChordvol() int
+    +getDefaultNoteLength() ABCTimeSignature
+    +getDrone() String
+    -getDroneprog() int
+    +getDrum() String
+    +getEvents() List<ABCLocation>
+    +getGchord() String
+    +getInfo() ABCInfo
+    +getKeySignature() int
+    +getMeasures() int
+    +getRepeats() ABCRepeat[]
+    +getStrings() int
+    +getTempo() int
+    +getTempo(measure: int) int
+    +getTexts() ABCText[]
+    -getTickspergchord() int
+    +getTimeSignature() ABCTimeSignature
+    +getTimeSignature(measure: int) ABCTimeSignature
+    +getTrack() int
+    +getTracks() ABCTrack[]
+    +getVoice(string: String) int
+    +initBody()
+    -initDronenotes() ABCEvent[]
+    -initDrumnotes() ABCEvent[]
+    +initHead()
+    -insertAnnotation(i: int, s: String)
+    -insertDecoration(i: int, s: String)
+    -isBuddy(type: String) boolean
+    +isDroneon() boolean
+    +isDrumon() boolean
+    +isGchordon() boolean
+    +isHornpipe() boolean
+    +midiCommand(line: String)
+    -parseTimeSignature(string: String) ABCTimeSignature
+    -placeNote(i: int, e: ABCEvent[], frets: int[], strings: int[])
+    +postprocessor()
+    -remapChord(sz: int)
+    +resetScale()
+    +setArea(string: String)
+    +setArtist(string: String)
+    +setBarkey(scale: String)
+    +setBassprog(bassprog: int)
+    +setBassvol(bassvol: int)
+    -setBeat(string: String)
+    -setBeatstring(string: String)
+    +setBook(string: String)
+    +setChord(index: int, chord: ABCChord)
+    +setChordprog(chordprog: int)
+    +setChords(length: int)
+    +setChordvol(chordvol: int)
+    +setComments(string: String)
+    +setComponist(string: String)
+    +setDefaultNoteLength(signature: ABCTimeSignature)
+    +setDiscography(string: String)
+    +setDrone(drone: String)
+    +setDroneon(droneon: boolean)
+    +setDrum(drum: String)
+    +setDrumon(drumon: boolean)
+    +setFilename(string: String)
+    +setGchord(gchord: String)
+    +setGchordon(gchordon: boolean)
+    +setGroup(string: String)
+    +setInfo(info: ABCInfo) ABCInfo
+    +setInformation(string: String)
+    +setInstrumentOffset(instrumentOffset: int)
+    +setKey(string: String)
+    +setOrigin(string: String)
+    +setPart(string: String)
+    +setParts(string: String)
+    +setRepeat(index: int, repeat: ABCRepeat)
+    +setRepeats(length: int)
+    +setRhythm(string: String)
+    +setSource(string: String)
+    +setStrings(strings: int)
+    +setTempo(string: String)
+    +setText(index: int, text: ABCText)
+    +setTexts(length: int)
+    +setTimeSignature(timeSignature: ABCTimeSignature)
+    +setTitle(string: String)
+    +setTrack(index: int, track: ABCTrack)
+    +setTracks(length: int)
+    +setTranscriptor(string: String)
+    +setVoice(string: String)
+    -setVolume(volume: int)
+    +setX(i: int)
+    +sortEvents()
+    -substituteMacros(line: String) String
+    -substituteSymbols(line: String) String
+    -tempoCommand(string: String) ABCEvent
+    -timeCommand(string: String) ABCEvent
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCSymbol["ABCSymbol"] {
+    -name : char
+    -symbol : String
+    -valid : boolean
+    +ABCSymbol(string: String)
+    +execute(line: String) String
+    +getName() char
+    +isNil() boolean
+    +isValid() boolean
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCTempo["ABCTempo"] {
+    -value : int
+    +ABCTempo(string: String)
+    +ABCTempo(value: int)
+    +copy() ABCTempo
+    +getValue() int
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCTempoChange["ABCTempoChange"] {
+    -measure : int
+    -tempo : int
+    +ABCTempoChange(measure: int, tempo: int)
+    +getMeasure() int
+    +getTempo() int
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCText["ABCText"] {
+    -value : String
+    +ABCText(value: String)
+    +getValue() String
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCTimeSignature["ABCTimeSignature"] {
+    -denominator : int
+    -numerator : int
+    -toEnd : boolean
+    +ABCTimeSignature(numerator: int, denominator: int, toEnd: boolean)
+    +getDenominator() int
+    +getNumerator() int
+    +isToEnd() boolean
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCTimeSignatureChange["ABCTimeSignatureChange"] {
+    -measure : int
+    -timeSignature : ABCTimeSignature
+    +ABCTimeSignatureChange(measure: int, timeSignature: ABCTimeSignature)
+    +getMeasure() int
+    +getTimeSignature() ABCTimeSignature
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_abc_base_ABCTrack["ABCTrack"] {
+    +FLAG_DOUBLE_STRINGS : int
+    +FLAG_EFFECT_CHANNEL_DISABLED : int
+    +FLAG_LET_RING : int
+    +FLAG_PEDAL_SABCEL_GUITAR : int
+    +FLAG_RHYTHM_TRACK : int
+    -bagpipe : boolean
+    -capo : int
+    -clefNumber : int
+    -clefType : int
+    -declaration : String
+    -flags : int
+    -instrument : int
+    -name : String
+    -pan : int
+    -percussion : boolean
+    -strings : int[]
+    -volume : int
+    +ABCTrack(declaration: String)
+    +clone(name: String, numstrings: int) ABCTrack
+    +getCapo() int
+    +getClefNumber() int
+    +getClefType() int
+    +getDeclaration() String
+    +getFlags() int
+    +getInstrument() int
+    +getName() String
+    +getPan() int
+    +getStrings() int[]
+    +getVolume() int
+    +isBagpipe() boolean
+    +isPercussion() boolean
+    +setCapo(capo: int)
+    +setClefNumber(clefNumber: int)
+    +setClefType(clefType: int)
+    +setFlags(flags: int)
+    +setInstrument(instrument: int)
+    +setPan(pan: int)
+    +setStrings(s: int[])
+    +setVolume(volume: int)
+    +toString() String
+    -transposeStrings(from: int, to: int)
+    -tuning(c: int) int
+  }
+  java_org_herac_tuxguitar_io_abc_base_ABCComponentChord --|> java_org_herac_tuxguitar_io_abc_base_ABCComponent
+  java_org_herac_tuxguitar_io_abc_base_ABCComponentNote --|> java_org_herac_tuxguitar_io_abc_base_ABCComponent
+  java_org_herac_tuxguitar_io_abc_base_ABCLocation --> java_org_herac_tuxguitar_io_abc_base_ABCChord : chord
+  java_org_herac_tuxguitar_io_abc_base_ABCLocation --> java_org_herac_tuxguitar_io_abc_base_ABCEvent : event
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCChord : chord
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCChord : chords
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCChord : chordsList
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCEvent : dronenotes
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCEvent : drumnotes
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCInfo : info
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCLocation : events
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCLocation : voiceloc
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCMacro : macro
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCOctaveDatabase : octaveDatabase
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCRepeat : repeats
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCSymbol : redefinable
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCTempoChange : tmpsChanges
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCText : texts
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCTimeSignature : defaultNoteLength
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCTimeSignature : timeSignature
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCTimeSignatureChange : tsChanges
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCTrack : tracks
+  java_org_herac_tuxguitar_io_abc_base_ABCSong --> java_org_herac_tuxguitar_io_abc_base_ABCTrack : voice
+  java_org_herac_tuxguitar_io_abc_base_ABCTimeSignatureChange --> java_org_herac_tuxguitar_io_abc_base_ABCTimeSignature : timeSignature

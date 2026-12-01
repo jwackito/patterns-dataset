@@ -1,0 +1,16 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_controller_TGOpenViewController["TGOpenViewController"] {
+    <<interface>>
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_controller_TGToggleViewController["TGToggleViewController"] {
+    <<interface>>
+    +toggleView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_controller_TGViewContext["TGViewContext"] {
+    +ATTRIBUTE_DISPOSE_LISTENER : String
+    +ATTRIBUTE_PARENT : String
+    -context : TGContext
+    +TGViewContext(context: TGContext)
+    +getContext() TGContext
+  }

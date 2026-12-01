@@ -1,0 +1,30 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_event_TGDestroyEvent["TGDestroyEvent"] {
+    +EVENT_TYPE : String
+    +TGDestroyEvent(sourceContext: TGAbstractContext)
+  }
+  class java_org_herac_tuxguitar_editor_event_TGRedrawEvent["TGRedrawEvent"] {
+    +EVENT_TYPE : String
+    +NORMAL : int
+    +PLAYING_NEW_BEAT : int
+    +PLAYING_THREAD : int
+    +PROPERTY_REDRAW_MODE : String
+    +TGRedrawEvent(redrawMode: int, sourceContext: TGAbstractContext)
+  }
+  class java_org_herac_tuxguitar_editor_event_TGUpdateEvent["TGUpdateEvent"] {
+    +CUSTOM_TEMPLATE_CHANGED : int
+    +EVENT_TYPE : String
+    +MEASURE_UPDATED : int
+    +PROPERTY_UPDATE_MODE : String
+    +SELECTION : int
+    +SONG_LOADED : int
+    +SONG_SAVED : int
+    +SONG_UPDATED : int
+    +VOLUME_CHANGED : int
+    +TGUpdateEvent(updateMode: int, context: TGAbstractContext)
+  }
+  class java_org_herac_tuxguitar_editor_event_TGUpdateMeasuresEvent["TGUpdateMeasuresEvent"] {
+    +PROPERTY_MEASURE_NUMBERS : String
+    +TGUpdateMeasuresEvent(numbers: List<Integer>, context: TGAbstractContext)
+  }
+  java_org_herac_tuxguitar_editor_event_TGUpdateMeasuresEvent --|> java_org_herac_tuxguitar_editor_event_TGUpdateEvent

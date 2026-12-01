@@ -1,0 +1,29 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_grace_TGGraceDialog["TGGraceDialog"] {
+    -beforeBeatButton : UIRadioButton
+    -bendButton : UIRadioButton
+    -deadButton : UICheckBox
+    -durationButton1 : UIRadioButton
+    -durationButton2 : UIRadioButton
+    -durationButton3 : UIRadioButton
+    -fButton : UIRadioButton
+    -ffButton : UIRadioButton
+    -fffButton : UIRadioButton
+    -fretSpinner : UISpinner
+    -hammerButton : UIRadioButton
+    -mfButton : UIRadioButton
+    -mpButton : UIRadioButton
+    -noneButton : UIRadioButton
+    -onBeatButton : UIRadioButton
+    -pButton : UIRadioButton
+    -ppButton : UIRadioButton
+    -pppButton : UIRadioButton
+    -slideButton : UIRadioButton
+    +TGGraceDialog()
+    +changeGrace(context: TGContext, noteRange: TGNoteRange, effect: TGEffectGrace)
+    +getGrace() TGEffectGrace
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_grace_TGGraceDialogController["TGGraceDialogController"] {
+    +openView(context: TGViewContext)
+  }

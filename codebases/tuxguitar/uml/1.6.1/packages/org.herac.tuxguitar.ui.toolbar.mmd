@@ -1,0 +1,52 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_toolbar_UIToolActionItem["UIToolActionItem"] {
+    <<interface>>
+    ~addSelectionListener(listener: UISelectionListener)
+    ~removeSelectionListener(listener: UISelectionListener)
+  }
+  class java_org_herac_tuxguitar_ui_toolbar_UIToolActionMenuItem["UIToolActionMenuItem"] {
+    <<interface>>
+    ~getMenu() UIMenu
+  }
+  class java_org_herac_tuxguitar_ui_toolbar_UIToolBar["UIToolBar"] {
+    <<interface>>
+    ~createActionItem() UIToolActionItem
+    ~createActionMenuItem() UIToolActionMenuItem
+    ~createCheckItem() UIToolCheckableItem
+    ~createCustomItem() UIToolCustomItem
+    ~createMenuItem() UIToolMenuItem
+    ~createSeparator() UIComponent
+  }
+  class java_org_herac_tuxguitar_ui_toolbar_UIToolCheckableItem["UIToolCheckableItem"] {
+    <<interface>>
+    ~isChecked() boolean
+    ~setChecked(checked: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_toolbar_UIToolCustomItem["UIToolCustomItem"] {
+    <<interface>>
+    ~FILL : String
+    ~MAXIMUM_PACKED_WIDTH : String
+    ~MINIMUM_PACKED_WIDTH : String
+    ~PACKED_WIDTH : String
+    ~getLayoutAttribute(key: String) T
+    ~setLayoutAttribute(key: String, value: T)
+  }
+  class java_org_herac_tuxguitar_ui_toolbar_UIToolItem["UIToolItem"] {
+    <<interface>>
+    ~getImage() UIImage
+    ~getText() String
+    ~getToolTipText() String
+    ~isEnabled() boolean
+    ~setEnabled(enabled: boolean)
+    ~setImage(image: UIImage)
+    ~setText(text: String)
+    ~setToolTipText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_toolbar_UIToolMenuItem["UIToolMenuItem"] {
+    <<interface>>
+    ~getMenu() UIMenu
+  }
+  java_org_herac_tuxguitar_ui_toolbar_UIToolActionItem --|> java_org_herac_tuxguitar_ui_toolbar_UIToolItem
+  java_org_herac_tuxguitar_ui_toolbar_UIToolActionMenuItem --|> java_org_herac_tuxguitar_ui_toolbar_UIToolActionItem
+  java_org_herac_tuxguitar_ui_toolbar_UIToolCheckableItem --|> java_org_herac_tuxguitar_ui_toolbar_UIToolActionItem
+  java_org_herac_tuxguitar_ui_toolbar_UIToolMenuItem --|> java_org_herac_tuxguitar_ui_toolbar_UIToolItem

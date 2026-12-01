@@ -1,0 +1,84 @@
+classDiagram
+  class java_org_herac_tuxguitar_jack_JackClient["JackClient"] {
+    -JNI_LIBRARY_NAME : String
+    -instance : long
+    -jackPortRegisterListeners : List<JackPortRegisterListener>
+    -jackPorts : List<JackPort>
+    -openTransport : boolean
+    +JackClient()
+    -addEventToQueue(instance: long, portId: long, data: byte[])
+    +addEventToQueue(jackPort: JackPort, data: byte[])
+    +addPortRegisterListener(listener: JackPortRegisterListener)
+    +close()
+    +close(force: boolean)
+    -close(instance: long)
+    -closePort(instance: long, portId: long)
+    +closePort(jackPort: JackPort)
+    +closePorts()
+    +closeTransport()
+    -connectPorts(instance: long, srcPortName: String, dstPortName: String)
+    +connectPorts(srcPortName: String, dstPortName: String)
+    +finalize()
+    +findPort(jackPortName: String) JackPort
+    -free(instance: long)
+    -getPortConnections(instance: long, portName: String) List<String>
+    +getPortConnections(portName: String) List<String>
+    -getPortNames(instance: long, type: String, flags: long) List<String>
+    +getPortNames(type: String, flags: long) List<String>
+    +getTransportFrame() long
+    -getTransportFrame(instance: long) long
+    +getTransportFrameRate() long
+    -getTransportFrameRate(instance: long) long
+    +getTransportUID() long
+    -getTransportUID(instance: long) long
+    +isAnyJackPortOpen() boolean
+    +isOpen() boolean
+    -isOpen(instance: long) boolean
+    -isPortOpen(instance: long, portId: long) boolean
+    +isPortOpen(jackPort: JackPort) boolean
+    +isTransportOpen() boolean
+    +isTransportRunning() boolean
+    -isTransportRunning(instance: long) boolean
+    -malloc() long
+    +onPortRegistered()
+    +open()
+    -open(instance: long)
+    -openPort(instance: long, portName: String) long
+    +openPort(jackPortName: String) JackPort
+    +openTransport()
+    +removePortRegisterListener(listener: JackPortRegisterListener)
+    +setTransportFrame(frame: long)
+    -setTransportFrame(instance: long, frame: long)
+    +setTransportStart()
+    -setTransportStart(instance: long)
+    +setTransportStop()
+    -setTransportStop(instance: long)
+  }
+  class java_org_herac_tuxguitar_jack_JackPlugin["JackPlugin"] {
+    +MODULE_ID : String
+  }
+  class java_org_herac_tuxguitar_jack_JackPort["JackPort"] {
+    -jackPortId : long
+    -jackPortName : String
+    +JackPort(jackPortId: long, jackPortName: String)
+    +getJackPortId() long
+    +getJackPortName() String
+  }
+  class java_org_herac_tuxguitar_jack_JackPortFlags["JackPortFlags"] {
+    +JACK_PORT_CAN_MONITOR : int
+    +JACK_PORT_IS_INPUT : int
+    +JACK_PORT_IS_OUTPUT : int
+    +JACK_PORT_IS_PHYSICAL : int
+    +JACK_PORT_IS_TERMINAL : int
+  }
+  class java_org_herac_tuxguitar_jack_JackPortRegisterListener["JackPortRegisterListener"] {
+    <<interface>>
+    +onPortRegistered()
+  }
+  class java_org_herac_tuxguitar_jack_JackPortTypes["JackPortTypes"] {
+    +JACK_ALL_TYPES : String
+    +JACK_DEFAULT_AUDIO_TYPE : String
+    +JACK_DEFAULT_MIDI_TYPE : String
+  }
+  java_org_herac_tuxguitar_jack_JackClient --> java_org_herac_tuxguitar_jack_JackPort : jackPorts
+  java_org_herac_tuxguitar_jack_JackClient --> java_org_herac_tuxguitar_jack_JackPortRegisterListener : jackPortRegisterListeners

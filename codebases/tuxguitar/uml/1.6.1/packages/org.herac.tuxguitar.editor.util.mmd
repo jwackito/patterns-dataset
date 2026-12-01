@@ -1,0 +1,38 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_util_TGDelayedProcess["TGDelayedProcess"] {
+    -context : TGContext
+    -processing : boolean
+    -runnable : Runnable
+    -timeIn : Long
+    -timeOut : Integer
+    +TGDelayedProcess(context: TGContext, timeOut: Integer, runnable: Runnable)
+    +process()
+    -processLater()
+    -processRunnable()
+  }
+  class java_org_herac_tuxguitar_editor_util_TGProcess["TGProcess"] {
+    <<interface>>
+    ~process()
+  }
+  class java_org_herac_tuxguitar_editor_util_TGSyncProcess["TGSyncProcess"] {
+    -context : TGContext
+    -pending : boolean
+    -runnable : Runnable
+    +TGSyncProcess(context: TGContext, runnable: Runnable)
+    +process()
+    -processLater()
+    -processRunnable()
+  }
+  class java_org_herac_tuxguitar_editor_util_TGSyncProcessLocked["TGSyncProcessLocked"] {
+    -context : TGContext
+    -pending : boolean
+    -runnable : Runnable
+    +TGSyncProcessLocked(context: TGContext, runnable: Runnable)
+    -findLockControl() TGLock
+    +process()
+    -processLaterLocked()
+    -processRunnable()
+  }
+  java_org_herac_tuxguitar_editor_util_TGDelayedProcess ..|> java_org_herac_tuxguitar_editor_util_TGProcess
+  java_org_herac_tuxguitar_editor_util_TGSyncProcess ..|> java_org_herac_tuxguitar_editor_util_TGProcess
+  java_org_herac_tuxguitar_editor_util_TGSyncProcessLocked ..|> java_org_herac_tuxguitar_editor_util_TGProcess

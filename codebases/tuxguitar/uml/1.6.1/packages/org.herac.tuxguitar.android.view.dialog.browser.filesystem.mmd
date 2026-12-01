@@ -1,0 +1,78 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_browser_filesystem_TGBrowserSettingsDialog["TGBrowserSettingsDialog"] {
+    +TGBrowserSettingsDialog()
+    +createSettings() boolean
+    +fillDefaultNameValue()
+    +fillListView()
+    +fillPathPreview(value: String)
+    +getNameValue() String
+    +getPathValue() String
+    +getTextFieldValue(textFieldId: int) String
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +setTextFieldValue(textFieldId: int, value: String)
+    +setTextViewValue(textFieldId: int, value: String)
+    +showErrorMessage(message: int)
+    +showErrorMessage(title: String, message: String)
+    +showErrorMessage(title: int, message: int)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_browser_filesystem_TGBrowserSettingsDialogController["TGBrowserSettingsDialogController"] {
+    +ATTRIBUTE_HANDLER : String
+    +ATTRIBUTE_MOUNT_POINT : String
+    +TGBrowserSettingsDialogController()
+    +createNewInstance() TGBrowserSettingsDialog
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_browser_filesystem_TGBrowserSettingsFolderAdapter["TGBrowserSettingsFolderAdapter"] {
+    -context : Context
+    -items : List<TGBrowserSettingsFolderAdapterItem>
+    -listener : TGBrowserSettingsFolderAdapterListener
+    -mountPoint : TGBrowserSettingsMountPoint
+    -path : File
+    +TGBrowserSettingsFolderAdapter(context: Context, mountPoint: TGBrowserSettingsMountPoint)
+    +findStyledFolderIcon() Drawable
+    +getCount() int
+    +getDirectoryFiles(parent: File) List<File>
+    +getItem(position: int) Object
+    +getItemId(position: int) long
+    +getLayoutInflater() LayoutInflater
+    +getPath() File
+    +getView(position: int, convertView: View, parent: ViewGroup) View
+    +setListener(listener: TGBrowserSettingsFolderAdapterListener)
+    +sortFiles(files: List<File>)
+    +updatePath(path: File)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_browser_filesystem_TGBrowserSettingsFolderAdapterItem["TGBrowserSettingsFolderAdapterItem"] {
+    -file : File
+    -label : String
+    +TGBrowserSettingsFolderAdapterItem(label: String, file: File)
+    +getFile() File
+    +getLabel() String
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_browser_filesystem_TGBrowserSettingsFolderAdapterListener["TGBrowserSettingsFolderAdapterListener"] {
+    <<interface>>
+    ~onPathChanged(path: File)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_browser_filesystem_TGBrowserSettingsMountPoint["TGBrowserSettingsMountPoint"] {
+    -label : String
+    -path : File
+    +TGBrowserSettingsMountPoint(path: File, label: String)
+    +getLabel() String
+    +getPath() File
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_browser_filesystem_TGBrowserSettingsMountPointDialog["TGBrowserSettingsMountPointDialog"] {
+    +TGBrowserSettingsMountPointDialog()
+    +findDefaultMountPoints() List<TGBrowserSettingsMountPoint>
+    +isReadableDirectory(file: File) boolean
+    +isReadableDirectory(filename: String) boolean
+    +onCreateDialog() Dialog
+    +openSettingsDialog(mountPoint: TGBrowserSettingsMountPoint)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_browser_filesystem_TGBrowserSettingsMountPointDialogController["TGBrowserSettingsMountPointDialogController"] {
+    +ATTRIBUTE_HANDLER : String
+    +TGBrowserSettingsMountPointDialogController()
+    +createNewInstance() TGBrowserSettingsMountPointDialog
+  }
+  java_org_herac_tuxguitar_android_view_dialog_browser_filesystem_TGBrowserSettingsFolderAdapter --> java_org_herac_tuxguitar_android_view_dialog_browser_filesystem_TGBrowserSettingsFolderAdapterItem : items
+  java_org_herac_tuxguitar_android_view_dialog_browser_filesystem_TGBrowserSettingsFolderAdapter --> java_org_herac_tuxguitar_android_view_dialog_browser_filesystem_TGBrowserSettingsFolderAdapterListener : listener
+  java_org_herac_tuxguitar_android_view_dialog_browser_filesystem_TGBrowserSettingsFolderAdapter --> java_org_herac_tuxguitar_android_view_dialog_browser_filesystem_TGBrowserSettingsMountPoint : mountPoint

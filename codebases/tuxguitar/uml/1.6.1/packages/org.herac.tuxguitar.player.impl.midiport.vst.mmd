@@ -1,0 +1,201 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_VSTAudioProcessor["VSTAudioProcessor"] {
+    +BUFFER_SIZE : int
+    +PARAM_CHUNK : String
+    +PARAM_FILE_NAME : String
+    +PARAM_PREFIX : String
+    +SAMPLE_RATE : float
+    -appliedParameters : Map<String, String>
+    -context : TGContext
+    -effect : VSTEffect
+    -file : File
+    -inputs : float[][]
+    -lock : Object
+    -messages : List<byte[]>
+    -outputs : float[][]
+    +VSTAudioProcessor(context: TGContext)
+    +close()
+    +fillBuffer(buffer: TGAudioBuffer)
+    +finalize()
+    +fireParamsEvent(action: Integer, parameters: Map<String, String>)
+    +getEffect() VSTEffect
+    +getFile() File
+    +isBusy() boolean
+    +isOpen() boolean
+    +open(file: File)
+    +processMessages()
+    +processReplacing(buffer: TGAudioBuffer)
+    +queueMidiMessage(midiMessage: byte[])
+    +restoreParameters(parameters: Map<String, String>)
+    +storeParameters(parameters: Map<String, String>)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_VSTAudioProcessorFactory["VSTAudioProcessorFactory"] {
+    -context : TGContext
+    +VSTAudioProcessorFactory(context: TGContext)
+    +createProcessor() TGAudioProcessor
+    +getType() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_VSTAudioProcessorUI["VSTAudioProcessorUI"] {
+    -callback : TGAudioProcessorUICallback
+    -context : TGContext
+    -editor : VSTEffectEditor
+    -processor : VSTAudioProcessor
+    -type : VSTType
+    +VSTAudioProcessorUI(context: TGContext, processor: VSTAudioProcessor, type: VSTType, callback: TGAudioProcessorUICallback)
+    +checkForUpdates()
+    +choosePlugin(parent: UIWindow)
+    +choosePluginInUiThread(parent: UIWindow)
+    +close()
+    +focus()
+    +getLabel() String
+    +isOpen() boolean
+    +open(parent: UIWindow)
+    +openPlugin(parent: UIWindow, file: File)
+    +openPluginInThread(parent: UIWindow, file: File)
+    +processCheckForUpdatesLoop()
+    +startCheckForUpdatesThread()
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_VSTAudioProcessorUIFactory["VSTAudioProcessorUIFactory"] {
+    -context : TGContext
+    +VSTAudioProcessorUIFactory(context: TGContext)
+    +create(processor: TGAudioProcessor, callback: TGAudioProcessorUICallback) TGAudioProcessorUI
+    +getType() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_VSTClientStarter["VSTClientStarter"] {
+    -VARIABLE_VST_FILE_NAME : String
+    -VARIABLE_VST_SERVER_PORT : String
+    -VARIABLE_VST_SESSION_ID : String
+    -context : TGContext
+    -fileName : String
+    -settings : VSTSettings
+    +VSTClientStarter(context: TGContext, fileName: String)
+    +createClientCommand(sessionId: Integer, serverPort: Integer) String[]
+    +createCommandVariables(sessionId: Integer, serverPort: Integer, fileName: String) Map<String, Object>
+    +findClientCommand() String
+    +findPluginType(fileName: String) String
+    +getWorkingDir() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_VSTEffect["VSTEffect"] {
+    -session : TGSession
+    +VSTEffect(session: TGSession)
+    +beginSetProgram()
+    +close()
+    +closeNativeEditor()
+    +endSetProgram()
+    +focusNativeEditor()
+    +getChunk() byte[]
+    +getConnection() TGConnection
+    +getNumInputs() int
+    +getNumOutputs() int
+    +getNumParams() int
+    +getParameter(index: int) float
+    +getParameterLabel(index: int) String
+    +getParameterName(index: int) String
+    +getSession() TGSession
+    +getVersion() int
+    +isClosed() boolean
+    +isEditorAvailable() boolean
+    +isNativeEditorOpen() boolean
+    +isUpdated() boolean
+    +openNativeEditor()
+    +sendMessages(messages: List<byte[]>)
+    +sendProcessReplacing(inputs: float[][], outputs: float[][], blocksize: int)
+    +setActive(value: boolean)
+    +setBlockSize(value: int)
+    +setChunk(chunk: byte[])
+    +setParameter(index: int, value: float)
+    +setSampleRate(value: float)
+    +startProcess()
+    +stopProcess()
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_VSTEffectEditor["VSTEffectEditor"] {
+    -callback : TGAudioProcessorUICallback
+    -context : TGContext
+    -dialog : UIWindow
+    -effect : VSTEffect
+    -labelParameterValue : UILabel[]
+    -paramCount : Integer
+    -scaleParameterValue : UIScale[]
+    +VSTEffectEditor(context: TGContext, effect: VSTEffect, callback: TGAudioProcessorUICallback)
+    +addEventListeners()
+    +close()
+    +focus()
+    +isOpen() boolean
+    +open(parent: UIWindow)
+    +openInUiThread(parent: UIWindow)
+    +processEvent(event: TGEvent)
+    +removeEventListeners()
+    +toggleNativeEditor()
+    +updateItems()
+    +updateItemsUiThread()
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_VSTException["VSTException"] {
+    -serialVersionUID : long
+    +VSTException()
+    +VSTException(cause: Throwable)
+    +VSTException(message: String)
+    +VSTException(message: String, cause: Throwable)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_VSTMidiProcessor["VSTMidiProcessor"] {
+    +VSTMidiProcessor(context: TGContext)
+    +sendControlChange(controller: int, value: int)
+    +sendNoteOff(key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendNoteOn(key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendPitchBend(value: int, voice: int, bendMode: boolean)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_VSTMidiProcessorFactory["VSTMidiProcessorFactory"] {
+    -context : TGContext
+    +VSTMidiProcessorFactory(context: TGContext)
+    +createProcessor() TGMidiProcessor
+    +getType() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_VSTMidiProcessorUIFactory["VSTMidiProcessorUIFactory"] {
+    -context : TGContext
+    +VSTMidiProcessorUIFactory(context: TGContext)
+    +create(processor: TGAudioProcessor, callback: TGAudioProcessorUICallback) TGAudioProcessorUI
+    +getType() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_VSTModule["VSTModule"] {
+    +MODULE_ID : String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_VSTParamsEvent["VSTParamsEvent"] {
+    +ACTION_RESTORE : Integer
+    +ACTION_STORE : Integer
+    +EVENT_TYPE : String
+    +PROPERTY_ACTION : String
+    +PROPERTY_PARAMS : String
+    +PROPERTY_SESSION : String
+    +VSTParamsEvent(session: TGSession, action: Integer, parameters: Map<String, String>)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_VSTSettings["VSTSettings"] {
+    -VST_PLUGIN_CLIENT_COMMAND_PREFIX : String
+    -VST_PLUGIN_CLIENT_WORKING_DIR : String
+    -VST_PLUGIN_EXTENSIONS : String
+    -VST_PLUGIN_PATH : String
+    -config : TGConfigManager
+    -context : TGContext
+    +VSTSettings(context: TGContext)
+    +getConfig() TGConfigManager
+    +getPluginClientCommand(pluginType: String) String
+    +getPluginExtensions() String[]
+    +getPluginPath() String
+    +getWorkingDir() String
+    +save()
+    +setPluginPath(pluginPath: String)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_VSTSynthExtension["VSTSynthExtension"] {
+    +createExtensions(context: TGContext) List<TGSynthExtension<?>>
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_VSTType["VSTType"] {
+    -label : String
+    -VSTType(label: String)
+    +toString() String
+  }
+  java_org_herac_tuxguitar_player_impl_midiport_vst_VSTAudioProcessor --> java_org_herac_tuxguitar_player_impl_midiport_vst_VSTEffect : effect
+  java_org_herac_tuxguitar_player_impl_midiport_vst_VSTAudioProcessorUI --> java_org_herac_tuxguitar_player_impl_midiport_vst_VSTAudioProcessor : processor
+  java_org_herac_tuxguitar_player_impl_midiport_vst_VSTAudioProcessorUI --> java_org_herac_tuxguitar_player_impl_midiport_vst_VSTEffectEditor : editor
+  java_org_herac_tuxguitar_player_impl_midiport_vst_VSTAudioProcessorUI --> java_org_herac_tuxguitar_player_impl_midiport_vst_VSTType : type
+  java_org_herac_tuxguitar_player_impl_midiport_vst_VSTClientStarter --> java_org_herac_tuxguitar_player_impl_midiport_vst_VSTSettings : settings
+  java_org_herac_tuxguitar_player_impl_midiport_vst_VSTEffectEditor --> java_org_herac_tuxguitar_player_impl_midiport_vst_VSTEffect : effect
+  java_org_herac_tuxguitar_player_impl_midiport_vst_VSTMidiProcessor --|> java_org_herac_tuxguitar_player_impl_midiport_vst_VSTAudioProcessor

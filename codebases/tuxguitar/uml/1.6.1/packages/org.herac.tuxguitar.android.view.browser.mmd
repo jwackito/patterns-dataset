@@ -1,0 +1,101 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_browser_TGBrowserActionHandler["TGBrowserActionHandler"] {
+    -browser : TGBrowserView
+    +TGBrowserActionHandler(browser: TGBrowserView)
+    +createAction(actionId: String) TGActionProcessorListener
+    +createBrowserAction(actionId: String) TGActionProcessorListener
+    +createBrowserElementAction(actionId: String, element: TGBrowserElement) TGActionProcessorListener
+    +createBrowserOpenElementAction(element: TGBrowserElement, formatCode: String) TGActionProcessorListener
+    +createBrowserSaveElementAction(element: TGBrowserElement, format: TGFileFormat) TGActionProcessorListener
+    +createBrowserSaveElementAction(element: TGBrowserElement, formatCode: String) TGActionProcessorListener
+    +createBrowserSaveNewElementAction(elementName: String, format: TGFileFormat) TGActionProcessorListener
+    +createCloseSessionAction() TGActionProcessorListener
+    +createOpenDialogAction(controller: TGDialogController) TGActionProcessorListener
+    +createOpenSessionAction(collection: TGBrowserCollection) TGActionProcessorListener
+    +processConfirmableAction(actionProcessor: TGActionProcessor, confirmMessage: String)
+  }
+  class java_org_herac_tuxguitar_android_view_browser_TGBrowserDestroyListener["TGBrowserDestroyListener"] {
+    -browser : TGBrowserView
+    +TGBrowserDestroyListener(browser: TGBrowserView)
+    +processEvent(event: TGEvent)
+  }
+  class java_org_herac_tuxguitar_android_view_browser_TGBrowserEventListener["TGBrowserEventListener"] {
+    -REFRESHABLE_ACTIONS : String[]
+    -REFRESHABLE_ASYNC_ACTIONS : String[]
+    -browser : TGBrowserView
+    +TGBrowserEventListener(browser: TGBrowserView)
+    +isRefreshableAction(actionId: String, refreshableActionIds: String[]) boolean
+    +processError(id: String, refreshableActionIds: String[])
+    +processEvent(event: TGEvent)
+    +processPostExecution(id: String, refreshableActionIds: String[])
+  }
+  class java_org_herac_tuxguitar_android_view_browser_TGBrowserItemListener["TGBrowserItemListener"] {
+    -browserView : TGBrowserView
+    +TGBrowserItemListener(browserView: TGBrowserView)
+    +onItemClick(adapter: AdapterView<?>, view: View, position: int, id: long)
+    +processCdElementAction(element: TGBrowserElement)
+    +processElementAction(element: TGBrowserElement)
+    +processOpenElementAction(element: TGBrowserElement)
+    +processSaveElementAction(element: TGBrowserElement)
+  }
+  class java_org_herac_tuxguitar_android_view_browser_TGBrowserListAdapter["TGBrowserListAdapter"] {
+    -context : Context
+    -elements : List<TGBrowserElement>
+    +TGBrowserListAdapter(context: Context)
+    +clearElements()
+    +fillElements(elements: List<TGBrowserElement>)
+    +findElementIcon(element: TGBrowserElement) Drawable
+    +getCount() int
+    +getItem(position: int) Object
+    +getItemId(position: int) long
+    +getLayoutInflater() LayoutInflater
+    +getView(position: int, convertView: View, parent: ViewGroup) View
+  }
+  class java_org_herac_tuxguitar_android_view_browser_TGBrowserView["TGBrowserView"] {
+    -actionHandler : TGBrowserActionHandler
+    -destroyListener : TGBrowserDestroyListener
+    -eventListener : TGBrowserEventListener
+    +TGBrowserView(context: Context, attrs: AttributeSet)
+    +addBrowserDefaults()
+    +addListeners()
+    +createCollectionValues() TGSelectableItem[]
+    +createCollectionsSpinnerListener() OnItemSelectedListener
+    +createExtension(format: TGFileFormat, defaultValue: String) String
+    +createExtension(supportedFormat: String) String
+    +createFormatDropDownLabel(format: TGFileFormat) String
+    +createFormatExportDropDownLabel(format: TGFileFormat) String
+    +createFormatLabel(format: TGFileFormat) String
+    +createFormatValues() List<TGSelectableItem>
+    +createSaveButtonListener() OnClickListener
+    +fillFormats()
+    +fillListView()
+    +findActivity() TGActivity
+    +findContext() TGContext
+    +findCurrentCollection() TGBrowserCollection
+    +findElement(name: String) TGBrowserElement
+    +findSelectedCollection() TGBrowserCollection
+    +findSelectedFormat() TGFileFormat
+    +getActionHandler() TGBrowserActionHandler
+    +isSameCollection(c1: ArrayAdapter<TGSelectableItem>, c2: ArrayAdapter<TGSelectableItem>) boolean
+    +isSameObject(c1: Object, c2: Object) boolean
+    +onAttachedToWindow()
+    +onDestroy()
+    +onFinishInflate()
+    +processOpenCloseSession(collection: TGBrowserCollection)
+    +processSaveButton()
+    +processSelectedCollection()
+    +refresh()
+    +refresh(forceDefaults: boolean)
+    +refreshCollections(forceDefaults: boolean)
+    +refreshListView()
+    +requestRefresh()
+    +updateItems()
+    +updateSavePanel()
+  }
+  java_org_herac_tuxguitar_android_view_browser_TGBrowserActionHandler --> java_org_herac_tuxguitar_android_view_browser_TGBrowserView : browser
+  java_org_herac_tuxguitar_android_view_browser_TGBrowserDestroyListener --> java_org_herac_tuxguitar_android_view_browser_TGBrowserView : browser
+  java_org_herac_tuxguitar_android_view_browser_TGBrowserEventListener --> java_org_herac_tuxguitar_android_view_browser_TGBrowserView : browser
+  java_org_herac_tuxguitar_android_view_browser_TGBrowserItemListener --> java_org_herac_tuxguitar_android_view_browser_TGBrowserView : browserView
+  java_org_herac_tuxguitar_android_view_browser_TGBrowserView --> java_org_herac_tuxguitar_android_view_browser_TGBrowserActionHandler : actionHandler
+  java_org_herac_tuxguitar_android_view_browser_TGBrowserView --> java_org_herac_tuxguitar_android_view_browser_TGBrowserDestroyListener : destroyListener
+  java_org_herac_tuxguitar_android_view_browser_TGBrowserView --> java_org_herac_tuxguitar_android_view_browser_TGBrowserEventListener : eventListener

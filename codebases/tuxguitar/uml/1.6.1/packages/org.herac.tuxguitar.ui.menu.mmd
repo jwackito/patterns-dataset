@@ -1,0 +1,53 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_menu_UIMenu["UIMenu"] {
+    <<interface>>
+    ~createActionItem() UIMenuActionItem
+    ~createCheckItem() UIMenuCheckableItem
+    ~createRadioItem() UIMenuCheckableItem
+    ~createSeparator() UIComponent
+    ~createSubMenuItem() UIMenuSubMenuItem
+    ~getItem(index: int) UIMenuItem
+    ~getItemCount() Integer
+    ~getItems() List<UIMenuItem>
+  }
+  class java_org_herac_tuxguitar_ui_menu_UIMenuActionItem["UIMenuActionItem"] {
+    <<interface>>
+    ~addSelectionListener(listener: UISelectionListener)
+    ~removeSelectionListener(listener: UISelectionListener)
+  }
+  class java_org_herac_tuxguitar_ui_menu_UIMenuBar["UIMenuBar"] {
+    <<interface>>
+  }
+  class java_org_herac_tuxguitar_ui_menu_UIMenuCheckableItem["UIMenuCheckableItem"] {
+    <<interface>>
+    ~isChecked() boolean
+    ~setChecked(checked: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_menu_UIMenuItem["UIMenuItem"] {
+    <<interface>>
+    ~getImage() UIImage
+    ~getKeyCombination() UIKeyCombination
+    ~getText() String
+    ~isEnabled() boolean
+    ~setEnabled(enabled: boolean)
+    ~setImage(image: UIImage)
+    ~setKeyCombination(keyCombination: UIKeyCombination)
+    ~setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_menu_UIMenuSubMenuItem["UIMenuSubMenuItem"] {
+    <<interface>>
+    ~getMenu() UIMenu
+  }
+  class java_org_herac_tuxguitar_ui_menu_UIPopupMenu["UIPopupMenu"] {
+    <<interface>>
+    ~addMenuHideListener(listener: UIMenuHideListener)
+    ~addMenuShowListener(listener: UIMenuShowListener)
+    ~open(position: UIPosition)
+    ~removeMenuHideListener(listener: UIMenuHideListener)
+    ~removeMenuShowListener(listener: UIMenuShowListener)
+  }
+  java_org_herac_tuxguitar_ui_menu_UIMenuActionItem --|> java_org_herac_tuxguitar_ui_menu_UIMenuItem
+  java_org_herac_tuxguitar_ui_menu_UIMenuBar --|> java_org_herac_tuxguitar_ui_menu_UIMenu
+  java_org_herac_tuxguitar_ui_menu_UIMenuCheckableItem --|> java_org_herac_tuxguitar_ui_menu_UIMenuActionItem
+  java_org_herac_tuxguitar_ui_menu_UIMenuSubMenuItem --|> java_org_herac_tuxguitar_ui_menu_UIMenuItem
+  java_org_herac_tuxguitar_ui_menu_UIPopupMenu --|> java_org_herac_tuxguitar_ui_menu_UIMenu

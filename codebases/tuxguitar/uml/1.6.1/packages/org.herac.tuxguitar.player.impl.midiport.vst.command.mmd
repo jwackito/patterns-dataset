@@ -1,0 +1,139 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTBeginSetProgramCommand["VSTBeginSetProgramCommand"] {
+    +COMMAND_ID : Integer
+    +VSTBeginSetProgramCommand(connection: TGConnection)
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTCloseEffectUICommand["VSTCloseEffectUICommand"] {
+    +COMMAND_ID : Integer
+    +VSTCloseEffectUICommand(connection: TGConnection)
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTEndSetProgramCommand["VSTEndSetProgramCommand"] {
+    +COMMAND_ID : Integer
+    +VSTEndSetProgramCommand(connection: TGConnection)
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTFocusEffectUICommand["VSTFocusEffectUICommand"] {
+    +COMMAND_ID : Integer
+    +VSTFocusEffectUICommand(connection: TGConnection)
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTGetChunkCommand["VSTGetChunkCommand"] {
+    +COMMAND_ID : Integer
+    +VSTGetChunkCommand(connection: TGConnection)
+    +process() byte[]
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTGetNumInputsCommand["VSTGetNumInputsCommand"] {
+    +COMMAND_ID : Integer
+    +VSTGetNumInputsCommand(connection: TGConnection)
+    +process() Integer
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTGetNumOutputsCommand["VSTGetNumOutputsCommand"] {
+    +COMMAND_ID : Integer
+    +VSTGetNumOutputsCommand(connection: TGConnection)
+    +process() Integer
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTGetNumParamsCommand["VSTGetNumParamsCommand"] {
+    +COMMAND_ID : Integer
+    +VSTGetNumParamsCommand(connection: TGConnection)
+    +process() Integer
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTGetParameterCommand["VSTGetParameterCommand"] {
+    +COMMAND_ID : Integer
+    -index : Integer
+    +VSTGetParameterCommand(connection: TGConnection, index: Integer)
+    +process() Float
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTGetParameterLabelCommand["VSTGetParameterLabelCommand"] {
+    +COMMAND_ID : Integer
+    -index : Integer
+    +VSTGetParameterLabelCommand(connection: TGConnection, index: Integer)
+    +process() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTGetParameterNameCommand["VSTGetParameterNameCommand"] {
+    +COMMAND_ID : Integer
+    -index : Integer
+    +VSTGetParameterNameCommand(connection: TGConnection, index: Integer)
+    +process() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTGetVersionCommand["VSTGetVersionCommand"] {
+    +COMMAND_ID : Integer
+    +VSTGetVersionCommand(connection: TGConnection)
+    +process() Integer
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTIsEffectUIAvailableCommand["VSTIsEffectUIAvailableCommand"] {
+    +COMMAND_ID : Integer
+    +VSTIsEffectUIAvailableCommand(connection: TGConnection)
+    +process() Boolean
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTIsEffectUIOpenCommand["VSTIsEffectUIOpenCommand"] {
+    +COMMAND_ID : Integer
+    +VSTIsEffectUIOpenCommand(connection: TGConnection)
+    +process() Boolean
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTIsUpdatedCommand["VSTIsUpdatedCommand"] {
+    +COMMAND_ID : Integer
+    +VSTIsUpdatedCommand(connection: TGConnection)
+    +process() Boolean
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTOpenEffectUICommand["VSTOpenEffectUICommand"] {
+    +COMMAND_ID : Integer
+    +VSTOpenEffectUICommand(connection: TGConnection)
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTProcessReplacingCommand["VSTProcessReplacingCommand"] {
+    +COMMAND_ID : Integer
+    -blocksize : Integer
+    -inputs : float[][]
+    -outputs : float[][]
+    +VSTProcessReplacingCommand(connection: TGConnection, inputs: float[][], outputs: float[][], blocksize: Integer)
+    +process() Float[][]
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTSendMessagesCommand["VSTSendMessagesCommand"] {
+    +COMMAND_ID : Integer
+    -messages : List<byte[]>
+    +VSTSendMessagesCommand(connection: TGConnection, messages: List<byte[]>)
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTSetActiveCommand["VSTSetActiveCommand"] {
+    +COMMAND_ID : Integer
+    -value : Boolean
+    +VSTSetActiveCommand(connection: TGConnection, value: Boolean)
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTSetBlockSizeCommand["VSTSetBlockSizeCommand"] {
+    +COMMAND_ID : Integer
+    -value : Integer
+    +VSTSetBlockSizeCommand(connection: TGConnection, value: Integer)
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTSetChunkCommand["VSTSetChunkCommand"] {
+    +COMMAND_ID : Integer
+    -chunk : byte[]
+    +VSTSetChunkCommand(connection: TGConnection, chunk: byte[])
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTSetParameterCommand["VSTSetParameterCommand"] {
+    +COMMAND_ID : Integer
+    -index : Integer
+    -value : Float
+    +VSTSetParameterCommand(connection: TGConnection, index: Integer, value: Float)
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTSetSampleRateCommand["VSTSetSampleRateCommand"] {
+    +COMMAND_ID : Integer
+    -value : Float
+    +VSTSetSampleRateCommand(connection: TGConnection, value: Float)
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTStartProcessCommand["VSTStartProcessCommand"] {
+    +COMMAND_ID : Integer
+    +VSTStartProcessCommand(connection: TGConnection)
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_vst_command_VSTStopProcessCommand["VSTStopProcessCommand"] {
+    +COMMAND_ID : Integer
+    +VSTStopProcessCommand(connection: TGConnection)
+    +process() Void
+  }

@@ -1,0 +1,18 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_confirm_TGConfirmDialog["TGConfirmDialog"] {
+    +ATTRIBUTE_DEFAULT_BUTTON : String
+    +ATTRIBUTE_MESSAGE : String
+    +ATTRIBUTE_RUNNABLE_CANCEL : String
+    +ATTRIBUTE_RUNNABLE_NO : String
+    +ATTRIBUTE_RUNNABLE_YES : String
+    +ATTRIBUTE_STYLE : String
+    +BUTTON_CANCEL : int
+    +BUTTON_NO : int
+    +BUTTON_YES : int
+    -addCloseButton(factory: UIFactory, dialog: UIWindow, parent: UILayoutContainer, text: String, runnable: Runnable, defaultButton: boolean, column: int)
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_confirm_TGConfirmDialogController["TGConfirmDialogController"] {
+    +TGConfirmDialogController()
+    +openView(context: TGViewContext)
+  }

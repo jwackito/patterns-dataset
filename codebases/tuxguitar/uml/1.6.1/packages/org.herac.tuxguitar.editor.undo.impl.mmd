@@ -1,0 +1,23 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_undo_impl_TGUndoableEditBase["TGUndoableEditBase"] {
+    <<abstract>>
+    +ATTRIBUTE_BY_PASS_UNDOABLE : String
+    -context : TGContext
+    +TGUndoableEditBase(context: TGContext)
+    +createByPassUndoableAction(actionId: String) TGActionProcessor
+    +getContext() TGContext
+    +getSong() TGSong
+    +getSong(context: TGContext) TGSong
+    +getSongManager() TGSongManager
+    +getSongManager(context: TGContext) TGSongManager
+    +processByPassUndoableAction(tgActionProcessor: TGActionProcessor, context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_TGUndoableEditComposite["TGUndoableEditComposite"] {
+    -edits : ArrayList<TGUndoableEdit>
+    +addEdit(edit: TGUndoableEdit)
+    +canRedo() boolean
+    +canUndo() boolean
+    +getEdits() ArrayList<TGUndoableEdit>
+    +redo(actionContext: TGActionContext)
+    +undo(actionContext: TGActionContext)
+  }

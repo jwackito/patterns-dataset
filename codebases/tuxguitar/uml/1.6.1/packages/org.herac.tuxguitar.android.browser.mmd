@@ -1,0 +1,63 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_browser_TGBrowserCollection["TGBrowserCollection"] {
+    -data : TGBrowserSettings
+    -type : String
+    +TGBrowserCollection()
+    +getSettings() TGBrowserSettings
+    +getType() String
+    +setSettings(data: TGBrowserSettings)
+    +setType(type: String)
+  }
+  class java_org_herac_tuxguitar_android_browser_TGBrowserCollectionInfo["TGBrowserCollectionInfo"] {
+    -settings : String
+    -type : String
+    +TGBrowserCollectionInfo()
+    +getSettings() String
+    +getType() String
+    +setSettings(data: String)
+    +setType(type: String)
+  }
+  class java_org_herac_tuxguitar_android_browser_TGBrowserEmptyCallBack["TGBrowserEmptyCallBack"] {
+    +TGBrowserEmptyCallBack()
+    +handleError(throwable: Throwable)
+    +onSuccess(successData: T)
+  }
+  class java_org_herac_tuxguitar_android_browser_TGBrowserManager["TGBrowserManager"] {
+    -collections : List<TGBrowserCollection>
+    -context : TGContext
+    -factories : List<TGBrowserFactory>
+    -properties : TGBrowserProperties
+    -session : TGBrowserSession
+    -TGBrowserManager(context: TGContext)
+    +addCollection(collection: TGBrowserCollection) TGBrowserCollection
+    +addFactory(factory: TGBrowserFactory)
+    +closeSession()
+    +countCollections() int
+    +createBrowser(handler: TGBrowserFactoryHandler, collection: TGBrowserCollection)
+    +createCollection(type: String, settings: TGBrowserSettings) TGBrowserCollection
+    +getCollection(index: int) TGBrowserCollection
+    +getCollection(type: String, settings: TGBrowserSettings) TGBrowserCollection
+    +getCollections() Iterator<TGBrowserCollection>
+    +getDefaultCollection() TGBrowserCollection
+    +getFactories() Iterator<TGBrowserFactory>
+    +getFactory(type: String) TGBrowserFactory
+    +getInstance(context: TGContext) TGBrowserManager
+    +getProperties() TGBrowserProperties
+    +getSession() TGBrowserSession
+    +openSession(collection: TGBrowserCollection)
+    +removeCollection(collection: TGBrowserCollection)
+    +removeFactory(factory: TGBrowserFactory)
+    +restoreCollections()
+    +storeCollections()
+    +storeDefaultCollection()
+  }
+  class java_org_herac_tuxguitar_android_browser_TGBrowserSessionHandler["TGBrowserSessionHandler"] {
+    -collection : TGBrowserCollection
+    -context : TGContext
+    -session : TGBrowserSession
+    +TGBrowserSessionHandler(context: TGContext, session: TGBrowserSession, collection: TGBrowserCollection)
+    +handleError(throwable: Throwable)
+    +onCreateBrowser(browser: TGBrowser)
+  }
+  java_org_herac_tuxguitar_android_browser_TGBrowserManager --> java_org_herac_tuxguitar_android_browser_TGBrowserCollection : collections
+  java_org_herac_tuxguitar_android_browser_TGBrowserSessionHandler --> java_org_herac_tuxguitar_android_browser_TGBrowserCollection : collection

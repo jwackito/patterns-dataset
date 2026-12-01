@@ -1,0 +1,38 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_menu_controller_impl_fragment_TGBrowserMenu["TGBrowserMenu"] {
+    -context : TGContext
+    -TGBrowserMenu(context: TGContext)
+    +createActionProcessor(actionId: String) TGActionProcessorListener
+    +createBrowserAction(actionId: String) TGActionProcessorListener
+    +createOpenDialogAction(controller: TGDialogController) TGActionProcessorListener
+    +getActivity() TGActivity
+    +getContext() TGContext
+    +getInstance(context: TGContext) TGBrowserMenu
+    +inflate(menu: Menu, inflater: MenuInflater)
+    +initializeItems(menu: Menu)
+  }
+  class java_org_herac_tuxguitar_android_menu_controller_impl_fragment_TGChannelListMenu["TGChannelListMenu"] {
+    -context : TGContext
+    -TGChannelListMenu(context: TGContext)
+    +createActionProcessor(actionId: String) TGActionProcessorListener
+    +getActivity() TGActivity
+    +getContext() TGContext
+    +getInstance(context: TGContext) TGChannelListMenu
+    +inflate(menu: Menu, inflater: MenuInflater)
+    +initializeItems(menu: Menu)
+  }
+  class java_org_herac_tuxguitar_android_menu_controller_impl_fragment_TGMainMenu["TGMainMenu"] {
+    -context : TGContext
+    -styledIconHelper : TGToggleStyledIconHelper
+    -TGMainMenu(context: TGContext)
+    +createActionProcessor(actionId: String) TGActionProcessorListener
+    +createContextMenuActionProcessor(controller: TGMenuController) TGActionProcessorListener
+    +createFragmentActionProcessor(controller: TGFragmentController<?>) TGActionProcessorListener
+    +createStyledIconTransportHandler() TGToggleStyledIconHandler
+    +fillStyledIconHandlers()
+    +getActivity() TGActivity
+    +getContext() TGContext
+    +getInstance(context: TGContext) TGMainMenu
+    +inflate(menu: Menu, inflater: MenuInflater)
+    +initializeItems(menu: Menu)
+  }

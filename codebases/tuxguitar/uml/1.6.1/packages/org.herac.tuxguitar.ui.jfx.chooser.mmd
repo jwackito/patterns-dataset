@@ -1,0 +1,73 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_jfx_chooser_AWTPrinterChooser["AWTPrinterChooser"] {
+    +AWTPrinterChooser()
+    +choose(selectionHandler: UIPrinterChooserHandler)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_chooser_JFXColorChooser["JFXColorChooser"] {
+    -defaultModel : UIColorModel
+    -text : String
+    -uiFactory : UIFactory
+    -window : JFXWindow
+    +JFXColorChooser(uiFactory: UIFactory, window: JFXWindow)
+    +choose(selectionHandler: UIColorChooserHandler)
+    +handleSelection(selectionHandler: UIColorChooserHandler, value: UIColor)
+    +setDefaultModel(defaultModel: UIColorModel)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_chooser_JFXDirectoryChooser["JFXDirectoryChooser"] {
+    -defaultPath : File
+    -text : String
+    -window : JFXWindow
+    +JFXDirectoryChooser(window: JFXWindow)
+    +choose(selectionHandler: UIDirectoryChooserHandler)
+    +createInitialDirectory() File
+    +setDefaultPath(defaultPath: File)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_chooser_JFXFileChooser["JFXFileChooser"] {
+    +STYLE_OPEN : int
+    +STYLE_SAVE : int
+    -defaultPath : File
+    -style : int
+    -supportedFormats : List<UIFileChooserFormat>
+    -text : String
+    -window : JFXWindow
+    +JFXFileChooser(window: JFXWindow, style: int)
+    +choose(selectionHandler: UIFileChooserHandler)
+    +createExtensionFilters() List<ExtensionFilter>
+    +createInitialDirectory() File
+    +createInitialFileName() String
+    +setDefaultPath(defaultPath: File)
+    +setSupportedFormats(supportedFormats: List<UIFileChooserFormat>)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_chooser_JFXFontChooser["JFXFontChooser"] {
+    -FONT_SIZES : Float[]
+    -defaultModel : UIFontModel
+    -text : String
+    -uiFactory : UIFactory
+    -window : JFXWindow
+    +JFXFontChooser(uiFactory: UIFactory, window: JFXWindow)
+    +choose(selectionHandler: UIFontChooserHandler)
+    +createFont(fontNames: UIListBoxSelect<String>, fontSizes: UIListBoxSelect<Float>, fontStyles: UIListBoxSelect<JFXFontStyle>) UIFont
+    +getInitialFontName() String
+    +getInitialFontSize() Float
+    +getInitialFontStyle() JFXFontStyle
+    +handleSelection(selectionHandler: UIFontChooserHandler, value: UIFont)
+    +setDefaultModel(defaultModel: UIFontModel)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_chooser_JFXFontChooser_JFXFontStyle["JFXFontChooser.JFXFontStyle"] {
+    ~bold : boolean
+    ~italic : boolean
+    +JFXFontStyle(bold: boolean, italic: boolean)
+    +equals(obj: Object) boolean
+    +hashCode() int
+    +isBold() boolean
+    +isItalic() boolean
+  }
+  class java_org_herac_tuxguitar_ui_jfx_chooser_JFXPrinterChooser["JFXPrinterChooser"] {
+    -window : JFXWindow
+    +JFXPrinterChooser(window: JFXWindow)
+    +choose(selectionHandler: UIPrinterChooserHandler)
+  }

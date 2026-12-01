@@ -1,0 +1,62 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_tools_browser_filesystem_TGBrowserDataDialog["TGBrowserDataDialog"] {
+    -context : TGContext
+    -handler : TGBrowserFactorySettingsHandler
+    +TGBrowserDataDialog(context: TGContext, handler: TGBrowserFactorySettingsHandler)
+    +isBlank(s: String) boolean
+    +isValidPath(path: String) boolean
+    +open()
+    +open(parent: UIWindow)
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_filesystem_TGBrowserElementComparator["TGBrowserElementComparator"] {
+    -DIRECTION : int
+    -DIRECTION_FOLDER : int
+    -RESULT_EQUAL : int
+    -RESULT_GREATER : int
+    -RESULT_LESS : int
+    +compare(element1: TGBrowserElement, element2: TGBrowserElement) int
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_filesystem_TGBrowserElementImpl["TGBrowserElementImpl"] {
+    -file : File
+    -parent : TGBrowserElementImpl
+    +TGBrowserElementImpl(parent: TGBrowserElementImpl, file: File)
+    +getFile() File
+    +getInputStream() InputStream
+    +getName() String
+    +getParent() TGBrowserElementImpl
+    +isFolder() boolean
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_filesystem_TGBrowserFactoryImpl["TGBrowserFactoryImpl"] {
+    -context : TGContext
+    +TGBrowserFactoryImpl(context: TGContext)
+    +createBrowser(handler: TGBrowserFactoryHandler, settings: TGBrowserSettings)
+    +createSettings(handler: TGBrowserFactorySettingsHandler)
+    +getIcon() UIImage
+    +getName() String
+    +getType() String
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_filesystem_TGBrowserImpl["TGBrowserImpl"] {
+    -data : TGBrowserSettingsModel
+    -element : TGBrowserElementImpl
+    -root : File
+    +TGBrowserImpl(data: TGBrowserSettingsModel)
+    +cdElement(cb: TGBrowserCallBack<Object>, element: TGBrowserElement)
+    +cdRoot(cb: TGBrowserCallBack<Object>)
+    +cdUp(cb: TGBrowserCallBack<Object>)
+    +close(cb: TGBrowserCallBack<Object>)
+    +getInputStream(cb: TGBrowserCallBack<InputStream>, element: TGBrowserElement)
+    +listElements(cb: TGBrowserCallBack<List<TGBrowserElement>>)
+    +open(cb: TGBrowserCallBack<Object>)
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_filesystem_TGBrowserSettingsModel["TGBrowserSettingsModel"] {
+    -path : String
+    -title : String
+    +TGBrowserSettingsModel(title: String, path: String)
+    +createInstance(settings: TGBrowserSettings) TGBrowserSettingsModel
+    +getPath() String
+    +getTitle() String
+    +toBrowserSettings() TGBrowserSettings
+  }
+  java_org_herac_tuxguitar_app_tools_browser_filesystem_TGBrowserElementImpl --> java_org_herac_tuxguitar_app_tools_browser_filesystem_TGBrowserElementImpl : parent
+  java_org_herac_tuxguitar_app_tools_browser_filesystem_TGBrowserImpl --> java_org_herac_tuxguitar_app_tools_browser_filesystem_TGBrowserElementImpl : element
+  java_org_herac_tuxguitar_app_tools_browser_filesystem_TGBrowserImpl --> java_org_herac_tuxguitar_app_tools_browser_filesystem_TGBrowserSettingsModel : data

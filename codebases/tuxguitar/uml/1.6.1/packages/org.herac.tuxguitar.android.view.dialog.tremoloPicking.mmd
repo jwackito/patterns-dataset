@@ -1,0 +1,22 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_tremoloPicking_TGTremoloPickingDialog["TGTremoloPickingDialog"] {
+    +TGTremoloPickingDialog()
+    +cleanEffect()
+    +createTremoloPicking() TGEffectTremoloPicking
+    +fillDuration(id: int, value: int, selection: int)
+    +fillDurations()
+    +findSelectedDuration() int
+    +getBeat() TGBeat
+    +getMeasure() TGMeasure
+    +getNote() TGNote
+    +getSongManager() TGSongManager
+    +getString() TGString
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +updateEffect()
+    +updateEffect(effect: TGEffectTremoloPicking)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_tremoloPicking_TGTremoloPickingDialogController["TGTremoloPickingDialogController"] {
+    +createNewInstance() TGTremoloPickingDialog
+  }

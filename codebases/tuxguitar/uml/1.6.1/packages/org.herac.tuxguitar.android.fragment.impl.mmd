@@ -1,0 +1,54 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_fragment_impl_TGBrowserFragment["TGBrowserFragment"] {
+    +TGBrowserFragment()
+    +attachInstance()
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+  }
+  class java_org_herac_tuxguitar_android_fragment_impl_TGBrowserFragmentController["TGBrowserFragmentController"] {
+    +createNewInstance() TGBrowserFragment
+    +getInstance(context: TGContext) TGBrowserFragmentController
+  }
+  class java_org_herac_tuxguitar_android_fragment_impl_TGChannelListFragment["TGChannelListFragment"] {
+    +TGChannelListFragment()
+    +attachInstance()
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+  }
+  class java_org_herac_tuxguitar_android_fragment_impl_TGChannelListFragmentController["TGChannelListFragmentController"] {
+    +createNewInstance() TGChannelListFragment
+    +getInstance(context: TGContext) TGChannelListFragmentController
+  }
+  class java_org_herac_tuxguitar_android_fragment_impl_TGMainFragment["TGMainFragment"] {
+    +TGMainFragment()
+    +attachInstance()
+    +findChildViewById(id: int) View
+    +getBodyView() View
+    +getBottomView() View
+    +getLeftView() View
+    +getRightView() View
+    +getTopView() View
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+  }
+  class java_org_herac_tuxguitar_android_fragment_impl_TGMainFragmentController["TGMainFragmentController"] {
+    +createNewInstance() TGMainFragment
+    +getInstance(context: TGContext) TGMainFragmentController
+  }
+  class java_org_herac_tuxguitar_android_fragment_impl_TGPreferencesFragment["TGPreferencesFragment"] {
+    +MODULE : String
+    +RESOURCE : String
+    -updateActionsMap : Map<String, String>
+    +createOutputPortPreferences()
+    +createSafPreferences()
+    +createUpdateActionsMap()
+    +findContext() TGContext
+    +onCreate(savedInstanceState: Bundle)
+    +onCreatePreferences(savedInstanceState: Bundle, rootKey: String)
+    +onDestroy()
+    +onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String)
+    +updatePreferenceSummary(preference: Preference, label: String, summaryId: Integer, emptySummaryId: Integer)
+  }
+  class java_org_herac_tuxguitar_android_fragment_impl_TGPreferencesFragmentController["TGPreferencesFragmentController"] {
+    +getFragment() TGPreferencesFragment
+  }

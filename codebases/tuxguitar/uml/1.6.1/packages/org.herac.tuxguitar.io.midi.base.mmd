@@ -1,0 +1,65 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_midi_base_MidiEvent["MidiEvent"] {
+    -message : MidiMessage
+    -tick : long
+    +MidiEvent(message: MidiMessage, tick: long)
+    +getMessage() MidiMessage
+    +getTick() long
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_midi_base_MidiMessage["MidiMessage"] {
+    +CONTROL_CHANGE : int
+    +NOTE_OFF : int
+    +NOTE_ON : int
+    +PITCH_BEND : int
+    +PROGRAM_CHANGE : int
+    +SYSTEM_RESET : int
+    +TEMPO_CHANGE : int
+    +TIME_SIGNATURE_CHANGE : int
+    +TRACK_NAME : int
+    +TYPE_META : int
+    +TYPE_SHORT : int
+    -command : int
+    -data : byte[]
+    -message : int
+    +MidiMessage(message: int, command: int)
+    +getCommand() int
+    +getData() byte[]
+    +getType() int
+    +metaMessage(command: int, data: byte[]) MidiMessage
+    +setData(data: byte[])
+    +shortMessage(command: int) MidiMessage
+    +shortMessage(command: int, channel: int, data1: int, data2: int) MidiMessage
+    +shortMessage(command: int, channel: int, data: int) MidiMessage
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_midi_base_MidiSequence["MidiSequence"] {
+    +PPQ : float
+    +SMPTE_24 : float
+    +SMPTE_25 : float
+    +SMPTE_30 : float
+    +SMPTE_30DROP : float
+    #divisionType : float
+    #resolution : int
+    -tracks : List<MidiTrack>
+    +MidiSequence(divisionType: float, resolution: int)
+    +addTrack(track: MidiTrack)
+    +countTracks() int
+    +finish()
+    +getDivisionType() float
+    +getResolution() int
+    +getTrack(index: int) MidiTrack
+    +sort()
+  }
+  class java_org_herac_tuxguitar_io_midi_base_MidiTrack["MidiTrack"] {
+    -events : List<MidiEvent>
+    -ticks : long
+    +add(event: MidiEvent)
+    +get(index: int) MidiEvent
+    +size() int
+    +sort()
+    +ticks() long
+  }
+  java_org_herac_tuxguitar_io_midi_base_MidiEvent --> java_org_herac_tuxguitar_io_midi_base_MidiMessage : message
+  java_org_herac_tuxguitar_io_midi_base_MidiSequence --> java_org_herac_tuxguitar_io_midi_base_MidiTrack : tracks
+  java_org_herac_tuxguitar_io_midi_base_MidiTrack --* java_org_herac_tuxguitar_io_midi_base_MidiEvent : events

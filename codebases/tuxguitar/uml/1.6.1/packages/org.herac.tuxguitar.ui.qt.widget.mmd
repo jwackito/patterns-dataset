@@ -1,0 +1,556 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_qt_widget_QTAbstractButton["QTAbstractButton"] {
+    <<abstract>>
+    -image : UIImage
+    -selectionListener : QTSelectionListenerManager
+    +QTAbstractButton(control: T, parent: QTContainer)
+    +addSelectionListener(listener: UISelectionListener)
+    +getImage() UIImage
+    +getText() String
+    +removeSelectionListener(listener: UISelectionListener)
+    +setImage(image: UIImage)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTAbstractContainer["QTAbstractContainer"] {
+    <<abstract>>
+    -children : List<QTWidget<? extends QWidget>>
+    +QTAbstractContainer(control: T, parent: QTContainer)
+    +QTAbstractContainer(control: T, parent: QTContainer, immediatelyShow: boolean)
+    +addChild(uiControl: QTWidget<? extends QWidget>)
+    +dispose()
+    +getChildren() List<UIControl>
+    +removeChild(uiControl: QTWidget<? extends QWidget>)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTAbstractPanel["QTAbstractPanel"] {
+    <<abstract>>
+    +QTAbstractPanel(control: T, parent: QTContainer, bordered: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTAbstractSlider["QTAbstractSlider"] {
+    -selectionListener : QTSelectionListenerManager
+    +QTAbstractSlider(control: T, parent: QTContainer)
+    +addSelectionListener(listener: UISelectionListener)
+    +getIncrement() int
+    +getMaximum() int
+    +getMinimum() int
+    +getThumb() int
+    +getValue() int
+    +removeSelectionListener(listener: UISelectionListener)
+    +setIncrement(increment: int)
+    +setMaximum(maximum: int)
+    +setMinimum(minimum: int)
+    +setThumb(thumb: int)
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTAbstractWindow["QTAbstractWindow"] {
+    <<abstract>>
+    -closeListener : QTWindowCloseListener
+    -image : UIImage
+    -menuBar : UIMenuBar
+    -resizeListener : QTWindowResizeListener
+    +QTAbstractWindow(widget: T, parent: QTContainer)
+    +addCloseListener(listener: UICloseListener)
+    +close()
+    +computeMargins()
+    +connectCloseListener()
+    +dispose()
+    +getImage() UIImage
+    +getMenuBar() UIMenuBar
+    +getText() String
+    +isMaximized() boolean
+    +maximize()
+    +minimize()
+    +moveToTop()
+    +open()
+    +removeCloseListener(listener: UICloseListener)
+    +setBounds(bounds: UIRectangle)
+    +setImage(image: UIImage)
+    +setMenuBar(menuBar: UIMenuBar)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTAbstractWindow_QTWindowCloseListener["QTAbstractWindow.QTWindowCloseListener"] {
+    +QTWindowCloseListener(window: QTAbstractWindow<?>)
+    +handle(event: QEvent) boolean
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTAbstractWindow_QTWindowResizeListener["QTAbstractWindow.QTWindowResizeListener"] {
+    -bounds : UIRectangle
+    -window : QTAbstractWindow<?>
+    +QTWindowResizeListener(window: QTAbstractWindow<?>)
+    +onResize(event: UIResizeEvent)
+    +setBounds(bounds: UIRectangle)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTButton["QTButton"] {
+    +QTButton(parent: QTContainer)
+    +setDefaultButton()
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTCanvas["QTCanvas"] {
+    -paintListener : QTPaintListenerManager
+    +QTCanvas(parent: QTContainer, bordered: boolean)
+    +addPaintListener(listener: UIPaintListener)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +getPaintDeviceInterface() QPaintDeviceInterface
+    +removePaintListener(listener: UIPaintListener)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTCheckBox["QTCheckBox"] {
+    +QTCheckBox(parent: QTContainer)
+    +isSelected() boolean
+    +setSelected(selected: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTContainer["QTContainer"] {
+    <<interface>>
+    ~addChild(uiControl: QTWidget<? extends QWidget>)
+    ~getContainerControl() QWidget
+    ~removeChild(uiControl: QTWidget<? extends QWidget>)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTDialog["QTDialog"] {
+    -resizable : boolean
+    +QTDialog(parent: QTAbstractWindow<?>, modal: boolean, resizable: boolean)
+    +setBounds(bounds: UIRectangle)
+    +setWindowFlags()
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTDivider["QTDivider"] {
+    -DEFAULT_PACKED_SIZE : float
+    +QTDivider(parent: QTContainer)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTDropDownSelect["QTDropDownSelect"] {
+    -items : List<UISelectItem<T>>
+    -selectionListener : QTSelectionListenerManager
+    +QTDropDownSelect(parent: QTContainer)
+    +addItem(item: UISelectItem<T>)
+    +addSelectionListener(listener: UISelectionListener)
+    +getItemCount() int
+    +getSelectedItem() UISelectItem<T>
+    +getSelectedValue() T
+    +removeItem(item: UISelectItem<T>)
+    +removeItems()
+    +removeSelectionListener(listener: UISelectionListener)
+    +setSelectedItem(item: UISelectItem<T>)
+    +setSelectedValue(value: T)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTImageView["QTImageView"] {
+    -image : UIImage
+    +QTImageView(parent: QTContainer)
+    +getImage() UIImage
+    +setImage(image: UIImage)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTIndeterminateProgressBar["QTIndeterminateProgressBar"] {
+    -INDETERMINATE_VALUE : int
+    +QTIndeterminateProgressBar(parent: QTContainer)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTKnob["QTKnob"] {
+    +FIXED_SIZE : int
+    +QTKnob(parent: QTContainer)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTLabel["QTLabel"] {
+    +QTLabel(parent: QTContainer)
+    +getText() String
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTLayoutContainer["QTLayoutContainer"] {
+    <<abstract>>
+    -containerChildMargins : QMargins
+    -containerMargins : QMargins
+    -layout : UILayout
+    -packedContentSize : UISize
+    +QTLayoutContainer(control: T, parent: QTContainer)
+    +QTLayoutContainer(control: T, parent: QTContainer, immediatelyShow: boolean)
+    +computeMargins()
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +computePackedSizeFor(packedContentSize: UISize)
+    +getChildArea() UIRectangle
+    +getChildArea(size: QSize, margins: QMargins) UIRectangle
+    +getContainerChildMargins() QMargins
+    +getContainerControl() QWidget
+    +getContainerMargins() QMargins
+    +getContainerSize() QSize
+    +getLayout() UILayout
+    +getMargins(source: QMargins) QMargins
+    +getPackedContentSize() UISize
+    +layout()
+    +layout(bounds: UIRectangle)
+    +pack()
+    +setBounds(bounds: UIRectangle)
+    +setContainerChildMargins(containerChildMargins: QMargins)
+    +setContainerMargins(containerMargins: QMargins)
+    +setLayout(layout: UILayout)
+    +setMargins(target: QMargins, source: QMargins)
+    +setPackedContentSize(packedContentSize: UISize)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTLegendPanel["QTLegendPanel"] {
+    +QTLegendPanel(parent: QTContainer)
+    +getText() String
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTLinkLabel["QTLinkLabel"] {
+    -linkListener : QTLinkListenerManager
+    +QTLinkLabel(parent: QTContainer)
+    +addLinkListener(listener: UILinkListener)
+    +removeLinkListener(listener: UILinkListener)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTListBoxSelect["QTListBoxSelect"] {
+    -items : List<UISelectItem<T>>
+    -selectionListener : QTSelectionListenerManager
+    +QTListBoxSelect(parent: QTContainer)
+    +addItem(item: UISelectItem<T>)
+    +addSelectionListener(listener: UISelectionListener)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +getItemCount() int
+    +getSelectedItem() UISelectItem<T>
+    +getSelectedValue() T
+    +removeItem(item: UISelectItem<T>)
+    +removeItems()
+    +removeSelectionListener(listener: UISelectionListener)
+    +setSelectedItem(item: UISelectItem<T>)
+    +setSelectedValue(value: T)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTPanel["QTPanel"] {
+    +QTPanel(parent: QTContainer, bordered: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTPasswordField["QTPasswordField"] {
+    +QTPasswordField(parent: QTContainer)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTProgressBar["QTProgressBar"] {
+    +QTProgressBar(parent: QTContainer)
+    +getMaximum() int
+    +getMinimum() int
+    +getValue() int
+    +setMaximum(maximum: int)
+    +setMinimum(minimum: int)
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTRadioButton["QTRadioButton"] {
+    +QTRadioButton(parent: QTContainer)
+    +isSelected() boolean
+    +setSelected(selected: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTReadOnlyTextBox["QTReadOnlyTextBox"] {
+    +QTReadOnlyTextBox(parent: QTContainer, vScroll: boolean, hScroll: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTReadOnlyTextField["QTReadOnlyTextField"] {
+    +QTReadOnlyTextField(parent: QTContainer)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTScale["QTScale"] {
+    +QTScale(parent: QTContainer, orientation: Orientation)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTScrollBar["QTScrollBar"] {
+    +QTScrollBar(scrollBar: QScrollBar, parent: QTContainer)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTScrollBarPanel["QTScrollBarPanel"] {
+    -hScrollBar : QTScrollBar
+    -vScrollBar : QTScrollBar
+    +QTScrollBarPanel(parent: QTContainer, vScroll: boolean, hScroll: boolean, bordered: boolean)
+    +computeMargins()
+    +getContainerControl() QWidget
+    +getHScroll() UIScrollBar
+    +getVScroll() UIScrollBar
+    +setBounds(bounds: UIRectangle)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTSeparator["QTSeparator"] {
+    +QTSeparator(parent: QTContainer, orientation: Orientation)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTSlider["QTSlider"] {
+    +QTSlider(parent: QTContainer, orientation: Orientation)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTSpinner["QTSpinner"] {
+    -selectionListener : QTSelectionListenerManager
+    +QTSpinner(parent: QTContainer)
+    +addSelectionListener(listener: UISelectionListener)
+    +getIncrement() int
+    +getMaximum() int
+    +getMinimum() int
+    +getValue() int
+    +removeSelectionListener(listener: UISelectionListener)
+    +setIncrement(increment: int)
+    +setMaximum(maximum: int)
+    +setMinimum(minimum: int)
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTSplashWindow["QTSplashWindow"] {
+    -image : UIImage
+    -splashImage : UIImage
+    +QTSplashWindow()
+    +getImage() UIImage
+    +getSplashImage() UIImage
+    +getText() String
+    +open()
+    +processPendingEvents()
+    +setImage(image: UIImage)
+    +setSplashImage(splashImage: UIImage)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTTabFolder["QTTabFolder"] {
+    -closeListener : QTTabFolderCloseListenerManager
+    -selectionListener : QTTabFolderSelectionListenerManager
+    -tabs : List<QTTabItem>
+    +QTTabFolder(parent: QTContainer, showClose: boolean)
+    +addSelectionListener(listener: UISelectionListener)
+    +addTab(tabItem: QTTabItem)
+    +addTabCloseListener(listener: UICloseListener)
+    +createTab() UITabItem
+    +dispose()
+    +getSelectedIndex() int
+    +getSelectedTab() UITabItem
+    +getTab(index: int) UITabItem
+    +getTabIndex(tab: UITabItem) int
+    +getTabs() List<UITabItem>
+    +removeSelectionListener(listener: UISelectionListener)
+    +removeTab(tabItem: QTTabItem)
+    +removeTabCloseListener(listener: UICloseListener)
+    +setSelectedIndex(index: int)
+    +setSelectedTab(tab: UITabItem)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTTabItem["QTTabItem"] {
+    -control : UIControl
+    -parent : QTTabFolder
+    +QTTabItem(parent: QTTabFolder)
+    +addChild(control: QTWidget<? extends QWidget>)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +dispose()
+    +getBgColor() UIColor
+    +getBounds() UIRectangle
+    +getChildren() List<UIControl>
+    +getContainerControl() QWidget
+    +getFgColor() UIColor
+    +getPackedSize() UISize
+    +getPopupMenu() UIPopupMenu
+    +getText() String
+    +isEnabled() boolean
+    +isVisible() boolean
+    +layout(bounds: UIRectangle)
+    +onResize()
+    +onSelect()
+    +redraw()
+    +removeChild(uiControl: QTWidget<? extends QWidget>)
+    +setBgColor(color: UIColor)
+    +setBounds(bounds: UIRectangle)
+    +setEnabled(enabled: boolean)
+    +setFgColor(color: UIColor)
+    +setFocus()
+    +setPopupMenu(menu: UIPopupMenu)
+    +setText(text: String)
+    +setVisible(visible: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTTable["QTTable"] {
+    -checkSelectionListener : QTCheckTableSelectionListenerManager<T>
+    -checkable : boolean
+    -columnNames : List<QTColumnName>
+    -doubleClickListenerManager : QTTableDoubleClickListenerManager
+    -items : List<UITableItem<T>>
+    -selectionListener : QTSelectionListenerManager
+    +QTTable(parent: QTContainer, headerVisible: boolean, checkable: boolean)
+    +addCheckSelectionListener(listener: UICheckTableSelectionListener<T>)
+    +addItem(item: UITableItem<T>)
+    +addMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    +addSelectionListener(listener: UISelectionListener)
+    +getColumnName(column: int) String
+    +getColumns() int
+    +getItem(index: int) UITableItem<T>
+    +getItemCount() int
+    +getItemValue(index: int) T
+    +getSelectedItem() UITableItem<T>
+    +getSelectedValue() T
+    +isCheckedItem(item: UITableItem<T>) boolean
+    +isCheckedValue(value: T) boolean
+    +removeCheckSelectionListener(listener: UICheckTableSelectionListener<T>)
+    +removeItem(item: UITableItem<T>)
+    +removeItems()
+    +removeMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    +removeSelectionListener(listener: UISelectionListener)
+    +setCheckedItem(item: UITableItem<T>, checked: boolean)
+    +setCheckedValue(value: T, checked: boolean)
+    +setColumnName(column: int, name: String)
+    +setColumns(count: int)
+    +setSelectedItem(item: UITableItem<T>)
+    +setSelectedValue(value: T)
+    +updateColumnNames()
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTTable_QTColumnName["QTTable.QTColumnName"] {
+    -value : String
+    +QTColumnName()
+    +getValue() String
+    +setValue(value: String)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTTextArea["QTTextArea"] {
+    -modifyListener : QTModifyListenerManager
+    -textLimit : Integer
+    +QTTextArea(parent: QTContainer, vScroll: boolean, hScroll: boolean)
+    +addModifyListener(listener: UIModifyListener)
+    +append(text: String)
+    +getText() String
+    +getTextLimit() Integer
+    +removeModifyListener(listener: UIModifyListener)
+    +setText(text: String)
+    +setTextLimit(textLimit: Integer)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTTextField["QTTextField"] {
+    -modifyListener : QTModifyListenerManager
+    +QTTextField(parent: QTContainer)
+    +addModifyListener(listener: UIModifyListener)
+    +getText() String
+    +getTextLimit() Integer
+    +removeModifyListener(listener: UIModifyListener)
+    +setText(text: String)
+    +setTextLimit(limit: Integer)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTToggleButton["QTToggleButton"] {
+    +QTToggleButton(parent: QTContainer)
+    +isSelected() boolean
+    +setSelected(selected: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTWidget["QTWidget"] {
+    <<abstract>>
+    -bgColor : UIColor
+    -cursor : UICursor
+    -disposeListener : QTDisposeListenerManager
+    -eventFilter : QTEventFilter
+    -fgColor : UIColor
+    -focusGainedListener : QTFocusGainedListenerManager
+    -focusLostListener : QTFocusLostListenerManager
+    -font : UIFont
+    -ignoreEvents : boolean
+    -keyPressedListener : QTKeyPressedListenerManager
+    -keyReleasedListener : QTKeyReleasedListenerManager
+    -menuOpenListener : QTMenuOpenListenerManager
+    -mouseDoubleClickListener : QTMouseDoubleClickListenerManager
+    -mouseDownListener : QTMouseDownListenerManager
+    -mouseDragListener : QTMouseDragListenerManager
+    -mouseEnterListener : QTMouseEnterListenerManager
+    -mouseExitListener : QTMouseExitListenerManager
+    -mouseMoveListener : QTMouseMoveListenerManager
+    -mouseUpListener : QTMouseUpListenerManager
+    -mouseWheelListener : QTMouseWheelListenerManager
+    -packedSize : UISize
+    -parent : QTContainer
+    -popupMenu : UIPopupMenu
+    -resizeListener : QTResizeListenerManager
+    -zoomListener : QTZoomListenerManager
+    +QTWidget(control: T, parent: QTContainer)
+    +QTWidget(control: T, parent: QTContainer, immediatelyShow: boolean)
+    +addDisposeListener(listener: UIDisposeListener)
+    +addFocusGainedListener(listener: UIFocusGainedListener)
+    +addFocusLostListener(listener: UIFocusLostListener)
+    +addKeyPressedListener(listener: UIKeyPressedListener)
+    +addKeyReleasedListener(listener: UIKeyReleasedListener)
+    +addMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    +addMouseDownListener(listener: UIMouseDownListener)
+    +addMouseDragListener(listener: UIMouseDragListener)
+    +addMouseEnterListener(listener: UIMouseEnterListener)
+    +addMouseExitListener(listener: UIMouseExitListener)
+    +addMouseMoveListener(listener: UIMouseMoveListener)
+    +addMouseUpListener(listener: UIMouseUpListener)
+    +addMouseWheelListener(listener: UIMouseWheelListener)
+    +addResizeListener(listener: UIResizeListener)
+    +addZoomListener(listener: UIZoomListener)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+    +dispose()
+    +getBgColor() UIColor
+    +getBounds() UIRectangle
+    +getColor(handle: QColor) UIColor
+    +getCursor() UICursor
+    +getEventFilter() QTEventFilter
+    +getFgColor() UIColor
+    +getFont() UIFont
+    +getFont(handle: QFont) UIFont
+    +getPackedSize() UISize
+    +getParent() UIControl
+    +getPopupMenu() UIPopupMenu
+    +getToolTipText() String
+    +isDisposed() boolean
+    +isEnabled() boolean
+    +isIgnoreEvents() boolean
+    +isVisible() boolean
+    +openPopupMenu(pos: UIPosition)
+    +redraw()
+    +removeDisposeListener(listener: UIDisposeListener)
+    +removeFocusGainedListener(listener: UIFocusGainedListener)
+    +removeFocusLostListener(listener: UIFocusLostListener)
+    +removeKeyPressedListener(listener: UIKeyPressedListener)
+    +removeKeyReleasedListener(listener: UIKeyReleasedListener)
+    +removeMouseDoubleClickListener(listener: UIMouseDoubleClickListener)
+    +removeMouseDownListener(listener: UIMouseDownListener)
+    +removeMouseDragListener(listener: UIMouseDragListener)
+    +removeMouseEnterListener(listener: UIMouseEnterListener)
+    +removeMouseExitListener(listener: UIMouseExitListener)
+    +removeMouseMoveListener(listener: UIMouseMoveListener)
+    +removeMouseUpListener(listener: UIMouseUpListener)
+    +removeMouseWheelListener(listener: UIMouseWheelListener)
+    +removeResizeListener(listener: UIResizeListener)
+    +removeZoomListener(listener: UIZoomListener)
+    +repaint()
+    +setBgColor(color: UIColor)
+    +setBounds(bounds: UIRectangle)
+    +setColor(colorRole: ColorRole, color: UIColor)
+    +setCursor(cursor: UICursor)
+    +setEnabled(enabled: boolean)
+    +setFgColor(color: UIColor)
+    +setFocus()
+    +setFont(font: UIFont)
+    +setIgnoreEvents(ignoreEvents: boolean)
+    +setPackedSize(packedSize: UISize)
+    +setPopupMenu(popupMenu: UIPopupMenu)
+    +setToolTipText(toolTipText: String)
+    +setVisible(visible: boolean)
+    +show()
+    +showLater()
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTWindow["QTWindow"] {
+    +QTWindow()
+    +setMenuBar(menuBar: UIMenuBar)
+  }
+  class java_org_herac_tuxguitar_ui_qt_widget_QTWrapLabel["QTWrapLabel"] {
+    +QTWrapLabel(parent: QTContainer)
+    +computePackedSize(fixedWidth: Float, fixedHeight: Float)
+  }
+  java_org_herac_tuxguitar_ui_qt_widget_QTAbstractButton --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTAbstractContainer --> java_org_herac_tuxguitar_ui_qt_widget_QTWidget : children
+  java_org_herac_tuxguitar_ui_qt_widget_QTAbstractContainer ..|> java_org_herac_tuxguitar_ui_qt_widget_QTContainer
+  java_org_herac_tuxguitar_ui_qt_widget_QTAbstractContainer --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTAbstractPanel --|> java_org_herac_tuxguitar_ui_qt_widget_QTLayoutContainer
+  java_org_herac_tuxguitar_ui_qt_widget_QTAbstractSlider --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTAbstractWindow --> java_org_herac_tuxguitar_ui_qt_widget_QTAbstractWindow_QTWindowCloseListener : closeListener
+  java_org_herac_tuxguitar_ui_qt_widget_QTAbstractWindow --> java_org_herac_tuxguitar_ui_qt_widget_QTAbstractWindow_QTWindowResizeListener : resizeListener
+  java_org_herac_tuxguitar_ui_qt_widget_QTAbstractWindow --|> java_org_herac_tuxguitar_ui_qt_widget_QTLayoutContainer
+  java_org_herac_tuxguitar_ui_qt_widget_QTAbstractWindow_QTWindowResizeListener --> java_org_herac_tuxguitar_ui_qt_widget_QTAbstractWindow : window
+  java_org_herac_tuxguitar_ui_qt_widget_QTButton --|> java_org_herac_tuxguitar_ui_qt_widget_QTAbstractButton
+  java_org_herac_tuxguitar_ui_qt_widget_QTCanvas --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTCheckBox --|> java_org_herac_tuxguitar_ui_qt_widget_QTAbstractButton
+  java_org_herac_tuxguitar_ui_qt_widget_QTDialog --|> java_org_herac_tuxguitar_ui_qt_widget_QTAbstractWindow
+  java_org_herac_tuxguitar_ui_qt_widget_QTDivider --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTDropDownSelect --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTImageView --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTIndeterminateProgressBar --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTKnob --|> java_org_herac_tuxguitar_ui_qt_widget_QTAbstractSlider
+  java_org_herac_tuxguitar_ui_qt_widget_QTLabel --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTLayoutContainer --|> java_org_herac_tuxguitar_ui_qt_widget_QTAbstractContainer
+  java_org_herac_tuxguitar_ui_qt_widget_QTLegendPanel --|> java_org_herac_tuxguitar_ui_qt_widget_QTLayoutContainer
+  java_org_herac_tuxguitar_ui_qt_widget_QTLinkLabel --|> java_org_herac_tuxguitar_ui_qt_widget_QTWrapLabel
+  java_org_herac_tuxguitar_ui_qt_widget_QTListBoxSelect --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTPanel --|> java_org_herac_tuxguitar_ui_qt_widget_QTAbstractPanel
+  java_org_herac_tuxguitar_ui_qt_widget_QTPasswordField --|> java_org_herac_tuxguitar_ui_qt_widget_QTTextField
+  java_org_herac_tuxguitar_ui_qt_widget_QTProgressBar --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTRadioButton --|> java_org_herac_tuxguitar_ui_qt_widget_QTAbstractButton
+  java_org_herac_tuxguitar_ui_qt_widget_QTReadOnlyTextBox --|> java_org_herac_tuxguitar_ui_qt_widget_QTTextArea
+  java_org_herac_tuxguitar_ui_qt_widget_QTReadOnlyTextField --|> java_org_herac_tuxguitar_ui_qt_widget_QTTextField
+  java_org_herac_tuxguitar_ui_qt_widget_QTScale --|> java_org_herac_tuxguitar_ui_qt_widget_QTAbstractSlider
+  java_org_herac_tuxguitar_ui_qt_widget_QTScrollBar --|> java_org_herac_tuxguitar_ui_qt_widget_QTAbstractSlider
+  java_org_herac_tuxguitar_ui_qt_widget_QTScrollBarPanel --> java_org_herac_tuxguitar_ui_qt_widget_QTScrollBar : hScrollBar
+  java_org_herac_tuxguitar_ui_qt_widget_QTScrollBarPanel --> java_org_herac_tuxguitar_ui_qt_widget_QTScrollBar : vScrollBar
+  java_org_herac_tuxguitar_ui_qt_widget_QTScrollBarPanel --|> java_org_herac_tuxguitar_ui_qt_widget_QTAbstractPanel
+  java_org_herac_tuxguitar_ui_qt_widget_QTSeparator --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTSlider --|> java_org_herac_tuxguitar_ui_qt_widget_QTAbstractSlider
+  java_org_herac_tuxguitar_ui_qt_widget_QTSpinner --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTSplashWindow --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTTabFolder --> java_org_herac_tuxguitar_ui_qt_widget_QTTabItem : tabs
+  java_org_herac_tuxguitar_ui_qt_widget_QTTabFolder --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTTabItem --> java_org_herac_tuxguitar_ui_qt_widget_QTTabFolder : parent
+  java_org_herac_tuxguitar_ui_qt_widget_QTTabItem ..|> java_org_herac_tuxguitar_ui_qt_widget_QTContainer
+  java_org_herac_tuxguitar_ui_qt_widget_QTTabItem --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTTable --> java_org_herac_tuxguitar_ui_qt_widget_QTTable_QTColumnName : columnNames
+  java_org_herac_tuxguitar_ui_qt_widget_QTTable --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTTextArea --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTTextField --|> java_org_herac_tuxguitar_ui_qt_widget_QTWidget
+  java_org_herac_tuxguitar_ui_qt_widget_QTToggleButton --|> java_org_herac_tuxguitar_ui_qt_widget_QTButton
+  java_org_herac_tuxguitar_ui_qt_widget_QTWidget --> java_org_herac_tuxguitar_ui_qt_widget_QTContainer : parent
+  java_org_herac_tuxguitar_ui_qt_widget_QTWindow --|> java_org_herac_tuxguitar_ui_qt_widget_QTAbstractWindow
+  java_org_herac_tuxguitar_ui_qt_widget_QTWrapLabel --|> java_org_herac_tuxguitar_ui_qt_widget_QTLabel

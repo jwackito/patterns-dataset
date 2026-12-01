@@ -1,0 +1,84 @@
+classDiagram
+  class java_org_herac_tuxguitar_test_TGTest["TGTest"] {
+    <<abstract>>
+    ~TGisRunning : boolean
+    #verbose : boolean
+    #OK()
+    #checkCaretDuration(value: int)
+    #checkCaretPosition(measureNb: int, beatNb: int, stringNb: int)
+    #checkCaretReachesMeasure(measureNb: int)
+    #doCloseAllSongsWithoutConfirmationChecked()
+    #doInsertMeasuresChecked(from: int, nb: int)
+    #doMouseClick(measureNb: int, beatNb: int, stringNb: int)
+    #doMouseClickChecked(measureNb: int, beatNb: int, stringNb: int)
+    #doMouseShiftClick(measureNb: int, beatNb: int, stringNb: int)
+    #doNewSongChecked()
+    #doSelectMeasuresChecked(from: int, to: int)
+    #doSetDuration(value: int)
+    #doSetDurationChecked(value: int)
+    #doWait()
+    #log(s: String)
+    ~startTG()
+  }
+  class java_org_herac_tuxguitar_test_TGTestCopyPaste["TGTestCopyPaste"] {
+    ~CopyMultiplePasteSingleTrackWithMarker()
+    ~CopyPasteSingleTrackNoMarker()
+    ~CopyPasteSingleTrackWithMarker()
+    #doAddMarkerChecked(measureNb: int, name: String)
+    #doCopyMeasures(from: int, to: int, copyAllTracks: boolean, copyMarkers: boolean)
+    #doPasteMeasures(replace: boolean, count: int)
+    ~setupTest()
+  }
+  class java_org_herac_tuxguitar_test_TGTestMidiImport["TGTestMidiImport"] {
+    ~issue150()
+    ~setupTest()
+  }
+  class java_org_herac_tuxguitar_test_TGTestMusicKeyUtils["TGTestMusicKeyUtils"] {
+    +checkNotesNames()
+  }
+  class java_org_herac_tuxguitar_test_TGTestPlayerPosition["TGTestPlayerPosition"] {
+    -player : MidiPlayer
+    -tempoValue : int
+    -tickOverflowTolerance : long
+    ~PlayPausePlayStop()
+    #checkPlaysFrom(from: int)
+    #checkPlaysFromTick(tick: long)
+    #checkPlaysInterval(from: int, to: int)
+    #checkPlaysMeasures(measure1: int, measure2: int)
+    #checkPlaysUntilTick(tick: long)
+    #checkStopsSetCaretAt(singleMeasurePlayed: int, finalCaretMeasure: int)
+    ~cleanSong()
+    #doPlayPause()
+    #doPlayStop()
+    #doSetSongTempoChecked(value: int)
+    #doStop()
+    ~loopPause()
+    ~loopPlaySelection()
+    ~loopPlaySelectionReverse()
+    ~loopStop()
+    #measureNumber(tickPosition: long) long
+    ~playClickPlaying()
+    ~playSelection()
+    ~playSelectionPartial()
+    ~playSelectionPausePlayStop()
+    ~playSelectionReverse()
+    ~playStop()
+    ~playStopTwice()
+    ~playUntilTheEnd()
+    #setPlayerModeChecked(isLooped: boolean, from: int, to: int)
+    #tickPosition(measureNb: long) long
+  }
+  class java_org_herac_tuxguitar_test_TGTestSwitchTab["TGTestSwitchTab"] {
+    -doc1 : TGDocument
+    -doc2 : TGDocument
+    -documentManager : TGDocumentListManager
+    -doSwitchDocumentChecked(doc: TGDocument)
+    ~setupTest()
+    ~switchTabsKeepsCaret()
+    ~switchTabsKeepsSelection()
+    ~testIssue101()
+  }
+  java_org_herac_tuxguitar_test_TGTestCopyPaste --|> java_org_herac_tuxguitar_test_TGTest
+  java_org_herac_tuxguitar_test_TGTestMidiImport --|> java_org_herac_tuxguitar_test_TGTest
+  java_org_herac_tuxguitar_test_TGTestPlayerPosition --|> java_org_herac_tuxguitar_test_TGTest
+  java_org_herac_tuxguitar_test_TGTestSwitchTab --|> java_org_herac_tuxguitar_test_TGTest

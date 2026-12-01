@@ -1,0 +1,36 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_action_listener_save_TGDocumentModifierListener["TGDocumentModifierListener"] {
+    -actionIds : List<String>
+    -context : TGContext
+    +TGDocumentModifierListener(context: TGContext)
+    +addActionId(id: String)
+    +checkForDocumentModifierAction(actionId: String)
+    +containsActionId(id: String) boolean
+    +isDocumentModifierAction(id: String) boolean
+    +processEvent(event: TGEvent)
+    +removeActionId(id: String)
+  }
+  class java_org_herac_tuxguitar_app_action_listener_save_TGUnsavedDocumentInterceptor["TGUnsavedDocumentInterceptor"] {
+    -UNSAVED_INTERCEPTOR_ACTION_ID : String
+    +UNSAVED_INTERCEPTOR_BY_PASS : String
+    -UNSAVED_INTERCEPTOR_DOCUMENTS : String
+    -actionIds : List<String>
+    -context : TGContext
+    +TGUnsavedDocumentInterceptor(context: TGContext)
+    +addActionId(id: String)
+    +checkForInterceptedAction(event: TGEvent)
+    +containsActionId(id: String) boolean
+    -containsUnsavedDocument(context: TGActionContext) boolean
+    +createInterceptedActionRunnable(tgActionContext: TGActionContext) Runnable
+    +createSaveActionRunnable(tgActionContext: TGActionContext) Runnable
+    +createThreadRunnable(target: Runnable) Runnable
+    +executeInterceptedAction(context: TGActionContext)
+    +executeSaveAction(tgActionContext: TGActionContext)
+    -findDocuments(context: TGActionContext) List<TGDocument>
+    -findUnsavedDocuments(context: TGActionContext) List<TGDocument>
+    +intercept(id: String, context: TGActionContext) boolean
+    -isByPassInContext(context: TGActionContext) boolean
+    +openSaveDialog(context: TGActionContext)
+    +processEvent(event: TGEvent)
+    +removeActionId(id: String)
+  }

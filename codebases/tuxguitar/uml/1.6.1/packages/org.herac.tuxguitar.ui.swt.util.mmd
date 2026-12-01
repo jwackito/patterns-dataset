@@ -1,0 +1,8 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_swt_util_SWTBackgroundPainter["SWTBackgroundPainter"] {
+    -control : SWTControl<? extends Control>
+    -listening : boolean
+    +SWTBackgroundPainter(control: SWTControl<? extends Control>)
+    +paintControl(e: PaintEvent)
+    +update()
+  }

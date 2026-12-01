@@ -1,0 +1,90 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_image_ImageExporter["ImageExporter"] {
+    +PROVIDER_ID : String
+    -context : TGContext
+    +ImageExporter(context: TGContext)
+    +getExportName() String
+    +getProviderId() String
+    +openStream(context: TGSongStreamContext) TGSongStream
+  }
+  class java_org_herac_tuxguitar_io_image_ImageExporterPlugin["ImageExporterPlugin"] {
+    +MODULE_ID : String
+    #createExporter(context: TGContext) TGSongExporter
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_image_ImageExporterSettings["ImageExporterSettings"] {
+    -format : ImageFormat
+    -path : String
+    -styles : TGPrintSettings
+    +ImageExporterSettings()
+    +getFormat() ImageFormat
+    +getPath() String
+    +getStyles() TGPrintSettings
+    +setFormat(format: ImageFormat)
+    +setPath(path: String)
+    +setStyles(styles: TGPrintSettings)
+  }
+  class java_org_herac_tuxguitar_io_image_ImageExporterSettingsDialog["ImageExporterSettingsDialog"] {
+    -context : TGContext
+    +ImageExporterSettingsDialog(context: TGContext)
+    +createDefaultStyles(song: TGSong) TGPrintSettings
+    +openDirectoryDialog(uiFactory: UIFactory, settings: ImageExporterSettings, context: TGSongStreamContext, callback: Runnable)
+    +openSettingsDialog(context: TGSongStreamContext, callback: Runnable)
+  }
+  class java_org_herac_tuxguitar_io_image_ImageExporterSettingsHandler["ImageExporterSettingsHandler"] {
+    -context : TGContext
+    +ImageExporterSettingsHandler(context: TGContext)
+    +getProviderId() String
+    +handleSettings(context: TGSongStreamContext, callback: Runnable)
+  }
+  class java_org_herac_tuxguitar_io_image_ImageExporterSettingsPlugin["ImageExporterSettingsPlugin"] {
+    +createSettingsHandler(context: TGContext) TGSongStreamSettingsHandler
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_image_ImageExporterStream["ImageExporterStream"] {
+    -MARGIN_BOTTOM : int
+    -MARGIN_LEFT : int
+    -MARGIN_RIGHT : int
+    -MARGIN_TOP : int
+    -PAGE_HEIGHT : int
+    -PAGE_WIDTH : int
+    -context : TGContext
+    -streamContext : TGSongStreamContext
+    +ImageExporterStream(context: TGContext, streamContext: TGSongStreamContext)
+    +getUIFactory() UIFactory
+    +process()
+  }
+  class java_org_herac_tuxguitar_io_image_ImageExporterStream_PrintDocumentImpl["ImageExporterStream.PrintDocumentImpl"] {
+    -format : ImageFormat
+    -margins : UIInset
+    -pages : List<UIImage>
+    -painter : TGPrintPainter
+    -path : String
+    -size : UISize
+    +PrintDocumentImpl(size: UISize, margins: UIInset, format: ImageFormat, path: String)
+    +finish()
+    +getMargins() UIInset
+    +getPainter() UIPainter
+    +getSize() UISize
+    +isPaintable(page: int) boolean
+    +isTransparentBackground() boolean
+    +pageFinish()
+    +pageStart()
+    +start()
+  }
+  class java_org_herac_tuxguitar_io_image_ImageFormat["ImageFormat"] {
+    +IMAGE_FORMATS : ImageFormat[]
+    -extension : String
+    -format : int
+    -name : String
+    +ImageFormat(format: int, name: String, extension: String)
+    +getExtension() String
+    +getFormat() int
+    +getName() String
+  }
+  class java_org_herac_tuxguitar_io_image_ImageWriter["ImageWriter"] {
+    +write(format: ImageFormat, path: String, pages: List<UIImage>)
+  }
+  java_org_herac_tuxguitar_io_image_ImageExporterSettings --> java_org_herac_tuxguitar_io_image_ImageFormat : format
+  java_org_herac_tuxguitar_io_image_ImageExporterStream_PrintDocumentImpl --> java_org_herac_tuxguitar_io_image_ImageFormat : format
+  java_org_herac_tuxguitar_io_image_ImageFormat --* java_org_herac_tuxguitar_io_image_ImageFormat : IMAGE_FORMATS

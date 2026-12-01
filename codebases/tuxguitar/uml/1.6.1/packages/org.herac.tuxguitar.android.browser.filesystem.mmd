@@ -1,0 +1,60 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_browser_filesystem_TGFsBrowser["TGFsBrowser"] {
+    -context : TGContext
+    -data : TGFsBrowserSettings
+    -element : TGFsBrowserElement
+    -root : File
+    +TGFsBrowser(context: TGContext, data: TGFsBrowserSettings)
+    +cdElement(cb: TGBrowserCallBack<Object>, element: TGBrowserElement)
+    +cdRoot(cb: TGBrowserCallBack<Object>)
+    +cdUp(cb: TGBrowserCallBack<Object>)
+    +close(cb: TGBrowserCallBack<Object>)
+    +createElement(cb: TGBrowserCallBack<TGBrowserElement>, name: String)
+    +getInputStream(cb: TGBrowserCallBack<InputStream>, element: TGBrowserElement)
+    +getOutputStream(cb: TGBrowserCallBack<OutputStream>, element: TGBrowserElement)
+    +isWritable() boolean
+    +listElements(cb: TGBrowserCallBack<List<TGBrowserElement>>)
+    +open(cb: TGBrowserCallBack<Object>)
+  }
+  class java_org_herac_tuxguitar_android_browser_filesystem_TGFsBrowserElement["TGFsBrowserElement"] {
+    -file : File
+    -parent : TGFsBrowserElement
+    +TGFsBrowserElement(file: File, parent: TGFsBrowserElement)
+    +getFile() File
+    +getInputStream() InputStream
+    +getName() String
+    +getOutputStream() OutputStream
+    +getParent() TGFsBrowserElement
+    +isFolder() boolean
+    +isWritable() boolean
+  }
+  class java_org_herac_tuxguitar_android_browser_filesystem_TGFsBrowserFactory["TGFsBrowserFactory"] {
+    +BROWSER_NAME : String
+    +BROWSER_TYPE : String
+    +PERMISSIONS : String[]
+    -context : TGContext
+    -settingsFactory : TGFsBrowserSettingsFactory
+    +TGFsBrowserFactory(context: TGContext, settingsFactory: TGFsBrowserSettingsFactory)
+    +createBrowser(handler: TGBrowserFactoryHandler, settings: TGBrowserSettings)
+    +createSettings(handler: TGBrowserFactorySettingsHandler)
+    +getName() String
+    +getType() String
+    +runWithPermissions(runnable: Runnable)
+  }
+  class java_org_herac_tuxguitar_android_browser_filesystem_TGFsBrowserSettings["TGFsBrowserSettings"] {
+    -path : String
+    -title : String
+    +TGFsBrowserSettings(title: String, path: String)
+    +createInstance(settings: TGBrowserSettings) TGFsBrowserSettings
+    +getPath() String
+    +getTitle() String
+    +toBrowserSettings() TGBrowserSettings
+  }
+  class java_org_herac_tuxguitar_android_browser_filesystem_TGFsBrowserSettingsFactory["TGFsBrowserSettingsFactory"] {
+    <<interface>>
+    ~createSettings(handler: TGBrowserFactorySettingsHandler)
+  }
+  java_org_herac_tuxguitar_android_browser_filesystem_TGFsBrowser --> java_org_herac_tuxguitar_android_browser_filesystem_TGFsBrowserElement : element
+  java_org_herac_tuxguitar_android_browser_filesystem_TGFsBrowser --> java_org_herac_tuxguitar_android_browser_filesystem_TGFsBrowserSettings : data
+  java_org_herac_tuxguitar_android_browser_filesystem_TGFsBrowserElement --> java_org_herac_tuxguitar_android_browser_filesystem_TGFsBrowserElement : parent
+  java_org_herac_tuxguitar_android_browser_filesystem_TGFsBrowserFactory --> java_org_herac_tuxguitar_android_browser_filesystem_TGFsBrowserSettingsFactory : settingsFactory

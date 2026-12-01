@@ -1,0 +1,40 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_action_TGActionBase["TGActionBase"] {
+    <<abstract>>
+    +ATTRIBUTE_SUCCESS : String
+    -context : TGContext
+    -name : String
+    +TGActionBase(context: TGContext, name: String)
+    +execute(context: TGActionContext)
+    +getContext() TGContext
+    +getName() String
+    +getSongManager(actionContext: TGActionContext) TGSongManager
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_TGActionProcessor["TGActionProcessor"] {
+    -actionName : String
+    -attributes : Map<String, Object>
+    -context : TGContext
+    -errorHandler : TGErrorHandler
+    -onFinish : Runnable
+    +TGActionProcessor(context: TGContext, actionName: String)
+    +appendAttributes(actionContext: TGActionContext, attributes: Map<String, Object>)
+    +clearAttributes()
+    +createActionContext() TGActionContext
+    +fillActionContext(actionContext: TGActionContext, customAttributes: Map<String, Object>) TGActionContext
+    +getActionName() String
+    +getContext() TGContext
+    +onError(e: TGActionException)
+    +onFinish()
+    +process()
+    +process(customAttributes: Map<String, Object>)
+    +processOnCurrentThread()
+    +processOnCurrentThread(actionContext: TGActionContext)
+    +processOnCurrentThread(actionContext: TGActionContext, customAttributes: Map<String, Object>)
+    +processOnCurrentThread(customAttributes: Map<String, Object>)
+    +processOnNewThread()
+    +processOnNewThread(customAttributes: Map<String, Object>)
+    +setAttribute(key: String, value: Object)
+    +setErrorHandler(errorHandler: TGErrorHandler)
+    +setOnFinish(onFinish: Runnable)
+  }

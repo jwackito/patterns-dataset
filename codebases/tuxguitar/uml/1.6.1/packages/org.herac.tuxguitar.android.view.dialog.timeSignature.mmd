@@ -1,0 +1,20 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_timeSignature_TGTimeSignatureDialog["TGTimeSignatureDialog"] {
+    +TGTimeSignatureDialog()
+    +changeTimeSignature()
+    +createDenominatorValues() TGSelectableItem[]
+    +createNumeratorValues() TGSelectableItem[]
+    +getHeader() TGMeasureHeader
+    +getSong() TGSong
+    +getSongManager() TGSongManager
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +parseApplyToEnd() Boolean
+    +parseDenominatorValue(denominator: Spinner) Integer
+    +parseNumeratorValue(numerator: Spinner) Integer
+    +parseTimeSignature() TGTimeSignature
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_timeSignature_TGTimeSignatureDialogController["TGTimeSignatureDialogController"] {
+    +createNewInstance() TGTimeSignatureDialog
+  }

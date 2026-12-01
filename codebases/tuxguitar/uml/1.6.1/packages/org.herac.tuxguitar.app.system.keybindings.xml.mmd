@@ -1,0 +1,24 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_system_keybindings_xml_KeyBindingReader["KeyBindingReader"] {
+    -KEY_SEPARATOR : String
+    -SHORTCUT_ATTRIBUTE_ACTION : String
+    -SHORTCUT_ATTRIBUTE_KEYS : String
+    -SHORTCUT_TAG : String
+    -getBindings(shortcutsNode: Node) List<KeyBindingAction>
+    -getDocument(file: File) Document
+    -getDocument(is: InputStream) Document
+    +getKeyBindings(fileName: String) List<KeyBindingAction>
+    +getKeyBindings(is: InputStream) List<KeyBindingAction>
+  }
+  class java_org_herac_tuxguitar_app_system_keybindings_xml_KeyBindingWriter["KeyBindingWriter"] {
+    -KEY_SEPARATOR : String
+    -SHORTCUT_ATTRIBUTE_ACTION : String
+    -SHORTCUT_ATTRIBUTE_KEYS : String
+    -SHORTCUT_ROOT : String
+    -SHORTCUT_TAG : String
+    +createDocument() Document
+    +saveDocument(document: Document, file: File)
+    -setBindings(list: List<KeyBindingAction>, document: Document)
+    +setBindings(list: List<KeyBindingAction>, fileName: String)
+    -toString(combination: UIKeyCombination) String
+  }

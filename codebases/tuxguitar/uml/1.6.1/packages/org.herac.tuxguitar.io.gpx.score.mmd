@@ -1,0 +1,373 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_gpx_score_GPXAutomation["GPXAutomation"] {
+    -barId : int
+    -linear : boolean
+    -position : int
+    -type : String
+    -value : int[]
+    -visible : boolean
+    +GPXAutomation()
+    +getBarId() int
+    +getPosition() int
+    +getType() String
+    +getValue() int[]
+    +isLinear() boolean
+    +isVisible() boolean
+    +setBarId(barId: int)
+    +setLinear(linear: boolean)
+    +setPosition(position: int)
+    +setType(type: String)
+    +setValue(value: int[])
+    +setVisible(visible: boolean)
+  }
+  class java_org_herac_tuxguitar_io_gpx_score_GPXBar["GPXBar"] {
+    -clef : String
+    -id : int
+    -simileMark : String
+    -voiceIds : int[]
+    +GPXBar()
+    +getClef() String
+    +getId() int
+    +getSimileMark() String
+    +getVoiceIds() int[]
+    +setClef(clef: String)
+    +setId(id: int)
+    +setSimileMark(simileMark: String)
+    +setVoiceIds(voiceIds: int[])
+  }
+  class java_org_herac_tuxguitar_io_gpx_score_GPXBeat["GPXBeat"] {
+    -brush : String
+    -chordId : Integer
+    -dynamic : String
+    -fadding : String
+    -id : int
+    -noteIds : int[]
+    -popped : boolean
+    -rhythmId : int
+    -slapped : boolean
+    -text : String
+    -tremolo : int[]
+    -whammyBarDestinationOffset : Integer
+    -whammyBarDestinationValue : Integer
+    -whammyBarEnabled : boolean
+    -whammyBarMiddleOffset1 : Integer
+    -whammyBarMiddleOffset2 : Integer
+    -whammyBarMiddleValue : Integer
+    -whammyBarOriginOffset : Integer
+    -whammyBarOriginValue : Integer
+    +GPXBeat()
+    +getBrush() String
+    +getChordId() Integer
+    +getDynamic() String
+    +getFadding() String
+    +getId() int
+    +getNoteIds() int[]
+    +getRhythmId() int
+    +getText() String
+    +getTremolo() int[]
+    +getWhammyBarDestinationOffset() Integer
+    +getWhammyBarDestinationValue() Integer
+    +getWhammyBarMiddleOffset1() Integer
+    +getWhammyBarMiddleOffset2() Integer
+    +getWhammyBarMiddleValue() Integer
+    +getWhammyBarOriginOffset() Integer
+    +getWhammyBarOriginValue() Integer
+    +isPopped() boolean
+    +isSlapped() boolean
+    +isWhammyBarEnabled() boolean
+    +setBrush(brush: String)
+    +setChordId(chordId: Integer)
+    +setDynamic(dynamic: String)
+    +setFadding(fadding: String)
+    +setId(id: int)
+    +setNoteIds(noteIds: int[])
+    +setPopped(popped: boolean)
+    +setRhythmId(rhythmId: int)
+    +setSlapped(slapped: boolean)
+    +setText(text: String)
+    +setTremolo(tremolo: int[])
+    +setWhammyBarDestinationOffset(whammyBarDestinationOffset: Integer)
+    +setWhammyBarDestinationValue(whammyBarDestinationValue: Integer)
+    +setWhammyBarEnabled(whammyBarEnabled: boolean)
+    +setWhammyBarMiddleOffset1(whammyBarMiddleOffset1: Integer)
+    +setWhammyBarMiddleOffset2(whammyBarMiddleOffset2: Integer)
+    +setWhammyBarMiddleValue(whammyBarMiddleValue: Integer)
+    +setWhammyBarOriginOffset(whammyBarOriginOffset: Integer)
+    +setWhammyBarOriginValue(whammyBarOriginValue: Integer)
+  }
+  class java_org_herac_tuxguitar_io_gpx_score_GPXChord["GPXChord"] {
+    -baseFret : Integer
+    -fretCount : Integer
+    -frets : Integer[]
+    -id : int
+    -name : String
+    -stringCount : Integer
+    +GPXChord()
+    +getBaseFret() Integer
+    +getFretCount() Integer
+    +getFrets() Integer[]
+    +getId() int
+    +getName() String
+    +getStringCount() Integer
+    +setBaseFret(baseFret: Integer)
+    +setFretCount(fretCount: Integer)
+    +setFrets(frets: Integer[])
+    +setId(id: int)
+    +setName(name: String)
+    +setStringCount(stringCount: Integer)
+  }
+  class java_org_herac_tuxguitar_io_gpx_score_GPXDocument["GPXDocument"] {
+    -automations : List<GPXAutomation>
+    -bars : List<GPXBar>
+    -beats : List<GPXBeat>
+    -chords : List<GPXChord>
+    -masterBars : List<GPXMasterBar>
+    -notes : List<GPXNote>
+    -rhythms : List<GPXRhythm>
+    -score : GPXScore
+    -tracks : List<GPXTrack>
+    -voices : List<GPXVoice>
+    +GPXDocument()
+    +getAutomation(type: String, untilBarId: int) GPXAutomation
+    +getAutomations() List<GPXAutomation>
+    +getBar(id: int) GPXBar
+    +getBars() List<GPXBar>
+    +getBeat(id: int) GPXBeat
+    +getBeats() List<GPXBeat>
+    +getChord(id: int) GPXChord
+    +getChords() List<GPXChord>
+    +getMasterBars() List<GPXMasterBar>
+    +getNote(id: int) GPXNote
+    +getNotes() List<GPXNote>
+    +getRhythm(id: int) GPXRhythm
+    +getRhythms() List<GPXRhythm>
+    +getScore() GPXScore
+    +getTracks() List<GPXTrack>
+    +getVoice(id: int) GPXVoice
+    +getVoices() List<GPXVoice>
+  }
+  class java_org_herac_tuxguitar_io_gpx_score_GPXDrumkit["GPXDrumkit"] {
+    +DRUMKITS : GPXDrumkit[]
+    -element : int
+    -midiValue : int
+    -variation : int
+    +GPXDrumkit(midiValue: int, element: int, variation: int)
+    +getElement() int
+    +getMidiValue() int
+    +getVariation() int
+  }
+  class java_org_herac_tuxguitar_io_gpx_score_GPXMasterBar["GPXMasterBar"] {
+    -accidentalCount : int
+    -alternateEndings : int[]
+    -barIds : int[]
+    -mode : String
+    -repeatCount : int
+    -repeatStart : boolean
+    -time : int[]
+    -tripletFeel : String
+    +GPXMasterBar()
+    +getAccidentalCount() int
+    +getAlternateEndings() int[]
+    +getBarIds() int[]
+    +getMode() String
+    +getRepeatCount() int
+    +getTime() int[]
+    +getTripletFeel() String
+    +isRepeatStart() boolean
+    +setAccidentalCount(accidentalCount: int)
+    +setAlternateEndings(alternateEndings: int)
+    +setBarIds(barIds: int[])
+    +setMode(mode: String)
+    +setRepeatCount(repeatCount: int)
+    +setRepeatStart(repeatStart: boolean)
+    +setTime(time: int[])
+    +setTripletFeel(tripletFeel: String)
+  }
+  class java_org_herac_tuxguitar_io_gpx_score_GPXNote["GPXNote"] {
+    -accent : int
+    -bendDestinationOffset : Integer
+    -bendDestinationValue : Integer
+    -bendEnabled : boolean
+    -bendMiddleOffset1 : Integer
+    -bendMiddleOffset2 : Integer
+    -bendMiddleValue : Integer
+    -bendOriginOffset : Integer
+    -bendOriginValue : Integer
+    -element : int
+    -fret : int
+    -ghost : boolean
+    -hammer : boolean
+    -harmonicFret : int
+    -harmonicType : String
+    -id : int
+    -midiNumber : int
+    -mutedEnabled : boolean
+    -octave : int
+    -palmMutedEnabled : boolean
+    -slide : boolean
+    -slideFlags : int
+    -string : int
+    -tapped : boolean
+    -tieDestination : boolean
+    -tone : int
+    -trill : int
+    -variation : int
+    -vibrato : boolean
+    +GPXNote()
+    +getAccent() int
+    +getBendDestinationOffset() Integer
+    +getBendDestinationValue() Integer
+    +getBendMiddleOffset1() Integer
+    +getBendMiddleOffset2() Integer
+    +getBendMiddleValue() Integer
+    +getBendOriginOffset() Integer
+    +getBendOriginValue() Integer
+    +getElement() int
+    +getFret() int
+    +getHarmonicFret() int
+    +getHarmonicType() String
+    +getId() int
+    +getMidiNumber() int
+    +getOctave() int
+    +getSlideFlags() int
+    +getString() int
+    +getTone() int
+    +getTrill() int
+    +getVariation() int
+    +isBendEnabled() boolean
+    +isGhost() boolean
+    +isHammer() boolean
+    +isMutedEnabled() boolean
+    +isPalmMutedEnabled() boolean
+    +isSlide() boolean
+    +isTapped() boolean
+    +isTieDestination() boolean
+    +isVibrato() boolean
+    +setAccent(accent: int)
+    +setBendDestinationOffset(bendDestinationOffset: Integer)
+    +setBendDestinationValue(bendDestinationValue: Integer)
+    +setBendEnabled(bendEnabled: boolean)
+    +setBendMiddleOffset1(bendMiddleOffset1: Integer)
+    +setBendMiddleOffset2(bendMiddleOffset2: Integer)
+    +setBendMiddleValue(bendMiddleValue: Integer)
+    +setBendOriginOffset(bendOriginOffset: Integer)
+    +setBendOriginValue(bendOriginValue: Integer)
+    +setElement(element: int)
+    +setFret(fret: int)
+    +setGhost(ghost: boolean)
+    +setHammer(hammer: boolean)
+    +setHarmonicFret(harmonicFret: int)
+    +setHarmonicType(harmonicType: String)
+    +setId(id: int)
+    +setMidiNumber(midiNumber: int)
+    +setMutedEnabled(mutedEnabled: boolean)
+    +setOctave(octave: int)
+    +setPalmMutedEnabled(palmMutedEnabled: boolean)
+    +setSlide(slide: boolean)
+    +setSlideFlags(slideFlags: int)
+    +setString(string: int)
+    +setTapped(tapped: boolean)
+    +setTieDestination(tieDestination: boolean)
+    +setTone(tone: int)
+    +setTrill(trill: int)
+    +setVariation(variation: int)
+    +setVibrato(vibrato: boolean)
+  }
+  class java_org_herac_tuxguitar_io_gpx_score_GPXRhythm["GPXRhythm"] {
+    -augmentationDotCount : int
+    -id : int
+    -noteValue : String
+    -primaryTupletDen : int
+    -primaryTupletNum : int
+    +GPXRhythm()
+    +getAugmentationDotCount() int
+    +getId() int
+    +getNoteValue() String
+    +getPrimaryTupletDen() int
+    +getPrimaryTupletNum() int
+    +setAugmentationDotCount(augmentationDotCount: int)
+    +setId(id: int)
+    +setNoteValue(noteValue: String)
+    +setPrimaryTupletDen(primaryTupletDen: int)
+    +setPrimaryTupletNum(primaryTupletNum: int)
+  }
+  class java_org_herac_tuxguitar_io_gpx_score_GPXScore["GPXScore"] {
+    -album : String
+    -artist : String
+    -copyright : String
+    -instructions : String
+    -music : String
+    -notices : String
+    -subTitle : String
+    -tabber : String
+    -title : String
+    -words : String
+    -wordsAndMusic : String
+    +GPXScore()
+    +getAlbum() String
+    +getArtist() String
+    +getCopyright() String
+    +getInstructions() String
+    +getMusic() String
+    +getNotices() String
+    +getSubTitle() String
+    +getTabber() String
+    +getTitle() String
+    +getWords() String
+    +getWordsAndMusic() String
+    +setAlbum(album: String)
+    +setArtist(artist: String)
+    +setCopyright(copyright: String)
+    +setInstructions(instructions: String)
+    +setMusic(music: String)
+    +setNotices(notices: String)
+    +setSubTitle(subTitle: String)
+    +setTabber(tabber: String)
+    +setTitle(title: String)
+    +setWords(words: String)
+    +setWordsAndMusic(wordsAndMusic: String)
+  }
+  class java_org_herac_tuxguitar_io_gpx_score_GPXTrack["GPXTrack"] {
+    -color : int[]
+    -gmChannel1 : int
+    -gmChannel2 : int
+    -gmProgram : int
+    -id : int
+    -name : String
+    -tunningPitches : int[]
+    +GPXTrack()
+    +getColor() int[]
+    +getGmChannel1() int
+    +getGmChannel2() int
+    +getGmProgram() int
+    +getId() int
+    +getName() String
+    +getTunningPitches() int[]
+    +setColor(color: int[])
+    +setGmChannel1(gmChannel1: int)
+    +setGmChannel2(gmChannel2: int)
+    +setGmProgram(gmProgram: int)
+    +setId(id: int)
+    +setName(name: String)
+    +setTunningPitches(tunningPitches: int[])
+  }
+  class java_org_herac_tuxguitar_io_gpx_score_GPXVoice["GPXVoice"] {
+    -beatIds : int[]
+    -id : int
+    +GPXVoice()
+    +getBeatIds() int[]
+    +getId() int
+    +setBeatIds(beatIds: int[])
+    +setId(id: int)
+  }
+  java_org_herac_tuxguitar_io_gpx_score_GPXDocument --> java_org_herac_tuxguitar_io_gpx_score_GPXAutomation : automations
+  java_org_herac_tuxguitar_io_gpx_score_GPXDocument --> java_org_herac_tuxguitar_io_gpx_score_GPXBar : bars
+  java_org_herac_tuxguitar_io_gpx_score_GPXDocument --> java_org_herac_tuxguitar_io_gpx_score_GPXBeat : beats
+  java_org_herac_tuxguitar_io_gpx_score_GPXDocument --> java_org_herac_tuxguitar_io_gpx_score_GPXChord : chords
+  java_org_herac_tuxguitar_io_gpx_score_GPXDocument --> java_org_herac_tuxguitar_io_gpx_score_GPXMasterBar : masterBars
+  java_org_herac_tuxguitar_io_gpx_score_GPXDocument --> java_org_herac_tuxguitar_io_gpx_score_GPXNote : notes
+  java_org_herac_tuxguitar_io_gpx_score_GPXDocument --> java_org_herac_tuxguitar_io_gpx_score_GPXRhythm : rhythms
+  java_org_herac_tuxguitar_io_gpx_score_GPXDocument --> java_org_herac_tuxguitar_io_gpx_score_GPXScore : score
+  java_org_herac_tuxguitar_io_gpx_score_GPXDocument --> java_org_herac_tuxguitar_io_gpx_score_GPXTrack : tracks
+  java_org_herac_tuxguitar_io_gpx_score_GPXDocument --> java_org_herac_tuxguitar_io_gpx_score_GPXVoice : voices
+  java_org_herac_tuxguitar_io_gpx_score_GPXDrumkit --* java_org_herac_tuxguitar_io_gpx_score_GPXDrumkit : DRUMKITS

@@ -1,0 +1,134 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2AudioPluginValidator["LV2AudioPluginValidator"] {
+    +validate(plugin: LV2Plugin) boolean
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2AudioProcessor["LV2AudioProcessor"] {
+    +BUFFER_SIZE : int
+    +SAMPLE_RATE : float
+    -context : TGContext
+    -inputs : float[][]
+    -instance : LV2RemoteInstance
+    -lock : Object
+    -messages : List<byte[]>
+    -outputs : float[][]
+    -plugin : LV2Plugin
+    -updateCallback : LV2AudioProcessorUpdateCallback
+    +LV2AudioProcessor(context: TGContext, plugin: LV2Plugin)
+    +close()
+    +fillBuffer(buffer: TGAudioBuffer)
+    +finalize()
+    +getInstance() LV2RemoteInstance
+    +getPlugin() LV2Plugin
+    +isOpen() boolean
+    +open()
+    +processAudio(buffer: TGAudioBuffer)
+    +processMessages()
+    +queueMidiMessage(midiMessage: byte[])
+    +setUpdateCallback(updateCallback: LV2AudioProcessorUpdateCallback)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2AudioProcessor_LV2AudioProcessorUpdateCallback["LV2AudioProcessor.LV2AudioProcessorUpdateCallback"] {
+    <<interface>>
+    ~onUpdate()
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2AudioProcessorFactory["LV2AudioProcessorFactory"] {
+    -context : TGContext
+    -world : LV2World
+    +LV2AudioProcessorFactory(context: TGContext, world: LV2World)
+    +createProcessor() TGAudioProcessor
+    +getType() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2AudioProcessorUIFactory["LV2AudioProcessorUIFactory"] {
+    -context : TGContext
+    -validator : LV2PluginValidator
+    +LV2AudioProcessorUIFactory(context: TGContext)
+    +create(processor: TGAudioProcessor, callback: TGAudioProcessorUICallback) TGAudioProcessorUI
+    +getType() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2AudioProcessorWrapper["LV2AudioProcessorWrapper"] {
+    +PARAM_LV2_PARAM_PREFIX : String
+    +PARAM_LV2_STATE : String
+    +PARAM_LV2_URI : String
+    -appliedParameters : Map<String, String>
+    -context : TGContext
+    -target : LV2AudioProcessor
+    -world : LV2World
+    +LV2AudioProcessorWrapper(context: TGContext, world: LV2World)
+    +close()
+    +fillBuffer(buffer: TGAudioBuffer)
+    +finalize()
+    +fireParamsEvent(action: Integer, parameters: Map<String, String>)
+    +getTarget() LV2AudioProcessor
+    +getWorld() LV2World
+    +isBusy() boolean
+    +isOpen() boolean
+    +open(uri: String)
+    +queueMidiMessage(midiMessage: byte[])
+    +restoreParameters(parameters: Map<String, String>)
+    +storeParameters(parameters: Map<String, String>)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2MidiPluginValidator["LV2MidiPluginValidator"] {
+    -INSTRUMENT_CATEGORY : String
+    +validate(plugin: LV2Plugin) boolean
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2MidiProcessor["LV2MidiProcessor"] {
+    +LV2MidiProcessor(context: TGContext, world: LV2World)
+    +sendControlChange(controller: int, value: int)
+    +sendNoteOff(key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendNoteOn(key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendPitchBend(value: int, voice: int, bendMode: boolean)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2MidiProcessorFactory["LV2MidiProcessorFactory"] {
+    -context : TGContext
+    -world : LV2World
+    +LV2MidiProcessorFactory(context: TGContext, world: LV2World)
+    +createProcessor() TGMidiProcessor
+    +getType() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2MidiProcessorUIFactory["LV2MidiProcessorUIFactory"] {
+    -context : TGContext
+    -validator : LV2PluginValidator
+    +LV2MidiProcessorUIFactory(context: TGContext)
+    +create(processor: TGAudioProcessor, callback: TGAudioProcessorUICallback) TGAudioProcessorUI
+    +getType() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2Module["LV2Module"] {
+    +AUDIO_TYPE : String
+    +MIDI_TYPE : String
+    +MODULE_ID : String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2ParamsEvent["LV2ParamsEvent"] {
+    +ACTION_RESTORE : Integer
+    +ACTION_STORE : Integer
+    +EVENT_TYPE : String
+    +PROPERTY_ACTION : String
+    +PROPERTY_PARAMS : String
+    +PROPERTY_PROCESSOR : String
+    +LV2ParamsEvent(processor: LV2AudioProcessor, action: Integer, parameters: Map<String, String>)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2PluginValidator["LV2PluginValidator"] {
+    <<interface>>
+    ~validate(plugin: LV2Plugin) boolean
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2Settings["LV2Settings"] {
+    -LV2_CLIENT_COMMAND : String
+    -LV2_CLIENT_WORKING_DIR : String
+    -config : TGConfigManager
+    -context : TGContext
+    +LV2Settings(context: TGContext)
+    +getClientCommand() String
+    +getConfig() TGConfigManager
+    +getWorkingDir() String
+    +save()
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2SynthExtension["LV2SynthExtension"] {
+    +LV2SynthExtension()
+    +createExtensions(context: TGContext) List<TGSynthExtension<?>>
+    +getModuleId() String
+  }
+  java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2AudioPluginValidator ..|> java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2PluginValidator
+  java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2AudioProcessor --> java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2AudioProcessor_LV2AudioProcessorUpdateCallback : updateCallback
+  java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2AudioProcessorUIFactory --> java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2PluginValidator : validator
+  java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2AudioProcessorWrapper --> java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2AudioProcessor : target
+  java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2MidiPluginValidator ..|> java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2PluginValidator
+  java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2MidiProcessor --|> java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2AudioProcessorWrapper
+  java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2MidiProcessorUIFactory --> java_org_herac_tuxguitar_player_impl_midiport_lv2_LV2PluginValidator : validator

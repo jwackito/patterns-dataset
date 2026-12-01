@@ -1,0 +1,274 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_resource_UIColor["UIColor"] {
+    <<interface>>
+    ~getBlue() int
+    ~getGreen() int
+    ~getRed() int
+  }
+  class java_org_herac_tuxguitar_ui_resource_UIColorModel["UIColorModel"] {
+    -blue : int
+    -green : int
+    -red : int
+    +UIColorModel()
+    +UIColorModel(red: int, green: int, blue: int)
+    +getBlue() int
+    +getGreen() int
+    +getRed() int
+    +setBlue(blue: int)
+    +setGreen(green: int)
+    +setRed(red: int)
+  }
+  class java_org_herac_tuxguitar_ui_resource_UICursor["UICursor"]
+  class java_org_herac_tuxguitar_ui_resource_UIFont["UIFont"] {
+    <<interface>>
+    ~getHeight() float
+    ~getName() String
+    ~isBold() boolean
+    ~isItalic() boolean
+  }
+  class java_org_herac_tuxguitar_ui_resource_UIFontAlignment["UIFontAlignment"] {
+    -bottom : float
+    -middle : float
+    -top : float
+    +UIFontAlignment()
+    +UIFontAlignment(top: float, middle: float, bottom: float)
+    +getBottom() float
+    +getMiddle() float
+    +getTop() float
+    +setBottom(bottom: float)
+    +setMiddle(middle: float)
+    +setTop(top: float)
+  }
+  class java_org_herac_tuxguitar_ui_resource_UIFontModel["UIFontModel"] {
+    +DEFAULT_NAME : String
+    -alignment : UIFontAlignment
+    -bold : boolean
+    -height : float
+    -italic : boolean
+    -name : String
+    +UIFontModel()
+    +UIFontModel(name: String, height: float, bold: boolean, italic: boolean)
+    +UIFontModel(name: String, height: float, bold: boolean, italic: boolean, alignment: UIFontAlignment)
+    +getAlignment() UIFontAlignment
+    +getHeight() float
+    +getName() String
+    +isBold() boolean
+    +isItalic() boolean
+    +setAlignment(alignment: UIFontAlignment)
+    +setBold(bold: boolean)
+    +setHeight(height: float)
+    +setItalic(italic: boolean)
+    +setName(name: String)
+  }
+  class java_org_herac_tuxguitar_ui_resource_UIImage["UIImage"] {
+    <<interface>>
+    ~createPainter() UIPainter
+    ~getHeight() float
+    ~getWidth() float
+  }
+  class java_org_herac_tuxguitar_ui_resource_UIInset["UIInset"] {
+    -bottom : float
+    -left : float
+    -right : float
+    -top : float
+    +UIInset()
+    +UIInset(top: float, left: float, right: float, bottom: float)
+    +clone() UIInset
+    +copyFrom(inset: UIInset)
+    +equals(obj: Object) boolean
+    +getBottom() float
+    +getLeft() float
+    +getRight() float
+    +getTop() float
+    +setBottom(bottom: float)
+    +setLeft(left: float)
+    +setRight(right: float)
+    +setTop(top: float)
+  }
+  class java_org_herac_tuxguitar_ui_resource_UIKey["UIKey"] {
+    +ALT : UIKey
+    +BACKSPACE : UIKey
+    +COMMAND : UIKey
+    +CONTROL : UIKey
+    +DELETE : UIKey
+    +DOWN : UIKey
+    +END : UIKey
+    +ENTER : UIKey
+    +ESC : UIKey
+    +F1 : UIKey
+    +F10 : UIKey
+    +F11 : UIKey
+    +F12 : UIKey
+    +F2 : UIKey
+    +F3 : UIKey
+    +F4 : UIKey
+    +F5 : UIKey
+    +F6 : UIKey
+    +F7 : UIKey
+    +F8 : UIKey
+    +F9 : UIKey
+    +HOME : UIKey
+    +INSERT : UIKey
+    +LEFT : UIKey
+    +PAGE_DOWN : UIKey
+    +PAGE_UP : UIKey
+    +PAUSE : UIKey
+    +PRINT_SCREEN : UIKey
+    +RIGHT : UIKey
+    +SHIFT : UIKey
+    +SPACE : UIKey
+    +TAB : UIKey
+    +UP : UIKey
+    -code : String
+    +UIKey(code: String)
+    +equals(o: Object) boolean
+    +hashCode() int
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_ui_resource_UIKeyCombination["UIKeyCombination"] {
+    -MASK_SEPARATOR : String
+    -keys : List<UIKey>
+    +UIKeyCombination()
+    +UIKeyCombination(keys: List<UIKey>)
+    +clone() Object
+    +contains(key: UIKey) boolean
+    +equals(o: Object) boolean
+    +getKeys() List<UIKey>
+    +toString() String
+    +toString(separator: String) String
+  }
+  class java_org_herac_tuxguitar_ui_resource_UIPainter["UIPainter"] {
+    <<interface>>
+    ~PATH_DRAW : int
+    ~PATH_FILL : int
+    ~THINNEST_LINE_WIDTH : float
+    ~addCircle(x: float, y: float, width: float)
+    ~addRectangle(x: float, y: float, width: float, height: float)
+    ~closePath()
+    ~cubicTo(xc1: float, yc1: float, xc2: float, yc2: float, x1: float, y1: float)
+    ~drawImage(image: UIImage, srcX: float, srcY: float, srcWidth: float, srcHeight: float, destX: float, destY: float, destWidth: float, destHeight: float)
+    ~drawImage(image: UIImage, x: float, y: float)
+    ~drawString(string: String, x: float, y: float)
+    ~getFMBaseLine() float
+    ~getFMHeight() float
+    ~getFMMiddleLine() float
+    ~getFMTopLine() float
+    ~getFMWidth(text: String) float
+    ~getFontSize() float
+    ~initPath()
+    ~initPath(style: int)
+    ~lineTo(x: float, y: float)
+    ~moveTo(x: float, y: float)
+    ~setAlpha(alpha: int)
+    ~setAntialias(enabled: boolean)
+    ~setBackground(color: UIColor)
+    ~setFont(font: UIFont)
+    ~setForeground(color: UIColor)
+    ~setLineStyleDash()
+    ~setLineStyleDashDot()
+    ~setLineStyleDot()
+    ~setLineStyleSolid()
+    ~setLineWidth(lineWidth: float)
+  }
+  class java_org_herac_tuxguitar_ui_resource_UIPosition["UIPosition"] {
+    -x : float
+    -y : float
+    +UIPosition()
+    +UIPosition(x: float, y: float)
+    +add(position: UIPosition)
+    +clone() UIPosition
+    +copyFrom(position: UIPosition)
+    +equals(obj: Object) boolean
+    +getX() float
+    +getY() float
+    +set(position: UIPosition)
+    +setX(x: float)
+    +setY(y: float)
+  }
+  class java_org_herac_tuxguitar_ui_resource_UIRectangle["UIRectangle"] {
+    -position : UIPosition
+    -size : UISize
+    +UIRectangle()
+    +UIRectangle(position: UIPosition, size: UISize)
+    +UIRectangle(size: UISize)
+    +UIRectangle(x: float, y: float, width: float, height: float)
+    +clone() UIRectangle
+    +copyFrom(rectangle: UIRectangle)
+    +equals(obj: Object) boolean
+    +getHeight() float
+    +getPosition() UIPosition
+    +getSize() UISize
+    +getWidth() float
+    +getX() float
+    +getY() float
+    +setPosition(position: UIPosition)
+    +setSize(size: UISize)
+  }
+  class java_org_herac_tuxguitar_ui_resource_UIResource["UIResource"] {
+    <<interface>>
+    ~dispose()
+    ~isDisposed() boolean
+  }
+  class java_org_herac_tuxguitar_ui_resource_UIResourceFactory["UIResourceFactory"] {
+    <<interface>>
+    ~createColor(model: UIColorModel) UIColor
+    ~createColor(red: int, green: int, blue: int) UIColor
+    ~createFont(model: UIFontModel) UIFont
+    ~createFont(name: String, height: float, bold: boolean, italic: boolean) UIFont
+    ~createImage(inputStream: InputStream) UIImage
+    ~createImage(width: float, height: float) UIImage
+  }
+  class java_org_herac_tuxguitar_ui_resource_UISize["UISize"] {
+    -height : float
+    -width : float
+    +UISize()
+    +UISize(width: float, height: float)
+    +clone() UISize
+    +copyFrom(size: UISize)
+    +equals(obj: Object) boolean
+    +getHeight() float
+    +getWidth() float
+    +setHeight(height: float)
+    +setWidth(width: float)
+  }
+  java_org_herac_tuxguitar_ui_resource_UIColor --|> java_org_herac_tuxguitar_ui_resource_UIResource
+  java_org_herac_tuxguitar_ui_resource_UIFont --|> java_org_herac_tuxguitar_ui_resource_UIResource
+  java_org_herac_tuxguitar_ui_resource_UIFontModel --> java_org_herac_tuxguitar_ui_resource_UIFontAlignment : alignment
+  java_org_herac_tuxguitar_ui_resource_UIImage --|> java_org_herac_tuxguitar_ui_resource_UIResource
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : ALT
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : BACKSPACE
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : COMMAND
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : CONTROL
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : DELETE
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : DOWN
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : END
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : ENTER
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : ESC
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : F1
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : F10
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : F11
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : F12
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : F2
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : F3
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : F4
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : F5
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : F6
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : F7
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : F8
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : F9
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : HOME
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : INSERT
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : LEFT
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : PAGE_DOWN
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : PAGE_UP
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : PAUSE
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : PRINT_SCREEN
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : RIGHT
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : SHIFT
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : SPACE
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : TAB
+  java_org_herac_tuxguitar_ui_resource_UIKey --* java_org_herac_tuxguitar_ui_resource_UIKey : UP
+  java_org_herac_tuxguitar_ui_resource_UIKeyCombination --> java_org_herac_tuxguitar_ui_resource_UIKey : keys
+  java_org_herac_tuxguitar_ui_resource_UIPainter --|> java_org_herac_tuxguitar_ui_resource_UIResource
+  java_org_herac_tuxguitar_ui_resource_UIRectangle --> java_org_herac_tuxguitar_ui_resource_UIPosition : position
+  java_org_herac_tuxguitar_ui_resource_UIRectangle --> java_org_herac_tuxguitar_ui_resource_UISize : size

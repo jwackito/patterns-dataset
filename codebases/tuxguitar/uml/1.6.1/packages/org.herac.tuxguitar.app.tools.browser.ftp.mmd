@@ -1,0 +1,142 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_tools_browser_ftp_TGBrowserDataDialog["TGBrowserDataDialog"] {
+    -MINIMUM_LEGEND_WIDTH : Float
+    -context : TGContext
+    -handler : TGBrowserFactorySettingsHandler
+    +TGBrowserDataDialog(context: TGContext, handler: TGBrowserFactorySettingsHandler)
+    +getContext() TGContext
+    +isNumber(s: String) boolean
+    +show()
+    +show(parent: UIWindow)
+    +validate(name: String, host: String, pHost: String, pPort: String, pEnabled: boolean) List<String>
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_ftp_TGBrowserElementComparator["TGBrowserElementComparator"] {
+    -DIRECTION : int
+    -DIRECTION_FOLDER : int
+    -RESULT_EQUAL : int
+    -RESULT_GREATER : int
+    -RESULT_LESS : int
+    +compare(element1: TGBrowserElement, element2: TGBrowserElement) int
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_ftp_TGBrowserElementImpl["TGBrowserElementImpl"] {
+    -info : String
+    -name : String
+    -path : String
+    +TGBrowserElementImpl(name: String, info: String, path: String)
+    +getName() String
+    +getPath() String
+    +isFolder() boolean
+    +isSymLink() boolean
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_ftp_TGBrowserFTPClient["TGBrowserFTPClient"] {
+    +DEFAULT_PORT : int
+    +DEFAULT_USER_NAME : String
+    +DEFAULT_USER_PASSWORD : String
+    -REQUEST_CD : String
+    -REQUEST_CDUP : String
+    -REQUEST_EXIT : String
+    -REQUEST_GET : String
+    -REQUEST_LIST_FILES : String
+    -REQUEST_LIST_NAMES : String
+    -REQUEST_PASSIVE : String
+    -REQUEST_PWD : String
+    -REQUEST_TYPE_ASCII : String
+    -REQUEST_TYPE_BINARY : String
+    -REQUEST_USER_NAME : String
+    -REQUEST_USER_PASSWORD : String
+    -RESPONSE_CODE_CD : int
+    -RESPONSE_CODE_CONNECT : int
+    -RESPONSE_CODE_PASV : int
+    -RESPONSE_CODE_PASV_CONNECTION : int
+    -RESPONSE_CODE_PWD : int
+    -RESPONSE_CODE_TYPE : int
+    -RESPONSE_CODE_USER_NAME : int
+    -RESPONSE_CODE_USER_PASSWORD : int
+    -open : boolean
+    -request : BufferedWriter
+    -response : BufferedReader
+    -socket : Socket
+    +ascii() boolean
+    +binary() boolean
+    +cd(dir: String) boolean
+    +cdUp() boolean
+    +close()
+    +get(file: String) byte[]
+    -getByteBuffer(in: InputStream) byte[]
+    -getResponse() String
+    -getResponse(expectedCode: int) String
+    -getResponseError(expectedCode: int) String
+    -isExpectedResponse(response: String, expectedCode: int) boolean
+    +isOpen() boolean
+    +listDetails() String[]
+    +listNames() String[]
+    +login(user: String, password: String)
+    +open(host: String, port: int)
+    +pwd() String
+    -sendPasvCMD(cmd: String) byte[]
+    +setOpen(open: boolean)
+    -setRequest(line: String)
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_ftp_TGBrowserFactoryImpl["TGBrowserFactoryImpl"] {
+    -context : TGContext
+    +TGBrowserFactoryImpl(context: TGContext)
+    +createBrowser(handler: TGBrowserFactoryHandler, settings: TGBrowserSettings)
+    +createSettings(handler: TGBrowserFactorySettingsHandler)
+    +getIcon() UIImage
+    +getName() String
+    +getType() String
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_ftp_TGBrowserImpl["TGBrowserImpl"] {
+    -client : TGBrowserFTPClient
+    -data : TGBrowserSettingsModel
+    -path : String
+    -root : String
+    +TGBrowserImpl(data: TGBrowserSettingsModel)
+    +cdElement(cb: TGBrowserCallBack<Object>, element: TGBrowserElement)
+    +cdRoot(cb: TGBrowserCallBack<Object>)
+    +cdUp(cb: TGBrowserCallBack<Object>)
+    -checkForProxy()
+    +close(cb: TGBrowserCallBack<Object>)
+    -closeProxy()
+    +getInputStream(cb: TGBrowserCallBack<InputStream>, element: TGBrowserElement)
+    -getRoot() String
+    +listElements(cb: TGBrowserCallBack<List<TGBrowserElement>>)
+    +open(cb: TGBrowserCallBack<Object>)
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_ftp_TGBrowserImpl_ProxyAuthenticator["TGBrowserImpl.ProxyAuthenticator"] {
+    -auth : PasswordAuthentication
+    #ProxyAuthenticator(user: String, pass: String)
+    #getPasswordAuthentication() PasswordAuthentication
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_ftp_TGBrowserPluginImpl["TGBrowserPluginImpl"] {
+    +MODULE_ID : String
+    #getFactory(context: TGContext) TGBrowserFactory
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_ftp_TGBrowserSettingsModel["TGBrowserSettingsModel"] {
+    -STRING_SEPARATOR : String
+    -host : String
+    -name : String
+    -password : String
+    -path : String
+    -proxyHost : String
+    -proxyPort : int
+    -proxyPwd : String
+    -proxyUser : String
+    -username : String
+    +TGBrowserSettingsModel(name: String, host: String, path: String, username: String, password: String, proxyUser: String, proxyPwd: String, proxyHost: String, proxyPort: int)
+    +createInstance(settings: TGBrowserSettings) TGBrowserSettingsModel
+    +getHost() String
+    +getName() String
+    +getPassword() String
+    +getPath() String
+    +getProxyHost() String
+    +getProxyPort() int
+    +getProxyPwd() String
+    +getProxyUser() String
+    +getTitle() String
+    +getUsername() String
+    +toBrowserSettings() TGBrowserSettings
+  }
+  java_org_herac_tuxguitar_app_tools_browser_ftp_TGBrowserImpl --> java_org_herac_tuxguitar_app_tools_browser_ftp_TGBrowserFTPClient : client
+  java_org_herac_tuxguitar_app_tools_browser_ftp_TGBrowserImpl --> java_org_herac_tuxguitar_app_tools_browser_ftp_TGBrowserSettingsModel : data

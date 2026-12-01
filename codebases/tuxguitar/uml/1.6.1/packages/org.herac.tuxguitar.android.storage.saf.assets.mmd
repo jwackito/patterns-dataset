@@ -1,0 +1,19 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_storage_saf_assets_TGAssetsProvider["TGAssetsProvider"] {
+    -DEFAULT_DOCUMENT_PROJECTION : String[]
+    -DEFAULT_ROOT_PROJECTION : String[]
+    -ROOT_ID : String
+    -assets : AssetManager
+    +TGAssetsProvider()
+    +createFileRow(result: MatrixCursor, documentId: String)
+    +createFileRow(result: MatrixCursor, parent: String, asset: String)
+    +getDocumentName(documentId: String) String
+    +getMimeType(documentId: String) String
+    +isDirectory(documentId: String) boolean
+    +onCreate() boolean
+    +openDocument(documentId: String, mode: String, cancellationSignal: CancellationSignal) ParcelFileDescriptor
+    +queryChildDocuments(parentDocumentId: String, projection: String[], sortOrder: String) Cursor
+    +queryDocument(documentId: String, projection: String[]) Cursor
+    +queryRoots(projection: String[]) Cursor
+    +resolveProjection(projection: String[], defaults: String[]) String[]
+  }

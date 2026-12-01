@@ -1,0 +1,32 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_jfx_property_JFXBackgroundProperty["JFXBackgroundProperty"] {
+    -bind : ObjectProperty<Background>
+    -defaultValue : Background
+    -target : ObjectProperty<Background>
+    +JFXBackgroundProperty(target: ObjectProperty<Background>)
+    +bind()
+    +createBackground(color: Color) Background
+    +get() UIColor
+    +set(color: UIColor)
+    +unbind()
+  }
+  class java_org_herac_tuxguitar_ui_jfx_property_JFXFontProperty["JFXFontProperty"] {
+    -bind : ObjectProperty<Font>
+    -defaultValue : Font
+    -target : ObjectProperty<Font>
+    +JFXFontProperty(target: ObjectProperty<Font>)
+    +bind()
+    +get() UIFont
+    +set(font: UIFont)
+    +unbind()
+  }
+  class java_org_herac_tuxguitar_ui_jfx_property_JFXTextFillProperty["JFXTextFillProperty"] {
+    -bind : ObjectProperty<Paint>
+    -defaultValue : Paint
+    -target : ObjectProperty<Paint>
+    +JFXTextFillProperty(target: ObjectProperty<Paint>)
+    +bind()
+    +get() UIColor
+    +set(color: UIColor)
+    +unbind()
+  }

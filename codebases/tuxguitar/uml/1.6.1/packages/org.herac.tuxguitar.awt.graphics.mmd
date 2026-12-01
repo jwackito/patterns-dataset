@@ -1,0 +1,155 @@
+classDiagram
+  class java_org_herac_tuxguitar_awt_graphics_AWTAbstractPainter["AWTAbstractPainter"] {
+    <<abstract>>
+    -disposed : boolean
+    -font : AWTFont
+    +AWTAbstractPainter()
+    +dispose()
+    +getFMBaseLine() float
+    +getFMHeight() float
+    +getFMMiddleLine() float
+    +getFMTopLine() float
+    +getFMWidth(text: String) float
+    +getFont() AWTFont
+    +getFontSize() float
+    +isDisposed() boolean
+    +setFont(font: UIFont)
+  }
+  class java_org_herac_tuxguitar_awt_graphics_AWTBufferedPainter["AWTBufferedPainter"] {
+    -commands : List<GTKPainterCommand>
+    +AWTBufferedPainter()
+    +addCircle(x: float, y: float, width: float)
+    +addRectangle(x: float, y: float, width: float, height: float)
+    +closePath()
+    +cubicTo(xc1: float, yc1: float, xc2: float, yc2: float, x1: float, y1: float)
+    +drawImage(image: UIImage, srcX: float, srcY: float, srcWidth: float, srcHeight: float, destX: float, destY: float, destWidth: float, destHeight: float)
+    +drawImage(image: UIImage, x: float, y: float)
+    +drawString(string: String, x: float, y: float)
+    +initPath()
+    +initPath(style: int)
+    +lineTo(x: float, y: float)
+    +moveTo(x: float, y: float)
+    +process(painter: UIPainter)
+    +setAlpha(alpha: int)
+    +setAntialias(enabled: boolean)
+    +setBackground(color: UIColor)
+    +setFont(font: UIFont)
+    +setForeground(color: UIColor)
+    +setLineStyleDash()
+    +setLineStyleDashDot()
+    +setLineStyleDot()
+    +setLineStyleSolid()
+    +setLineWidth(lineWidth: float)
+  }
+  class java_org_herac_tuxguitar_awt_graphics_AWTBufferedPainter_GTKPainterCommand["AWTBufferedPainter.GTKPainterCommand"] {
+    <<interface>>
+    ~process(painter: UIPainter)
+  }
+  class java_org_herac_tuxguitar_awt_graphics_AWTColor["AWTColor"] {
+    -model : UIColorModel
+    +AWTColor(model: UIColorModel)
+    +AWTColor(red: int, green: int, blue: int)
+    +dispose()
+    +getBlue() int
+    +getGreen() int
+    +getHandle() Color
+    +getHandle(alpha: int) Color
+    +getRed() int
+    +isDisposed() boolean
+  }
+  class java_org_herac_tuxguitar_awt_graphics_AWTFont["AWTFont"] {
+    -fontMetrics : AWTFontMetrics
+    -handle : Font
+    +AWTFont(handle: Font)
+    +AWTFont(name: String, height: float, bold: boolean, italic: boolean)
+    +dispose()
+    +getFontMetrics() AWTFontMetrics
+    +getHandle() Font
+    +getHeight() float
+    +getName() String
+    +isBold() boolean
+    +isDisposed() boolean
+    +isItalic() boolean
+  }
+  class java_org_herac_tuxguitar_awt_graphics_AWTFontMetrics["AWTFontMetrics"] {
+    -font : Font
+    -handle : FontMetrics
+    +AWTFontMetrics(font: Font)
+    +getBaseLine() float
+    +getHeight() float
+    +getMiddleLine() float
+    +getTopLine() float
+    +getWidth(text: String) float
+  }
+  class java_org_herac_tuxguitar_awt_graphics_AWTImage["AWTImage"] {
+    -handle : Image
+    +AWTImage(handle: Image)
+    +AWTImage(in: InputStream)
+    +AWTImage(width: float, height: float)
+    +applyTransparency(background: UIColor)
+    +createPainter() UIPainter
+    +dispose()
+    +getHandle() Image
+    +getHeight() float
+    +getWidth() float
+    +isDisposed() boolean
+  }
+  class java_org_herac_tuxguitar_awt_graphics_AWTPainter["AWTPainter"] {
+    -DEFAULT_THINNEST_LINE_WIDTH : float
+    -alpha : int
+    -background : AWTColor
+    -foreground : AWTColor
+    -gc : Graphics2D
+    -path : GeneralPath
+    -pathEmpty : boolean
+    -stroke : BasicStroke
+    -style : int
+    -thinnestLineWidth : float
+    +AWTPainter()
+    +AWTPainter(gc: Graphics2D)
+    +AWTPainter(gc: Graphics2D, thinnestLineWidth: float)
+    +AWTPainter(image: Image)
+    +AWTPainter(image: Image, thinnestLineWidth: float)
+    +addCircle(x: float, y: float, width: float)
+    +addRectangle(x: float, y: float, width: float, height: float)
+    +closePath()
+    +cubicTo(arg0: float, arg1: float, arg2: float, arg3: float, arg4: float, arg5: float)
+    +dispose()
+    +drawImage(image: UIImage, srcX: float, srcY: float, srcWidth: float, srcHeight: float, destX: float, destY: float, destWidth: float, destHeight: float)
+    +drawImage(image: UIImage, x: float, y: float)
+    +drawString(string: String, x: float, y: float)
+    +getGC() Graphics2D
+    +init(gc: Graphics2D, thinnestLineWidth: float)
+    +initPath()
+    +initPath(style: int)
+    +lineTo(arg0: float, arg1: float)
+    +moveTo(arg0: float, arg1: float)
+    +setAlpha(alpha: int)
+    +setAntialias(enabled: boolean)
+    +setBackground(color: UIColor)
+    +setFont(font: UIFont)
+    +setForeground(color: UIColor)
+    +setLineStyleDash()
+    +setLineStyleDashDot()
+    +setLineStyleDot()
+    +setLineStyleSolid()
+    +setLineWidth(lineWidth: float)
+    +toInt(value: float) int
+  }
+  class java_org_herac_tuxguitar_awt_graphics_AWTResourceFactory["AWTResourceFactory"] {
+    +AWTResourceFactory()
+    +createColor(cm: UIColorModel) UIColor
+    +createColor(red: int, green: int, blue: int) UIColor
+    +createFont(fm: UIFontModel) UIFont
+    +createFont(name: String, height: float, bold: boolean, italic: boolean) UIFont
+    +createImage(inputStream: InputStream) UIImage
+    +createImage(width: float, height: float) UIImage
+  }
+  java_org_herac_tuxguitar_awt_graphics_AWTAbstractPainter --> java_org_herac_tuxguitar_awt_graphics_AWTFont : font
+  java_org_herac_tuxguitar_awt_graphics_AWTAbstractPainter --|> java_org_herac_tuxguitar_awt_graphics_AWTResourceFactory
+  java_org_herac_tuxguitar_awt_graphics_AWTBufferedPainter --> java_org_herac_tuxguitar_awt_graphics_AWTBufferedPainter_GTKPainterCommand : commands
+  java_org_herac_tuxguitar_awt_graphics_AWTBufferedPainter --|> java_org_herac_tuxguitar_awt_graphics_AWTAbstractPainter
+  java_org_herac_tuxguitar_awt_graphics_AWTFont --> java_org_herac_tuxguitar_awt_graphics_AWTFontMetrics : fontMetrics
+  java_org_herac_tuxguitar_awt_graphics_AWTPainter --> java_org_herac_tuxguitar_awt_graphics_AWTColor : background
+  java_org_herac_tuxguitar_awt_graphics_AWTPainter --> java_org_herac_tuxguitar_awt_graphics_AWTColor : foreground
+  java_org_herac_tuxguitar_awt_graphics_AWTPainter --|> java_org_herac_tuxguitar_awt_graphics_AWTAbstractPainter

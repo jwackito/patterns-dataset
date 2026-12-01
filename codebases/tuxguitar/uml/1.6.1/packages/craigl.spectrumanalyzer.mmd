@@ -1,0 +1,10 @@
+classDiagram
+  class java_craigl_spectrumanalyzer_FFT["FFT"] {
+    -LOG2_MAXFFTSIZE : int
+    -MAXFFTSIZE : int
+    -TWOPI : double
+    -bitreverse : int []
+    -bits : int
+    +FFT(bits: int)
+    +doFFT(xr: double [], xi: double [], invFlag: boolean)
+  }

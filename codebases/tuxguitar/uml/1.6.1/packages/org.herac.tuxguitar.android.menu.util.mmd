@@ -1,0 +1,25 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_menu_util_TGToggleStyledIconHandler["TGToggleStyledIconHandler"] {
+    <<interface>>
+    ~getMenuItemId() Integer
+    ~resolveStyle() Integer
+  }
+  class java_org_herac_tuxguitar_android_menu_util_TGToggleStyledIconHelper["TGToggleStyledIconHelper"] {
+    -activity : TGActivity
+    -context : TGContext
+    -handlers : List<TGToggleStyledIconHandler>
+    -menu : Menu
+    -styledIcons : Map<Integer, Drawable>
+    -updateIcons : TGProcess
+    +TGToggleStyledIconHelper(context: TGContext)
+    +addHandler(handler: TGToggleStyledIconHandler)
+    +appendListeners()
+    +createSyncProcesses()
+    +findStyledDrawable(style: Integer) Drawable
+    +initialize(activity: TGActivity, menu: Menu)
+    +processEvent(event: TGEvent)
+    +processUpdateEvent(event: TGEvent)
+    +updateIcon(handler: TGToggleStyledIconHandler)
+    +updateIcons()
+  }
+  java_org_herac_tuxguitar_android_menu_util_TGToggleStyledIconHelper --> java_org_herac_tuxguitar_android_menu_util_TGToggleStyledIconHandler : handlers

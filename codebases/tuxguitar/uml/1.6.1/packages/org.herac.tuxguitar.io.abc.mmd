@@ -1,0 +1,269 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_abc_ABCFileFormat["ABCFileFormat"] {
+    +FILE_FORMAT : TGFileFormat
+    +getFileFormat() TGFileFormat
+  }
+  class java_org_herac_tuxguitar_io_abc_ABCInputStream["ABCInputStream"] {
+    -CR : int
+    -EMPTY : int
+    -EOF : int
+    -INBODY : int
+    -INHEAD : int
+    -LF : int
+    -OUTSIDE : int
+    -SKIPX : int
+    -TAB : int
+    -line : String
+    -putback : int
+    -settings : ABCSettings
+    -song : ABCSong
+    -state : int
+    -stream : InputStream
+    +ABCInputStream(stream: InputStream, settings: ABCSettings)
+    #close()
+    -preprocessor()
+    #readByte() int
+    -readLine() boolean
+    +readSong() ABCSong
+    -removeComment()
+    -setDefaultNoteLength(line: String)
+    -setTimeSignature(line: String)
+  }
+  class java_org_herac_tuxguitar_io_abc_ABCOutputStream["ABCOutputStream"] {
+    -ABC_KEY_SIGNATURES : String[]
+    -ABC_VERSION : String
+    -barsperstaff : int
+    -baset : int
+    -channelAux : TGChannel
+    -chordt : int
+    -diagramt : int
+    -droneon : boolean
+    -droneparm : int[]
+    -dronet : int
+    -drum : String
+    -enters : int
+    -enterstogo : int
+    -from : int
+    -gchord : String
+    -instrumentoffset : int
+    -line : String
+    -manager : TGSongManager
+    -measures : int
+    -settings : ABCSettings
+    -times : int
+    -to : int
+    -triol : String
+    -vId : String
+    -wline : String
+    -writer : PrintWriter
+    +ABCOutputStream(stream: OutputStream, settings: ABCSettings)
+    -addBeat(key: int, beat: TGBeat, voice: TGVoice)
+    -addClef(clef: int)
+    -addComponents(measure: TGMeasure, vIndex: int)
+    -addDuration(duration: TGDuration)
+    -addEffectsBeforeBeat(voice: TGVoice)
+    -addEffectsBeforeNote(note: TGNote)
+    -addEffectsOnBeat(voice: TGVoice)
+    -addEffectsOnDuration(voice: TGVoice)
+    -addEffectsOnNote(effect: TGNoteEffect)
+    -addKey(keySignature: int, value: int)
+    -addKeySignature(keySignature: int)
+    -addMeasureComponents(measure: TGMeasure, voice: int)
+    -addPaper(song: TGSong)
+    -addRepeatAlternativeOpen(alternatives: int)
+    -addRepeatOpen(measure: TGMeasureHeader)
+    -addSong(song: TGSong)
+    -addSongDefinitions(song: TGSong)
+    -addTempo(tempo: TGTempo)
+    -addTimeSignature(ts: TGTimeSignature)
+    -addTrioles(duration: TGDuration)
+    -addVersion()
+    -clefname(clef: int) String
+    -findChord(song: TGSong, beat: TGBeat) TGChord
+    -getABCDrum(drumTrack: TGTrack, m: int) String
+    -getABCDuration(value: TGDuration) String
+    -getABCGchord(song: TGSong, m: int) String
+    -getABCGchordNote(song: TGSong, beat: TGBeat) char
+    -getABCKey(keySignature: int, value: int) String
+    #getChannel(song: TGSong, track: TGTrack) TGChannel
+    -getDroneParm(beat: TGBeat) int[]
+    -getFirstBeat(track: TGTrack) TGBeat
+    -getGgd(p: int, q: int) int
+    -getKgv(kgv: int, q: int) int
+    -getTime(value: TGDuration) int
+    -handleBeginMeasure(measure: TGMeasure, previous: TGMeasure)
+    -handleDrone(song: TGSong, m: int)
+    -handleEndMeasure(measure: TGMeasure)
+    -handleGChord(song: TGSong, m: int)
+    -handleId(name: String) String
+    -handleTrioles()
+    -isAnyTiedTo(note: TGNote) boolean
+    -isPercussionTrack(song: TGSong, track: TGTrack) boolean
+    -mergeChords(measure: TGMeasure, chordsMeasure: TGMeasure, header: TGMeasureHeader) TGMeasure
+    -scanMeasure(m: String, pitch: String) String
+    +writeSong(song: TGSong)
+  }
+  class java_org_herac_tuxguitar_io_abc_ABCPlugin["ABCPlugin"] {
+    +MODULE_ID : String
+  }
+  class java_org_herac_tuxguitar_io_abc_ABCSettings["ABCSettings"] {
+    +ALL_TRACKS : int
+    +AUTO_MEASURES : int
+    +AUTO_TRACK : int
+    +FIRST_MEASURE : int
+    +LAST_MEASURE : int
+    +NO_TRACK : int
+    -baseTrack : int
+    -chordDiagramEnabled : boolean
+    -chordEnabled : boolean
+    -chordTrack : int
+    -diagramTrack : int
+    -droneEnabled : boolean
+    -droneTrack : int
+    -instrumentsStartAt1 : boolean
+    -lyricsEnabled : boolean
+    -measureFrom : int
+    -measureTo : int
+    -measuresPerLine : int
+    -scoreEnabled : boolean
+    -tablatureEnabled : boolean
+    -textEnabled : boolean
+    -track : int
+    -trackGroupEnabled : boolean
+    -trackNameEnabled : boolean
+    -x : int
+    +ABCSettings()
+    +check()
+    +getBaseTrack() int
+    +getChordTrack() int
+    +getDefaults() ABCSettings
+    +getDiagramTrack() int
+    +getDroneTrack() int
+    +getMeasureFrom() int
+    +getMeasureTo() int
+    +getMeasuresPerLine() int
+    +getTrack() int
+    +getX() int
+    +isChordDiagramEnabled() boolean
+    +isChordEnabled() boolean
+    +isDroneEnabled() boolean
+    +isInstrumentsStartAt1() boolean
+    +isLyricsEnabled() boolean
+    +isScoreEnabled() boolean
+    +isTablatureEnabled() boolean
+    +isTextEnabled() boolean
+    +isTrackGroupEnabled() boolean
+    +isTrackNameEnabled() boolean
+    +setBaseTrack(baseTrack: int)
+    +setChordDiagramEnabled(chordDiagramEnabled: boolean)
+    +setChordEnabled(chordEnabled: boolean)
+    +setChordTrack(chordTrack: int)
+    +setDiagramTrack(diagramTrack: int)
+    +setDroneEnabled(droneEnabled: boolean)
+    +setDroneTrack(droneTrack: int)
+    +setInstrumentsStartAt1(instrumentsStartAt1: boolean)
+    +setLyricsEnabled(lyricsEnabled: boolean)
+    +setMeasureFrom(measureFrom: int)
+    +setMeasureTo(measureTo: int)
+    +setMeasuresPerLine(measuresPerLine: int)
+    +setScoreEnabled(scoreEnabled: boolean)
+    +setTablatureEnabled(tablatureEnabled: boolean)
+    +setTextEnabled(textEnabled: boolean)
+    +setTrack(track: int)
+    +setTrackGroupEnabled(trackGroupEnabled: boolean)
+    +setTrackNameEnabled(trackNameEnabled: boolean)
+    +setX(x: int)
+  }
+  class java_org_herac_tuxguitar_io_abc_ABCSongReader["ABCSongReader"] {
+    +PERCUSSION_TUNINGS : int[][]
+    -manager : TGSongManager
+    +ABCSongReader()
+    -addChord(chords: ABCChord[], component: ABCLocation, tgTrack: TGTrack, tgMeasure: TGMeasure)
+    -addComponents(tgSong: TGSong, song: ABCSong)
+    -addDecoration(component: ABCLocation, tgMeasure: TGMeasure)
+    -addMeasureValues(tgSong: TGSong, song: ABCSong)
+    -addNote(track: ABCTrack, component: ABCLocation, string: int, strings: int, tgMeasure: TGMeasure)
+    -addTrackValues(tgSong: TGSong, tracks: ABCTrack[])
+    -getBeat(measure: TGMeasure, start: long) TGBeat
+    -getDuration(duration: int) TGDuration
+    -getStart(duration: TGDuration, measure: TGMeasure, position: int) long
+    -newTGSong(song: ABCSong) TGSong
+    -parseSong(song: ABCSong) TGSong
+    +read(handle: TGSongReaderHandle)
+    -ticksToTime(tcks: int) int
+  }
+  class java_org_herac_tuxguitar_io_abc_ABCSongReaderPlugin["ABCSongReaderPlugin"] {
+    +ABCSongReaderPlugin()
+    #createFileFormatDetector(context: TGContext) TGFileFormatDetector
+    #createInputStream(context: TGContext) TGSongReader
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_abc_ABCSongReaderSettingsDialog["ABCSongReaderSettingsDialog"] {
+    -context : TGContext
+    +ABCSongReaderSettingsDialog(context: TGContext)
+    -getButtonData() GridData
+    -getColumnLayout() GridLayout
+    -getSpinnerData() GridData
+    +open(settings: ABCSettings, onSuccess: Runnable)
+  }
+  class java_org_herac_tuxguitar_io_abc_ABCSongReaderSettingsHandler["ABCSongReaderSettingsHandler"] {
+    -context : TGContext
+    +ABCSongReaderSettingsHandler(context: TGContext)
+    +getFileFormat() TGFileFormat
+    +getMode() TGPersistenceSettingsMode
+    +handleSettings(context: TGSongStreamContext, callback: Runnable)
+  }
+  class java_org_herac_tuxguitar_io_abc_ABCSongReaderSettingsHandlerPlugin["ABCSongReaderSettingsHandlerPlugin"] {
+    +createSettingsHandler(context: TGContext) TGPersistenceSettingsHandler
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_abc_ABCSongWriter["ABCSongWriter"] {
+    +ABCSongWriter()
+    +write(handle: TGSongWriterHandle)
+  }
+  class java_org_herac_tuxguitar_io_abc_ABCSongWriterPlugin["ABCSongWriterPlugin"] {
+    +ABCSongWriterPlugin()
+    #createOutputStream(context: TGContext) TGSongWriter
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_abc_ABCSongWriterSettingsDialog["ABCSongWriterSettingsDialog"] {
+    -context : TGContext
+    -song : TGSong
+    +ABCSongWriterSettingsDialog(context: TGContext, song: TGSong)
+    -getButtonData() GridData
+    -getColumnLayout() GridLayout
+    -getComboData() GridData
+    -getSpinnerData() GridData
+    +open(settings: ABCSettings, onSuccess: Runnable)
+  }
+  class java_org_herac_tuxguitar_io_abc_ABCSongWriterSettingsHandler["ABCSongWriterSettingsHandler"] {
+    -context : TGContext
+    +ABCSongWriterSettingsHandler(context: TGContext)
+    +getFileFormat() TGFileFormat
+    +getMode() TGPersistenceSettingsMode
+    +handleSettings(context: TGSongStreamContext, callback: Runnable)
+  }
+  class java_org_herac_tuxguitar_io_abc_ABCSongWriterSettingsHandlerPlugin["ABCSongWriterSettingsHandlerPlugin"] {
+    +createSettingsHandler(context: TGContext) TGPersistenceSettingsHandler
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_abc_SWTDialogUtils["SWTDialogUtils"] {
+    +OPEN_STYLE_CENTER : int
+    +OPEN_STYLE_LAYOUT : int
+    +OPEN_STYLE_MAXIMIZED : int
+    +OPEN_STYLE_PACK : int
+    +newDialog(parent: Shell, style: int) Shell
+    +openDialog(dialog: Shell, parent: Shell, style: int)
+    +openDialog(dialog: Shell, style: int)
+  }
+  class java_org_herac_tuxguitar_io_abc_TGSongAdjuster["TGSongAdjuster"] {
+    #manager : TGSongManager
+    +TGSongAdjuster(manager: TGSongManager)
+    +adjustBeats(measure: TGMeasure)
+    +process(measure: TGMeasure)
+    +process(song: TGSong) TGSong
+  }
+  java_org_herac_tuxguitar_io_abc_ABCInputStream --> java_org_herac_tuxguitar_io_abc_ABCSettings : settings
+  java_org_herac_tuxguitar_io_abc_ABCOutputStream --> java_org_herac_tuxguitar_io_abc_ABCSettings : settings
+  java_org_herac_tuxguitar_io_abc_ABCSongReader --|> java_org_herac_tuxguitar_io_abc_ABCFileFormat
+  java_org_herac_tuxguitar_io_abc_ABCSongWriter --|> java_org_herac_tuxguitar_io_abc_ABCFileFormat

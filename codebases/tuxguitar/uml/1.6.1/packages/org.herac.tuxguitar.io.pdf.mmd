@@ -1,0 +1,151 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_pdf_PDFColor["PDFColor"] {
+    -disposed : boolean
+    +PDFColor(color: UIColor)
+    +PDFColor(model: UIColorModel)
+    +PDFColor(red: int, green: int, blue: int)
+    +createHandle() BaseColor
+    +dispose()
+    +isDisposed() boolean
+  }
+  class java_org_herac_tuxguitar_io_pdf_PDFDocument["PDFDocument"] {
+    -cb : PdfContentByte
+    -context : TGContext
+    -document : Document
+    -margins : UIInset
+    -painter : PDFPainter
+    -size : UISize
+    -stream : OutputStream
+    -template : PdfTemplate
+    +PDFDocument(context: TGContext, size: UISize, margins: UIInset, stream: OutputStream)
+    +finish()
+    +getMargins() UIInset
+    +getPainter() UIPainter
+    +getSize() UISize
+    +isPaintable(page: int) boolean
+    +isTransparentBackground() boolean
+    +pageFinish()
+    +pageStart()
+    +start()
+  }
+  class java_org_herac_tuxguitar_io_pdf_PDFFont["PDFFont"] {
+    -disposed : boolean
+    +PDFFont(font: UIFont)
+    +PDFFont(model: UIFontModel)
+    +PDFFont(name: String, height: float, bold: boolean, italic: boolean)
+    +createHandle() BaseFont
+    +dispose()
+    +isDisposed() boolean
+  }
+  class java_org_herac_tuxguitar_io_pdf_PDFLayoutStyles["PDFLayoutStyles"] {
+    +PDFLayoutStyles()
+  }
+  class java_org_herac_tuxguitar_io_pdf_PDFLayoutStylesUI["PDFLayoutStylesUI"] {
+    +PDFLayoutStylesUI(config: TGConfigManager)
+  }
+  class java_org_herac_tuxguitar_io_pdf_PDFPainter["PDFPainter"] {
+    -background : PDFColor
+    -cb : PdfContentByte
+    -font : PDFFont
+    -foreground : PDFColor
+    -style : int
+    +PDFPainter()
+    +addCircle(x: float, y: float, width: float)
+    +addRectangle(x: float, y: float, width: float, height: float)
+    +addString(text: String, x: float, y: float, font: PDFFont)
+    +addString(text: String, x: float, y: float, font: UIFont)
+    +closePath()
+    +cubicTo(xc1: float, yc1: float, xc2: float, yc2: float, x1: float, y1: float)
+    +dispose()
+    +drawImage(image: UIImage, srcX: float, srcY: float, srcWidth: float, srcHeight: float, destX: float, destY: float, destWidth: float, destHeight: float)
+    +drawImage(image: UIImage, x: float, y: float)
+    +drawString(string: String, x: float, y: float)
+    +getFMAscent() float
+    +getFMBaseLine() float
+    +getFMHeight() float
+    +getFMMiddleLine() float
+    +getFMTopLine() float
+    +getFMWidth(text: String) float
+    +getFontSize() float
+    +getGC() PdfContentByte
+    +getY(y: float) float
+    +init(gc: PdfContentByte)
+    +initPath()
+    +initPath(style: int)
+    +isDisposed() boolean
+    +lineTo(x: float, y: float)
+    +moveTo(x: float, y: float)
+    +setAdvanced(advanced: boolean)
+    +setAlpha(alpha: int)
+    +setAntialias(enabled: boolean)
+    +setBackground(color: UIColor)
+    +setFont(font: UIFont)
+    +setForeground(color: UIColor)
+    +setLineStyleDash()
+    +setLineStyleDashDot()
+    +setLineStyleDot()
+    +setLineStyleSolid()
+    +setLineWidth(lineWidth: float)
+  }
+  class java_org_herac_tuxguitar_io_pdf_PDFResourceFactory["PDFResourceFactory"] {
+    +PDFResourceFactory()
+    +createColor(cm: UIColorModel) UIColor
+    +createColor(red: int, green: int, blue: int) UIColor
+    +createFont(fm: UIFontModel) UIFont
+    +createFont(name: String, height: float, bold: boolean, italic: boolean) UIFont
+    +createImage(inputStream: InputStream) UIImage
+    +createImage(width: float, height: float) UIImage
+  }
+  class java_org_herac_tuxguitar_io_pdf_PDFRuntimeException["PDFRuntimeException"] {
+    -serialVersionUID : long
+    +PDFRuntimeException()
+    +PDFRuntimeException(cause: Throwable)
+    +PDFRuntimeException(message: String)
+    +PDFRuntimeException(message: String, cause: Throwable)
+  }
+  class java_org_herac_tuxguitar_io_pdf_PDFSettingsHandler["PDFSettingsHandler"] {
+    -context : TGContext
+    +PDFSettingsHandler(context: TGContext)
+    +getFileFormat() TGFileFormat
+    +getMode() TGPersistenceSettingsMode
+    +handleSettings(context: TGSongStreamContext, callback: Runnable)
+  }
+  class java_org_herac_tuxguitar_io_pdf_PDFSettingsHandlerPlugin["PDFSettingsHandlerPlugin"] {
+    +PDFSettingsHandlerPlugin()
+    +createSettingsHandler(context: TGContext) TGPersistenceSettingsHandler
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_pdf_PDFSongWriter["PDFSongWriter"] {
+    +FILE_FORMAT : TGFileFormat
+    -MARGIN_BOTTOM : int
+    -MARGIN_LEFT : int
+    -MARGIN_RIGHT : int
+    -MARGIN_TOP : int
+    -PAGE_HEIGHT : int
+    -PAGE_WIDTH : int
+    -context : TGContext
+    +PDFSongWriter(context: TGContext)
+    +getDefaultStyles(song: TGSong) TGPrintSettings
+    +getFileFormat() TGFileFormat
+    +write(handle: TGSongWriterHandle)
+  }
+  class java_org_herac_tuxguitar_io_pdf_PDFSongWriterPlugin["PDFSongWriterPlugin"] {
+    +MODULE_ID : String
+    +PDFSongWriterPlugin()
+    #createOutputStream(context: TGContext) TGSongWriter
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_pdf_PDFUnsupportedOperationException["PDFUnsupportedOperationException"] {
+    -serialVersionUID : long
+    +PDFUnsupportedOperationException()
+    +PDFUnsupportedOperationException(cause: Throwable)
+    +PDFUnsupportedOperationException(message: String)
+    +PDFUnsupportedOperationException(message: String, cause: Throwable)
+  }
+  java_org_herac_tuxguitar_io_pdf_PDFDocument --> java_org_herac_tuxguitar_io_pdf_PDFPainter : painter
+  java_org_herac_tuxguitar_io_pdf_PDFLayoutStylesUI --|> java_org_herac_tuxguitar_io_pdf_PDFLayoutStyles
+  java_org_herac_tuxguitar_io_pdf_PDFPainter --> java_org_herac_tuxguitar_io_pdf_PDFColor : background
+  java_org_herac_tuxguitar_io_pdf_PDFPainter --> java_org_herac_tuxguitar_io_pdf_PDFColor : foreground
+  java_org_herac_tuxguitar_io_pdf_PDFPainter --> java_org_herac_tuxguitar_io_pdf_PDFFont : font
+  java_org_herac_tuxguitar_io_pdf_PDFPainter --|> java_org_herac_tuxguitar_io_pdf_PDFResourceFactory
+  java_org_herac_tuxguitar_io_pdf_PDFUnsupportedOperationException --|> java_org_herac_tuxguitar_io_pdf_PDFRuntimeException

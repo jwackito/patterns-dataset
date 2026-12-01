@@ -1,0 +1,67 @@
+classDiagram
+  class java_org_herac_tuxguitar_jack_synthesizer_settings_JackChannelSettingsDialog["JackChannelSettingsDialog"] {
+    +CHANNELS_DATA : String
+    +DEFAULT_INSTRUMENT_CHANNEL_1 : short
+    +DEFAULT_INSTRUMENT_CHANNEL_2 : short
+    +DEFAULT_PERCUSSION_CHANNEL : short
+    +MAX_CHANNELS : short
+    -channel : TGChannel
+    -context : TGContext
+    -dialog : UIWindow
+    -exclusiveButton : UICheckBox
+    -gmChannel1Combo : UIDropDownSelect<Integer>
+    -gmChannel2Combo : UIDropDownSelect<Integer>
+    -jackMidiPlayerListener : JackMidiPlayerListener
+    -router : GMChannelRouter
+    -song : TGSong
+    +JackChannelSettingsDialog(context: TGContext, channel: TGChannel, song: TGSong)
+    +addMidiPlayerListener()
+    +close()
+    -configureRouter(updateChannel: boolean)
+    -findChannelParameter(tgChannel: TGChannel, key: String) TGChannelParameter
+    -findGmChannels() Iterator<TGChannel>
+    -findOrCreateChannelParameter(tgChannel: TGChannel, key: String) TGChannelParameter
+    -getIntegerChannelParameter(tgChannel: TGChannel, key: String, nullValue: int) int
+    -isDifferentList(list1: List<?>, list2: List<?>) boolean
+    -isExclusive() boolean
+    -isExclusive(tgChannel: TGChannel) boolean
+    +isOpen() boolean
+    +open(parent: UIWindow)
+    -reloadChannelCombo(combo: UIDropDownSelect<Integer>, channels: List<Integer>, selected: int, valueKey: String)
+    -reloadExclusiveChannelCombos()
+    -reloadGMChannelCombos()
+    -removeChannelParameter(tgChannel: TGChannel, key: String)
+    +removeMidiPlayerListener()
+    -setChannelParameter(tgChannel: TGChannel, key: String, value: String)
+    +updateChannel()
+    -updateChannelCombos()
+    +updateChannelFromRouter()
+    +updateControls()
+    +updateDefaultExclusiveChannels()
+    +updateExclusive()
+    +updatePlayerChannels()
+  }
+  class java_org_herac_tuxguitar_jack_synthesizer_settings_JackChannelSettingsHandler["JackChannelSettingsHandler"] {
+    -context : TGContext
+    +JackChannelSettingsHandler(context: TGContext)
+    +createChannelSettingsDialog(midiDevice: MidiDevice, channel: TGChannel, song: TGSong) TGChannelSettingsDialog
+    +isMidiDeviceSupported(midiDevice: MidiDevice) boolean
+  }
+  class java_org_herac_tuxguitar_jack_synthesizer_settings_JackChannelSettingsPlugin["JackChannelSettingsPlugin"] {
+    -tgChannelSettingsHandler : TGChannelSettingsHandler
+    +JackChannelSettingsPlugin()
+    #createHandler(context: TGContext) TGChannelSettingsHandler
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_jack_synthesizer_settings_JackMidiPlayerListener["JackMidiPlayerListener"] {
+    -context : TGContext
+    -jackChannelSettingsDialog : JackChannelSettingsDialog
+    +JackMidiPlayerListener(context: TGContext, jackChannelSettingsDialog: JackChannelSettingsDialog)
+    +processEvent(event: TGEvent)
+    +processStarted()
+    +processStopped()
+    +updateControls()
+    +updateControlsSynchronized()
+  }
+  java_org_herac_tuxguitar_jack_synthesizer_settings_JackChannelSettingsDialog --> java_org_herac_tuxguitar_jack_synthesizer_settings_JackMidiPlayerListener : jackMidiPlayerListener
+  java_org_herac_tuxguitar_jack_synthesizer_settings_JackMidiPlayerListener --> java_org_herac_tuxguitar_jack_synthesizer_settings_JackChannelSettingsDialog : jackChannelSettingsDialog

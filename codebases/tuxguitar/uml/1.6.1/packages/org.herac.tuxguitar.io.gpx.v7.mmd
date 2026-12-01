@@ -1,0 +1,26 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_gpx_v7_GPXFileFormatDetector["GPXFileFormatDetector"] {
+    +GPXFileFormatDetector()
+    +getFileFormat(is: InputStream) TGFileFormat
+  }
+  class java_org_herac_tuxguitar_io_gpx_v7_GPXFileSystem["GPXFileSystem"] {
+    +RESOURCE_SCORE : String
+    +RESOURCE_VERSION : String
+    +SUPPORTED_VERSIONS : String[]
+    -fsBuffer : byte[]
+    +GPXFileSystem()
+    +getFileContentsAsStream(resource: String) InputStream
+    +isSupportedVersion() boolean
+    +load(in: InputStream)
+  }
+  class java_org_herac_tuxguitar_io_gpx_v7_GPXInputStream["GPXInputStream"] {
+    +FILE_FORMAT : TGFileFormat
+    +getFileFormat() TGFileFormat
+    +read(handle: TGSongReaderHandle)
+  }
+  class java_org_herac_tuxguitar_io_gpx_v7_GPXInputStreamPlugin["GPXInputStreamPlugin"] {
+    +GPXInputStreamPlugin()
+    #createFileFormatDetector(context: TGContext) TGFileFormatDetector
+    #createInputStream(context: TGContext) TGSongReader
+    +getModuleId() String
+  }

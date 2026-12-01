@@ -1,0 +1,16 @@
+classDiagram
+  class java_org_herac_tuxguitar_song_helpers_tuning_xml_TuningReader["TuningReader"] {
+    ~GROUP_TAG : String
+    ~KEY_SEPARATOR : String
+    ~NAME_ATTRIBUTE : String
+    ~NOTES_ATTRIBUTE : String
+    ~TUNING_TAG : String
+    -getDocument(stream: InputStream) Document
+    -loadTunings(group: TuningGroup, node: Node)
+    +loadTunings(group: TuningGroup, stream: InputStream)
+  }
+  class java_org_herac_tuxguitar_song_helpers_tuning_xml_TuningWriter["TuningWriter"] {
+    -TUNINGS_ROOT : String
+    +write(group: TuningGroup, fileName: String)
+    -write(group: TuningGroup, parent: Node)
+  }

@@ -1,0 +1,16 @@
+classDiagram
+  class java_org_herac_tuxguitar_util_error_TGErrorHandler["TGErrorHandler"] {
+    <<interface>>
+    +handleError(throwable: Throwable)
+  }
+  class java_org_herac_tuxguitar_util_error_TGErrorManager["TGErrorManager"] {
+    -errorHandlers : List<TGErrorHandler>
+    -TGErrorManager()
+    +addErrorHandler(errorHandler: TGErrorHandler)
+    +clear()
+    +getErrorHandlers() List<TGErrorHandler>
+    +getInstance(context: TGContext) TGErrorManager
+    +handleError(throwable: Throwable)
+    +removeErrorHandler(errorHandler: TGErrorHandler)
+  }
+  java_org_herac_tuxguitar_util_error_TGErrorManager --> java_org_herac_tuxguitar_util_error_TGErrorHandler : errorHandlers

@@ -1,0 +1,71 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsActionHandler["TGBrowserCollectionsActionHandler"] {
+    -view : TGBrowserCollectionsDialog
+    +TGBrowserCollectionsActionHandler(view: TGBrowserCollectionsDialog)
+    +createAction(actionId: String) TGActionProcessorListener
+    +createAddCollectionAction(collection: TGBrowserCollection) TGActionProcessorListener
+    +createConfirmableActionProcessor(actionProcessor: TGActionProcessor, confirmMessage: String) TGActionProcessorListener
+    +createOpenDialogAction(controller: TGDialogController) TGActionProcessorListener
+    +createOpenMenuAction(controller: TGMenuController) TGActionProcessorListener
+    +createRemoveCollectionAction(collection: TGBrowserCollection) TGActionProcessorListener
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsAdapter["TGBrowserCollectionsAdapter"] {
+    -collections : List<TGBrowserCollection>
+    -context : Context
+    -dialog : TGBrowserCollectionsDialog
+    +TGBrowserCollectionsAdapter(dialog: TGBrowserCollectionsDialog, context: Context)
+    +addCollection(collection: TGBrowserCollection)
+    +clearCollections()
+    +getCount() int
+    +getItem(position: int) Object
+    +getItemId(position: int) long
+    +getLayoutInflater() LayoutInflater
+    +getView(position: int, convertView: View, parent: ViewGroup) View
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsDialog["TGBrowserCollectionsDialog"] {
+    -actionHandler : TGBrowserCollectionsActionHandler
+    -eventListener : TGBrowserCollectionsEventListener
+    +TGBrowserCollectionsDialog()
+    +addCollection(collection: TGBrowserCollection)
+    +createCollection(factory: TGBrowserFactory)
+    +createFactoryValues() TGSelectableItem[]
+    +fillAddButton()
+    +fillColletions()
+    +fillFactories()
+    +findSelectedFactory() TGBrowserFactory
+    +getActionHandler() TGBrowserCollectionsActionHandler
+    +getChannel() TGChannel
+    +onHideView()
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +onShowView()
+    +refreshListView()
+    +removeCollection(collection: TGBrowserCollection)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsDialogController["TGBrowserCollectionsDialogController"] {
+    +TGBrowserCollectionsDialogController()
+    +createNewInstance() TGBrowserCollectionsDialog
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsEventListener["TGBrowserCollectionsEventListener"] {
+    -REFRESHABLE_ACTIONS : String[]
+    -dialog : TGBrowserCollectionsDialog
+    +TGBrowserCollectionsEventListener(dialog: TGBrowserCollectionsDialog)
+    +isRefreshableAction(actionId: String) boolean
+    +processEvent(event: TGEvent)
+    +processPostExecution(id: String)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsSettingsHandler["TGBrowserCollectionsSettingsHandler"] {
+    -dialog : TGBrowserCollectionsDialog
+    -type : String
+    +TGBrowserCollectionsSettingsHandler(dialog: TGBrowserCollectionsDialog, type: String)
+    +handleError(throwable: Throwable)
+    +onCreateSettings(settings: TGBrowserSettings)
+    +postHandleError(throwable: Throwable)
+    +postOnCreateSettings(settings: TGBrowserSettings)
+  }
+  java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsActionHandler --> java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsDialog : view
+  java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsAdapter --> java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsDialog : dialog
+  java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsDialog --> java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsActionHandler : actionHandler
+  java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsDialog --> java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsEventListener : eventListener
+  java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsEventListener --> java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsDialog : dialog
+  java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsSettingsHandler --> java_org_herac_tuxguitar_android_view_dialog_browser_collection_TGBrowserCollectionsDialog : dialog

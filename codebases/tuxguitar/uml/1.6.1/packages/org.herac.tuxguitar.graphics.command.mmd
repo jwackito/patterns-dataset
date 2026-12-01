@@ -1,0 +1,72 @@
+classDiagram
+  class java_org_herac_tuxguitar_graphics_command_TGCubicTo["TGCubicTo"] {
+    -x1 : float
+    -xc1 : float
+    -xc2 : float
+    -y1 : float
+    -yc1 : float
+    -yc2 : float
+    +TGCubicTo(xc1: float, yc1: float, xc2: float, yc2: float, x1: float, y1: float)
+    +getMaximumX() float
+    +getMaximumY() float
+    +getMinimumX() float
+    +getMinimumY() float
+    +paint(painter: UIPainter, x: float, y: float, scale: float)
+  }
+  class java_org_herac_tuxguitar_graphics_command_TGLineTo["TGLineTo"] {
+    -x : float
+    -y : float
+    +TGLineTo(x: float, y: float)
+    +getMaximumX() float
+    +getMaximumY() float
+    +getMinimumX() float
+    +getMinimumY() float
+    +paint(painter: UIPainter, x: float, y: float, scale: float)
+  }
+  class java_org_herac_tuxguitar_graphics_command_TGMoveTo["TGMoveTo"] {
+    -x : float
+    -y : float
+    +TGMoveTo(x: float, y: float)
+    +getMaximumX() float
+    +getMaximumY() float
+    +getMinimumX() float
+    +getMinimumY() float
+    +paint(painter: UIPainter, x: float, y: float, scale: float)
+  }
+  class java_org_herac_tuxguitar_graphics_command_TGPaintCommand["TGPaintCommand"] {
+    <<interface>>
+    ~getMaximumX() float
+    ~getMaximumY() float
+    ~getMinimumX() float
+    ~getMinimumY() float
+    ~paint(painter: UIPainter, x: float, y: float, scale: float)
+  }
+  class java_org_herac_tuxguitar_graphics_command_TGPaintModel["TGPaintModel"] {
+    -commands : TGPaintCommand[]
+    +TGPaintModel()
+    +getHeight() float
+    +getMaximumX() float
+    +getMaximumY() float
+    +getMinimumX() float
+    +getMinimumY() float
+    +getWidth() float
+    +paint(painter: UIPainter, x: float, y: float, scale: float)
+  }
+  class java_org_herac_tuxguitar_graphics_command_TGRectangle["TGRectangle"] {
+    -height : float
+    -width : float
+    -x : float
+    -y : float
+    +TGRectangle(x: float, y: float, width: float, height: float)
+    +getMaximumX() float
+    +getMaximumY() float
+    +getMinimumX() float
+    +getMinimumY() float
+    +paint(painter: UIPainter, x: float, y: float, scale: float)
+  }
+  java_org_herac_tuxguitar_graphics_command_TGCubicTo ..|> java_org_herac_tuxguitar_graphics_command_TGPaintCommand
+  java_org_herac_tuxguitar_graphics_command_TGLineTo ..|> java_org_herac_tuxguitar_graphics_command_TGPaintCommand
+  java_org_herac_tuxguitar_graphics_command_TGMoveTo ..|> java_org_herac_tuxguitar_graphics_command_TGPaintCommand
+  java_org_herac_tuxguitar_graphics_command_TGPaintModel --> java_org_herac_tuxguitar_graphics_command_TGPaintCommand : commands
+  java_org_herac_tuxguitar_graphics_command_TGPaintModel ..|> java_org_herac_tuxguitar_graphics_command_TGPaintCommand
+  java_org_herac_tuxguitar_graphics_command_TGRectangle ..|> java_org_herac_tuxguitar_graphics_command_TGPaintCommand

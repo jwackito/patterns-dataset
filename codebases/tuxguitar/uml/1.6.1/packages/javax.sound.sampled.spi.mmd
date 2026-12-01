@@ -1,0 +1,38 @@
+classDiagram
+  class java_javax_sound_sampled_spi_AudioFileReader["AudioFileReader"] {
+    <<abstract>>
+    +getAudioFileFormat(file: File) AudioFileFormat
+    +getAudioFileFormat(stream: InputStream) AudioFileFormat
+    +getAudioFileFormat(url: URL) AudioFileFormat
+    +getAudioInputStream(file: File) AudioInputStream
+    +getAudioInputStream(stream: InputStream) AudioInputStream
+    +getAudioInputStream(url: URL) AudioInputStream
+  }
+  class java_javax_sound_sampled_spi_AudioFileWriter["AudioFileWriter"] {
+    <<abstract>>
+    +getAudioFileTypes() AudioFileFormat.Type[]
+    +getAudioFileTypes(stream: AudioInputStream) AudioFileFormat.Type[]
+    +isFileTypeSupported(fileType: AudioFileFormat.Type) boolean
+    +isFileTypeSupported(fileType: AudioFileFormat.Type, stream: AudioInputStream) boolean
+    +write(stream: AudioInputStream, fileType: AudioFileFormat.Type, out: File) int
+    +write(stream: AudioInputStream, fileType: AudioFileFormat.Type, out: OutputStream) int
+  }
+  class java_javax_sound_sampled_spi_FormatConversionProvider["FormatConversionProvider"] {
+    <<abstract>>
+    +getAudioInputStream(targetEncoding: AudioFormat.Encoding, sourceStream: AudioInputStream) AudioInputStream
+    +getAudioInputStream(targetFormat: AudioFormat, sourceStream: AudioInputStream) AudioInputStream
+    +getSourceEncodings() AudioFormat.Encoding[]
+    +getTargetEncodings() AudioFormat.Encoding[]
+    +getTargetEncodings(sourceFormat: AudioFormat) AudioFormat.Encoding[]
+    +getTargetFormats(targetEncoding: AudioFormat.Encoding, sourceFormat: AudioFormat) AudioFormat[]
+    +isConversionSupported(targetEncoding: AudioFormat.Encoding, sourceFormat: AudioFormat) boolean
+    +isConversionSupported(targetFormat: AudioFormat, sourceFormat: AudioFormat) boolean
+    +isSourceEncodingSupported(sourceEncoding: AudioFormat.Encoding) boolean
+    +isTargetEncodingSupported(targetEncoding: AudioFormat.Encoding) boolean
+  }
+  class java_javax_sound_sampled_spi_MixerProvider["MixerProvider"] {
+    <<abstract>>
+    +getMixer(info: Mixer.Info) Mixer
+    +getMixerInfo() Mixer.Info[]
+    +isMixerSupported(info: Mixer.Info) boolean
+  }

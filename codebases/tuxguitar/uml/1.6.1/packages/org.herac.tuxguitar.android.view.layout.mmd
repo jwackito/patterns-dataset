@@ -1,0 +1,9 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_layout_TGSingleFragmentLayout["TGSingleFragmentLayout"] {
+    -fragmentDrawerLayouts : Map<TGFragmentController<?>, Integer>
+    +TGSingleFragmentLayout(context: Context, attrs: AttributeSet)
+    +createFragmentDrawerLayouts()
+    +findActivity() TGActivity
+    #onFinishInflate()
+    +onOpenFragment(controller: TGFragmentController<?>, drawerView: ViewGroup)
+  }

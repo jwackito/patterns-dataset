@@ -1,0 +1,65 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_channel_TGChannelActionHandler["TGChannelActionHandler"] {
+    -channelList : TGChannelListView
+    +TGChannelActionHandler(channelList: TGChannelListView)
+    +createAction(actionId: String) TGActionProcessorListener
+    +createAddChannelAction() TGActionProcessorListener
+    +createChannelItemMenuAction(channel: TGChannel, selectableView: View) TGActionProcessorListener
+    +createEditChannelAction(channel: TGChannel) TGActionProcessorListener
+    +createOpenCabMenuAction(controller: TGMenuController, selectableView: View) TGActionProcessorListener
+    +createOpenDialogAction(controller: TGDialogController) TGActionProcessorListener
+    +createRemoveChannelAction(channel: TGChannel) TGActionProcessorListener
+    +createUpdateChannelAction(channel: TGChannel) TGActionProcessorListener
+    +createUpdateVolumeAction(channel: TGChannel, volume: short) TGActionProcessorListener
+    +processConfirmableAction(actionProcessor: TGActionProcessor, confirmMessage: String)
+  }
+  class java_org_herac_tuxguitar_android_view_channel_TGChannelEventListener["TGChannelEventListener"] {
+    -channelList : TGChannelListView
+    +TGChannelEventListener(channelList: TGChannelListView)
+    +processEvent(event: TGEvent)
+  }
+  class java_org_herac_tuxguitar_android_view_channel_TGChannelListAdapter["TGChannelListAdapter"] {
+    -channelList : TGChannelListView
+    -channels : List<TGChannel>
+    -eventInProgress : boolean
+    -notifyDataSetChangedLater : TGProcess
+    +TGChannelListAdapter(channelList: TGChannelListView)
+    +createSyncProcesses()
+    -createVolumeChangeListener() OnSeekBarChangeListener
+    +getCount() int
+    +getItem(position: int) Object
+    +getItemId(position: int) long
+    +getLayoutInflater() LayoutInflater
+    +getView(position: int, convertView: View, parent: ViewGroup) View
+    +notifyDataSetChanged()
+    +setChannels(channels: List<TGChannel>)
+    +updateVolume(channel: TGChannel, volume: short)
+  }
+  class java_org_herac_tuxguitar_android_view_channel_TGChannelListItemMenu["TGChannelListItemMenu"] {
+    -channel : TGChannel
+    +TGChannelListItemMenu(activity: TGActivity, channel: TGChannel)
+    +createEditChannelAction() TGActionProcessorListener
+    +createRemoveChannelAction() TGActionProcessorListener
+    +inflate(menu: Menu, inflater: MenuInflater)
+    +initializeItems(menu: Menu)
+    +isRemovableChannel() boolean
+  }
+  class java_org_herac_tuxguitar_android_view_channel_TGChannelListView["TGChannelListView"] {
+    -actionHandler : TGChannelActionHandler
+    -updateItemsProcess : TGProcess
+    +TGChannelListView(context: Context, attrs: AttributeSet)
+    +addListeners()
+    +createSyncProcesses()
+    +fillListView()
+    +findActivity() TGActivity
+    +findContext() TGContext
+    +fireUpdateProcess()
+    +getActionHandler() TGChannelActionHandler
+    +onFinishInflate()
+    +refreshListView(channels: List<TGChannel>)
+    +updateItems()
+  }
+  java_org_herac_tuxguitar_android_view_channel_TGChannelActionHandler --> java_org_herac_tuxguitar_android_view_channel_TGChannelListView : channelList
+  java_org_herac_tuxguitar_android_view_channel_TGChannelEventListener --> java_org_herac_tuxguitar_android_view_channel_TGChannelListView : channelList
+  java_org_herac_tuxguitar_android_view_channel_TGChannelListAdapter --> java_org_herac_tuxguitar_android_view_channel_TGChannelListView : channelList
+  java_org_herac_tuxguitar_android_view_channel_TGChannelListView --> java_org_herac_tuxguitar_android_view_channel_TGChannelActionHandler : actionHandler

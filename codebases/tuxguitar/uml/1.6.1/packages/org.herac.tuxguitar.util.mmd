@@ -1,0 +1,204 @@
+classDiagram
+  class java_org_herac_tuxguitar_util_TGAbstractContext["TGAbstractContext"] {
+    <<abstract>>
+    -attributes : Map<String, Object>
+    +TGAbstractContext()
+    +addAttributes(attributes: Map<String, Object>)
+    +addContext(context: TGAbstractContext)
+    +clear()
+    +getAttribute(key: String) T
+    +getAttributes() Map<String, Object>
+    +hasAttribute(key: String) boolean
+    +removeAttribute(key: String)
+    +setAttribute(key: String, value: T)
+  }
+  class java_org_herac_tuxguitar_util_TGBeatRange["TGBeatRange"] {
+    -beats : List<TGBeat>
+    -measures : List<TGMeasure>
+    +TGBeatRange(beats: List<TGBeat>)
+    +containsMeasure(measure: TGMeasure) boolean
+    +empty() TGBeatRange
+    +firstMeasure() TGMeasure
+    +getBeats() List<TGBeat>
+    +getMeasures() List<TGMeasure>
+    +isEmpty() boolean
+    +lastMeasure() TGMeasure
+    +single(note: TGBeat) TGBeatRange
+  }
+  class java_org_herac_tuxguitar_util_TGContext["TGContext"] {
+    +TGContext()
+  }
+  class java_org_herac_tuxguitar_util_TGException["TGException"] {
+    -serialVersionUID : long
+    +TGException()
+    +TGException(cause: Throwable)
+    +TGException(message: String)
+    +TGException(message: String, cause: Throwable)
+  }
+  class java_org_herac_tuxguitar_util_TGExpressionResolver["TGExpressionResolver"] {
+    -defaultResolver : PropertyResolver
+    -resolvers : List<PropertyResolver>
+    +TGExpressionResolver()
+    +addResolver(resolver: PropertyResolver)
+    -findProperty(key: String, customResolver: PropertyResolver) Object
+    +getInstance(context: TGContext) TGExpressionResolver
+    +resolve(source: String) String
+    +resolve(source: String, customPropertyResolver: PropertyResolver) String
+  }
+  class java_org_herac_tuxguitar_util_TGExpressionResolver_MapPropertyResolver["TGExpressionResolver.MapPropertyResolver"] {
+    -variables : Map<String, Object>
+    +MapPropertyResolver(variables: Map<String, Object>)
+    +resolveProperty(property: String) Object
+  }
+  class java_org_herac_tuxguitar_util_TGExpressionResolver_MultiplePropertyResolver["TGExpressionResolver.MultiplePropertyResolver"] {
+    -resolvers : List<PropertyResolver>
+    +MultiplePropertyResolver(resolvers: List<PropertyResolver>)
+    +resolveProperty(property: String) Object
+  }
+  class java_org_herac_tuxguitar_util_TGExpressionResolver_PropertyResolver["TGExpressionResolver.PropertyResolver"] {
+    <<interface>>
+    ~resolveProperty(property: String) Object
+  }
+  class java_org_herac_tuxguitar_util_TGLibraryLoader["TGLibraryLoader"] {
+    -context : TGContext
+    -TGLibraryLoader(context: TGContext)
+    -createFilenameFilter(prefix: String, extension: String) FilenameFilter
+    -findDependencyLibraries(file: File) List<String>
+    -findDependencyLibraries(folder: File, library: String) List<String>
+    -findLibrariesToLoad(folder: File, prefix: String, extension: String) List<String>
+    -findNextLibraryToLoad(libraries: List<String>, folder: File, files: String[]) String
+    -findNextLibraryToLoad(libraries: List<String>, folder: File, files: String[], expectedLib: String) String
+    +getInstance(context: TGContext) TGLibraryLoader
+    -getLibraryDependenciesFileName(folder: File, library: String) String
+    -getLibraryFileName(folder: File, library: String) String
+    +loadLibraries(folder: File, prefix: String, extension: String)
+    +loadLibrary(file: File)
+  }
+  class java_org_herac_tuxguitar_util_TGLock["TGLock"] {
+    -lock : Object
+    -lockCount : int
+    -lockThread : Object
+    -threadManager : TGThreadManager
+    +TGLock(context: TGContext)
+    +isLocked() boolean
+    +isLocked(thread: Object) boolean
+    +isUnderLockControl() boolean
+    +isUnderLockControl(thread: Object) boolean
+    +lock()
+    +tryLock() boolean
+    +unlock()
+    +unlock(force: boolean)
+  }
+  class java_org_herac_tuxguitar_util_TGMessagesManager["TGMessagesManager"] {
+    -INSTRUMENT_NAME_PREFIX : String
+    -PERCUSSION_NAME_PREFIX : String
+    -instance : TGMessagesManager
+    -instruments : List<MidiInstrument>
+    -percussionKeys : List<MidiPercussionKey>
+    -resources : TGResourceBundle
+    -TGMessagesManager()
+    +getInstance() TGMessagesManager
+    +getInstruments() MidiInstrument[]
+    +getLanguage() String
+    +getLocale() Locale
+    +getMidiInstrument(index: int) MidiInstrument
+    +getMidiInstrumentsNumber() int
+    +getMidiPercussionKeys() MidiPercussionKey[]
+    +getProperty(key: String) String
+    +getProperty(key: String, arguments: Object[]) String
+    +getProperty(key: String, value: String) String
+    +getProperty(key: String, value: String, arguments: Object[]) String
+    +setResources(bundle: TGResourceBundle)
+  }
+  class java_org_herac_tuxguitar_util_TGNoteRange["TGNoteRange"] {
+    -beats : List<TGBeat>
+    -measures : List<TGMeasure>
+    -notes : List<TGNote>
+    +TGNoteRange(notes: List<TGNote>)
+    +TGNoteRange(start: TGBeat, end: TGBeat, voices: Collection<Integer>)
+    +empty() TGNoteRange
+    +firstMeasure() TGMeasure
+    +getBeats() List<TGBeat>
+    +getMeasures() List<TGMeasure>
+    +getNotes() List<TGNote>
+    +isEmpty() boolean
+    +lastMeasure() TGMeasure
+    +single(note: TGNote) TGNoteRange
+  }
+  class java_org_herac_tuxguitar_util_TGServiceReader["TGServiceReader"] {
+    -SERVICE_PATH : String
+    +lookupProviders(spi: Class<T>, context: TGContext) Iterator<T>
+    +lookupProviders(spi: Class<T>, loader: TGResourceLoader) Iterator<T>
+  }
+  class java_org_herac_tuxguitar_util_TGServiceReader_IteratorImpl["TGServiceReader.IteratorImpl"] {
+    -iterator : Iterator<String>
+    -loader : TGResourceLoader
+    -spi : Class<T>
+    -urls : Enumeration<URL>
+    +IteratorImpl(spi: Class<T>, loader: TGResourceLoader, urls: Enumeration<URL>)
+    +hasNext() boolean
+    -initialize()
+    +next() T
+    +remove()
+    -uncommentLine(line: String) String
+  }
+  class java_org_herac_tuxguitar_util_TGSynchronizer["TGSynchronizer"] {
+    -controller : TGSynchronizerController
+    -TGSynchronizer()
+    +executeLater(runnable: Runnable)
+    +getInstance(context: TGContext) TGSynchronizer
+    +setController(controller: TGSynchronizerController)
+  }
+  class java_org_herac_tuxguitar_util_TGSynchronizer_TGSynchronizerController["TGSynchronizer.TGSynchronizerController"] {
+    <<interface>>
+    ~executeLater(runnable: Runnable)
+  }
+  class java_org_herac_tuxguitar_util_TGUserFileUtils["TGUserFileUtils"] {
+    +PATH_HOME : String
+    +PATH_USER_CONFIG : String
+    +PATH_USER_DIR : String
+    +PATH_USER_PLUGINS_CONFIG : String
+    +PATH_USER_SHARE_PATH : String
+    +PATH_USER_TEMPLATE : String
+    +PATH_USER_TUNINGS : String
+    -TG_CONFIG_PATH : String
+    -TG_HOME_PATH : String
+    -TG_USER_SHARE_PATH : String
+    +deleteUserTemplate() boolean
+    -getDefaultUserAppDir() String
+    -getHomePath() String
+    -getUserConfigDir() String
+    -getUserPluginsConfigDir() String
+    -getUserSharedPath() String
+    -getUserTemplatePath() String
+    -getUserTuningsPath() String
+    +isDirectoryAndReadable(file: File) boolean
+    +isExistentAndReadable(file: File) boolean
+    +isUserTemplateReadable() boolean
+    -joinPath(base: String) String
+    +setUserTemplate(srcFile: File) boolean
+    +tryCreateDirectory(file: File) boolean
+  }
+  class java_org_herac_tuxguitar_util_TGVersion["TGVersion"] {
+    +CURRENT : TGVersion
+    -major : int
+    -minor : int
+    -revision : int
+    +TGVersion(major: int, minor: int, revision: int)
+    +getMajor() int
+    +getMinor() int
+    +getRevision() int
+    +getVersion() String
+    +isSameVersion(version: TGVersion) boolean
+    +toString() String
+  }
+  java_org_herac_tuxguitar_util_TGContext --|> java_org_herac_tuxguitar_util_TGAbstractContext
+  java_org_herac_tuxguitar_util_TGExpressionResolver --> java_org_herac_tuxguitar_util_TGExpressionResolver_PropertyResolver : defaultResolver
+  java_org_herac_tuxguitar_util_TGExpressionResolver --> java_org_herac_tuxguitar_util_TGExpressionResolver_PropertyResolver : resolvers
+  java_org_herac_tuxguitar_util_TGExpressionResolver_MapPropertyResolver ..|> java_org_herac_tuxguitar_util_TGExpressionResolver_PropertyResolver
+  java_org_herac_tuxguitar_util_TGExpressionResolver_MultiplePropertyResolver --> java_org_herac_tuxguitar_util_TGExpressionResolver_PropertyResolver : resolvers
+  java_org_herac_tuxguitar_util_TGExpressionResolver_MultiplePropertyResolver ..|> java_org_herac_tuxguitar_util_TGExpressionResolver_PropertyResolver
+  java_org_herac_tuxguitar_util_TGLibraryLoader --> java_org_herac_tuxguitar_util_TGContext : context
+  java_org_herac_tuxguitar_util_TGMessagesManager --> java_org_herac_tuxguitar_util_TGMessagesManager : instance
+  java_org_herac_tuxguitar_util_TGSynchronizer --> java_org_herac_tuxguitar_util_TGSynchronizer_TGSynchronizerController : controller
+  java_org_herac_tuxguitar_util_TGVersion --* java_org_herac_tuxguitar_util_TGVersion : CURRENT

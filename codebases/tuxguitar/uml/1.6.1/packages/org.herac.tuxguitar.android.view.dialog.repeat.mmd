@@ -1,0 +1,34 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_repeat_TGRepeatAlternativeDialog["TGRepeatAlternativeDialog"] {
+    +TGRepeatAlternativeDialog()
+    +changeRepeatAlternative()
+    +changeRepeatAlternative(repeatAlternative: int)
+    +cleanRepeatAlternative()
+    +getCheckBoxes() CheckBox[]
+    #getDefaultEndings(existentEndings: int) int
+    #getExistentEndings(song: TGSong, measureHeader: TGMeasureHeader) int
+    +getHeader() TGMeasureHeader
+    +getSong() TGSong
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +parseRepeatAlternative() Integer
+    +updateSelections(selections: CheckBox[], existentEndings: int, selectedEndings: int)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_repeat_TGRepeatAlternativeDialogController["TGRepeatAlternativeDialogController"] {
+    +createNewInstance() TGRepeatAlternativeDialog
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_repeat_TGRepeatCloseDialog["TGRepeatCloseDialog"] {
+    +TGRepeatCloseDialog()
+    +changeRepeatClose()
+    +createRepeatValues() Integer[]
+    +getHeader() TGMeasureHeader
+    +getSong() TGSong
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +parseRepeatValue() int
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_repeat_TGRepeatCloseDialogController["TGRepeatCloseDialogController"] {
+    +createNewInstance() TGRepeatCloseDialog
+  }

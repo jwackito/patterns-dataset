@@ -1,0 +1,35 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_remote_LV2ClientStarter["LV2ClientStarter"] {
+    -VARIABLE_LV2_BUFFER_SIZE : String
+    -VARIABLE_LV2_PLUGIN_URI : String
+    -VARIABLE_LV2_SERVER_PORT : String
+    -VARIABLE_LV2_SESSION_ID : String
+    -bufferSize : Integer
+    -context : TGContext
+    -plugin : LV2Plugin
+    -settings : LV2Settings
+    +LV2ClientStarter(context: TGContext, plugin: LV2Plugin, bufferSize: Integer)
+    +createClientCommand(sessionId: Integer, serverPort: Integer) String[]
+    +createCommandVariables(sessionId: Integer, serverPort: Integer) Map<String, Object>
+    +findClientCommand() String
+    +getWorkingDir() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_remote_LV2RemoteInstance["LV2RemoteInstance"] {
+    -session : TGSession
+    +LV2RemoteInstance(context: TGContext, plugin: LV2Plugin, bufferSize: int)
+    +close()
+    +closeUI()
+    +focusUI()
+    +getConnection() TGConnection
+    +getControlPortValue(index: int) float
+    +getSession() TGSession
+    +getState() String
+    +isClosed() boolean
+    +isUIAvailable() boolean
+    +isUIOpen() boolean
+    +openUI()
+    +processAudio(inputs: float[][], outputs: float[][]) boolean
+    +processMidiMessages(messages: List<byte[]>)
+    +setControlPortValue(index: int, value: float)
+    +setState(state: String)
+  }

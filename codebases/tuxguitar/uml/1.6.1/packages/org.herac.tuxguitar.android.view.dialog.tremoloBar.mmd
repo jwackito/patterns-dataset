@@ -1,0 +1,87 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_tremoloBar_TGTremoloBarDialog["TGTremoloBarDialog"] {
+    +TGTremoloBarDialog()
+    +appendListeners()
+    +cleanEffect()
+    +createPresets() List<TGTremoloBarPreset>
+    +createSelectablePresets(presets: List<TGTremoloBarPreset>) TGSelectableItem[]
+    +createTremoloBar() TGEffectTremoloBar
+    +fillSelectablePresets(presets: List<TGTremoloBarPreset>, selection: TGTremoloBarPreset)
+    +findDefaultPreset(presets: List<TGTremoloBarPreset>) TGTremoloBarPreset
+    +findDefaultTremoloBar(defaultPreset: TGTremoloBarPreset) TGEffectTremoloBar
+    +findSelectedPreset() TGTremoloBarPreset
+    +getBeat() TGBeat
+    +getMeasure() TGMeasure
+    +getNote() TGNote
+    +getSongManager() TGSongManager
+    +getString() TGString
+    +loadSelectedPreset()
+    +loadTremoloBar(tremoloBar: TGEffectTremoloBar)
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +updateEffect()
+    +updateEffect(effect: TGEffectTremoloBar)
+    +updateSelectedPreset(selection: TGTremoloBarPreset)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_tremoloBar_TGTremoloBarDialogController["TGTremoloBarDialogController"] {
+    +createNewInstance() TGTremoloBarDialog
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_tremoloBar_TGTremoloBarEditor["TGTremoloBarEditor"] {
+    -X_LENGTH : int
+    -Y_LENGTH : int
+    -gestureDetector : TGTremoloBarEditorGestureDetector
+    -listener : TGTremoloBarEditorListener
+    -points : List<UIPosition>
+    -x : float[]
+    -xSpacing : float
+    -y : float[]
+    -ySpacing : float
+    +TGTremoloBarEditor(context: Context, attrs: AttributeSet)
+    +addPoint(point: UIPosition)
+    +addPointFromTremoloBarPoint(tremoloBarPoint: TGEffectTremoloBar.TremoloBarPoint)
+    +addTremoloBarPointFromPoint(effect: TGEffectTremoloBar, point: UIPosition)
+    +checkPoint(x: float, y: float)
+    +createPainter(canvas: Canvas) UIPainter
+    +createTremoloBar(factory: TGFactory) TGEffectTremoloBar
+    +editPoint(x: float, y: float)
+    +getListener() TGTremoloBarEditorListener
+    +getX(pointX: float) float
+    +getY(pointY: float) float
+    +isEmpty() boolean
+    +loadTremoloBar(effect: TGEffectTremoloBar)
+    +notifyChanged()
+    #onDraw(canvas: Canvas)
+    #onMeasure(widthMeasureSpec: int, heightMeasureSpec: int)
+    +onTouchEvent(event: MotionEvent) boolean
+    +orderPoints()
+    +paintEditor(painter: UIPainter)
+    +removePoint(point: UIPosition) boolean
+    +removePointsAtXLine(x: float)
+    +setListener(listener: TGTremoloBarEditorListener)
+    +setStyleX(painter: UIPainter, i: int)
+    -setStyleY(painter: UIPainter, i: int)
+    +updateDimensions(expectedWidth: float)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_tremoloBar_TGTremoloBarEditorGestureDetector["TGTremoloBarEditorGestureDetector"] {
+    -gestureDetector : GestureDetectorCompat
+    -tremoloBarEditor : TGTremoloBarEditor
+    +TGTremoloBarEditorGestureDetector(context: Context, tremoloBarEditor: TGTremoloBarEditor)
+    +onDown(e: MotionEvent) boolean
+    +onSingleTapUp(e: MotionEvent) boolean
+    +processTouchEvent(event: MotionEvent) boolean
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_tremoloBar_TGTremoloBarEditorListener["TGTremoloBarEditorListener"] {
+    <<interface>>
+    ~onChange()
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_tremoloBar_TGTremoloBarPreset["TGTremoloBarPreset"] {
+    -name : String
+    -tremoloBar : TGEffectTremoloBar
+    +TGTremoloBarPreset(name: String, tremoloBar: TGEffectTremoloBar)
+    +getName() String
+    +getTremoloBar() TGEffectTremoloBar
+  }
+  java_org_herac_tuxguitar_android_view_dialog_tremoloBar_TGTremoloBarEditor --> java_org_herac_tuxguitar_android_view_dialog_tremoloBar_TGTremoloBarEditorGestureDetector : gestureDetector
+  java_org_herac_tuxguitar_android_view_dialog_tremoloBar_TGTremoloBarEditor --> java_org_herac_tuxguitar_android_view_dialog_tremoloBar_TGTremoloBarEditorListener : listener
+  java_org_herac_tuxguitar_android_view_dialog_tremoloBar_TGTremoloBarEditorGestureDetector --> java_org_herac_tuxguitar_android_view_dialog_tremoloBar_TGTremoloBarEditor : tremoloBarEditor

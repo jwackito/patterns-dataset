@@ -1,0 +1,30 @@
+classDiagram
+  class java_org_herac_tuxguitar_cocoa_TGCocoa["TGCocoa"] {
+    +noErr : int
+    +DeleteGlobalRef(ref: long)
+    +NewGlobalRef(object: Object) long
+    -boolValue(object: Object) boolean
+    +class_addIvar(cls: long, name: byte[], size: long, alignment: byte, types: byte[]) boolean
+    +class_addMethod(cls: long, name: long, imp: long, types: String) boolean
+    +getCallbackAddress(callback: Callback) long
+    +getMenuItemAtIndex(menu: NSMenu, index: long) NSMenuItem
+    +getMenuNumberOfItems(menu: NSMenu) long
+    +getNSStringValue(pointer: long) String
+    +getStandardWindowButton(nsWindow: NSWindow, index: long) NSButton
+    -invokeMethod(clazz: Class<?>, methodName: String, args: Object[]) Object
+    -invokeMethod(clazz: Class<?>, target: Object, methodName: String, args: Object[]) Object
+    -longValue(object: Object) long
+    +newCallback(object: Object, method64: String, method32: String, argCount: int) Callback
+    +newMacToolbarDelegate() MacToolbarDelegate
+    +objc_allocateClassPair(name: String, extraBytes: long) long
+    +objc_lookUpClass(classname: String) long
+    +objc_registerClassPair(cls: long)
+    +object_setInstanceVariable(idValue: Object, name: byte[], value: long) long
+    -osType(value: long) Object
+    +sel_registerName(selectorName: String) long
+    +setControlAction(control: NSControl, aSelector: long)
+    +setControlAction(control: NSMenuItem, aSelector: long)
+  }
+  class java_org_herac_tuxguitar_cocoa_TGCocoaIntegrationPlugin["TGCocoaIntegrationPlugin"] {
+    +MODULE_ID : String
+  }

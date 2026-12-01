@@ -1,0 +1,119 @@
+classDiagram
+  class java_org_herac_tuxguitar_jack_synthesizer_JackChannel["JackChannel"] {
+    -channel1 : int
+    -channel2 : int
+    -jackClient : JackClient
+    -jackPort : JackPort
+    +JackChannel(jackClient: JackClient, jackPort: JackPort)
+    -resolveChannel(bendMode: boolean) int
+    +sendAllNotesOff()
+    +sendControlChange(controller: int, value: int)
+    +sendControlChange(controller: int, value: int, channel: int)
+    +sendNoteOff(key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendNoteOn(key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendParameter(key: String, value: String)
+    +sendPitchBend(value: int, voice: int, bendMode: boolean)
+    +sendProgramChange(value: int)
+    +sendProgramChange(value: int, channel: int)
+  }
+  class java_org_herac_tuxguitar_jack_synthesizer_JackChannelParameter["JackChannelParameter"] {
+    +PARAMETER_EXCLUSIVE_PORT : String
+    +PARAMETER_GM_CHANNEL_1 : String
+    +PARAMETER_GM_CHANNEL_2 : String
+  }
+  class java_org_herac_tuxguitar_jack_synthesizer_JackChannelProxy["JackChannelProxy"] {
+    -exclusive : boolean
+    -jackChannelId : int
+    -jackPort : JackPort
+    -jackSynthesizer : JackSynthesizer
+    -midiChannel : MidiChannel
+    +JackChannelProxy(jackChannelId: int, jackSynthesizer: JackSynthesizer)
+    +getJackChannelId() int
+    +getJackPort() JackPort
+    +getMidiChannel() MidiChannel
+    +isExclusive() boolean
+    +sendAllNotesOff()
+    +sendControlChange(controller: int, value: int)
+    +sendNoteOff(key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendNoteOn(key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendParameter(key: String, value: String)
+    +sendPitchBend(value: int, voice: int, bendMode: boolean)
+    +sendProgramChange(value: int)
+    +setExclusive(exclusive: boolean)
+    +setJackPort(jackPort: JackPort)
+    +setMidiChannel(midiChannel: MidiChannel)
+  }
+  class java_org_herac_tuxguitar_jack_synthesizer_JackGmPort["JackGmPort"] {
+    -jackPort : JackPort
+    -jackReceiver : JackGmReceiver
+    +JackGmPort(jackClient: JackClient, jackPort: JackPort)
+    +check()
+    +close()
+    +getJackPort() JackPort
+    +getKey() String
+    +getName() String
+    +getReceiver() GMReceiver
+    +open()
+  }
+  class java_org_herac_tuxguitar_jack_synthesizer_JackGmReceiver["JackGmReceiver"] {
+    -jackClient : JackClient
+    -jackPort : JackPort
+    +JackGmReceiver(jackClient: JackClient, jackPort: JackPort)
+    +sendAllNotesOff()
+    +sendControlChange(channel: int, controller: int, value: int)
+    +sendNoteOff(channel: int, key: int, velocity: int)
+    +sendNoteOn(channel: int, key: int, velocity: int)
+    +sendPitchBend(channel: int, value: int)
+    +sendProgramChange(channel: int, value: int)
+    +sendSystemReset()
+  }
+  class java_org_herac_tuxguitar_jack_synthesizer_JackOutputPortProvider["JackOutputPortProvider"] {
+    -context : TGContext
+    -jackClientProvider : JackClientProvider
+    -jackOutputPorts : List<MidiOutputPort>
+    +JackOutputPortProvider(context: TGContext, jackClientProvider: JackClientProvider)
+    +closeAll()
+    +listPorts() List<MidiOutputPort>
+  }
+  class java_org_herac_tuxguitar_jack_synthesizer_JackOutputPortProviderPlugin["JackOutputPortProviderPlugin"] {
+    -jackOutputPortProvider : JackOutputPortProvider
+    +JackOutputPortProviderPlugin()
+    #createProvider(context: TGContext) MidiOutputPortProvider
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_jack_synthesizer_JackSynthesizer["JackSynthesizer"] {
+    -context : TGContext
+    -jackChannelProxies : List<JackChannelProxy>
+    -jackClient : JackClient
+    -jackGmPort : JackGmPort
+    +JackSynthesizer(context: TGContext, jackClient: JackClient)
+    +closeAllChannels()
+    +closeChannel(midiChannel: MidiChannel)
+    +closeUnusedPort(jackPort: JackPort)
+    +createJackPortName(jackChannelProxy: JackChannelProxy) String
+    +findChannel(channelId: int) JackChannelProxy
+    +isBusy() boolean
+    +isChannelOpen(midiChannel: MidiChannel) boolean
+    +isJackPortInUse(jackPort: JackPort) boolean
+    +loadExclusiveChannel(jackChannelProxy: JackChannelProxy) boolean
+    +loadGmChannel(jackChannelProxy: JackChannelProxy) boolean
+    +openChannel(channelId: int) MidiChannel
+    +openChannel(channelId: int, exclusive: boolean) MidiChannel
+  }
+  class java_org_herac_tuxguitar_jack_synthesizer_JackSynthesizerPort["JackSynthesizerPort"] {
+    -jackClient : JackClient
+    -jackSynthesizer : JackSynthesizer
+    +JackSynthesizerPort(context: TGContext, jackClient: JackClient)
+    +check()
+    +close()
+    +getKey() String
+    +getName() String
+    +getSynthesizer() MidiSynthesizer
+    +open()
+  }
+  java_org_herac_tuxguitar_jack_synthesizer_JackChannelProxy --> java_org_herac_tuxguitar_jack_synthesizer_JackSynthesizer : jackSynthesizer
+  java_org_herac_tuxguitar_jack_synthesizer_JackGmPort --> java_org_herac_tuxguitar_jack_synthesizer_JackGmReceiver : jackReceiver
+  java_org_herac_tuxguitar_jack_synthesizer_JackOutputPortProviderPlugin --> java_org_herac_tuxguitar_jack_synthesizer_JackOutputPortProvider : jackOutputPortProvider
+  java_org_herac_tuxguitar_jack_synthesizer_JackSynthesizer --> java_org_herac_tuxguitar_jack_synthesizer_JackChannelProxy : jackChannelProxies
+  java_org_herac_tuxguitar_jack_synthesizer_JackSynthesizer --> java_org_herac_tuxguitar_jack_synthesizer_JackGmPort : jackGmPort
+  java_org_herac_tuxguitar_jack_synthesizer_JackSynthesizerPort --> java_org_herac_tuxguitar_jack_synthesizer_JackSynthesizer : jackSynthesizer

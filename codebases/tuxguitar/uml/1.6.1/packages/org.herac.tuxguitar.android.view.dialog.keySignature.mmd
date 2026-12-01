@@ -1,0 +1,17 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_keySignature_TGKeySignatureDialog["TGKeySignatureDialog"] {
+    +TGKeySignatureDialog()
+    +changeKeySignature()
+    +createKeyValues() TGSelectableItem[]
+    +getMeasure() TGMeasure
+    +getSong() TGSong
+    +getTrack() TGTrack
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +parseApplyToEnd() Boolean
+    +parseKeySignatureValue() Integer
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_keySignature_TGKeySignatureDialogController["TGKeySignatureDialogController"] {
+    +createNewInstance() TGKeySignatureDialog
+  }

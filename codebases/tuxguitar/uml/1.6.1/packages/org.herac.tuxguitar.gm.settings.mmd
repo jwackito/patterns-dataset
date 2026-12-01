@@ -1,0 +1,36 @@
+classDiagram
+  class java_org_herac_tuxguitar_gm_settings_GMChannelSettingsDialog["GMChannelSettingsDialog"] {
+    +CHANNELS_DATA : String
+    -channel : TGChannel
+    -context : TGContext
+    -dialog : UIWindow
+    -gmChannel1Combo : UIDropDownSelect<Integer>
+    -gmChannel2Combo : UIDropDownSelect<Integer>
+    -router : GMChannelRouter
+    -song : TGSong
+    +GMChannelSettingsDialog(context: TGContext, channel: TGChannel, song: TGSong, synthesizer: GMSynthesizer)
+    +close()
+    -configureRouter(updateChannel: boolean)
+    -findChannelParameter(tgChannel: TGChannel, key: String) TGChannelParameter
+    -findOrCreateChannelParameter(tgChannel: TGChannel, key: String) TGChannelParameter
+    -isDifferentList(list1: List<?>, list2: List<?>) boolean
+    +isOpen() boolean
+    +open(parent: UIWindow)
+    -reloadChannelCombo(combo: UIDropDownSelect<Integer>, channels: List<Integer>, selected: int, valueKey: String)
+    -setChannelParameter(tgChannel: TGChannel, key: String, value: String)
+    +updateChannel()
+    -updateChannelCombos()
+    +updateChannelFromRouter()
+  }
+  class java_org_herac_tuxguitar_gm_settings_GMChannelSettingsHandler["GMChannelSettingsHandler"] {
+    -context : TGContext
+    +GMChannelSettingsHandler(context: TGContext)
+    +createChannelSettingsDialog(midiDevice: MidiDevice, channel: TGChannel, song: TGSong) TGChannelSettingsDialog
+    +isMidiDeviceSupported(midiDevice: MidiDevice) boolean
+  }
+  class java_org_herac_tuxguitar_gm_settings_GMChannelSettingsPlugin["GMChannelSettingsPlugin"] {
+    +MODULE_ID : String
+    +GMChannelSettingsPlugin()
+    #createHandler(context: TGContext) TGChannelSettingsHandler
+    +getModuleId() String
+  }

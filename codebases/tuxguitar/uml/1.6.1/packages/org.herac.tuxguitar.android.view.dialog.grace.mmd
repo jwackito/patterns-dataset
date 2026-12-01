@@ -1,0 +1,37 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_grace_TGGraceDialog["TGGraceDialog"] {
+    +TGGraceDialog()
+    +cleanEffect()
+    +createFretValues() TGSelectableItem[]
+    +createGrace() TGEffectGrace
+    +fillDeadNoteOption()
+    +fillDuration(id: int, value: int, selection: int)
+    +fillDurations()
+    +fillDynamic(id: int, value: int, selection: int)
+    +fillDynamics()
+    +fillFret()
+    +fillOnBeatOption(id: int, value: boolean, selection: boolean)
+    +fillOnBeatOptions()
+    +fillTransition(id: int, value: int, selection: int)
+    +fillTransitions()
+    +findDeadNoteValue() boolean
+    +findSelectedDuration() int
+    +findSelectedDynamic() int
+    +findSelectedFret() int
+    +findSelectedOnBeat() boolean
+    +findSelectedOption(radioGroup: RadioGroup, defaultValue: int) int
+    +findSelectedTransition() int
+    +getBeat() TGBeat
+    +getMeasure() TGMeasure
+    +getNote() TGNote
+    +getSongManager() TGSongManager
+    +getString() TGString
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +updateEffect()
+    +updateEffect(effect: TGEffectGrace)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_grace_TGGraceDialogController["TGGraceDialogController"] {
+    +createNewInstance() TGGraceDialog
+  }

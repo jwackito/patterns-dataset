@@ -1,0 +1,16 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_action_listener_gui_TGActionProcessingListener["TGActionProcessingListener"] {
+    +ATTRIBUTE_BY_PASS : String
+    -context : TGContext
+    -level : Integer
+    +TGActionProcessingListener(context: TGContext)
+    +decreaseLevel()
+    +hideProcessing()
+    +increaseLevel()
+    +isByPassProcessing(event: TGEvent) boolean
+    +processEvent(event: TGEvent)
+    +processEvent(processing: boolean)
+    +resetLevel()
+    +showProcessing()
+    +updateProcessingVisibility(processing: boolean)
+  }

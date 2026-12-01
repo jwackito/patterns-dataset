@@ -1,0 +1,61 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_storage_saf_TGSafActionHandler["TGSafActionHandler"] {
+    -context : TGContext
+    +TGSafActionHandler(context: TGContext)
+    +callChooserDialog(title: String, options: List<TGChooserDialogOption<T>>, handler: TGChooserDialogHandler<T>)
+    +callReadUri(uri: Uri)
+    +callStartActivityForResult(intent: Intent, resultHandler: TGSafBaseHandler)
+    +callWriteUri(uri: Uri, fileFormat: TGFileFormat)
+    +createActionProcessor(id: String) TGActionProcessor
+  }
+  class java_org_herac_tuxguitar_android_storage_saf_TGSafBaseHandler["TGSafBaseHandler"] {
+    <<abstract>>
+    -provider : TGSafProvider
+    -requestCode : int
+    +TGSafBaseHandler(provider: TGSafProvider)
+    +getProvider() TGSafProvider
+    +getRequestCode() int
+    +getResultManager() TGActivityResultManager
+    +onActivityResult(resultCode: int, data: Intent)
+  }
+  class java_org_herac_tuxguitar_android_storage_saf_TGSafOpenHandler["TGSafOpenHandler"] {
+    +TGSafOpenHandler(provider: TGSafProvider)
+    +onActivityResult(resultCode: int, data: Intent)
+  }
+  class java_org_herac_tuxguitar_android_storage_saf_TGSafProvider["TGSafProvider"] {
+    -EXTRA_SHOW_ADVANCED : String
+    -MIME_TYPE : String
+    -actionHandler : TGSafActionHandler
+    -context : TGContext
+    -session : TGSafSession
+    +TGSafProvider(context: TGContext)
+    +createDefaultFileName(format: TGFileFormat) String
+    +getActionHandler() TGSafActionHandler
+    +getActivity() TGActivity
+    +getContext() TGContext
+    +getSession() TGSafSession
+    +openDocument()
+    +saveDocument()
+    +saveDocumentAs()
+    +saveDocumentAs(fileFormat: TGFileFormat)
+    +updateSession(source: TGAbstractContext)
+  }
+  class java_org_herac_tuxguitar_android_storage_saf_TGSafSaveHandler["TGSafSaveHandler"] {
+    -fileFormat : TGFileFormat
+    +TGSafSaveHandler(provider: TGSafProvider, fileFormat: TGFileFormat)
+    +onActivityResult(resultCode: int, data: Intent)
+  }
+  class java_org_herac_tuxguitar_android_storage_saf_TGSafSession["TGSafSession"] {
+    -fileFormat : TGFileFormat
+    -uri : Uri
+    +TGSafSession()
+    +getFileFormat() TGFileFormat
+    +getUri() Uri
+    +setFileFormat(fileFormat: TGFileFormat)
+    +setUri(uri: Uri)
+  }
+  java_org_herac_tuxguitar_android_storage_saf_TGSafBaseHandler --> java_org_herac_tuxguitar_android_storage_saf_TGSafProvider : provider
+  java_org_herac_tuxguitar_android_storage_saf_TGSafOpenHandler --|> java_org_herac_tuxguitar_android_storage_saf_TGSafBaseHandler
+  java_org_herac_tuxguitar_android_storage_saf_TGSafProvider --> java_org_herac_tuxguitar_android_storage_saf_TGSafActionHandler : actionHandler
+  java_org_herac_tuxguitar_android_storage_saf_TGSafProvider --> java_org_herac_tuxguitar_android_storage_saf_TGSafSession : session
+  java_org_herac_tuxguitar_android_storage_saf_TGSafSaveHandler --|> java_org_herac_tuxguitar_android_storage_saf_TGSafBaseHandler

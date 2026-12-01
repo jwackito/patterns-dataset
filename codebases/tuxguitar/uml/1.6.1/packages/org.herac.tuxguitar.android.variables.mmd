@@ -1,0 +1,49 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_variables_TGVarAdapter["TGVarAdapter"] {
+    +initialize(context: TGContext)
+  }
+  class java_org_herac_tuxguitar_android_variables_TGVarAppName["TGVarAppName"] {
+    +APPLICATION_NAME : String
+    +NAME : String
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_android_variables_TGVarAppVersion["TGVarAppVersion"] {
+    +NAME : String
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_android_variables_TGVarEnvExternalStorageDirectory["TGVarEnvExternalStorageDirectory"] {
+    +NAME : String
+    +TGVarEnvExternalStorageDirectory()
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_android_variables_TGVarEnvSecondaryStorageDirectory["TGVarEnvSecondaryStorageDirectory"] {
+    -ENVIRONMENT_VARIABLES : String[]
+    +NAME : String
+    +TGVarEnvSecondaryStorageDirectory()
+    +findSecondaryStorage() String
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_android_variables_TGVarSongAlbum["TGVarSongAlbum"] {
+    +NAME : String
+    -context : TGContext
+    +TGVarSongAlbum(context: TGContext)
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_android_variables_TGVarSongArtist["TGVarSongArtist"] {
+    +NAME : String
+    -context : TGContext
+    +TGVarSongArtist(context: TGContext)
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_android_variables_TGVarSongAuthor["TGVarSongAuthor"] {
+    +NAME : String
+    -context : TGContext
+    +TGVarSongAuthor(context: TGContext)
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_android_variables_TGVarSongName["TGVarSongName"] {
+    +NAME : String
+    -context : TGContext
+    +TGVarSongName(context: TGContext)
+    +toString() String
+  }

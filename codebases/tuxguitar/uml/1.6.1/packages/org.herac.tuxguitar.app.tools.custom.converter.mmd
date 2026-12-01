@@ -1,0 +1,103 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_tools_custom_converter_TGConverter["TGConverter"] {
+    +EXPORTER_NOT_FOUND : int
+    +FILE_BAD : int
+    +FILE_COULDNT_WRITE : int
+    +FILE_NOT_FOUND : int
+    +FILE_OK : int
+    +OUT_OF_MEMORY : int
+    +SLEEP_TIME : int
+    +UNKNOWN_ERROR : int
+    -cancelled : boolean
+    -context : TGContext
+    -destinationFolder : String
+    -format : TGConverterFormat
+    -listener : TGConverterListener
+    -sourceFolder : String
+    +TGConverter(context: TGContext, sourceFolder: String, destinationFolder: String)
+    -checkIfExists(convertFileName: String, level: int) String
+    +convert(fileName: String, convertFileName: String)
+    -getConvertFileName(path: String) String
+    +getListener() TGConverterListener
+    +isCancelled() boolean
+    +process()
+    -process(folder: File)
+    +setCancelled(cancelled: boolean)
+    +setFormat(format: TGConverterFormat)
+    +setListener(listener: TGConverterListener)
+    -sleep()
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_converter_TGConverterDialog["TGConverterDialog"] {
+    -buttonCancel : UIButton
+    -buttonOK : UIButton
+    -context : TGContext
+    -dialog : UIWindow
+    -group : UILegendPanel
+    -inputFolderChooser : UIButton
+    -inputFolderLabel : UILabel
+    -outputFolderChooser : UIButton
+    -outputFolderLabel : UILabel
+    -outputFormatLabel : UILabel
+    +TGConverterDialog(context: TGContext)
+    -addFileFormats(combo: UIDropDownSelect<TGConverterFormat>)
+    -addFileFormats(items: List<UISelectItem<TGConverterFormat>>, format: TGFileFormat)
+    +getContext() TGContext
+    +getUIFactory() UIFactory
+    +isDisposed() boolean
+    +loadIcons()
+    +loadIcons(layout: boolean)
+    +loadProperties()
+    +loadProperties(layout: boolean)
+    +processEvent(event: TGEvent)
+    +show()
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_converter_TGConverterFormat["TGConverterFormat"] {
+    -extension : String
+    -fileFormat : TGFileFormat
+    +TGConverterFormat(fileFormat: TGFileFormat, extension: String)
+    +getExtension() String
+    +getFileFormat() TGFileFormat
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_converter_TGConverterListener["TGConverterListener"] {
+    <<interface>>
+    +notifyFileProcess(filename: String)
+    +notifyFileResult(filename: String, errorCode: int)
+    +notifyFinish()
+    +notifyStart()
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_converter_TGConverterPlugin["TGConverterPlugin"] {
+    +MODULE_ID : String
+    #doAction(context: TGContext)
+    #getItemName() String
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_converter_TGConverterProcess["TGConverterProcess"] {
+    -EOL : String
+    -SHELL_HEIGHT : float
+    -SHELL_WIDTH : float
+    -buttonCancel : UIButton
+    -buttonClose : UIButton
+    -context : TGContext
+    -converter : TGConverter
+    -dialog : UIWindow
+    -finished : boolean
+    -output : UIReadOnlyTextBox
+    +TGConverterProcess(context: TGContext)
+    +appendLogMessage(result: int, fileName: String)
+    +isDisposed() boolean
+    +loadIcons()
+    +loadIcons(layout: boolean)
+    +loadProperties()
+    +loadProperties(layout: boolean)
+    +notifyFileProcess(filename: String)
+    +notifyFileResult(filename: String, result: int)
+    +notifyFinish()
+    +notifyStart()
+    +processEvent(event: TGEvent)
+    #showProcess()
+    +start(initFolder: String, destFolder: String, format: TGConverterFormat)
+  }
+  java_org_herac_tuxguitar_app_tools_custom_converter_TGConverter --> java_org_herac_tuxguitar_app_tools_custom_converter_TGConverterFormat : format
+  java_org_herac_tuxguitar_app_tools_custom_converter_TGConverter --> java_org_herac_tuxguitar_app_tools_custom_converter_TGConverterListener : listener
+  java_org_herac_tuxguitar_app_tools_custom_converter_TGConverterProcess --> java_org_herac_tuxguitar_app_tools_custom_converter_TGConverter : converter
+  java_org_herac_tuxguitar_app_tools_custom_converter_TGConverterProcess ..|> java_org_herac_tuxguitar_app_tools_custom_converter_TGConverterListener

@@ -1,0 +1,33 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_toolbar_model_TGToolBarModel["TGToolBarModel"] {
+    <<abstract>>
+    -context : TGContext
+    -loadIconsProcess : TGSyncProcessLocked
+    -loadPropertiesProcess : TGSyncProcessLocked
+    -sections : List<TGToolBarSection>
+    -updateItemsProcess : TGSyncProcessLocked
+    +TGToolBarModel(context: TGContext)
+    +addSection(section: TGToolBarSection)
+    +appendListeners()
+    +clearSections()
+    +createSyncProcesses()
+    +getContext() TGContext
+    +getControl() UIControl
+    +getSections() List<TGToolBarSection>
+    +isDisposed() boolean
+    +isVisible() boolean
+    +loadIcons()
+    +loadProperties()
+    +processEvent(event: TGEvent)
+    +processUpdateEvent(event: TGEvent)
+    +toogleVisibility()
+    +updateItems()
+    +updateVisibility(visible: boolean)
+  }
+  class java_org_herac_tuxguitar_app_view_toolbar_model_TGToolBarSection["TGToolBarSection"] {
+    <<interface>>
+    ~loadIcons()
+    ~loadProperties()
+    ~updateItems()
+  }
+  java_org_herac_tuxguitar_app_view_toolbar_model_TGToolBarModel --> java_org_herac_tuxguitar_app_view_toolbar_model_TGToolBarSection : sections

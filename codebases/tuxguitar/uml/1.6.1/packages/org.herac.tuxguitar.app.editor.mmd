@@ -1,0 +1,24 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_editor_TGExternalBeatViewerEvent["TGExternalBeatViewerEvent"] {
+    +ACTION_HIDE : String
+    +ACTION_SHOW : String
+    +EVENT_TYPE : String
+    +PROPERTY_ACTION : String
+    +PROPERTY_BEAT : String
+    +TGExternalBeatViewerEvent(action: String, beat: TGBeat, context: TGAbstractContext)
+    +TGExternalBeatViewerEvent(action: String, context: TGAbstractContext)
+  }
+  class java_org_herac_tuxguitar_app_editor_TGExternalBeatViewerManager["TGExternalBeatViewerManager"] {
+    -context : TGContext
+    +TGExternalBeatViewerManager(context: TGContext)
+    +addBeatViewerListener(listener: TGEventListener)
+    +asyncRunLocked(runnable: Runnable)
+    -doHideExternalBeat(context: TGAbstractContext)
+    -doShowExternalBeat(beat: TGBeat, context: TGAbstractContext)
+    +getInstance(context: TGContext) TGExternalBeatViewerManager
+    +hideExternalBeat()
+    +hideExternalBeat(context: TGAbstractContext)
+    +removeBeatViewerListener(listener: TGEventListener)
+    +showExternalBeat(beat: TGBeat)
+    +showExternalBeat(beat: TGBeat, context: TGAbstractContext)
+  }

@@ -1,0 +1,313 @@
+classDiagram
+  class java_org_herac_tuxguitar_midiinput_MiBuffer["MiBuffer"] {
+    -f_NoteOffMap : List<MiNote>
+    -f_Notes : List<MiNote>
+    -f_StartTime : long
+    -f_StopTime : long
+    -s_TESTING : boolean
+    +addEvent(inString: byte, inFret: byte, inPitch: byte, inVelocity: byte, inTimeStamp: long)
+    -addEventDebug(inTempo: int, inTick: long, inString: int, inPitch: int, inVelocity: int)
+    ~dump(inList: List<MiNote>, inTitle: String)
+    +finalize(inMinVelocity: byte, inMinDuration: long) int
+    +startRecording(inTimeStamp: long)
+    +stopRecording(inTimeStamp: long)
+    +toBeat() TGBeat
+    +toChord(inStringsCount: int) TGChord
+    +toPitchesSet() TreeSet<Byte>
+    +toTrack(inTempo: int, inStartPosition: long, inTrackName: String)
+  }
+  class java_org_herac_tuxguitar_midiinput_MiConfig["MiConfig"] {
+    ~CHORD_MODE_ALL : int
+    ~CHORD_MODE_DIAGRAM : int
+    ~DEF_COUNTDOWN_BARS : int
+    ~DEF_DURATION_THRESHOLD : int
+    ~DEF_ECHO_TIMEOUT : int
+    ~DEF_INPUT_TIMEOUT : int
+    ~DEF_VELOCITY_THRESHOLD : int
+    ~KEY_CHORD_MODE : String
+    ~KEY_ECHO_TIMEOUT : String
+    ~KEY_INPUT_TIMEOUT : String
+    ~KEY_MIDI_BASE_CHANNEL : String
+    ~KEY_MIDI_INPUT_PORT : String
+    ~KEY_MIN_DURATION : String
+    ~KEY_MIN_VELOCITY : String
+    ~KEY_MODE : String
+    ~MAX_COUNTDOWN_BARS : int
+    ~MAX_DURATION_THRESHOLD : int
+    ~MAX_ECHO_TIMEOUT : int
+    ~MAX_INPUT_TIMEOUT : int
+    ~MAX_VELOCITY_THRESHOLD : int
+    ~MIN_COUNTDOWN_BARS : int
+    ~MIN_DURATION_THRESHOLD : int
+    ~MIN_ECHO_TIMEOUT : int
+    ~MIN_INPUT_TIMEOUT : int
+    ~MIN_VELOCITY_THRESHOLD : int
+    ~MODE_CHORDS_RECORDING : int
+    ~MODE_FRETBOARD_ECHO : int
+    ~MODE_SCALES_RECOGNITION : int
+    ~MODE_SONG_RECORDING : int
+    -f_Config : TGConfigManager
+    -f_Context : TGContext
+    -s_Instance : MiConfig
+    -MiConfig()
+    ~getChordMode() int
+    ~getConfig() TGConfigManager
+    ~getEchoTimeOut() int
+    ~getInputTimeOut() int
+    ~getMidiBaseChannel() int
+    ~getMidiInputPortName() String
+    ~getMinDuration() int
+    ~getMinVelocity() int
+    ~getMode() int
+    ~init(context: TGContext)
+    ~instance() MiConfig
+    ~showDialog(parent: UIWindow)
+  }
+  class java_org_herac_tuxguitar_midiinput_MiException["MiException"] {
+    -serialVersionUID : long
+    +MiException(message: String)
+    +MiException(message: String, cause: Throwable)
+  }
+  class java_org_herac_tuxguitar_midiinput_MiNote["MiNote"] {
+    -f_Fret : byte
+    -f_Pitch : byte
+    -f_String : byte
+    -f_TimeOff : long
+    -f_TimeOn : long
+    -f_Velocity : byte
+    +MiNote(inNote: MiNote)
+    +MiNote(inString: byte, inFret: byte, inPitch: byte, inVelocity: byte, inTime: long)
+    ~getDuration() long
+    ~getFret() byte
+    ~getPitch() byte
+    ~getString() byte
+    ~getTimeOff() long
+    ~getTimeOn() long
+    ~getVelocity() byte
+    ~setTimeOff(inTime: long)
+    ~setTimeOn(inTime: long)
+  }
+  class java_org_herac_tuxguitar_midiinput_MiPanel["MiPanel"] {
+    -f_BtnConfig : UIButton
+    -f_BtnRecord : UIButton
+    -f_BtnStop : UIButton
+    -f_CmbMode : UIDropDownSelect<Integer>
+    -f_Dialog : UIWindow
+    -s_Instance : MiPanel
+    ~instance() MiPanel
+    ~showDialog(context: TGContext, parent: UIWindow)
+    ~updateControls()
+  }
+  class java_org_herac_tuxguitar_midiinput_MiPlugin["MiPlugin"] {
+    +MODULE_ID : String
+  }
+  class java_org_herac_tuxguitar_midiinput_MiPort["MiPort"] {
+    -f_Device : MidiDevice
+    -f_Transmitter : Transmitter
+    -s_ControlPort : MiPort
+    -s_NotesPort : MiPort
+    -MiPort(inDevice: MidiDevice)
+    +close()
+    #closePort()
+    #connectTransmitter(inTransmitter: Transmitter)
+    +getName() String
+    +getNotesPortTimeStamp() long
+    #openPort()
+    +send(inMessage: MidiMessage, inTimeStamp: long)
+    +setControlPort(inDeviceName: String)
+    +setNotesPort(inDeviceName: String)
+  }
+  class java_org_herac_tuxguitar_midiinput_MiPortProvider["MiPortProvider"] {
+    +getDevice(inDeviceName: String) MidiDevice
+    +listPortsNames() List<String>
+  }
+  class java_org_herac_tuxguitar_midiinput_MiProvider["MiProvider"] {
+    -DEVICE_CHANNELS_COUNT : int
+    -f_BaseChannel : int
+    -f_Buffer : MiBuffer
+    -f_ChordMode : int
+    -f_EchoBeat : TGBeat
+    -f_EchoLastWasOn : boolean
+    -f_EchoNotes : int[]
+    -f_EchoTimeOut : int
+    -f_EchoTimer : Timer
+    -f_InputTimeOut : int
+    -f_InputTimer : Timer
+    -f_MinDuration : long
+    -f_MinVelocity : byte
+    -f_Mode : int
+    -s_Instance : MiProvider
+    -MiProvider()
+    -chord_AddNote(inString: byte, inFret: byte, inPitch: byte, inVelocity: byte, inTimeStamp: long)
+    -echo(inString: int, inFret: int, inIsNoteOn: boolean)
+    -echo_BuildAndShowBeat(inString: int, inFret: int, inIsOn: boolean)
+    +echo_ResetNotes()
+    -echo_UpdateExternalBeat(inIsEmpty: boolean)
+    ~getFret(inPitch: int, inString: int) int
+    ~getMode() int
+    -getString(inChannel: int) int
+    ~getStringFirstPitch(inString: int) int
+    +hideExternalBeat()
+    +instance() MiProvider
+    +noteReceived(inMessage: ShortMessage, inTimeStamp: long)
+    -scale_AddNote(inString: byte, inFret: byte, inPitch: byte, inVelocity: byte, inTimeStamp: long)
+    +setBaseChannel(inValue: int)
+    +setChordMode(inValue: int)
+    +setEchoTimeOut(inValue: int)
+    +setInputTimeOut(inValue: int)
+    +setMinDuration(inValue: long)
+    +setMinVelocity(inValue: byte)
+    +setMode(inValue: int)
+    +showExternalBeat(beat: TGBeat)
+  }
+  class java_org_herac_tuxguitar_midiinput_MiRecorder["MiRecorder"] {
+    -f_Buffer : MiBuffer
+    -f_IsRecording : boolean
+    -f_SavedMetronomeStatus : boolean
+    -f_StartPosition : long
+    -f_TempTrack : TGTrack
+    -f_Tempo : int
+    -s_Instance : MiRecorder
+    -s_TESTING : boolean
+    -MiRecorder()
+    +addNote(inString: byte, inFret: byte, inPitch: byte, inVelocity: byte, inTimeStamp: long)
+    ~getTempo() int
+    +instance() MiRecorder
+    +isRecording() boolean
+    +start()
+    +stop()
+  }
+  class java_org_herac_tuxguitar_midiinput_MiScaleFinder["MiScaleFinder"] {
+    -buildReferenceSequences(inLoPitch: int, inHiPitch: int, inScaleIndex: int) TestScale[]
+    -countMatches(inScale: TreeSet<Byte>, inRefSequence: int[]) int
+    +findMatchingScale(inScale: TreeSet<Byte>) int
+    -scaleDefToModel(inScaleDefinition: String) int[]
+    -scaleModelToIntervals(inModel: int[]) int[]
+    +selectScale(inIndex: int, inKey: int)
+  }
+  class java_org_herac_tuxguitar_midiinput_MiScaleFinder_TestScale["MiScaleFinder.TestScale"] {
+    ~f_Key : int
+    ~f_ScaleSize : int
+    ~f_Sequence : int[]
+  }
+  class java_org_herac_tuxguitar_midiinput_MiSettingsHandler["MiSettingsHandler"] {
+    +MiSettingsHandler()
+    +openSettingsDialog(parent: UIWindow)
+  }
+  class java_org_herac_tuxguitar_midiinput_MiStaff["MiStaff"] {
+    -f_Dump_Input : boolean
+    -f_Dump_TrackGeneration : boolean
+    -f_Events : TreeMap<Long, MiStaffEvent>
+    -f_TgTrack : TGTrack
+    ~MiStaff(inBufferNotes: List<MiNote>, inTempo: int, inStartTime: long, inStopTime: long, inStartPosition: long, inTrackName: String)
+    ~addBar(inTime: long)
+    ~addNote(inNote: MiNote)
+    -addTiedNote(inTime: long, inSN: MiStaffNote, inResidualDuration: long)
+    ~createMeasures()
+    -dump(inTitle: String)
+    -generateTrack(inTrackName: String)
+    -getEventBeat(inTime: long) TGBeat
+    -insertNoteIntoTrack(inTgBeat: TGBeat, inSN: MiStaffNote)
+    ~insertNotesIntoTrack(inTrackName: String)
+    -mergeEvent(inEventsMap: TreeMap<Long, MiStaffEvent>, inSE: MiStaffEvent)
+    ~ticksToTimestamp(inTempo: int, inTicks: long) long
+    ~timestampToTicks(inTempo: int, inTimeStamp: long) long
+  }
+  class java_org_herac_tuxguitar_midiinput_MiStaffEvent["MiStaffEvent"] {
+    ~BAR : byte
+    ~NONE : byte
+    ~OFF_BEAT : byte
+    ~ON_BEAT : byte
+    ~TIE_BEAT : byte
+    -f_Beat : TGBeat
+    -f_BeginTime : long
+    -f_Notes : List<MiStaffNote>
+    -f_Type : byte
+    +MiStaffEvent(inBeginTime: long)
+    ~addNoteOn(inNote: MiNote)
+    ~addTiedNote(inSN: MiStaffNote)
+    ~getBeat() TGBeat
+    ~getBeginTime() long
+    ~getNotes() List<MiStaffNote>
+    ~isBar() boolean
+    ~isOffBeat() boolean
+    ~isOnBeat() boolean
+    ~isTieBeat() boolean
+    ~markAsBar()
+    ~merge(inEvent: MiStaffEvent)
+    -normalize(inTime: long, inResolution: long) long
+    ~normalizeBeat(inNoteType: int)
+    ~normalizeDurations()
+    ~setBeat(inBeat: TGBeat)
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_midiinput_MiStaffNote["MiStaffNote"] {
+    ~EIGHTH : int
+    ~EIGHTH_d : int
+    ~EIGHTH_dd : int
+    ~HALF : int
+    ~HALF_d : int
+    ~HALF_dd : int
+    ~QUARTER : int
+    ~QUARTER_d : int
+    ~QUARTER_dd : int
+    ~SIXTEENTH : int
+    ~SIXTEENTH_d : int
+    ~SIXTEENTH_dd : int
+    ~SIXTY_FOURTH : int
+    ~SIXTY_FOURTH_d : int
+    ~SIXTY_FOURTH_dd : int
+    ~THIRTY_SECOND : int
+    ~THIRTY_SECOND_d : int
+    ~THIRTY_SECOND_dd : int
+    ~WHOLE : int
+    -f_DotCount : byte
+    -f_Duration : long
+    -f_Fret : byte
+    -f_IsTied : boolean
+    -f_Pitch : byte
+    -f_String : byte
+    -f_Velocity : byte
+    +MiStaffNote(inNote: MiNote)
+    +MiStaffNote(inNote: MiStaffNote)
+    ~durationToNoteType(inDuration: long) int
+    ~getDotCount() byte
+    ~getFret() byte
+    ~getNominalDuration() long
+    ~getOverallDuration() long
+    ~getPitch() byte
+    ~getString() byte
+    ~getVelocity() byte
+    ~isTied() boolean
+    -nd2(inDuration: long) long
+    -nd3(inBottom: long, inTop: long, inTime: long) long
+    ~normalizeDuration()
+    ~noteToTicks(inNoteType: int) long
+    ~setDuration(inDuration: long)
+    ~setTied(inTied: boolean)
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_midiinput_MidiInputPlugin["MidiInputPlugin"] {
+    +connect(context: TGContext)
+    +disconnect(context: TGContext)
+    #doAction(context: TGContext)
+    #getItemName() String
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_midiinput_MidiSettingsPlugin["MidiSettingsPlugin"] {
+    +connect(context: TGContext)
+    #createHandler(context: TGContext) TGPluginSettingsHandler
+    +getModuleId() String
+  }
+  java_org_herac_tuxguitar_midiinput_MiBuffer --* java_org_herac_tuxguitar_midiinput_MiNote : f_NoteOffMap
+  java_org_herac_tuxguitar_midiinput_MiBuffer --* java_org_herac_tuxguitar_midiinput_MiNote : f_Notes
+  java_org_herac_tuxguitar_midiinput_MiConfig --> java_org_herac_tuxguitar_midiinput_MiConfig : s_Instance
+  java_org_herac_tuxguitar_midiinput_MiPanel --> java_org_herac_tuxguitar_midiinput_MiPanel : s_Instance
+  java_org_herac_tuxguitar_midiinput_MiPort --> java_org_herac_tuxguitar_midiinput_MiPort : s_ControlPort
+  java_org_herac_tuxguitar_midiinput_MiPort --> java_org_herac_tuxguitar_midiinput_MiPort : s_NotesPort
+  java_org_herac_tuxguitar_midiinput_MiProvider --> java_org_herac_tuxguitar_midiinput_MiProvider : s_Instance
+  java_org_herac_tuxguitar_midiinput_MiProvider --* java_org_herac_tuxguitar_midiinput_MiBuffer : f_Buffer
+  java_org_herac_tuxguitar_midiinput_MiRecorder --> java_org_herac_tuxguitar_midiinput_MiRecorder : s_Instance
+  java_org_herac_tuxguitar_midiinput_MiRecorder --* java_org_herac_tuxguitar_midiinput_MiBuffer : f_Buffer
+  java_org_herac_tuxguitar_midiinput_MiStaff --* java_org_herac_tuxguitar_midiinput_MiStaffEvent : f_Events
+  java_org_herac_tuxguitar_midiinput_MiStaffEvent --* java_org_herac_tuxguitar_midiinput_MiStaffNote : f_Notes

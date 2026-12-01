@@ -1,0 +1,139 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_action_impl_transport_TGOpenTransportModeDialogAction["TGOpenTransportModeDialogAction"] {
+    +NAME : String
+    +TGOpenTransportModeDialogAction(context: TGContext)
+    #processAction(tgActionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TGTransportCountDownAction["TGTransportCountDownAction"] {
+    +NAME : String
+    +TGTransportCountDownAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TGTransportMetronomeAction["TGTransportMetronomeAction"] {
+    +NAME : String
+    +TGTransportMetronomeAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TGTransportModeAction["TGTransportModeAction"] {
+    +ATTRIBUTE_CUSTOM_PERCENT_FROM : String
+    +ATTRIBUTE_CUSTOM_PERCENT_INCREMENT : String
+    +ATTRIBUTE_CUSTOM_PERCENT_TO : String
+    +ATTRIBUTE_LOOP : String
+    +ATTRIBUTE_LOOP_E_HEADER : String
+    +ATTRIBUTE_LOOP_S_HEADER : String
+    +ATTRIBUTE_SIMPLE_PERCENT : String
+    +ATTRIBUTE_TYPE : String
+    +NAME : String
+    +TGTransportModeAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TGTransportPlayPauseAction["TGTransportPlayPauseAction"] {
+    +NAME : String
+    +TGTransportPlayPauseAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TGTransportPlayStopAction["TGTransportPlayStopAction"] {
+    +NAME : String
+    +TGTransportPlayStopAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TGTransportSetLoopEHeaderAction["TGTransportSetLoopEHeaderAction"] {
+    +NAME : String
+    +TGTransportSetLoopEHeaderAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TGTransportSetLoopSHeaderAction["TGTransportSetLoopSHeaderAction"] {
+    +NAME : String
+    +TGTransportSetLoopSHeaderAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TGTransportStopAction["TGTransportStopAction"] {
+    +NAME : String
+    +TGTransportStopAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction["TransportMixerAction"] {
+    +BALANCE : int
+    +CHANGE_ALL : int
+    +MUTE : int
+    +NAME : String
+    +SOLO : int
+    +VOLUME : int
+    -locked : boolean
+    +TransportMixerAction(context: TGContext)
+    +fireChannelChanges(trackPanels: TrackPanel[], channel: TGChannel)
+    +fireTrackChanges(trackPanels: TrackPanel[])
+    +fireUpdate(trackPanels: TrackPanel[])
+    +getDocumentManager() TGDocumentManager
+    +isLocked() boolean
+    #openDialog(context: TGActionContext)
+    +setLocked(locked: boolean)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_ChangeBalanceListener["TransportMixerAction.ChangeBalanceListener"] {
+    -track : TrackPanel
+    -tracks : TrackPanel[]
+    +ChangeBalanceListener(track: TrackPanel, tracks: TrackPanel[])
+    +stateChanged(e: ChangeEvent)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_ChangeMuteListener["TransportMixerAction.ChangeMuteListener"] {
+    -track : TrackPanel
+    -tracks : TrackPanel[]
+    +ChangeMuteListener(track: TrackPanel, tracks: TrackPanel[])
+    +actionPerformed(e: ActionEvent)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_ChangeSoloListener["TransportMixerAction.ChangeSoloListener"] {
+    -track : TrackPanel
+    -tracks : TrackPanel[]
+    +ChangeSoloListener(track: TrackPanel, tracks: TrackPanel[])
+    +actionPerformed(e: ActionEvent)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_ChangeVolumeListener["TransportMixerAction.ChangeVolumeListener"] {
+    -track : TrackPanel
+    -tracks : TrackPanel[]
+    +ChangeVolumeListener(track: TrackPanel, tracks: TrackPanel[])
+    +stateChanged(e: ChangeEvent)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_TrackPanel["TransportMixerAction.TrackPanel"] {
+    -serialVersionUID : long
+    -track : TGTrack
+    -trackBalance : JSlider
+    -trackMute : JCheckBox
+    -trackSolo : JCheckBox
+    -trackVolume : JSlider
+    -trackVolumeValue : JLabel
+    +TrackPanel(track: TGTrack)
+    +getTrack() TGTrack
+    +getTrackBalance() JSlider
+    +getTrackMute() JCheckBox
+    +getTrackSolo() JCheckBox
+    +getTrackVolume() JSlider
+    +init()
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TransportPlayAction["TransportPlayAction"] {
+    +NAME : String
+    +TransportPlayAction(context: TGContext)
+    #playThread()
+    #processAction(context: TGActionContext)
+    #updateCaretPosition()
+    #updateTransportPosition()
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TransportSetupAction["TransportSetupAction"] {
+    +NAME : String
+    +TransportSetupAction(context: TGContext)
+    #openDialog(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_transport_TransportStopAction["TransportStopAction"] {
+    +NAME : String
+    +TransportStopAction(context: TGContext)
+    #processAction(context: TGActionContext)
+    #updateCaretPosition(context: TGActionContext)
+  }
+  java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_ChangeBalanceListener --> java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_TrackPanel : track
+  java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_ChangeBalanceListener --> java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_TrackPanel : tracks
+  java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_ChangeMuteListener --> java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_TrackPanel : track
+  java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_ChangeMuteListener --> java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_TrackPanel : tracks
+  java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_ChangeSoloListener --> java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_TrackPanel : track
+  java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_ChangeSoloListener --> java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_TrackPanel : tracks
+  java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_ChangeVolumeListener --> java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_TrackPanel : track
+  java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_ChangeVolumeListener --> java_org_herac_tuxguitar_app_action_impl_transport_TransportMixerAction_TrackPanel : tracks

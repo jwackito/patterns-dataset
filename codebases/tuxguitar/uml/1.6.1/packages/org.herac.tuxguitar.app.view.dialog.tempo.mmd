@@ -1,0 +1,12 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_tempo_TGTempoDialog["TGTempoDialog"] {
+    #DEFAULT_PERCENTS : int[]
+    -MAX_TEMPO : int
+    -MIN_TEMPO : int
+    +changeTempo(context: TGContext, song: TGSong, header: TGMeasureHeader, value: Integer, applyTo: Integer)
+    -parseApplyTo(applyToAll: UIRadioButton, applyToEnd: UIRadioButton, applyToNext: UIRadioButton) Integer
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_tempo_TGTempoDialogController["TGTempoDialogController"] {
+    +openView(context: TGViewContext)
+  }

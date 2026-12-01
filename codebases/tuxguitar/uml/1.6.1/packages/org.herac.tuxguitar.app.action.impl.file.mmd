@@ -1,0 +1,160 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_action_impl_file_TGCloseAllDocumentsAction["TGCloseAllDocumentsAction"] {
+    +NAME : String
+    +TGCloseAllDocumentsAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGCloseCurrentDocumentAction["TGCloseCurrentDocumentAction"] {
+    +NAME : String
+    +TGCloseCurrentDocumentAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGCloseDocumentAction["TGCloseDocumentAction"] {
+    +NAME : String
+    +TGCloseDocumentAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGCloseDocumentsAction["TGCloseDocumentsAction"] {
+    +NAME : String
+    +TGCloseDocumentsAction(context: TGContext)
+    -findNextDocument(documentManager: TGDocumentListManager, removedIndex: int) TGDocument
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGCloseOtherDocumentsAction["TGCloseOtherDocumentsAction"] {
+    +NAME : String
+    +TGCloseOtherDocumentsAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGCustomTemplateDeleteAction["TGCustomTemplateDeleteAction"] {
+    +NAME : String
+    +TGCustomTemplateDeleteAction(context: TGContext)
+    #processAction(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGCustomTemplateSelectAction["TGCustomTemplateSelectAction"] {
+    +NAME : String
+    +TGCustomTemplateSelectAction(context: TGContext)
+    #processAction(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGExitAction["TGExitAction"] {
+    +NAME : String
+    +TGExitAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGExportSongAction["TGExportSongAction"] {
+    +NAME : String
+    +TGExportSongAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGImportSongAction["TGImportSongAction"] {
+    +NAME : String
+    +TGImportSongAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGOpenFileAction["TGOpenFileAction"] {
+    +NAME : String
+    +TGOpenFileAction(context: TGContext)
+    +createFileFormats(context: TGActionContext) List<TGFileFormat>
+    +createUrl(fileName: String) URL
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGOpenURLAction["TGOpenURLAction"] {
+    +NAME : String
+    +TGOpenURLAction(context: TGContext)
+    #processAction(tgActionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGPrintAction["TGPrintAction"] {
+    +ATTRIBUTE_PRINTER : String
+    +ATTRIBUTE_STYLES : String
+    +NAME : String
+    +TGPrintAction(context: TGContext)
+    +configurePrinterData(context: TGActionContext)
+    +configureStyles(context: TGActionContext)
+    +executeActionInNewThread(id: String, context: TGActionContext)
+    #getPrinterArea(printer: UIPrinter, margin: float) UIRectangle
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGPrintAction_PrintDocumentImpl["TGPrintAction.PrintDocumentImpl"] {
+    -layout : TGPrintLayout
+    -margins : UIInset
+    -painter : TGPrintPainter
+    -printer : UIPrinter
+    -printerJob : UIPrinterJob
+    -printerPage : UIPrinterPage
+    -size : UISize
+    +PrintDocumentImpl(layout: TGPrintLayout, printer: UIPrinter, size: UISize, margins: UIInset)
+    +dispose()
+    +finish()
+    +getJobName() String
+    +getMargins() UIInset
+    +getPainter() UIPainter
+    +getSize() UISize
+    +isPaintable(page: int) boolean
+    +isTransparentBackground() boolean
+    +pageFinish()
+    +pageStart()
+    +start()
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGPrintPreviewAction["TGPrintPreviewAction"] {
+    +ATTRIBUTE_STYLES : String
+    -MARGIN_BOTTOM : int
+    -MARGIN_LEFT : int
+    -MARGIN_RIGHT : int
+    -MARGIN_TOP : int
+    +NAME : String
+    -PAGE_HEIGHT : int
+    -PAGE_WIDTH : int
+    +TGPrintPreviewAction(context: TGContext)
+    +configureStyles(context: TGActionContext)
+    +executeActionInNewThread(id: String, context: TGActionContext)
+    +getUIFactory() UIFactory
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGPrintPreviewAction_PrintDocumentImpl["TGPrintPreviewAction.PrintDocumentImpl"] {
+    -margins : UIInset
+    -pages : List<UIImage>
+    -painter : TGPrintPainter
+    -size : UISize
+    +PrintDocumentImpl(size: UISize, margins: UIInset)
+    +finish()
+    +getMargins() UIInset
+    +getPainter() UIPainter
+    +getSize() UISize
+    +isPaintable(page: int) boolean
+    +isTransparentBackground() boolean
+    +pageFinish()
+    +pageStart()
+    +start()
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGReadURLAction["TGReadURLAction"] {
+    +ATTRIBUTE_URL : String
+    +NAME : String
+    +TGReadURLAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGSaveAsFileAction["TGSaveAsFileAction"] {
+    +NAME : String
+    +TGSaveAsFileAction(context: TGContext)
+    +createFileFormats(context: TGActionContext) List<TGFileFormat>
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGSaveFileAction["TGSaveFileAction"] {
+    +NAME : String
+    +TGSaveFileAction(context: TGContext)
+    +createFileFormats(context: TGActionContext) List<TGFileFormat>
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGSongStreamActionBase["TGSongStreamActionBase"] {
+    <<abstract>>
+    +ATTRIBUTE_CONTEXT : String
+    +ATTRIBUTE_PROVIDER : String
+    +TGSongStreamActionBase(context: TGContext, name: String)
+    #findSongStreamContext(actionContext: TGActionContext) TGSongStreamContext
+  }
+  class java_org_herac_tuxguitar_app_action_impl_file_TGWriteFileAction["TGWriteFileAction"] {
+    +ATTRIBUTE_FILE_NAME : String
+    +NAME : String
+    +TGWriteFileAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  java_org_herac_tuxguitar_app_action_impl_file_TGExportSongAction --|> java_org_herac_tuxguitar_app_action_impl_file_TGSongStreamActionBase
+  java_org_herac_tuxguitar_app_action_impl_file_TGImportSongAction --|> java_org_herac_tuxguitar_app_action_impl_file_TGSongStreamActionBase

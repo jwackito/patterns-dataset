@@ -1,0 +1,514 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_base_MidiChannel["MidiChannel"] {
+    <<interface>>
+    ~sendAllNotesOff()
+    ~sendControlChange(controller: int, value: int)
+    ~sendNoteOff(key: int, velocity: int, voice: int, bendMode: boolean)
+    ~sendNoteOn(key: int, velocity: int, voice: int, bendMode: boolean)
+    ~sendParameter(key: String, value: String)
+    ~sendPitchBend(value: int, voice: int, bendMode: boolean)
+    ~sendProgramChange(value: int)
+  }
+  class java_org_herac_tuxguitar_player_base_MidiChannelRouter["MidiChannelRouter"] {
+    -midiChannels : Map<Integer, MidiChannel>
+    +MidiChannelRouter()
+    +addMidiChannel(channelId: int, midiChannel: MidiChannel)
+    +getId() String
+    +getMidiChannel(channelId: int) MidiChannel
+    +getMidiChannelIds() List<Integer>
+    +removeMidiChannel(channelId: int)
+    +sendAllNotesOff()
+    +sendAllNotesOff(channelId: int)
+    +sendControlChange(channelId: int, controller: int, value: int)
+    +sendNoteOff(channelId: int, key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendNoteOn(channelId: int, key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendParameter(channelId: int, key: String, value: String)
+    +sendPitchBend(channelId: int, value: int, voice: int, bendMode: boolean)
+    +sendPitchBendReset()
+    +sendProgramChange(channelId: int, value: int)
+  }
+  class java_org_herac_tuxguitar_player_base_MidiControllers["MidiControllers"] {
+    +ALL_NOTES_OFF : int
+    +BALANCE : int
+    +BANK_SELECT : int
+    +CHORUS : int
+    +DATA_ENTRY_LSB : int
+    +DATA_ENTRY_MSB : int
+    +EXPRESSION : int
+    +PHASER : int
+    +REVERB : int
+    +RPN_LSB : int
+    +RPN_MSB : int
+    +TREMOLO : int
+    +VOLUME : int
+  }
+  class java_org_herac_tuxguitar_player_base_MidiDevice["MidiDevice"] {
+    <<interface>>
+    +check()
+    +close()
+    +getKey() String
+    +getName() String
+    +open()
+  }
+  class java_org_herac_tuxguitar_player_base_MidiInstrument["MidiInstrument"] {
+    -name : String
+    +MidiInstrument(name: String)
+    +getName() String
+  }
+  class java_org_herac_tuxguitar_player_base_MidiOutputPort["MidiOutputPort"] {
+    <<interface>>
+    +getSynthesizer() MidiSynthesizer
+  }
+  class java_org_herac_tuxguitar_player_base_MidiOutputPortProvider["MidiOutputPortProvider"] {
+    <<interface>>
+    +closeAll()
+    +listPorts() List<MidiOutputPort>
+  }
+  class java_org_herac_tuxguitar_player_base_MidiParameters["MidiParameters"] {
+    +SENDING_PARAMS : String
+  }
+  class java_org_herac_tuxguitar_player_base_MidiPercussionKey["MidiPercussionKey"] {
+    -name : String
+    -value : int
+    +MidiPercussionKey(value: int, name: String)
+    +getName() String
+    +getValue() int
+  }
+  class java_org_herac_tuxguitar_player_base_MidiPlayer["MidiPlayer"] {
+    +MAX_VOLUME : int
+    -TIMER_DELAY : long
+    -anySolo : boolean
+    -changeTickPosition : boolean
+    -channelRouter : MidiChannelRouter
+    -context : TGContext
+    -countDown : MidiPlayerCountDown
+    -infoTrack : int
+    -isNewSelection : boolean
+    #lock : TGLock
+    -loopEHeader : int
+    -loopSHeader : int
+    -loopSPosition : long
+    -metronomeEnabled : boolean
+    -metronomeTrack : int
+    -mode : MidiPlayerMode
+    -outputPort : MidiOutputPort
+    -outputPortKey : String
+    -outputPortProviders : List<MidiOutputPortProvider>
+    -outputTransmitter : MidiTransmitter
+    -paused : boolean
+    -running : boolean
+    -selectionEndBeat : TGBeat
+    -selectionStartBeat : TGBeat
+    -sequencer : MidiSequencer
+    -sequencerKey : String
+    -sequencerProviders : List<MidiSequencerProvider>
+    -synthesizerProxy : MidiSynthesizerProxy
+    #tickLength : long
+    #tickPosition : long
+    -tryOpenFistDevice : boolean
+    -volume : int
+    -MidiPlayer(context: TGContext)
+    +addListener(listener: TGEventListener)
+    +addOutputPortProvider(provider: MidiOutputPortProvider)
+    +addOutputPortProvider(provider: MidiOutputPortProvider, tryFirst: boolean)
+    +addSequence()
+    +addSequencerProvider(provider: MidiSequencerProvider)
+    +addSequencerProvider(provider: MidiSequencerProvider, tryFirst: boolean)
+    -afterUpdate()
+    #changeTickPosition()
+    +checkDevices()
+    +close()
+    +closeChannels()
+    +closeOutputPort()
+    +closeSequencer()
+    -finish()
+    +getChannelRouter() MidiChannelRouter
+    +getCountDown() MidiPlayerCountDown
+    +getInstance(context: TGContext) MidiPlayer
+    +getInstruments() MidiInstrument[]
+    +getLoopEHeader() int
+    +getLoopSHeader() int
+    +getLoopSPosition() long
+    +getMode() MidiPlayerMode
+    +getOutputPort() MidiOutputPort
+    +getOutputTransmitter() MidiTransmitter
+    +getPercussionChannelId() int
+    +getPercussionKeys() MidiPercussionKey[]
+    +getSequencer() MidiSequencer
+    +getSong() TGSong
+    +getSongManager() TGSongManager
+    +getSynthesizerProxy() MidiSynthesizerProxy
+    +getTickPosition() long
+    +getVolume() int
+    #isChangeTickPosition() boolean
+    +isMetronomeEnabled() boolean
+    +isOutputPortOpen(key: String) boolean
+    +isPaused() boolean
+    +isRunning() boolean
+    +isSequencerOpen(key: String) boolean
+    +isTryOpenFistDevice() boolean
+    +listOutputPorts() List<MidiOutputPort>
+    +listSequencers() List<MidiSequencer>
+    +loadOutputPort(port: MidiOutputPort) boolean
+    +loadSequencer(sequencer: MidiSequencer) boolean
+    +lock()
+    +notifyCountDownStarted()
+    +notifyCountDownStopped()
+    +notifyLoop()
+    +notifyStarted()
+    +notifyStopped()
+    +openOutputPort(key: String)
+    +openOutputPort(key: String, tryFirst: boolean)
+    +openOutputPort(ports: List<MidiOutputPort>, tryFirst: boolean)
+    +openSequencer(key: String)
+    +openSequencer(key: String, tryFirst: boolean)
+    +openSequencer(sequencers: List<MidiSequencer>, tryFirst: boolean)
+    +pause()
+    +play()
+    +playBeat(beat: TGBeat)
+    +playBeat(channelId: int, bank: int, program: int, volume: int, balance: int, chorus: int, reverb: int, phaser: int, tremolo: int, beat: int[][])
+    +playBeat(channelId: int, bank: int, program: int, volume: int, balance: int, chorus: int, reverb: int, phaser: int, tremolo: int, beat: int[][], duration: long, interval: int)
+    +playBeat(track: TGTrack, notes: List<TGNote>)
+    +removeListener(listener: TGEventListener)
+    +removeOutputPortProvider(provider: MidiOutputPortProvider)
+    +removeSequencerProvider(provider: MidiSequencerProvider)
+    +reset()
+    +resetChannels()
+    +runPlayEndProcess()
+    +runPlayLoop()
+    +runPlayLoopProcess() boolean
+    +runPlayStartProcess(notifyStarted: boolean)
+    +runPlayStartWhenReady(notifyStarted: boolean)
+    +runPlayStartWhenReadyProcess(notifyStarted: boolean) boolean
+    -setChangeTickPosition(changeTickPosition: boolean)
+    +setMetronomeEnabled(metronomeEnabled: boolean)
+    +setPaused(paused: boolean)
+    +setRunning(running: boolean)
+    +setSelection(start: TGBeat, end: TGBeat)
+    +setTickPosition(position: long)
+    +setTryOpenFistDevice(tryOpenFistDevice: boolean)
+    +setVolume(volume: int)
+    +stop()
+    +stop(paused: boolean)
+    +stopSequencer()
+    +unlock()
+    +updateChannel(channel: TGChannel)
+    +updateChannels()
+    -updateController(channel: TGChannel)
+    -updateController(channelId: int, volume: int, balance: int, chorus: int, reverb: int, phaser: int, tremolo: int, expression: int)
+    -updateDefaultControllers(tgChannel: TGChannel)
+    +updateLoop(force: boolean)
+    -updateParameter(tgChannel: TGChannel, key: String, value: String)
+    -updateParameters(tgChannel: TGChannel)
+    -updateProgram(channel: TGChannel)
+    -updateProgram(channelId: int, bank: int, program: int)
+    -updateTrack(track: TGTrack)
+    +updateTracks()
+  }
+  class java_org_herac_tuxguitar_player_base_MidiPlayerCountDown["MidiPlayerCountDown"] {
+    +DEFAULT_TEMPO_PERCENT : int
+    -enabled : boolean
+    -player : MidiPlayer
+    -running : boolean
+    -tempoPercent : int
+    +MidiPlayerCountDown(player: MidiPlayer)
+    +findMeasureHeader() TGMeasureHeader
+    +getTempoPercent() int
+    +isEnabled() boolean
+    +isRunning() boolean
+    +setEnabled(enabled: boolean)
+    +setTempoPercent(tempoPercent: int)
+    +start()
+  }
+  class java_org_herac_tuxguitar_player_base_MidiPlayerEvent["MidiPlayerEvent"] {
+    +EVENT_TYPE : String
+    +NOTIFY_COUNT_DOWN_STARTED : int
+    +NOTIFY_COUNT_DOWN_STOPPED : int
+    +NOTIFY_LOOP : int
+    +NOTIFY_STARTED : int
+    +NOTIFY_STOPPED : int
+    +PROPERTY_NOTIFICATION_TYPE : String
+    +MidiPlayerEvent(notificationType: int)
+  }
+  class java_org_herac_tuxguitar_player_base_MidiPlayerException["MidiPlayerException"] {
+    -serialVersionUID : long
+    +MidiPlayerException(cause: Throwable)
+    +MidiPlayerException(message: String)
+    +MidiPlayerException(message: String, cause: Throwable)
+  }
+  class java_org_herac_tuxguitar_player_base_MidiPlayerMode["MidiPlayerMode"] {
+    +DEFAULT_TEMPO_PERCENT : int
+    +TYPE_CUSTOM : int
+    +TYPE_SIMPLE : int
+    -currentPercent : int
+    -customPercentFrom : int
+    -customPercentIncrement : int
+    -customPercentTo : int
+    -loop : boolean
+    -loopEHeader : int
+    -loopSHeader : int
+    -simplePercent : int
+    -type : int
+    +MidiPlayerMode()
+    +clear()
+    +getCurrentPercent() int
+    +getCustomPercentFrom() int
+    +getCustomPercentIncrement() int
+    +getCustomPercentTo() int
+    +getLoopEHeader() int
+    +getLoopSHeader() int
+    +getSimplePercent() int
+    +getType() int
+    +isLoop() boolean
+    +notifyLoop()
+    +reset()
+    +setCurrentPercent(currentPercent: int)
+    +setCustomPercentFrom(customPercentFrom: int)
+    +setCustomPercentIncrement(customPercentIncrement: int)
+    +setCustomPercentTo(customPercentTo: int)
+    +setLoop(loop: boolean)
+    +setLoopEHeader(loopEHeader: int)
+    +setLoopSHeader(loopSHeader: int)
+    +setSimplePercent(simplePercent: int)
+    +setType(type: int)
+  }
+  class java_org_herac_tuxguitar_player_base_MidiReceiver["MidiReceiver"] {
+    <<interface>>
+    +sendAllNotesOff()
+    +sendControlChange(channel: int, controller: int, value: int)
+    +sendNoteOff(channel: int, key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendNoteOn(channel: int, key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendParameter(channelId: int, key: String, value: String)
+    +sendPitchBend(channel: int, value: int, voice: int, bendMode: boolean)
+    +sendPitchBendReset()
+    +sendProgramChange(channel: int, value: int)
+  }
+  class java_org_herac_tuxguitar_player_base_MidiRepeatController["MidiRepeatController"] {
+    -count : int
+    -eHeader : int
+    -index : int
+    -lastIndex : int
+    -repeatAlternative : int
+    -repeatEnd : long
+    -repeatMove : long
+    -repeatNumber : int
+    -repeatOpen : boolean
+    -repeatStart : long
+    -repeatStartIndex : int
+    -sHeader : int
+    -shouldPlay : boolean
+    -song : TGSong
+    +MidiRepeatController(song: TGSong, sHeader: int, eHeader: int)
+    +finished() boolean
+    +getIndex() int
+    +getRepeatMove() long
+    +process()
+    +shouldPlay() boolean
+  }
+  class java_org_herac_tuxguitar_player_base_MidiSequenceHandler["MidiSequenceHandler"] {
+    <<abstract>>
+    -tracks : int
+    +MidiSequenceHandler(tracks: int)
+    +addControlChange(tick: long, track: int, channel: int, controller: int, value: int)
+    +addNoteOff(tick: long, track: int, channel: int, note: int, velocity: int, voice: int, bendMode: boolean)
+    +addNoteOn(tick: long, track: int, channel: int, note: int, velocity: int, voice: int, bendMode: boolean)
+    +addPitchBend(tick: long, track: int, channel: int, value: int, voice: int, bendMode: boolean)
+    +addProgramChange(tick: long, track: int, channel: int, instrument: int)
+    +addTempoInUSQ(tick: long, track: int, usq: int)
+    +addTimeSignature(tick: long, track: int, ts: TGTimeSignature)
+    +addTrackName(tick: long, track: int, name: String)
+    +getTracks() int
+    +notifyFinish()
+  }
+  class java_org_herac_tuxguitar_player_base_MidiSequenceParser["MidiSequenceParser"] {
+    +ADD_BANK_SELECT : int
+    +ADD_DEFAULT_CONTROLS : int
+    +ADD_FIRST_TICK_MOVE : int
+    +ADD_METRONOME : int
+    +ADD_MIXER_MESSAGES : int
+    -DEFAULT_BEND : int
+    -DEFAULT_BEND_SEMI_TONE : float
+    -DEFAULT_DURATION_DEAD : int
+    -DEFAULT_DURATION_PM : int
+    +DEFAULT_EXPORT_FLAGS : int
+    -DEFAULT_METRONOME_KEY : int
+    +DEFAULT_PLAY_FLAGS : int
+    -eHeader : int
+    -firstTickMove : int
+    -flags : int
+    -infoTrack : int
+    -metronomeChannelId : int
+    -metronomeTrack : int
+    -sHeader : int
+    -song : TGSong
+    -songManager : TGSongManager
+    -tempoPercent : int
+    -transpose : int
+    +MidiSequenceParser(song: TGSong, songManager: TGSongManager, flags: int)
+    -addBeats(sh: MidiSequenceHelper, channel: TGChannel, track: TGTrack, measure: TGMeasure, mIndex: int, startMove: long)
+    +addBend(sh: MidiSequenceHelper, track: int, start: long, duration: long, bend: TGEffectBend, channel: int, midiVoice: int, bendMode: boolean)
+    -addBend(sh: MidiSequenceHelper, track: int, tick: long, bend: int, channel: int, midiVoice: int, bendMode: boolean)
+    -addDefaultMessages(sh: MidiSequenceHelper, tgSong: TGSong)
+    -addFadeIn(sh: MidiSequenceHelper, track: int, start: long, duration: long, volume3: int, channel: int)
+    +addMetronome(sh: MidiSequenceHelper, header: TGMeasureHeader, startMove: long)
+    -addNote(sh: MidiSequenceHelper, track: int, key: int, start: long, duration: long, velocity: int, channel: int, midiVoice: int, bendMode: boolean)
+    -addNotes(sh: MidiSequenceHelper, tgChannel: TGChannel, track: TGTrack, beat: TGBeat, tempo: TGTempo, mIndex: int, bIndex: int, startMove: long, stroke: int[])
+    -addSlide(sh: MidiSequenceHelper, note: TGNote, track: TGTrack, mIndex: int, bIndex: int, startMove: long, channel: int, midiVoice: int, bendMode: boolean)
+    +addSlide(sh: MidiSequenceHelper, track: int, tick1: long, value1: int, tick2: long, value2: int, channel: int, midiVoice: int, bendMode: boolean)
+    -addTempo(sh: MidiSequenceHelper, currMeasure: TGMeasure, prevMeasure: TGMeasure, startMove: long)
+    -addTimeSignature(sh: MidiSequenceHelper, currMeasure: TGMeasure, prevMeasure: TGMeasure, startMove: long)
+    -addTrack(sh: MidiSequenceHelper, track: TGTrack)
+    +addTremoloBar(sh: MidiSequenceHelper, track: int, start: long, duration: long, effect: TGEffectTremoloBar, channel: int, midiVoice: int, bendMode: boolean)
+    +addVibrato(sh: MidiSequenceHelper, track: int, start: long, duration: long, channel: int, midiVoice: int, bendMode: boolean)
+    -applyDurationEffects(note: TGNote, tempo: TGTempo, duration: long) long
+    -applyStaticDuration(tempo: TGTempo, duration: long, maximum: long) long
+    -applyStrokeDuration(note: TGNote, duration: long, stroke: int[]) long
+    -applyStrokeStart(note: TGNote, start: long, stroke: int[]) long
+    -checkTripletFeel(voice: TGVoice, bIndex: int) MidiTickHelper
+    -fix(value: int) int
+    -fix(value: int, minimum: int, maximum: int) int
+    +getInfoTrack() int
+    +getMetronomeTrack() int
+    -getNextBeat(beat: TGVoice, bIndex: int) TGVoice
+    -getNextNote(sh: MidiSequenceHelper, note: TGNote, track: TGTrack, mIndex: int, bIndex: int, breakAtRest: boolean) MidiNoteHelper
+    -getPreviousBeat(beat: TGVoice, bIndex: int) TGVoice
+    -getPreviousNote(pHelper: MidiSequenceHelper, note: TGNote, track: TGTrack, mIndex: int, bIndex: int, breakAtRest: boolean) MidiNoteHelper
+    -getRealNoteDuration(sh: MidiSequenceHelper, track: TGTrack, note: TGNote, tempo: TGTempo, duration: long, mIndex: int, bIndex: int) long
+    -getRealVelocity(sh: MidiSequenceHelper, note: TGNote, tgTrack: TGTrack, tgChannel: TGChannel, mIndex: int, bIndex: int) int
+    -getStroke(beat: TGBeat, previous: TGBeat, stroke: int[]) int[]
+    -getTick(tick: long) long
+    -makeTrackChannel(sh: MidiSequenceHelper, channel: TGChannel, track: TGTrack)
+    -newDuration(value: int) TGDuration
+    +parse(sequence: MidiSequenceHandler)
+    +setEHeader(header: int)
+    +setMetronomeChannelId(metronomeChannelId: int)
+    +setSHeader(header: int)
+    +setTempoPercent(tempoPercent: int)
+    +setTranspose(transpose: int)
+  }
+  class java_org_herac_tuxguitar_player_base_MidiSequenceParser_MidiMeasureHelper["MidiSequenceParser.MidiMeasureHelper"] {
+    -index : int
+    -move : long
+    +MidiMeasureHelper(index: int, move: long)
+    +getIndex() int
+    +getMove() long
+  }
+  class java_org_herac_tuxguitar_player_base_MidiSequenceParser_MidiNoteHelper["MidiSequenceParser.MidiNoteHelper"] {
+    -measure : MidiMeasureHelper
+    -note : TGNote
+    +MidiNoteHelper(measure: MidiMeasureHelper, note: TGNote)
+    +getMeasure() MidiMeasureHelper
+    +getNote() TGNote
+  }
+  class java_org_herac_tuxguitar_player_base_MidiSequenceParser_MidiSequenceHelper["MidiSequenceParser.MidiSequenceHelper"] {
+    -measureHeaderHelpers : List<MidiMeasureHelper>
+    -sequence : MidiSequenceHandler
+    +MidiSequenceHelper(sequence: MidiSequenceHandler)
+    +addMeasureHelper(helper: MidiMeasureHelper)
+    +getMeasureHelper(index: int) MidiMeasureHelper
+    +getMeasureHelpers() List<MidiMeasureHelper>
+    +getSequence() MidiSequenceHandler
+  }
+  class java_org_herac_tuxguitar_player_base_MidiSequenceParser_MidiTickHelper["MidiSequenceParser.MidiTickHelper"] {
+    -duration : long
+    -start : long
+    +MidiTickHelper(start: long, duration: long)
+    +getDuration() long
+    +getStart() long
+  }
+  class java_org_herac_tuxguitar_player_base_MidiSequencer["MidiSequencer"] {
+    <<interface>>
+    +createSequence(tracks: int) MidiSequenceHandler
+    +getTickLength() long
+    +getTickPosition() long
+    +isRunning() boolean
+    +setMute(index: int, mute: boolean)
+    +setSolo(index: int, solo: boolean)
+    +setTickPosition(tickPosition: long)
+    +setTransmitter(transmitter: MidiTransmitter)
+    +start()
+    +stop()
+  }
+  class java_org_herac_tuxguitar_player_base_MidiSequencerEmpty["MidiSequencerEmpty"] {
+    +check()
+    +close()
+    +createSequence(tracks: int) MidiSequenceHandler
+    +getKey() String
+    +getName() String
+    +getTickLength() long
+    +getTickPosition() long
+    +isRunning() boolean
+    +open()
+    +setMute(index: int, mute: boolean)
+    +setSolo(index: int, solo: boolean)
+    +setTickPosition(tickPosition: long)
+    +setTransmitter(transmitter: MidiTransmitter)
+    +start()
+    +stop()
+  }
+  class java_org_herac_tuxguitar_player_base_MidiSequencerProvider["MidiSequencerProvider"] {
+    <<interface>>
+    +closeAll()
+    +listSequencers() List<MidiSequencer>
+  }
+  class java_org_herac_tuxguitar_player_base_MidiSynthesizer["MidiSynthesizer"] {
+    <<interface>>
+    +closeChannel(midiChannel: MidiChannel)
+    +isBusy() boolean
+    +isChannelOpen(midiChannel: MidiChannel) boolean
+    +openChannel(channelId: int) MidiChannel
+  }
+  class java_org_herac_tuxguitar_player_base_MidiSynthesizerProxy["MidiSynthesizerProxy"] {
+    -midiSynthesizer : MidiSynthesizer
+    +MidiSynthesizerProxy()
+    +closeChannel(midiChannel: MidiChannel)
+    +getMidiSynthesizer() MidiSynthesizer
+    +isBusy() boolean
+    +isChannelOpen(midiChannel: MidiChannel) boolean
+    +openChannel(channelId: int) MidiChannel
+    +setMidiSynthesizer(midiSynthesizer: MidiSynthesizer)
+  }
+  class java_org_herac_tuxguitar_player_base_MidiTransmitter["MidiTransmitter"] {
+    -receivers : List<MidiReceiverItem>
+    +MidiTransmitter()
+    +addReceiver(id: String, receiver: MidiReceiver)
+    -getReceiver(id: String) MidiReceiverItem
+    +removeReceiver(id: String)
+    +sendAllNotesOff()
+    +sendControlChange(channel: int, controller: int, value: int)
+    +sendNoteOff(channel: int, key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendNoteOn(channel: int, key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendParameter(channel: int, key: String, value: String)
+    +sendPitchBend(channel: int, value: int, voice: int, bendMode: boolean)
+    +sendPitchBendReset()
+    +sendProgramChange(channel: int, value: int)
+  }
+  class java_org_herac_tuxguitar_player_base_MidiTransmitter_MidiReceiverItem["MidiTransmitter.MidiReceiverItem"] {
+    -id : String
+    -receiver : MidiReceiver
+    +MidiReceiverItem(id: String, receiver: MidiReceiver)
+    +getId() String
+    +getReceiver() MidiReceiver
+  }
+  java_org_herac_tuxguitar_player_base_MidiChannelRouter --> java_org_herac_tuxguitar_player_base_MidiChannel : midiChannels
+  java_org_herac_tuxguitar_player_base_MidiChannelRouter ..|> java_org_herac_tuxguitar_player_base_MidiReceiver
+  java_org_herac_tuxguitar_player_base_MidiOutputPort --|> java_org_herac_tuxguitar_player_base_MidiDevice
+  java_org_herac_tuxguitar_player_base_MidiPlayer --> java_org_herac_tuxguitar_player_base_MidiChannelRouter : channelRouter
+  java_org_herac_tuxguitar_player_base_MidiPlayer --> java_org_herac_tuxguitar_player_base_MidiOutputPort : outputPort
+  java_org_herac_tuxguitar_player_base_MidiPlayer --> java_org_herac_tuxguitar_player_base_MidiOutputPortProvider : outputPortProviders
+  java_org_herac_tuxguitar_player_base_MidiPlayer --> java_org_herac_tuxguitar_player_base_MidiPlayerCountDown : countDown
+  java_org_herac_tuxguitar_player_base_MidiPlayer --> java_org_herac_tuxguitar_player_base_MidiPlayerMode : mode
+  java_org_herac_tuxguitar_player_base_MidiPlayer --> java_org_herac_tuxguitar_player_base_MidiSequencer : sequencer
+  java_org_herac_tuxguitar_player_base_MidiPlayer --> java_org_herac_tuxguitar_player_base_MidiSequencerProvider : sequencerProviders
+  java_org_herac_tuxguitar_player_base_MidiPlayer --> java_org_herac_tuxguitar_player_base_MidiSynthesizerProxy : synthesizerProxy
+  java_org_herac_tuxguitar_player_base_MidiPlayer --> java_org_herac_tuxguitar_player_base_MidiTransmitter : outputTransmitter
+  java_org_herac_tuxguitar_player_base_MidiPlayerCountDown --> java_org_herac_tuxguitar_player_base_MidiPlayer : player
+  java_org_herac_tuxguitar_player_base_MidiSequenceParser_MidiNoteHelper --> java_org_herac_tuxguitar_player_base_MidiSequenceParser_MidiMeasureHelper : measure
+  java_org_herac_tuxguitar_player_base_MidiSequenceParser_MidiSequenceHelper --> java_org_herac_tuxguitar_player_base_MidiSequenceHandler : sequence
+  java_org_herac_tuxguitar_player_base_MidiSequenceParser_MidiSequenceHelper --> java_org_herac_tuxguitar_player_base_MidiSequenceParser_MidiMeasureHelper : measureHeaderHelpers
+  java_org_herac_tuxguitar_player_base_MidiSequencer --|> java_org_herac_tuxguitar_player_base_MidiDevice
+  java_org_herac_tuxguitar_player_base_MidiSequencerEmpty ..|> java_org_herac_tuxguitar_player_base_MidiSequencer
+  java_org_herac_tuxguitar_player_base_MidiSynthesizerProxy --> java_org_herac_tuxguitar_player_base_MidiSynthesizer : midiSynthesizer
+  java_org_herac_tuxguitar_player_base_MidiSynthesizerProxy ..|> java_org_herac_tuxguitar_player_base_MidiSynthesizer
+  java_org_herac_tuxguitar_player_base_MidiTransmitter --> java_org_herac_tuxguitar_player_base_MidiTransmitter_MidiReceiverItem : receivers
+  java_org_herac_tuxguitar_player_base_MidiTransmitter_MidiReceiverItem --> java_org_herac_tuxguitar_player_base_MidiReceiver : receiver

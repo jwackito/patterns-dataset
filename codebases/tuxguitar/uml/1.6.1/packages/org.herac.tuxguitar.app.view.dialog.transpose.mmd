@@ -1,0 +1,9 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_transpose_TGTransposeDialog["TGTransposeDialog"] {
+    -TRANSPOSITION_SEMITONES : int
+    +show(context: TGViewContext)
+    +transposeNotes(context: TGViewContext, transposition: int, tryKeepString: boolean, applyToChords: boolean, applyToAllMeasures: boolean, applyToAllTracks: boolean)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_transpose_TGTransposeDialogController["TGTransposeDialogController"] {
+    +openView(context: TGViewContext)
+  }

@@ -1,0 +1,16 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_gtp_ui_GTPSettingsDialog["GTPSettingsDialog"] {
+    -context : TGContext
+    +GTPSettingsDialog(context: TGContext)
+    +configure(parent: UIWindow)
+    -getAvailableCharsets() List<String>
+  }
+  class java_org_herac_tuxguitar_io_gtp_ui_GTPSettingsHandler["GTPSettingsHandler"] {
+    -context : TGContext
+    +GTPSettingsHandler(context: TGContext)
+    +openSettingsDialog(parent: UIWindow)
+  }
+  class java_org_herac_tuxguitar_io_gtp_ui_GTPSettingsPlugin["GTPSettingsPlugin"] {
+    #createHandler(context: TGContext) TGPluginSettingsHandler
+    +getModuleId() String
+  }

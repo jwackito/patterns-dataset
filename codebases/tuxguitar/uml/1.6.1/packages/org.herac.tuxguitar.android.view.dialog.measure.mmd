@@ -1,0 +1,106 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_measure_TGMeasureAddDialog["TGMeasureAddDialog"] {
+    +TGMeasureAddDialog()
+    +createCountValues() TGSelectableItem[]
+    +fillCount()
+    +fillOption(id: int, value: Integer, selected: boolean)
+    +fillOptions()
+    +findSelectedCount() int
+    +findSelectedMeasureNumber() int
+    +getHeader() TGMeasureHeader
+    +getSong() TGSong
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +processAction()
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_measure_TGMeasureAddDialogController["TGMeasureAddDialogController"] {
+    +createNewInstance() TGMeasureAddDialog
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_measure_TGMeasureCleanDialog["TGMeasureCleanDialog"] {
+    +TGMeasureCleanDialog()
+    +createRangeValues(minimum: int, maximum: int) TGSelectableItem[]
+    +fillRanges()
+    +fillSpinner(spinner: Spinner, minimum: int, maximum: int)
+    +findSelectedMeasure1() int
+    +findSelectedMeasure2() int
+    +findSelectedValue(spinner: Spinner) int
+    +getMeasure() TGMeasure
+    +getTrack() TGTrack
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +processAction()
+    +updateSpinnerSelection(spinner: Spinner, selection: int)
+    +validateSpinner1Selection(spinner1: Spinner, spinner2: Spinner, minimum: int)
+    +validateSpinner2Selection(spinner1: Spinner, spinner2: Spinner, maximum: int)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_measure_TGMeasureCleanDialogController["TGMeasureCleanDialogController"] {
+    +createNewInstance() TGMeasureCleanDialog
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_measure_TGMeasureCopyDialog["TGMeasureCopyDialog"] {
+    +TGMeasureCopyDialog()
+    +createRangeValues(minimum: int, maximum: int) TGSelectableItem[]
+    +fillRanges()
+    +fillSpinner(spinner: Spinner, minimum: int, maximum: int)
+    +findAllTracksValue() Boolean
+    +findSelectedMeasure1() int
+    +findSelectedMeasure2() int
+    +findSelectedValue(spinner: Spinner) int
+    +getMeasure() TGMeasure
+    +getSong() TGSong
+    +getTrack() TGTrack
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +processAction()
+    +updateSpinnerSelection(spinner: Spinner, selection: int)
+    +validateSpinner1Selection(spinner1: Spinner, spinner2: Spinner, minimum: int)
+    +validateSpinner2Selection(spinner1: Spinner, spinner2: Spinner, maximum: int)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_measure_TGMeasureCopyDialogController["TGMeasureCopyDialogController"] {
+    +createNewInstance() TGMeasureCopyDialog
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_measure_TGMeasurePasteDialog["TGMeasurePasteDialog"] {
+    +ATTRIBUTE_PASTE_COUNT : String
+    +ATTRIBUTE_PASTE_MODE : String
+    +TRANSFER_TYPE_INSERT : Integer
+    +TRANSFER_TYPE_REPLACE : Integer
+    +TGMeasurePasteDialog()
+    +createCountValues() TGSelectableItem[]
+    +fillCount()
+    +fillOption(id: int, value: Integer, selected: boolean)
+    +fillOptions()
+    +findSelectedCount() int
+    +findSelectedMode() int
+    +getHeader() TGMeasureHeader
+    +getSong() TGSong
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +processAction()
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_measure_TGMeasurePasteDialogController["TGMeasurePasteDialogController"] {
+    +createNewInstance() TGMeasurePasteDialog
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_measure_TGMeasureRemoveDialog["TGMeasureRemoveDialog"] {
+    +TGMeasureRemoveDialog()
+    +createRangeValues(minimum: int, maximum: int) TGSelectableItem[]
+    +fillRanges()
+    +fillSpinner(spinner: Spinner, minimum: int, maximum: int)
+    +findSelectedMeasure1() int
+    +findSelectedMeasure2() int
+    +findSelectedValue(spinner: Spinner) int
+    +getHeader() TGMeasureHeader
+    +getSong() TGSong
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +processAction()
+    +updateSpinnerSelection(spinner: Spinner, selection: int)
+    +validateSpinner1Selection(spinner1: Spinner, spinner2: Spinner, minimum: int)
+    +validateSpinner2Selection(spinner1: Spinner, spinner2: Spinner, maximum: int)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_measure_TGMeasureRemoveDialogController["TGMeasureRemoveDialogController"] {
+    +createNewInstance() TGMeasureRemoveDialog
+  }

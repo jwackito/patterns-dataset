@@ -1,0 +1,41 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_menu_TGMenuItem["TGMenuItem"] {
+    <<abstract>>
+    +createActionProcessor(actionId: String) TGActionProcessorListener
+    +findContext() TGContext
+    +loadProperties()
+    +setMenuItemTextAndAccelerator(menuItem: UIMenuItem, key: String, action: String)
+    +showItems()
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_menu_TGMenuManager["TGMenuManager"] {
+    -context : TGContext
+    -createMenuProcess : TGSyncProcessLocked
+    -loadIconsProcess : TGSyncProcessLocked
+    -loadPropertiesProcess : TGSyncProcessLocked
+    -loadedMenuItems : List<TGMenuItem>
+    -loadedPopupMenuItems : List<TGMenuItem>
+    -menu : UIMenuBar
+    -popupMenu : UIPopupMenu
+    -updateItemsProcess : TGSyncProcessLocked
+    +TGMenuManager(context: TGContext)
+    +appendListeners()
+    +createMenu()
+    +createPopupMenu()
+    +createSyncProcesses()
+    +getPopupMenu() UIPopupMenu
+    -isDisposed() boolean
+    -isMenuDisposed() boolean
+    -isPopupMenuDisposed() boolean
+    +loadIcons()
+    +loadItems()
+    +loadProperties()
+    +loadProperties(menuItems: List<TGMenuItem>)
+    +processEvent(event: TGEvent)
+    +processUpdateEvent(event: TGEvent)
+    -showMenuItems(items: List<TGMenuItem>)
+    +updateItems()
+    +updateItems(menuItems: List<TGMenuItem>)
+  }
+  java_org_herac_tuxguitar_app_view_menu_TGMenuManager --> java_org_herac_tuxguitar_app_view_menu_TGMenuItem : loadedMenuItems
+  java_org_herac_tuxguitar_app_view_menu_TGMenuManager --> java_org_herac_tuxguitar_app_view_menu_TGMenuItem : loadedPopupMenuItems

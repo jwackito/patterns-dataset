@@ -1,0 +1,12 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_clipboard_TGClipboard["TGClipboard"] {
+    -beats : TGStoredBeatList
+    -segment : TGSongSegment
+    -TGClipboard()
+    +getBeats() TGStoredBeatList
+    +getInstance(context: TGContext) TGClipboard
+    +getSegment() TGSongSegment
+    +hasContents() boolean
+    +setData(beats: TGStoredBeatList)
+    +setData(data: TGSongSegment)
+  }

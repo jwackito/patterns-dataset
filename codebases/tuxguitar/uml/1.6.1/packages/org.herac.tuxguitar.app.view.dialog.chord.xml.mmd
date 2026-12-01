@@ -1,0 +1,22 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_chord_xml_TGChordXML["TGChordXML"] {
+    +CHORD_FIRST_FRET_ATTRIBUTE : String
+    +CHORD_LIST_TAG : String
+    +CHORD_NAME_ATTRIBUTE : String
+    +CHORD_STRINGS_ATTRIBUTE : String
+    +CHORD_TAG : String
+    +STRING_FRET_ATTRIBUTE : String
+    +STRING_NUMBER_ATTRIBUTE : String
+    +STRING_TAG : String
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_xml_TGChordXMLReader["TGChordXMLReader"] {
+    +getChords(fileName: String) List<TGChord>
+    -getDocument(file: File) Document
+    -loadChords(chordsNode: Node, chords: List<TGChord>)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_chord_xml_TGChordXMLWriter["TGChordXMLWriter"] {
+    +createDocument() Document
+    +saveDocument(document: Document, file: File)
+    -setChords(chords: List<TGChord>, document: Document)
+    +setChords(chords: List<TGChord>, fileName: String)
+  }

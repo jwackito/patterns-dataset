@@ -1,0 +1,21 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_tools_browser_xml_TGBrowserReader["TGBrowserReader"] {
+    -ATTRIBUTE_DATA : String
+    -ATTRIBUTE_TITLE : String
+    -ATTRIBUTE_TYPE : String
+    -ITEM_TAG : String
+    -getDocument(file: File) Document
+    +loadCollections(manager: TGBrowserManager, file: File)
+    -loadCollections(manager: TGBrowserManager, node: Node)
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_xml_TGBrowserWriter["TGBrowserWriter"] {
+    -ATTRIBUTE_DATA : String
+    -ATTRIBUTE_TITLE : String
+    -ATTRIBUTE_TYPE : String
+    -ITEM_LIST_TAG : String
+    -ITEM_TAG : String
+    +createDocument() Document
+    -saveCollections(manager: TGBrowserManager, document: Document)
+    +saveCollections(manager: TGBrowserManager, fileName: String)
+    +saveDocument(document: Document, file: File)
+  }

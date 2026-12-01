@@ -1,0 +1,194 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiOutputPortImpl["MidiOutputPortImpl"] {
+    -key : String
+    -name : String
+    -receiver : MidiReceiverImpl
+    -soundFont : String
+    -synth : MidiSynth
+    +MidiOutputPortImpl(synth: MidiSynth, soundfont: File)
+    +check()
+    +close()
+    +getKey() String
+    +getName() String
+    +getReceiver() GMReceiver
+    +getSoundFont() String
+    +getUniqueKey(soundfont: File) String
+    -getUniqueName(soundfont: File) String
+    +open()
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiOutputPortProviderImpl["MidiOutputPortProviderImpl"] {
+    -context : TGContext
+    -settings : MidiOutputPortSettings
+    -synth : MidiSynth
+    +MidiOutputPortProviderImpl(context: TGContext)
+    +closeAll()
+    +getContext() TGContext
+    +getSettings() MidiOutputPortSettings
+    +getSynth() MidiSynth
+    +listPorts() List<MidiOutputPort>
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiOutputPortProviderPlugin["MidiOutputPortProviderPlugin"] {
+    -provider : MidiOutputPortProviderImpl
+    #createProvider(context: TGContext) MidiOutputPortProvider
+    +getModuleId() String
+    +getProviderImpl(context: TGContext) MidiOutputPortProviderImpl
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiOutputPortSettings["MidiOutputPortSettings"] {
+    +MidiOutputPortSettings(provider: MidiOutputPortProviderImpl)
+    #addMidiPort(table: UITable<String>, path: String)
+    #addMidiPorts(table: UITable<String>)
+    +configure(uiParent: UIWindow)
+    #fillAudioDriverCombo(options: List<String>, combo: UIDropDownSelect<String>)
+    #fillAudioPeriodCountCombo(options: List<Integer>, combo: UIDropDownSelect<Integer>)
+    #fillAudioPeriodSizeCombo(options: List<Integer>, combo: UIDropDownSelect<Integer>)
+    #fillAudioSampleFormatCombo(options: List<String>, combo: UIDropDownSelect<String>)
+    #fillSynthChorusActiveCheckbox(button: UICheckBox)
+    #fillSynthGainScale(scale: UIScale)
+    #fillSynthPolyphonySpinner(spinner: UISpinner)
+    #fillSynthReverbActiveCheckbox(button: UICheckBox)
+    #fillSynthSampleRateCombo(options: List<Double>, combo: UIDropDownSelect<Double>)
+    #getAudioDriverOptions() List<String>
+    #getAudioPeriodCountOptions() List<Integer>
+    #getAudioPeriodSizeOptions() List<Integer>
+    #getAudioSampleFormatOptions() List<String>
+    #getSynthSampleRateOptions() List<Double>
+    #removeMidiPort(table: UITable<String>)
+    #update()
+    #updateAudioDriverSelection(value: String)
+    #updateAudioPeriodCountSelection(value: Integer)
+    #updateAudioPeriodSizeSelection(value: Integer)
+    #updateAudioSampleFormatSelection(value: String)
+    #updateSoundfontsSelection(table: UITable<String>)
+    #updateSynthChorusActiveSelection(value: boolean)
+    #updateSynthGainSelection(value: int)
+    #updateSynthPolyphonySelection(value: int)
+    #updateSynthReverbActiveSelection(value: boolean)
+    #updateSynthSampleRateSelection(value: Double)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiReceiverImpl["MidiReceiverImpl"] {
+    -synth : MidiSynth
+    +MidiReceiverImpl(synth: MidiSynth)
+    +sendAllNotesOff()
+    +sendControlChange(channel: int, controller: int, value: int)
+    +sendNoteOff(channel: int, key: int, velocity: int)
+    +sendNoteOn(channel: int, key: int, velocity: int)
+    +sendPitchBend(channel: int, value: int)
+    +sendProgramChange(channel: int, value: int)
+    +sendSystemReset()
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiSettings["MidiSettings"] {
+    +AUDIO_DRIVER : String
+    +AUDIO_PERIOD_COUNT : String
+    +AUDIO_PERIOD_SIZE : String
+    +AUDIO_SAMPLE_FORMAT : String
+    +SYNTH_AUDIO_CHANNELS : String
+    +SYNTH_AUDIO_GROUPS : String
+    +SYNTH_CHORUS_ACTIVE : String
+    +SYNTH_GAIN : String
+    +SYNTH_POLYPHONY : String
+    +SYNTH_REVERB_ACTIVE : String
+    +SYNTH_SAMPLE_RATE : String
+    -config : TGConfigManager
+    -provider : MidiOutputPortProviderImpl
+    -restartSynth : boolean
+    +MidiSettings(provider: MidiOutputPortProviderImpl)
+    +apply()
+    -applyDoubleProperty(property: String)
+    -applyIntegerProperty(property: String)
+    -applyStringProperty(property: String)
+    +getBooleanValue(property: String) boolean
+    +getConfig() TGConfigManager
+    +getDoubleValue(property: String) double
+    +getIntegerValue(property: String) int
+    +getProvider() MidiOutputPortProviderImpl
+    +getSoundfonts() List<String>
+    +getStringValue(property: String) String
+    +getSynth() MidiSynth
+    +save()
+    +setBooleanValue(property: String, value: boolean)
+    +setDoubleValue(property: String, value: double)
+    +setIntegerValue(property: String, value: int)
+    +setSoundfonts(soundfonts: List<String>)
+    +setStringValue(property: String, value: String)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiSettingsHandler["MidiSettingsHandler"] {
+    -context : TGContext
+    -midiSettingsPlugin : MidiSettingsPlugin
+    +MidiSettingsHandler(context: TGContext, midiSettingsPlugin: MidiSettingsPlugin)
+    +openSettingsDialog(parent: UIWindow)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiSettingsPlugin["MidiSettingsPlugin"] {
+    #createHandler(context: TGContext) TGPluginSettingsHandler
+    -findMidiOutputPortProviderPlugin(context: TGContext) MidiOutputPortProviderPlugin
+    +findMidiSettings(context: TGContext) MidiOutputPortSettings
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiSynth["MidiSynth"] {
+    -JNI_LIBRARY_NAME : String
+    -instance : long
+    -loadedPort : MidiOutputPortImpl
+    +MidiSynth()
+    -close(instance: long)
+    +connect(port: MidiOutputPortImpl)
+    -controlChange(instance: long, channel: int, control: int, value: int)
+    +disconnect(port: MidiOutputPortImpl)
+    +finalize()
+    -free(instance: long)
+    -getDoubleProperty(instance: long, key: String, ref: DoubleRef)
+    +getDoubleProperty(key: String) double
+    -getDoublePropertyDefault(instance: long, key: String, ref: DoubleRef)
+    +getDoublePropertyDefault(key: String) double
+    -getDoublePropertyRange(instance: long, key: String, minimum: DoubleRef, maximum: DoubleRef)
+    +getDoublePropertyRange(key: String) double[]
+    -getIntegerProperty(instance: long, key: String, ref: IntegerRef)
+    +getIntegerProperty(key: String) int
+    -getIntegerPropertyDefault(instance: long, key: String, ref: IntegerRef)
+    +getIntegerPropertyDefault(key: String) int
+    -getIntegerPropertyRange(instance: long, key: String, minimum: IntegerRef, maximum: IntegerRef)
+    +getIntegerPropertyRange(key: String) int[]
+    -getPropertyOptions(instance: long, key: String, options: List<T>)
+    +getPropertyOptions(key: String) List<T>
+    -getStringProperty(instance: long, key: String, ref: StringRef)
+    +getStringProperty(key: String) String
+    -getStringPropertyDefault(instance: long, key: String, ref: StringRef)
+    +getStringPropertyDefault(key: String) String
+    +isConnected(port: MidiOutputPortImpl) boolean
+    +isInitialized() boolean
+    -isRealtimeProperty(instance: long, key: String, ref: BooleanRef)
+    +isRealtimeProperty(key: String) boolean
+    -loadFont(instance: long, path: String)
+    -malloc() long
+    -noteOff(instance: long, channel: int, note: int, velocity: int)
+    -noteOn(instance: long, channel: int, note: int, velocity: int)
+    -open(instance: long)
+    -pitchBend(instance: long, channel: int, value: int)
+    -programChange(instance: long, channel: int, program: int)
+    +reconnect()
+    +sendControlChange(channel: int, controller: int, value: int)
+    +sendNoteOff(channel: int, key: int, velocity: int)
+    +sendNoteOn(channel: int, key: int, velocity: int)
+    +sendPitchBend(channel: int, value: int)
+    +sendProgramChange(channel: int, value: int)
+    +sendSystemReset()
+    -setDoubleProperty(instance: long, key: String, value: double)
+    +setDoubleProperty(key: String, value: double)
+    -setIntegerProperty(instance: long, key: String, value: int)
+    +setIntegerProperty(key: String, value: int)
+    -setStringProperty(instance: long, key: String, value: String)
+    +setStringProperty(key: String, value: String)
+    -systemReset(instance: long)
+    -unloadFont(instance: long)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiSynthPlugin["MidiSynthPlugin"] {
+    +MODULE_ID : String
+  }
+  java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiOutputPortImpl --> java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiReceiverImpl : receiver
+  java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiOutputPortImpl --> java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiSynth : synth
+  java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiOutputPortProviderImpl --> java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiOutputPortSettings : settings
+  java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiOutputPortProviderImpl --> java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiSynth : synth
+  java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiOutputPortProviderPlugin --> java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiOutputPortProviderImpl : provider
+  java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiOutputPortSettings --|> java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiSettings
+  java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiReceiverImpl --> java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiSynth : synth
+  java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiSettings --> java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiOutputPortProviderImpl : provider
+  java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiSettingsHandler --> java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiSettingsPlugin : midiSettingsPlugin
+  java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiSynth --> java_org_herac_tuxguitar_player_impl_midiport_fluidsynth_MidiOutputPortImpl : loadedPort

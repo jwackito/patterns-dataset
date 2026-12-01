@@ -1,0 +1,21 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_jfx_appearance_JFXAppearance["JFXAppearance"] {
+    +CSS_RESOURCE : String
+    -colorMap : Map<UIColorAppearance, String>
+    +JFXAppearance()
+    +createColorResolvers()
+    +getColorModel(colorAppearance: UIColorAppearance) UIColorModel
+  }
+  class java_org_herac_tuxguitar_ui_jfx_appearance_JFXStyleableColor["JFXStyleableColor"] {
+    +DEFAULT_COLOR : Color
+    -color : ObjectProperty<Color>
+    +JFXStyleableColor(styleName: String)
+    +colorProperty() ObjectProperty<Color>
+    +getColor() Color
+    +getCssMetaData() List<CssMetaData<? extends Styleable, ?>>
+  }
+  class java_org_herac_tuxguitar_ui_jfx_appearance_JFXStyleableColor_StyleableProperties["JFXStyleableColor.StyleableProperties"] {
+    -COLOR : CssMetaData<JFXStyleableColor, Color>
+    -STYLEABLES : List<CssMetaData<? extends Styleable, ?>>
+  }
+  java_org_herac_tuxguitar_ui_jfx_appearance_JFXStyleableColor_StyleableProperties --* java_org_herac_tuxguitar_ui_jfx_appearance_JFXStyleableColor : COLOR

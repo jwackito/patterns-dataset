@@ -1,0 +1,71 @@
+classDiagram
+  class java_org_herac_tuxguitar_song_helpers_TGBeatRangeIterator["TGBeatRangeIterator"] {
+    -beatIterator : Iterator<TGBeat>
+    -currentBeats : Stream<TGBeat>
+    -currentMeasure : TGMeasure
+    -end : long
+    -lastMeasure : TGMeasure
+    -measureIterator : Iterator<TGMeasure>
+    -start : long
+    +TGBeatRangeIterator(start: TGBeat, end: TGBeat)
+    +hasNext() boolean
+    -isInTheEnd() boolean
+    -moveToActiveBeatIteratorOrEnd()
+    +next() TGBeat
+    -updateBeats()
+  }
+  class java_org_herac_tuxguitar_song_helpers_TGBeatRangeNoteIterator["TGBeatRangeNoteIterator"] {
+    -beatRangeIterator : TGBeatRangeIterator
+    -currentBeat : TGBeat
+    -currentVoice : TGVoice
+    -noteIterator : Iterator<TGNote>
+    -voiceIterator : Iterator<Integer>
+    -voices : Collection<Integer>
+    +TGBeatRangeNoteIterator(start: TGBeat, end: TGBeat, voices: Collection<Integer>)
+    +hasNext() boolean
+    -isInTheEnd() boolean
+    -moveToActiveNoteIteratorOrEnd()
+    +next() TGNote
+    +remove()
+    +toList() List<TGNote>
+    -updateBeat()
+    -updateVoice()
+  }
+  class java_org_herac_tuxguitar_song_helpers_TGSongSegment["TGSongSegment"] {
+    -headers : List<TGMeasureHeader>
+    -tracks : List<TGTrackSegment>
+    +TGSongSegment()
+    +addTrack(track: int, measures: List<TGMeasure>)
+    +clone(factory: TGFactory) TGSongSegment
+    +getHeaders() List<TGMeasureHeader>
+    +getTracks() List<TGTrackSegment>
+    +isEmpty() boolean
+  }
+  class java_org_herac_tuxguitar_song_helpers_TGSongSegmentHelper["TGSongSegmentHelper"] {
+    -sm : TGSongManager
+    +TGSongSegmentHelper(sm: TGSongManager)
+    +copyMeasures(song: TGSong, m1: int, m2: int) TGSongSegment
+    +copyMeasures(song: TGSong, m1: int, m2: int, track: TGTrack) TGSongSegment
+    +createSegmentCopies(srcSegment: TGSongSegment, count: int) TGSongSegment
+    -getEmptyMeasures(count: int, clef: int, keySignature: int) List<TGMeasure>
+    +insertMeasures(song: TGSong, segment: TGSongSegment, fromNumber: int, move: long, track: int)
+    +insertMeasures(track: TGTrack, measures: List<TGMeasure>)
+    +replaceMeasures(song: TGSong, segment: TGSongSegment, move: long, track: int)
+  }
+  class java_org_herac_tuxguitar_song_helpers_TGStoredBeatList["TGStoredBeatList"] {
+    -beats : List<TGBeat>
+    -length : long
+    +TGStoredBeatList(range: List<TGBeat>, factory: TGFactory)
+    +getBeats() List<TGBeat>
+    +getLength() long
+  }
+  class java_org_herac_tuxguitar_song_helpers_TGTrackSegment["TGTrackSegment"] {
+    -measures : List<TGMeasure>
+    -track : int
+    +TGTrackSegment(track: int, measures: List<TGMeasure>)
+    +clone(factory: TGFactory, headers: List<TGMeasureHeader>) Object
+    +getMeasures() List<TGMeasure>
+    +getTrack() int
+  }
+  java_org_herac_tuxguitar_song_helpers_TGBeatRangeNoteIterator --> java_org_herac_tuxguitar_song_helpers_TGBeatRangeIterator : beatRangeIterator
+  java_org_herac_tuxguitar_song_helpers_TGSongSegment --> java_org_herac_tuxguitar_song_helpers_TGTrackSegment : tracks

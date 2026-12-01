@@ -1,0 +1,98 @@
+classDiagram
+  class java_org_herac_tuxguitar_community_io_TGShareFile["TGShareFile"] {
+    -description : String
+    -file : byte[]
+    -tagkeys : String
+    -title : String
+    +TGShareFile()
+    +getDescription() String
+    +getFile() byte[]
+    +getFilename() String
+    +getTagkeys() String
+    +getTitle() String
+    +setDescription(description: String)
+    +setFile(file: byte[])
+    +setTagkeys(tagkeys: String)
+    +setTitle(title: String)
+  }
+  class java_org_herac_tuxguitar_community_io_TGShareFileDialog["TGShareFileDialog"] {
+    -context : TGContext
+    -errors : String
+    -file : TGShareFile
+    -onSuccess : Runnable
+    +TGShareFileDialog(context: TGContext, file: TGShareFile, errors: String, onSuccess: Runnable)
+    +getContext() TGContext
+    +onFinish(dialog: UIWindow, runnable: Runnable)
+    +open()
+    +open(parent: UIWindow)
+    +update(title: String, tagkeys: String, description: String)
+  }
+  class java_org_herac_tuxguitar_community_io_TGShareSong["TGShareSong"] {
+    -context : TGContext
+    +TGShareSong(context: TGContext)
+    +getContext() TGContext
+    -getSongBytes(song: TGSong) byte[]
+    +process(song: TGSong)
+    +processAuthDialog(file: TGShareFile)
+    +processDialog(file: TGShareFile, errors: String)
+    +processResult(response: TGShareSongResponse, file: TGShareFile)
+    +processUpload(file: TGShareFile)
+    +setActiveMode()
+    +setPassiveMode()
+  }
+  class java_org_herac_tuxguitar_community_io_TGShareSongConnection["TGShareSongConnection"] {
+    +HTTP_STATUS_INVALID : String
+    +HTTP_STATUS_OK : String
+    +HTTP_STATUS_UNAUTHORIZED : String
+    -auth : TGCommunityAuth
+    -context : TGContext
+    -status : String
+    +TGShareSongConnection(context: TGContext)
+    +getStatus() String
+    +uploadFile(file: TGShareFile, callback: TGShareSong)
+  }
+  class java_org_herac_tuxguitar_community_io_TGShareSongExporter["TGShareSongExporter"] {
+    -context : TGContext
+    +TGShareSongExporter(context: TGContext)
+    +getExportName() String
+    +getProviderId() String
+    +openStream(streamContext: TGSongStreamContext) TGSongStream
+  }
+  class java_org_herac_tuxguitar_community_io_TGShareSongPlugin["TGShareSongPlugin"] {
+    #createExporter(context: TGContext) TGSongExporter
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_community_io_TGShareSongRequest["TGShareSongRequest"] {
+    -BOUNDARY : String
+    -BOUNDARY_SEPARATOR : String
+    -EOL : String
+    -auth : TGCommunityAuth
+    -context : TGContext
+    -file : TGShareFile
+    +TGShareSongRequest(context: TGContext, auth: TGCommunityAuth, file: TGShareFile)
+    +getResponse() TGShareSongResponse
+  }
+  class java_org_herac_tuxguitar_community_io_TGShareSongResponse["TGShareSongResponse"] {
+    -ATTRIBUTE_CODE : String
+    -ATTRIBUTE_VALUE : String
+    -TAG_MESSAGE : String
+    -TAG_MESSAGES : String
+    -TAG_STATUS : String
+    -document : Document
+    +TGShareSongResponse(stream: InputStream)
+    -getAttributeValue(node: NamedNodeMap, attribute: String) String
+    +getStatus() String
+    -getStatus(rootNode: Node) String
+    -initialize(stream: InputStream)
+    +loadMessages(list: List<String>) String
+    -loadMessages(list: List<String>, rootNode: Node) String
+  }
+  class java_org_herac_tuxguitar_community_io_TGShareSongStream["TGShareSongStream"] {
+    -context : TGContext
+    -streamContext : TGSongStreamContext
+    +TGShareSongStream(context: TGContext, streamContext: TGSongStreamContext)
+    +getContext() TGContext
+    +process()
+  }
+  java_org_herac_tuxguitar_community_io_TGShareFileDialog --> java_org_herac_tuxguitar_community_io_TGShareFile : file
+  java_org_herac_tuxguitar_community_io_TGShareSongRequest --> java_org_herac_tuxguitar_community_io_TGShareFile : file

@@ -1,0 +1,46 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_ascii_ASCIIOutputStream["ASCIIOutputStream"] {
+    -writer : PrintWriter
+    -x : int
+    -y : int
+    +ASCIIOutputStream(stream: PrintStream)
+    +close()
+    +drawBarSegment()
+    +drawNote(fret: int, isDeadNote: boolean)
+    +drawSpace()
+    +drawStringLine(s: String)
+    +drawStringSegments(count: int)
+    +drawTuneSegment(tune: String, maxLength: int)
+    +flush()
+    +getPosX() int
+    +getPosY() int
+    -movePoint(x: int, y: int)
+    +nextLine()
+  }
+  class java_org_herac_tuxguitar_io_ascii_ASCIISongWriter["ASCIISongWriter"] {
+    +ASCIISongWriter()
+    +getFileFormat() TGFileFormat
+    +write(handle: TGSongWriterHandle)
+  }
+  class java_org_herac_tuxguitar_io_ascii_ASCIISongWriterPlugin["ASCIISongWriterPlugin"] {
+    +MODULE_ID : String
+    +ASCIISongWriterPlugin()
+    #createOutputStream(context: TGContext) TGSongWriter
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_ascii_ASCIITabOutputStream["ASCIITabOutputStream"] {
+    -MAX_LINE_LENGTH : int
+    -TONIC_NAMES : String[]
+    -manager : TGSongManager
+    -out : ASCIIOutputStream
+    -stream : PrintStream
+    +ASCIITabOutputStream(fileName: String)
+    +ASCIITabOutputStream(stream: OutputStream)
+    +ASCIITabOutputStream(stream: PrintStream)
+    -drawMeasure(measure: TGMeasure, string: TGString)
+    -drawSong(song: TGSong)
+    -drawTrack(track: TGTrack)
+    -getDurationScaping(length: long) int
+    +writeSong(song: TGSong)
+  }
+  java_org_herac_tuxguitar_io_ascii_ASCIITabOutputStream --> java_org_herac_tuxguitar_io_ascii_ASCIIOutputStream : out

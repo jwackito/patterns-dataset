@@ -1,0 +1,16 @@
+classDiagram
+  class java_org_herac_tuxguitar_jack_singleton_JackClientInstanceProvider["JackClientInstanceProvider"] {
+    -context : TGContext
+    +JackClientInstanceProvider(context: TGContext)
+    -findSingletonPlugin() JackSingletonPlugin
+    +getJackClient() JackClient
+  }
+  class java_org_herac_tuxguitar_jack_singleton_JackSingletonPlugin["JackSingletonPlugin"] {
+    +MODULE_ID : String
+    -jackClient : JackClient
+    +JackSingletonPlugin()
+    +connect(context: TGContext)
+    +disconnect(context: TGContext)
+    +getJackClient() JackClient
+    +getModuleId() String
+  }

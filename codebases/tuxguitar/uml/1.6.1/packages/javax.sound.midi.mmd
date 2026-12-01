@@ -1,0 +1,266 @@
+classDiagram
+  class java_javax_sound_midi_ControllerEventListener["ControllerEventListener"] {
+    <<interface>>
+    +controlChange(event: ShortMessage)
+  }
+  class java_javax_sound_midi_Instrument["Instrument"] {
+    <<abstract>>
+    -patch : Patch
+    #Instrument(soundbank: Soundbank, patch: Patch, name: String, dataClass: Class<?>)
+    +getPatch() Patch
+  }
+  class java_javax_sound_midi_InvalidMidiDataException["InvalidMidiDataException"] {
+    +InvalidMidiDataException()
+    +InvalidMidiDataException(message: String)
+  }
+  class java_javax_sound_midi_MetaEventListener["MetaEventListener"] {
+    <<interface>>
+    +meta(meta: MetaMessage)
+  }
+  class java_javax_sound_midi_MetaMessage["MetaMessage"] {
+    +META : int
+    -dataLength : int
+    -mask : long
+    +MetaMessage()
+    #MetaMessage(data: byte[])
+    +MetaMessage(type: int, data: byte[], length: int)
+    +clone() Object
+    +getData() byte[]
+    +getType() int
+    -getVarIntLength(value: long) int
+    +setMessage(type: int, data: byte[], length: int)
+    -writeVarInt(data: byte[], off: int, value: long)
+  }
+  class java_javax_sound_midi_MidiChannel["MidiChannel"] {
+    <<interface>>
+    +allNotesOff()
+    +allSoundOff()
+    +controlChange(controller: int, value: int)
+    +getChannelPressure() int
+    +getController(controller: int) int
+    +getMono() boolean
+    +getMute() boolean
+    +getOmni() boolean
+    +getPitchBend() int
+    +getPolyPressure(noteNumber: int) int
+    +getProgram() int
+    +getSolo() boolean
+    +localControl(on: boolean) boolean
+    +noteOff(noteNumber: int)
+    +noteOff(noteNumber: int, velocity: int)
+    +noteOn(noteNumber: int, velocity: int)
+    +programChange(bank: int, program: int)
+    +programChange(program: int)
+    +resetAllControllers()
+    +setChannelPressure(pressure: int)
+    +setMono(on: boolean)
+    +setMute(mute: boolean)
+    +setOmni(on: boolean)
+    +setPitchBend(bend: int)
+    +setPolyPressure(noteNumber: int, pressure: int)
+    +setSolo(soloState: boolean)
+  }
+  class java_javax_sound_midi_MidiDevice["MidiDevice"] {
+    <<interface>>
+    +close()
+    +getDeviceInfo() Info
+    +getMaxReceivers() int
+    +getMaxTransmitters() int
+    +getMicrosecondPosition() long
+    +getReceiver() Receiver
+    ~getReceivers() List<Receiver>
+    +getTransmitter() Transmitter
+    ~getTransmitters() List<Transmitter>
+    +isOpen() boolean
+    +open()
+  }
+  class java_javax_sound_midi_MidiDevice_Info["MidiDevice.Info"] {
+    -description : String
+    -name : String
+    -vendor : String
+    -version : String
+    #Info(name: String, vendor: String, description: String, version: String)
+    +equals(obj: Object) boolean
+    +getDescription() String
+    +getName() String
+    +getVendor() String
+    +getVersion() String
+    +hashCode() int
+    +toString() String
+  }
+  class java_javax_sound_midi_MidiDeviceReceiver["MidiDeviceReceiver"] {
+    <<interface>>
+    +getMidiDevice() MidiDevice
+  }
+  class java_javax_sound_midi_MidiDeviceTransmitter["MidiDeviceTransmitter"] {
+    <<interface>>
+    +getMidiDevice() MidiDevice
+  }
+  class java_javax_sound_midi_MidiEvent["MidiEvent"] {
+    -message : MidiMessage
+    -tick : long
+    +MidiEvent(message: MidiMessage, tick: long)
+    +getMessage() MidiMessage
+    +getTick() long
+    +setTick(tick: long)
+  }
+  class java_javax_sound_midi_MidiFileFormat["MidiFileFormat"] {
+    +UNKNOWN_LENGTH : int
+    #byteLength : int
+    #divisionType : float
+    #microsecondLength : long
+    -properties : HashMap<String, Object>
+    #resolution : int
+    #type : int
+    +MidiFileFormat(type: int, divisionType: float, resolution: int, bytes: int, microseconds: long)
+    +MidiFileFormat(type: int, divisionType: float, resolution: int, bytes: int, microseconds: long, properties: Map<String, Object>)
+    +getByteLength() int
+    +getDivisionType() float
+    +getMicrosecondLength() long
+    +getProperty(key: String) Object
+    +getResolution() int
+    +getType() int
+    +properties() Map<String,Object>
+  }
+  class java_javax_sound_midi_MidiMessage["MidiMessage"] {
+    <<abstract>>
+    #data : byte[]
+    #length : int
+    #MidiMessage(data: byte[])
+    +clone() Object
+    +getLength() int
+    +getMessage() byte[]
+    +getStatus() int
+    #setMessage(data: byte[], length: int)
+  }
+  class java_javax_sound_midi_MidiSystem["MidiSystem"] {
+    -getProviders(providerClass: Class) List
+    +getSoundbank(file: File) Soundbank
+    +getSoundbank(stream: InputStream) Soundbank
+    +getSoundbank(url: URL) Soundbank
+    -getSoundbankReaders() List
+  }
+  class java_javax_sound_midi_MidiUnavailableException["MidiUnavailableException"] {
+    +MidiUnavailableException()
+    +MidiUnavailableException(message: String)
+  }
+  class java_javax_sound_midi_Patch["Patch"] {
+    -bank : int
+    -program : int
+    +Patch(bank: int, program: int)
+    +getBank() int
+    +getProgram() int
+  }
+  class java_javax_sound_midi_Receiver["Receiver"] {
+    <<interface>>
+    +close()
+    +send(message: MidiMessage, timeStamp: long)
+  }
+  class java_javax_sound_midi_ShortMessage["ShortMessage"] {
+    +ACTIVE_SENSING : int
+    +CHANNEL_PRESSURE : int
+    +CONTINUE : int
+    +CONTROL_CHANGE : int
+    +END_OF_EXCLUSIVE : int
+    +MIDI_TIME_CODE : int
+    +NOTE_OFF : int
+    +NOTE_ON : int
+    +PITCH_BEND : int
+    +POLY_PRESSURE : int
+    +PROGRAM_CHANGE : int
+    +SONG_POSITION_POINTER : int
+    +SONG_SELECT : int
+    +START : int
+    +STOP : int
+    +SYSTEM_RESET : int
+    +TIMING_CLOCK : int
+    +TUNE_REQUEST : int
+    +ShortMessage()
+    +ShortMessage(command: int, channel: int, data1: int, data2: int)
+    #ShortMessage(data: byte[])
+    +ShortMessage(status: int)
+    +ShortMessage(status: int, data1: int, data2: int)
+    +clone() Object
+    +getChannel() int
+    +getCommand() int
+    +getData1() int
+    +getData2() int
+    #getDataLength(status: int) int
+    +setMessage(command: int, channel: int, data1: int, data2: int)
+    +setMessage(status: int)
+    +setMessage(status: int, data1: int, data2: int)
+  }
+  class java_javax_sound_midi_Soundbank["Soundbank"] {
+    <<interface>>
+    +getDescription() String
+    +getInstrument(patch: Patch) Instrument
+    +getInstruments() Instrument[]
+    +getName() String
+    +getResources() SoundbankResource[]
+    +getVendor() String
+    +getVersion() String
+  }
+  class java_javax_sound_midi_SoundbankResource["SoundbankResource"] {
+    <<abstract>>
+    -dataClass : Class
+    -name : String
+    -soundBank : Soundbank
+    #SoundbankResource(soundBank: Soundbank, name: String, dataClass: Class<?>)
+    +getData() Object
+    +getDataClass() Class<?>
+    +getName() String
+    +getSoundbank() Soundbank
+  }
+  class java_javax_sound_midi_Synthesizer["Synthesizer"] {
+    <<interface>>
+    +getAvailableInstruments() Instrument[]
+    +getChannels() MidiChannel[]
+    +getDefaultSoundbank() Soundbank
+    +getLatency() long
+    +getLoadedInstruments() Instrument[]
+    +getMaxPolyphony() int
+    +getVoiceStatus() VoiceStatus[]
+    +isSoundbankSupported(soundbank: Soundbank) boolean
+    +loadAllInstruments(soundbank: Soundbank) boolean
+    +loadInstrument(instrument: Instrument) boolean
+    +loadInstruments(soundbank: Soundbank, patchList: Patch[]) boolean
+    +remapInstrument(from: Instrument, to: Instrument) boolean
+    +unloadAllInstruments(soundbank: Soundbank)
+    +unloadInstrument(instrument: Instrument)
+    +unloadInstruments(soundbank: Soundbank, patchList: Patch[])
+  }
+  class java_javax_sound_midi_SysexMessage["SysexMessage"] {
+    +SPECIAL_SYSTEM_EXCLUSIVE : int
+    +SYSTEM_EXCLUSIVE : int
+    +SysexMessage()
+    #SysexMessage(data: byte[])
+    +SysexMessage(data: byte[], length: int)
+    +SysexMessage(status: int, data: byte[], length: int)
+    +clone() Object
+    +getData() byte[]
+    +setMessage(data: byte[], length: int)
+    +setMessage(status: int, data: byte[], length: int)
+  }
+  class java_javax_sound_midi_Transmitter["Transmitter"] {
+    <<interface>>
+    +close()
+    +getReceiver() Receiver
+    +setReceiver(receiver: Receiver)
+  }
+  class java_javax_sound_midi_VoiceStatus["VoiceStatus"] {
+    +active : boolean
+    +bank : int
+    +channel : int
+    +note : int
+    +program : int
+    +volume : int
+  }
+  java_javax_sound_midi_Instrument --> java_javax_sound_midi_Patch : patch
+  java_javax_sound_midi_Instrument --|> java_javax_sound_midi_SoundbankResource
+  java_javax_sound_midi_MetaMessage --|> java_javax_sound_midi_MidiMessage
+  java_javax_sound_midi_MidiDeviceReceiver --|> java_javax_sound_midi_Receiver
+  java_javax_sound_midi_MidiEvent --> java_javax_sound_midi_MidiMessage : message
+  java_javax_sound_midi_ShortMessage --|> java_javax_sound_midi_MidiMessage
+  java_javax_sound_midi_SoundbankResource --> java_javax_sound_midi_Soundbank : soundBank
+  java_javax_sound_midi_Synthesizer --|> java_javax_sound_midi_MidiDevice
+  java_javax_sound_midi_SysexMessage --|> java_javax_sound_midi_MidiMessage

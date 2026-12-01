@@ -1,0 +1,20 @@
+classDiagram
+  class java_org_billthefarmer_mididriver_MidiDriver["MidiDriver"] {
+    -BUFFER_SIZE : int
+    -SAMPLE_RATE : int
+    -audioTrack : AudioTrack
+    -mutex : Object
+    -queuedEvents : List<byte[]>
+    -thread : Thread
+    +MidiDriver()
+    -config() int[]
+    -init() int
+    -processMidi()
+    +queueEvent(event: byte[])
+    -render(a: short) int
+    +run()
+    -shutdown() boolean
+    +start()
+    +stop()
+    -write(a: byte) boolean
+  }

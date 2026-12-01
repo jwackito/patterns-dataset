@@ -1,0 +1,97 @@
+classDiagram
+  class java_org_herac_tuxguitar_community_browser_TGBrowserAuthDialog["TGBrowserAuthDialog"] {
+    -context : TGContext
+    -onSuccess : Runnable
+    +TGBrowserAuthDialog(context: TGContext, onSuccess: Runnable)
+    +getContext() TGContext
+    +onFinish(dialog: UIWindow, runnable: Runnable)
+    +open()
+    +open(parent: UIWindow)
+  }
+  class java_org_herac_tuxguitar_community_browser_TGBrowserConnection["TGBrowserConnection"] {
+    -HTTP_STATUS_OK : String
+    -HTTP_STATUS_UNAUTHORIZED : String
+    -auth : TGCommunityAuth
+    -context : TGContext
+    +TGBrowserConnection(context: TGContext)
+    +fillElements(cb: TGBrowserCallBack<List<TGBrowserElement>>, element: TGBrowserElementImpl)
+  }
+  class java_org_herac_tuxguitar_community_browser_TGBrowserElementImpl["TGBrowserElementImpl"] {
+    -name : String
+    -parent : TGBrowserElementImpl
+    -properties : Map<String, String>
+    -url : String
+    +TGBrowserElementImpl(name: String)
+    +addProperty(key: String, value: String)
+    +getInputStream() InputStream
+    +getName() String
+    +getParent() TGBrowserElementImpl
+    +getProperties() Iterator<Map.Entry<String, String>>
+    +getProperty(key: String) String
+    +getUrl() String
+    +isFolder() boolean
+    +setParent(parent: TGBrowserElementImpl)
+    +setUrl(url: String)
+  }
+  class java_org_herac_tuxguitar_community_browser_TGBrowserFactoryImpl["TGBrowserFactoryImpl"] {
+    -context : TGContext
+    -data : TGBrowserSettings
+    +TGBrowserFactoryImpl(context: TGContext)
+    +createBrowser(handler: TGBrowserFactoryHandler, settings: TGBrowserSettings)
+    +createSettings(handler: TGBrowserFactorySettingsHandler)
+    +getName() String
+    +getType() String
+  }
+  class java_org_herac_tuxguitar_community_browser_TGBrowserImpl["TGBrowserImpl"] {
+    -connection : TGBrowserConnection
+    -element : TGBrowserElementImpl
+    +TGBrowserImpl(context: TGContext)
+    +cdElement(cb: TGBrowserCallBack<Object>, element: TGBrowserElement)
+    +cdRoot(cb: TGBrowserCallBack<Object>)
+    +cdUp(cb: TGBrowserCallBack<Object>)
+    +close(cb: TGBrowserCallBack<Object>)
+    +getInputStream(cb: TGBrowserCallBack<InputStream>, element: TGBrowserElement)
+    +listElements(cb: TGBrowserCallBack<List<TGBrowserElement>>)
+    +open(cb: TGBrowserCallBack<Object>)
+  }
+  class java_org_herac_tuxguitar_community_browser_TGBrowserPluginImpl["TGBrowserPluginImpl"] {
+    #getFactory(context: TGContext) TGBrowserFactory
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_community_browser_TGBrowserRequest["TGBrowserRequest"] {
+    -context : TGContext
+    -request : String
+    +TGBrowserRequest(context: TGContext, auth: TGCommunityAuth)
+    +TGBrowserRequest(context: TGContext, auth: TGCommunityAuth, element: TGBrowserElementImpl)
+    +getResponse() TGBrowserResponse
+    -initialize(auth: TGCommunityAuth, element: TGBrowserElementImpl)
+  }
+  class java_org_herac_tuxguitar_community_browser_TGBrowserResponse["TGBrowserResponse"] {
+    -ATTRIBUTE_CODE : String
+    -ATTRIBUTE_KEY : String
+    -ATTRIBUTE_NAME : String
+    -ATTRIBUTE_URL : String
+    -ATTRIBUTE_VALUE : String
+    -TAG_ELEMENT : String
+    -TAG_ELEMENTS : String
+    -TAG_PARAMETER : String
+    -TAG_PARAMETERS : String
+    -TAG_SONG : String
+    -TAG_STATUS : String
+    -document : Document
+    +TGBrowserResponse(stream: InputStream)
+    -getAttributeValue(node: NamedNodeMap, attribute: String) String
+    +getStatus() String
+    -getStatus(rootNode: Node) String
+    -initialize(stream: InputStream)
+    +loadElements(list: List<TGBrowserElement>)
+    -loadElements(list: List<TGBrowserElement>, rootNode: Node)
+  }
+  class java_org_herac_tuxguitar_community_browser_TGBrowserSettingsModel["TGBrowserSettingsModel"] {
+    +TGBrowserSettingsModel()
+    +getTitle() String
+    +toBrowserSettings() TGBrowserSettings
+  }
+  java_org_herac_tuxguitar_community_browser_TGBrowserElementImpl --> java_org_herac_tuxguitar_community_browser_TGBrowserElementImpl : parent
+  java_org_herac_tuxguitar_community_browser_TGBrowserImpl --> java_org_herac_tuxguitar_community_browser_TGBrowserConnection : connection
+  java_org_herac_tuxguitar_community_browser_TGBrowserImpl --> java_org_herac_tuxguitar_community_browser_TGBrowserElementImpl : element

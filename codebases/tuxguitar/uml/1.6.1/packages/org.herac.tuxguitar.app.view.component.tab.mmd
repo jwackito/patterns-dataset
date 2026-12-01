@@ -1,0 +1,201 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_component_tab_Caret["Caret"] {
+    -changes : boolean
+    -color1 : UIColor
+    -color2 : UIColor
+    -position : long
+    -restBeat : boolean
+    -selectedBeat : TGBeat
+    -selectedDuration : TGDuration
+    -selectedMeasure : TGMeasureImpl
+    -selectedNote : TGNote
+    -selectedString : TGString
+    -selectedTrack : TGTrackImpl
+    -selectedVoice : TGVoice
+    -string : int
+    -tablature : Tablature
+    -velocity : int
+    -voice : int
+    +Caret(tablature: Tablature)
+    +changeDuration(duration: TGDuration)
+    +dispose()
+    +disposeResource(resource: UIResource)
+    -findBeat(position: long, measure: TGMeasureImpl) TGBeat
+    -findMeasure(position: long, track: TGTrackImpl) TGMeasureImpl
+    -findTrack(number: int) TGTrackImpl
+    +getDuration() TGDuration
+    +getMeasure() TGMeasureImpl
+    +getPosition() long
+    +getSelectedBeat() TGBeatImpl
+    +getSelectedNote() TGNote
+    +getSelectedString() TGString
+    +getSelectedVoice() TGVoice
+    +getSong() TGSong
+    +getSongManager() TGSongManager
+    +getStringNumber() int
+    +getTrack() TGTrackImpl
+    +getVelocity() int
+    +getVoice() int
+    +goToTickPosition()
+    +hasChanges() boolean
+    +isRestBeatSelected() boolean
+    +moveDown()
+    +moveLeft()
+    +moveRight() boolean
+    +moveTo(selectedTrack: TGTrackImpl, selectedMeasure: TGMeasureImpl, selectedBeat: TGBeat, string: int)
+    +moveUp()
+    +paintCaret(layout: TGLayout, painter: UIPainter)
+    +restoreStateFrom(document: TGDocument)
+    -saveState()
+    +setChanges(changes: boolean)
+    +setColor1(cm: UIColorModel)
+    +setColor2(cm: UIColorModel)
+    +setPaintStyle(painter: UIPainter, expectedVoice: boolean)
+    +setSelectedDuration(selectedDuration: TGDuration)
+    +setStringNumber(number: int)
+    +setVelocity(velocity: int)
+    +setVoice(voice: int)
+    +update()
+    +update(trackNumber: int)
+    +update(trackNumber: int, position: long, string: int)
+    +update(trackNumber: int, position: long, string: int, velocity: int)
+    -updateBeat()
+    -updateDuration()
+    -updateNote()
+    -updatePosition()
+    -updateString()
+    -updateVoice()
+  }
+  class java_org_herac_tuxguitar_app_view_component_tab_Selector["Selector"] {
+    -active : boolean
+    -end : TGBeat
+    -initial : TGBeat
+    -start : TGBeat
+    -tablature : Tablature
+    +Selector(tablature: Tablature)
+    +clearSelection()
+    +getBeatRange() TGBeatRange
+    +getEndBeat() TGBeat
+    +getInitialBeat() TGBeat
+    +getNoteRange(voices: Collection<Integer>) TGNoteRange
+    +getStartBeat() TGBeat
+    -initialIsEarlierInTheSameMeasure(beat: TGBeat) boolean
+    +initializeSelection(beat: TGBeat)
+    +isActive() boolean
+    +paintSelectedArea(viewLayout: TGLayout, painter: UIPainter)
+    +restoreStateFrom(document: TGDocument)
+    -saveState()
+    +updateSelection(beat: TGBeat)
+  }
+  class java_org_herac_tuxguitar_app_view_component_tab_TGControl["TGControl"] {
+    -SCROLL_INCREMENT : int
+    -canvas : UICanvas
+    -container : UIScrollBarPanel
+    -context : TGContext
+    -hScroll : UIScrollBar
+    -height : int
+    #lastHScrollTime : long
+    #lastVScrollTime : long
+    -painting : boolean
+    -resetScroll : boolean
+    -scrollX : int
+    -scrollY : int
+    -tablature : Tablature
+    -vScroll : UIScrollBar
+    -width : int
+    +TGControl(context: TGContext, parent: UIContainer)
+    +checkScroll()
+    +computeScrollValue(scrollPos: int, mPos: int, mSize: int, mMargin: int, areaSize: int, fullSize: int, playMode: boolean) Integer
+    +createRectangle(rectangle: UIRectangle) UIRectangle
+    +getCanvas() UICanvas
+    +getContainer() UIContainer
+    +getContext() TGContext
+    +getTablature() Tablature
+    +initialize(parent: UIContainer)
+    +isDisposed() boolean
+    +isPainting() boolean
+    +moveScrollTo(measure: TGMeasureImpl)
+    +moveScrollTo(measure: TGMeasureImpl, area: UIRectangle)
+    +paintTablature(painter: UIPainter)
+    -paintTablaturePlayMode(painter: UIPainter)
+    +redraw()
+    +redrawPlayingMode()
+    +resetScroll()
+    +setFocus()
+    +setPainting(painting: boolean)
+    +updateScroll()
+  }
+  class java_org_herac_tuxguitar_app_view_component_tab_TGControlPaintListener["TGControlPaintListener"] {
+    -control : TGControl
+    +TGControlPaintListener(tablature: TGControl)
+    +getPaintableControl() UICanvas
+    +paintControl(painter: UIPainter)
+  }
+  class java_org_herac_tuxguitar_app_view_component_tab_Tablature["Tablature"] {
+    +DEFAULT_SCALE : Float
+    -caret : Caret
+    -context : TGContext
+    -disposeUnregisteredResources : TGSyncProcess
+    -documentManager : TGDocumentManager
+    -editorKit : EditorKit
+    -resourceBuffer : TGResourceBuffer
+    -resourceFactory : UIResourceFactory
+    -scale : Float
+    -selector : Selector
+    -viewLayout : TGLayout
+    +Tablature(context: TGContext, documentManager: TGDocumentManager)
+    +createSyncProcesses()
+    +dispose()
+    +getCaret() Caret
+    +getContext() TGContext
+    +getCurrentBeatRange() TGBeatRange
+    +getCurrentNoteRange() TGNoteRange
+    +getEditorKit() EditorKit
+    +getResourceBuffer() TGResourceBuffer
+    +getResourceFactory() UIResourceFactory
+    +getScale() Float
+    +getSelector() Selector
+    +getSong() TGSong
+    +getSongManager() TGSongManager
+    +getStyles() TGLayoutStyles
+    +getTrackSelection() int
+    +getViewLayout() TGLayout
+    +isLoopEHeader(measureHeader: TGMeasureHeader) boolean
+    +isLoopSHeader(measureHeader: TGMeasureHeader) boolean
+    +isRunning(beat: TGBeat) boolean
+    +isRunning(measure: TGMeasure) boolean
+    +loadCaretStyles()
+    -loadViewLayout(style: int, mode: int)
+    +paintTablature(painter: UIPainter, area: UIRectangle, fromX: float, fromY: float)
+    +reloadStyles()
+    +reloadViewLayout()
+    +resetCaret()
+    +restoreStateFrom(document: TGDocument)
+    +scale(scale: Float)
+    +setViewLayout(viewLayout: TGLayout)
+    +updateMeasures(numbers: List<Integer>)
+    +updateTablature()
+  }
+  class java_org_herac_tuxguitar_app_view_component_tab_TablatureEditor["TablatureEditor"] {
+    -context : TGContext
+    -tablature : Tablature
+    +TablatureEditor(context: TGContext)
+    +getInstance(context: TGContext) TablatureEditor
+    +getTablature() Tablature
+    -initListener()
+    -initMenu()
+    +initialize()
+    +processEvent(event: TGEvent)
+    +processUpdateEvent(event: TGEvent)
+    +reloadConfig()
+  }
+  class java_org_herac_tuxguitar_app_view_component_tab_TablatureStyles["TablatureStyles"] {
+    +TablatureStyles(config: TGConfigManager)
+  }
+  java_org_herac_tuxguitar_app_view_component_tab_Caret --> java_org_herac_tuxguitar_app_view_component_tab_Tablature : tablature
+  java_org_herac_tuxguitar_app_view_component_tab_Selector --> java_org_herac_tuxguitar_app_view_component_tab_Tablature : tablature
+  java_org_herac_tuxguitar_app_view_component_tab_TGControl --> java_org_herac_tuxguitar_app_view_component_tab_Tablature : tablature
+  java_org_herac_tuxguitar_app_view_component_tab_TGControlPaintListener --> java_org_herac_tuxguitar_app_view_component_tab_TGControl : control
+  java_org_herac_tuxguitar_app_view_component_tab_Tablature --> java_org_herac_tuxguitar_app_view_component_tab_Caret : caret
+  java_org_herac_tuxguitar_app_view_component_tab_Tablature --> java_org_herac_tuxguitar_app_view_component_tab_Selector : selector
+  java_org_herac_tuxguitar_app_view_component_tab_TablatureEditor --> java_org_herac_tuxguitar_app_view_component_tab_Tablature : tablature

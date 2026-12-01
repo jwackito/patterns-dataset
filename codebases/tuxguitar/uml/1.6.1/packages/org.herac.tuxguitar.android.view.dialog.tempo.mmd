@@ -1,0 +1,17 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_tempo_TGTempoDialog["TGTempoDialog"] {
+    +TGTempoDialog()
+    +changeTempo()
+    +createTempoValues() Integer[]
+    +getHeader() TGMeasureHeader
+    +getSong() TGSong
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +parseApplyTo() Integer
+    +parseTempoValue() int
+    +updateRadio(button: RadioButton, value: Integer, selection: Integer)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_tempo_TGTempoDialogController["TGTempoDialogController"] {
+    +createNewInstance() TGTempoDialog
+  }

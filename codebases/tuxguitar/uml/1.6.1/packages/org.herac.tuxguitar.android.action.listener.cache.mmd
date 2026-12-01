@@ -1,0 +1,48 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_action_listener_cache_TGUpdateBuffer["TGUpdateBuffer"] {
+    -UPDATE_CACHE : Integer
+    -UPDATE_ITEMS : Integer
+    -context : TGContext
+    -updateCache : Integer
+    -updateMeasures : List<Integer>
+    -updateRunnables : List<Runnable>
+    -updateSong : Boolean
+    -updateSongLoaded : Boolean
+    -updateSongSaved : Boolean
+    +TGUpdateBuffer(context: TGContext)
+    +apply(srcContext: TGAbstractContext)
+    +applyUpdateCache(sourceContext: TGAbstractContext)
+    +applyUpdateLoadedSong(sourceContext: TGAbstractContext)
+    +applyUpdateMeasures(sourceContext: TGAbstractContext)
+    +applyUpdateRunnables()
+    +applyUpdateSavedSong(sourceContext: TGAbstractContext)
+    +applyUpdateSong(sourceContext: TGAbstractContext)
+    +clear()
+    +doPostUpdate(runnable: Runnable)
+    +requestUpdateCache(updateItems: Boolean)
+    +requestUpdateLoadedSong()
+    +requestUpdateMeasure(number: Integer)
+    +requestUpdateSavedSong()
+    +requestUpdateSong()
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_TGUpdateController["TGUpdateController"] {
+    <<interface>>
+    ~update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_TGUpdateListener["TGUpdateListener"] {
+    -buffer : TGUpdateBuffer
+    -controllers : TGActionMap<TGUpdateController>
+    -level : Integer
+    -manager : TGActionAdapterManager
+    +TGUpdateListener(manager: TGActionAdapterManager)
+    +getBuffer() TGUpdateBuffer
+    +getControllers() TGActionMap<TGUpdateController>
+    +processError()
+    +processEvent(event: TGEvent)
+    +processPostExecution(event: TGEvent)
+    +processPreExecution()
+    +processUpdate(actionId: String, actionContext: TGActionContext)
+    +processUpdate(event: TGEvent)
+  }
+  java_org_herac_tuxguitar_android_action_listener_cache_TGUpdateListener --> java_org_herac_tuxguitar_android_action_listener_cache_TGUpdateBuffer : buffer
+  java_org_herac_tuxguitar_android_action_listener_cache_TGUpdateListener --> java_org_herac_tuxguitar_android_action_listener_cache_TGUpdateController : controllers

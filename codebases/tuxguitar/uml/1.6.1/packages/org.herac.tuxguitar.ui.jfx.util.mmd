@@ -1,0 +1,9 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_jfx_util_JFXSyncProcess["JFXSyncProcess"] {
+    -pending : boolean
+    -runnable : Runnable
+    +JFXSyncProcess(runnable: Runnable)
+    +process()
+    -processLater()
+    -processRunnable()
+  }

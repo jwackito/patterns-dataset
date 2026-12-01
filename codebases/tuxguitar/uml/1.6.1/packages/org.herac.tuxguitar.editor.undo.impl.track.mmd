@@ -1,0 +1,198 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableAddTrack["TGUndoableAddTrack"] {
+    -doAction : int
+    -redoableTrack : TGTrack
+    -TGUndoableAddTrack(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +endUndo(track: TGTrack) TGUndoableAddTrack
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext) TGUndoableAddTrack
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableAddTrackController["TGUndoableAddTrackController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableCloneTrack["TGUndoableCloneTrack"] {
+    -doAction : int
+    -trackNumber : int
+    -TGUndoableCloneTrack(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +endUndo() TGUndoableCloneTrack
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext, track: TGTrack) TGUndoableCloneTrack
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableCloneTrackController["TGUndoableCloneTrackController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableMoveTrackDown["TGUndoableMoveTrackDown"] {
+    -doAction : int
+    -trackNumber : int
+    -TGUndoableMoveTrackDown(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +endUndo(track: TGTrack) TGUndoableMoveTrackDown
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext) TGUndoableMoveTrackDown
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableMoveTrackDownController["TGUndoableMoveTrackDownController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableMoveTrackUp["TGUndoableMoveTrackUp"] {
+    -doAction : int
+    -trackNumber : int
+    -TGUndoableMoveTrackUp(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +endUndo(track: TGTrack) TGUndoableMoveTrackUp
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext) TGUndoableMoveTrackUp
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableMoveTrackUpController["TGUndoableMoveTrackUpController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableRemoveTrack["TGUndoableRemoveTrack"] {
+    -doAction : int
+    -undoableTrack : TGTrack
+    -TGUndoableRemoveTrack(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +endUndo() TGUndoableRemoveTrack
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext, track: TGTrack) TGUndoableRemoveTrack
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableRemoveTrackController["TGUndoableRemoveTrackController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackBase["TGUndoableTrackBase"] {
+    <<abstract>>
+    #TGUndoableTrackBase(context: TGContext)
+    +addTrack(context: TGActionContext, song: TGSong, track: TGTrack)
+    +cloneTrack(context: TGActionContext, song: TGSong, track: TGTrack)
+    +copyTrackFrom(context: TGActionContext, song: TGSong, track: TGTrack, from: TGTrack)
+    +moveTrackDown(context: TGActionContext, song: TGSong, track: TGTrack)
+    +moveTrackUp(context: TGActionContext, song: TGSong, track: TGTrack)
+    +removeTrack(context: TGActionContext, song: TGSong, track: TGTrack)
+    +setTrackChannel(context: TGActionContext, track: TGTrack, channel: TGChannel)
+    +setTrackInfo(context: TGActionContext, track: TGTrack, name: String, offset: Integer, color: TGColor)
+    +setTrackLyrics(context: TGActionContext, track: TGTrack, lyrics: TGLyric)
+    +setTrackMute(context: TGActionContext, track: TGTrack, mute: Boolean)
+    +setTrackSolo(context: TGActionContext, track: TGTrack, solo: Boolean)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackGeneric["TGUndoableTrackGeneric"] {
+    -doAction : int
+    -redoTrack : TGTrack
+    -undoTrack : TGTrack
+    -TGUndoableTrackGeneric(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +endUndo(track: TGTrack) TGUndoableTrackGeneric
+    +getTrack(number: int) TGTrack
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext, track: TGTrack) TGUndoableTrackGeneric
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackGenericController["TGUndoableTrackGenericController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackInfo["TGUndoableTrackInfo"] {
+    -doAction : int
+    -redoColor : TGColor
+    -redoName : String
+    -redoOffset : int
+    -trackNumber : int
+    -undoColor : TGColor
+    -undoName : String
+    -undoOffset : int
+    -TGUndoableTrackInfo(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +endUndo(track: TGTrack) TGUndoableTrackInfo
+    +getTrack(number: int) TGTrack
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext, track: TGTrack) TGUndoableTrackInfo
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackInfoController["TGUndoableTrackInfoController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackInstrument["TGUndoableTrackInstrument"] {
+    -doAction : int
+    -redoChannelId : int
+    -trackNumber : int
+    -undoChannelId : int
+    -TGUndoableTrackInstrument(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +endUndo(track: TGTrack) TGUndoableTrackInstrument
+    +getChannel(channelId: int) TGChannel
+    +getTrack(number: int) TGTrack
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext, track: TGTrack) TGUndoableTrackInstrument
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackInstrumentController["TGUndoableTrackInstrumentController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackLyrics["TGUndoableTrackLyrics"] {
+    -doAction : int
+    -redoLyric : TGLyric
+    -trackNumber : int
+    -undoLyric : TGLyric
+    -TGUndoableTrackLyrics(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +endUndo(track: TGTrack) TGUndoableTrackLyrics
+    +getChannel(channelId: int) TGChannel
+    +getTrack(number: int) TGTrack
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext, track: TGTrack) TGUndoableTrackLyrics
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackLyricsController["TGUndoableTrackLyricsController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackSoloMute["TGUndoableTrackSoloMute"] {
+    -doAction : int
+    -redoMute : boolean
+    -redoSolo : boolean
+    -track : int
+    -undoMute : boolean
+    -undoSolo : boolean
+    -TGUndoableTrackSoloMute(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +endUndo(track: TGTrack) TGUndoableTrackSoloMute
+    +getTrack(number: int) TGTrack
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext, track: TGTrack) TGUndoableTrackSoloMute
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackSoloMuteController["TGUndoableTrackSoloMuteController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableAddTrack --|> java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackBase
+  java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableCloneTrack --|> java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackBase
+  java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableMoveTrackDown --|> java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackBase
+  java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableMoveTrackUp --|> java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackBase
+  java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableRemoveTrack --|> java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackBase
+  java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackGeneric --|> java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackBase
+  java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackInfo --|> java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackBase
+  java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackInstrument --|> java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackBase
+  java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackLyrics --|> java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackBase
+  java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackSoloMute --|> java_org_herac_tuxguitar_editor_undo_impl_track_TGUndoableTrackBase

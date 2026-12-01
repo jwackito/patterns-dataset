@@ -1,0 +1,44 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_action_listener_gui_TGActionProcessingListener["TGActionProcessingListener"] {
+    -ERROR_EVENTS : String[]
+    -POST_EXEC_EVENTS : String[]
+    -PRE_EXEC_EVENTS : String[]
+    -controller : TGActionProcessingController
+    -level : Integer
+    +TGActionProcessingListener(context: TGContext, activity: TGActivity)
+    +decreaseLevel()
+    +finish()
+    +increaseLevel()
+    +isEventType(event: TGEvent, eventTypes: String[]) boolean
+    +isFinishAction(event: TGEvent) boolean
+    +processEvent(event: TGEvent)
+    +processEvent(processing: boolean)
+    +resetLevel()
+  }
+  class java_org_herac_tuxguitar_android_action_listener_gui_TGExitConfirmInterceptor["TGExitConfirmInterceptor"] {
+    -EXIT_ACTION_CONFIRMED : String
+    -activity : TGActivity
+    -context : TGContext
+    +TGExitConfirmInterceptor(context: TGContext, activity: TGActivity)
+    +createConfirmedActionRunnable(actionId: String, context: TGActionContext) Runnable
+    +createThreadRunnable(target: Runnable) Runnable
+    +executeConfirmedAction(actionId: String, context: TGActionContext)
+    +intercept(id: String, context: TGActionContext) boolean
+    -isActionConfirmed(context: TGActionContext) boolean
+    +isExitAction(id: String) boolean
+    +processConfirmation(id: String, context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_gui_TGHideSoftInputListener["TGHideSoftInputListener"] {
+    +ATTRIBUTE_BY_PASS : String
+    +ATTRIBUTE_DONE : String
+    -activity : TGActivity
+    -context : TGContext
+    +TGHideSoftInputListener(context: TGContext, activity: TGActivity)
+    +checkForHideSoftInputFromWindow(event: TGEvent)
+    +getActionContext(event: TGEvent) TGActionContext
+    +hideSoftInputFromWindow()
+    +hideSoftInputFromWindowInUiThread()
+    +isByPassInContext(context: TGActionContext) boolean
+    +isByPassInContext(event: TGEvent) boolean
+    +processEvent(event: TGEvent)
+  }

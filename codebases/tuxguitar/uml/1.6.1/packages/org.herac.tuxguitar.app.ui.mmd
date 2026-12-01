@@ -1,0 +1,16 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_ui_TGApplication["TGApplication"] {
+    +NAME : String
+    -appearance : UIAppearance
+    -application : UIApplication
+    -context : TGContext
+    -factory : UIFactory
+    +TGApplication(context: TGContext)
+    +dispose()
+    +getAppearance() UIAppearance
+    +getApplication() UIApplication
+    +getFactory() UIFactory
+    +getInstance(context: TGContext) TGApplication
+    +isDisposed() boolean
+    -lookupApplication() UIApplicationFactory
+  }

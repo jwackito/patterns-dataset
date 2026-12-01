@@ -1,0 +1,43 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_ptb_helper_TrackHelper["TrackHelper"] {
+    -infoHelper : TrackInfoHelper
+    -startHelper : TrackStartHelper
+    +TrackHelper()
+    +getInfoHelper() TrackInfoHelper
+    +getStartHelper() TrackStartHelper
+    +reset(defaultInfo: PTTrackInfo)
+  }
+  class java_org_herac_tuxguitar_io_ptb_helper_TrackInfoHelper["TrackInfoHelper"] {
+    -defaultInfo : PTTrackInfo
+    -staffTracks : List<TGTrack>
+    +TrackInfoHelper()
+    +addStaffTrack(track: TGTrack)
+    +countStaffTracks() int
+    +getDefaultInfo() PTTrackInfo
+    +getStaffTrack(staff: int) TGTrack
+    +removeStaffTrack(staff: int)
+    +reset(defaultInfo: PTTrackInfo)
+  }
+  class java_org_herac_tuxguitar_io_ptb_helper_TrackStartHelper["TrackStartHelper"] {
+    -barLength : long
+    -barStart : long
+    -measureEmpty : boolean
+    -measureRest : boolean
+    -section : int
+    -voices : long[][]
+    +TrackStartHelper()
+    +checkBeat(rest: boolean)
+    +fixValue(value: long) long
+    +getBarLength() long
+    +getBarStart() long
+    +getMaxStart() long
+    +getSection() int
+    +getVoiceStart(staff: int, voice: int) long
+    +init(section: int, staffs: int)
+    +initVoices(start: long)
+    +setBarLength(barLength: long)
+    +setBarStart(barStart: long)
+    +setVoiceStart(staff: int, voice: int, start: long)
+  }
+  java_org_herac_tuxguitar_io_ptb_helper_TrackHelper --> java_org_herac_tuxguitar_io_ptb_helper_TrackInfoHelper : infoHelper
+  java_org_herac_tuxguitar_io_ptb_helper_TrackHelper --> java_org_herac_tuxguitar_io_ptb_helper_TrackStartHelper : startHelper

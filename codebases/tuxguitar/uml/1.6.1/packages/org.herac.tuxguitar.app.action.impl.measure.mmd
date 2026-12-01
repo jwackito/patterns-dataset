@@ -1,0 +1,62 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_action_impl_measure_GoNextMeasureAction["GoNextMeasureAction"] {
+    +NAME : String
+    +GoNextMeasureAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_measure_GoPreviousMeasureAction["GoPreviousMeasureAction"] {
+    +NAME : String
+    +GoPreviousMeasureAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_measure_SelectMeasureAction["SelectMeasureAction"] {
+    +NAME : String
+    +SelectMeasureAction(context: TGContext)
+    +findSelectedMeasure(track: TGTrackImpl, x: float, y: float) TGMeasureImpl
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_measure_TGGoFirstMeasureAction["TGGoFirstMeasureAction"] {
+    +NAME : String
+    +TGGoFirstMeasureAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_measure_TGGoLastMeasureAction["TGGoLastMeasureAction"] {
+    +NAME : String
+    +TGGoLastMeasureAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_measure_TGGoNextMeasureAction["TGGoNextMeasureAction"] {
+    +NAME : String
+    +TGGoNextMeasureAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_measure_TGGoPreviousMeasureAction["TGGoPreviousMeasureAction"] {
+    +NAME : String
+    +TGGoPreviousMeasureAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_measure_TGOpenMeasureAddDialogAction["TGOpenMeasureAddDialogAction"] {
+    +NAME : String
+    +TGOpenMeasureAddDialogAction(context: TGContext)
+    #processAction(tgActionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_measure_TGOpenMeasureCleanDialogAction["TGOpenMeasureCleanDialogAction"] {
+    +NAME : String
+    +TGOpenMeasureCleanDialogAction(context: TGContext)
+    #processAction(tgActionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_measure_TGOpenMeasureCopyDialogAction["TGOpenMeasureCopyDialogAction"] {
+    +NAME : String
+    +TGOpenMeasureCopyDialogAction(context: TGContext)
+    #processAction(tgActionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_measure_TGOpenMeasurePasteDialogAction["TGOpenMeasurePasteDialogAction"] {
+    +NAME : String
+    +TGOpenMeasurePasteDialogAction(context: TGContext)
+    #processAction(tgActionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_measure_TGOpenMeasureRemoveDialogAction["TGOpenMeasureRemoveDialogAction"] {
+    +NAME : String
+    +TGOpenMeasureRemoveDialogAction(context: TGContext)
+    #processAction(tgActionContext: TGActionContext)
+  }
