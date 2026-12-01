@@ -1,0 +1,128 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_browser_main_TGBrowserBar["TGBrowserBar"] {
+    <<abstract>>
+    -browser : TGBrowserDialog
+    +TGBrowserBar(browser: TGBrowserDialog)
+    #addCollection(factory: TGBrowserFactory, data: TGBrowserSettings) TGBrowserCollection
+    #addCollection(factory: TGBrowserFactory, data: TGBrowserSettings, reload: boolean) TGBrowserCollection
+    #closeCollection()
+    #getBrowser() TGBrowserDialog
+    +loadProperties()
+    #newCollection(type: String)
+    #openCollection(collection: TGBrowserCollection)
+    +processEvent(event: TGEvent)
+    #removeCollection(collection: TGBrowserCollection)
+    +updateCollections(selection: TGBrowserCollection)
+    +updateItems()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_browser_main_TGBrowserDialog["TGBrowserDialog"] {
+    -SHELL_HEIGHT : int
+    -SHELL_WIDTH : int
+    -collection : TGBrowserCollection
+    -connection : TGBrowserConnection
+    -context : TGContext
+    -cursorController : TGCursorController
+    -dialog : UIWindow
+    -elements : List<TGBrowserElement>
+    -menu : TGBrowserMenuBar
+    -table : UITable<TGBrowserElement>
+    -toolBar : TGBrowserToolBar
+    +TGBrowserDialog(context: TGContext)
+    +addElements(elements: List<TGBrowserElement>)
+    +cdElement(element: TGBrowserElement)
+    +cdRoot()
+    +cdUp()
+    +closeCollection()
+    +closeCollection(force: boolean)
+    +createElementURI(element: TGBrowserElement) URI
+    +createLayout()
+    +dispose()
+    +exit()
+    +getCollection() TGBrowserCollection
+    +getConnection() TGBrowserConnection
+    +getContext() TGContext
+    +getInstance(context: TGContext) TGBrowserDialog
+    +getUIFactory() UIFactory
+    +getWindow() UIWindow
+    +initTable(parent: UIContainer)
+    +isDisposed() boolean
+    +listElements()
+    +loadCursor(cursor: UICursor)
+    +loadIcons()
+    +loadProperties()
+    +notifyAdded()
+    +notifyElements(elements: List<TGBrowserElement>)
+    +notifyError(throwable: Throwable)
+    +notifyLockStatusChanged()
+    +notifyRemoved()
+    +onCd()
+    +onCloseCollection()
+    +onOpenCollection()
+    +onOpenStream(stream: InputStream, element: TGBrowserElement)
+    +openCollection()
+    +openElement()
+    +openStream(element: TGBrowserElement)
+    +processEvent(event: TGEvent)
+    +reload()
+    +removeCollection(collection: TGBrowserCollection)
+    +removeElements()
+    +setCollection(collection: TGBrowserCollection)
+    +show()
+    +updateBars()
+    +updateBarsLater()
+    +updateCollections(selection: TGBrowserCollection)
+    +updateTable()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_browser_main_TGBrowserDialog_TGAbstractBrowserCallBack["TGBrowserDialog.TGAbstractBrowserCallBack"] {
+    <<abstract>>
+    +handleError(throwable: Throwable)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_browser_main_TGBrowserDialogController["TGBrowserDialogController"] {
+    +toggleView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_browser_main_TGBrowserMenuBar["TGBrowserMenuBar"] {
+    -back : UIMenuActionItem
+    -close : UIMenuActionItem
+    -exit : UIMenuActionItem
+    -menu : UIMenuBar
+    -menuCollectionItem : UIMenuSubMenuItem
+    -menuFileItem : UIMenuSubMenuItem
+    -menuGoItem : UIMenuSubMenuItem
+    -newItem : UIMenuSubMenuItem
+    -open : UIMenuActionItem
+    -openItem : UIMenuSubMenuItem
+    -refresh : UIMenuActionItem
+    -removeItem : UIMenuSubMenuItem
+    -root : UIMenuActionItem
+    +TGBrowserMenuBar(browser: TGBrowserDialog)
+    +createMenuBar(window: UIWindow)
+    +loadProperties()
+    +reload(window: UIWindow)
+    +updateCollections(selection: TGBrowserCollection)
+    +updateItems()
+    +updateTypes()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_browser_main_TGBrowserToolBar["TGBrowserToolBar"] {
+    -back : UIToolActionItem
+    -collections : UIDropDownSelect<TGBrowserCollection>
+    -collectionsItem : UIToolCustomItem
+    -currentCollection : TGBrowserCollection
+    -newBrowser : UIToolMenuItem
+    -refresh : UIToolActionItem
+    -root : UIToolActionItem
+    -toolBar : UIToolBar
+    +TGBrowserToolBar(browser: TGBrowserDialog)
+    +createToolBar(parent: UIContainer)
+    -dispose()
+    +getControl() UIToolBar
+    +loadProperties()
+    +reload()
+    +updateCollection()
+    +updateCollections(selection: TGBrowserCollection)
+    +updateItems()
+  }
+  java_org_herac_tuxguitar_app_view_dialog_browser_main_TGBrowserBar --> java_org_herac_tuxguitar_app_view_dialog_browser_main_TGBrowserDialog : browser
+  java_org_herac_tuxguitar_app_view_dialog_browser_main_TGBrowserDialog --> java_org_herac_tuxguitar_app_view_dialog_browser_main_TGBrowserMenuBar : menu
+  java_org_herac_tuxguitar_app_view_dialog_browser_main_TGBrowserDialog --> java_org_herac_tuxguitar_app_view_dialog_browser_main_TGBrowserToolBar : toolBar
+  java_org_herac_tuxguitar_app_view_dialog_browser_main_TGBrowserMenuBar --|> java_org_herac_tuxguitar_app_view_dialog_browser_main_TGBrowserBar
+  java_org_herac_tuxguitar_app_view_dialog_browser_main_TGBrowserToolBar --|> java_org_herac_tuxguitar_app_view_dialog_browser_main_TGBrowserBar

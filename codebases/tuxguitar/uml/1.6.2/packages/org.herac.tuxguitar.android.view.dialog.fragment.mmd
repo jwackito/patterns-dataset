@@ -1,0 +1,42 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_fragment_TGDialogFragment["TGDialogFragment"] {
+    <<abstract>>
+    +TGDialogFragment()
+    +destroyDialogContext()
+    +findActivity() TGActivity
+    +findContext() TGContext
+    +getAttribute(key: String) T
+    +getDialogContext() TGDialogContext
+    +getDialogContextKey() String
+    +onCreateDialog() Dialog
+    +onCreateDialog(savedInstanceState: Bundle) Dialog
+    +onDestroy()
+    +show(manager: FragmentManager, tag: String)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_fragment_TGDialogFragmentController["TGDialogFragmentController"] {
+    <<abstract>>
+    +createNewInstance() T
+    +showDialog(activity: TGActivity, context: TGDialogContext)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_fragment_TGModalFragment["TGModalFragment"] {
+    <<abstract>>
+    +TGModalFragment(layout: int)
+    +close()
+    +destroyDialogContext()
+    +getAttribute(key: String) T
+    +getDialogContext() TGDialogContext
+    +getDialogContextKey() String
+    +onDestroy()
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_fragment_TGModalFragmentController["TGModalFragmentController"] {
+    <<abstract>>
+    +showDialog(activity: TGActivity, dialogContext: TGDialogContext)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_fragment_TGModalFragmentController_TGModalFragmentControllerWrapper["TGModalFragmentController.TGModalFragmentControllerWrapper"] {
+    -context : TGContext
+    -dialogContext : TGDialogContext
+    -target : TGModalFragmentController<E>
+    +TGModalFragmentControllerWrapper(target: TGModalFragmentController<E>, context: TGContext, dialogContext: TGDialogContext)
+    +getFragment() E
+  }
+  java_org_herac_tuxguitar_android_view_dialog_fragment_TGModalFragmentController_TGModalFragmentControllerWrapper --> java_org_herac_tuxguitar_android_view_dialog_fragment_TGModalFragmentController : target

@@ -1,0 +1,37 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_template_TGTemplate["TGTemplate"] {
+    -isUserTemplate : boolean
+    -name : String
+    -resource : String
+    +TGTemplate()
+    +getName() String
+    +getResource() String
+    +isUserTemplate() boolean
+    +setName(name: String)
+    +setResource(resource: String)
+    +setUserTemplate()
+  }
+  class java_org_herac_tuxguitar_editor_template_TGTemplateManager["TGTemplateManager"] {
+    -TEMPLATES_CONFIG_PATH : String
+    -TEMPLATES_PREFIX : String
+    -TEMPLATE_DEFAULT_RESOURCE : String
+    -TEMPLATE_EXTENSION : String
+    -context : TGContext
+    -templates : List<TGTemplate>
+    +TGTemplateManager(context: TGContext)
+    +countTemplates() int
+    +getDefaultTemplateAsSong() TGSong
+    +getInstance(context: TGContext) TGTemplateManager
+    +getTemplateAsSong(tgTemplate: TGTemplate) TGSong
+    +getTemplates() Iterator<TGTemplate>
+    +loadTemplates()
+  }
+  class java_org_herac_tuxguitar_editor_template_TGTemplateReader["TGTemplateReader"] {
+    -ATTRIBUTE_NAME : String
+    -ATTRIBUTE_RESOURCE : String
+    -TAG_TEMPLATE : String
+    -createDocument(stream: InputStream) Document
+    -loadTemplates(templates: List<TGTemplate>, node: Node)
+    +loadTemplates(templates: List<TGTemplate>, stream: InputStream)
+  }
+  java_org_herac_tuxguitar_editor_template_TGTemplateManager --> java_org_herac_tuxguitar_editor_template_TGTemplate : templates

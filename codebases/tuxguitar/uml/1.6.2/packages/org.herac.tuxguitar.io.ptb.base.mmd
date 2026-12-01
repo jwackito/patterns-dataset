@@ -1,0 +1,301 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_ptb_base_PTBar["PTBar"] {
+    -denominator : int
+    -numerator : int
+    -repeatClose : int
+    -repeatStart : boolean
+    +PTBar()
+    +getClone() PTComponent
+    +getDenominator() int
+    +getNumerator() int
+    +getRepeatClose() int
+    +isRepeatStart() boolean
+    +setDenominator(denominator: int)
+    +setNumerator(numerator: int)
+    +setRepeatClose(repeatClose: int)
+    +setRepeatStart(repeatStart: boolean)
+  }
+  class java_org_herac_tuxguitar_io_ptb_base_PTBeat["PTBeat"] {
+    -arpeggioDown : boolean
+    -arpeggioUp : boolean
+    -dotted : boolean
+    -doubleDotted : boolean
+    -duration : int
+    -enters : int
+    -grace : boolean
+    -multiBarRest : int
+    -notes : List<PTNote>
+    -staff : int
+    -times : int
+    -vibrato : boolean
+    -voice : int
+    +PTBeat(staff: int, voice: int)
+    +addNote(note: PTNote)
+    +getClone() PTComponent
+    +getDuration() int
+    +getEnters() int
+    +getMultiBarRest() int
+    +getNotes() List<PTNote>
+    +getStaff() int
+    +getTimes() int
+    +getVoice() int
+    +isArpeggioDown() boolean
+    +isArpeggioUp() boolean
+    +isDotted() boolean
+    +isDoubleDotted() boolean
+    +isGrace() boolean
+    +isVibrato() boolean
+    +setArpeggioDown(arpeggioDown: boolean)
+    +setArpeggioUp(arpeggioUp: boolean)
+    +setDotted(dotted: boolean)
+    +setDoubleDotted(doubleDotted: boolean)
+    +setDuration(duration: int)
+    +setEnters(enters: int)
+    +setGrace(grace: boolean)
+    +setMultiBarRest(multiBarRest: int)
+    +setTimes(times: int)
+    +setVibrato(vibrato: boolean)
+  }
+  class java_org_herac_tuxguitar_io_ptb_base_PTComponent["PTComponent"] {
+    <<interface>>
+    +getClone() PTComponent
+  }
+  class java_org_herac_tuxguitar_io_ptb_base_PTDirection["PTDirection"] {
+    +ACTIVE_SYMBOL_DC : int
+    +ACTIVE_SYMBOL_DS : int
+    +ACTIVE_SYMBOL_DSS : int
+    +DIRECTION_CODA : int
+    +DIRECTION_DAL_SEGNO : int
+    +DIRECTION_DAL_SEGNO_AL_CODA : int
+    +DIRECTION_DAL_SEGNO_AL_DOUBLE_CODA : int
+    +DIRECTION_DAL_SEGNO_AL_FINE : int
+    +DIRECTION_DAL_SEGNO_SEGNO : int
+    +DIRECTION_DAL_SEGNO_SEGNO_AL_CODA : int
+    +DIRECTION_DAL_SEGNO_SEGNO_AL_DOUBLE_CODA : int
+    +DIRECTION_DAL_SEGNO_SEGNO_AL_FINE : int
+    +DIRECTION_DA_CAPO : int
+    +DIRECTION_DA_CAPO_AL_CODA : int
+    +DIRECTION_DA_CAPO_AL_DOUBLE_CODA : int
+    +DIRECTION_DA_CAPO_AL_FINE : int
+    +DIRECTION_DOUBLE_CODA : int
+    +DIRECTION_FINE : int
+    +DIRECTION_SEGNO : int
+    +DIRECTION_SEGNO_SEGNO : int
+    +DIRECTION_TO_CODA : int
+    +DIRECTION_TO_DOUBLE_CODA : int
+    -activeSymbol : int
+    -direction : int
+    -repeat : int
+    +PTDirection(direction: int, activeSymbol: int, repeat: int)
+    +getActiveSymbol() int
+    +getClone() PTComponent
+    +getDirection() int
+    +getRepeat() int
+  }
+  class java_org_herac_tuxguitar_io_ptb_base_PTGuitarIn["PTGuitarIn"] {
+    -staff : int
+    -trackInfo : int
+    +PTGuitarIn(staff: int, trackInfo: int)
+    +getClone() PTComponent
+    +getStaff() int
+    +getTrackInfo() int
+  }
+  class java_org_herac_tuxguitar_io_ptb_base_PTNote["PTNote"] {
+    -bend : int
+    -dead : boolean
+    -hammer : boolean
+    -slide : boolean
+    -string : int
+    -tied : boolean
+    -value : int
+    +PTNote()
+    +getBend() int
+    +getClone() PTNote
+    +getString() int
+    +getValue() int
+    +isDead() boolean
+    +isHammer() boolean
+    +isSlide() boolean
+    +isTied() boolean
+    +setBend(bend: int)
+    +setDead(dead: boolean)
+    +setHammer(hammer: boolean)
+    +setSlide(slide: boolean)
+    +setString(string: int)
+    +setTied(tied: boolean)
+    +setValue(value: int)
+  }
+  class java_org_herac_tuxguitar_io_ptb_base_PTPosition["PTPosition"] {
+    -components : List<PTComponent>
+    -position : int
+    +PTPosition(position: int)
+    +addComponent(component: PTComponent)
+    +getComponents() List<PTComponent>
+    +getPosition() int
+    +sort()
+  }
+  class java_org_herac_tuxguitar_io_ptb_base_PTSection["PTSection"] {
+    -number : int
+    -positions : List<PTPosition>
+    -staffs : int
+    +PTSection(number: int)
+    +getNextPositionNumber() int
+    +getNumber() int
+    +getPosition(position: int) PTPosition
+    +getPositions() List<PTPosition>
+    +getStaffs() int
+    +setStaffs(staffs: int)
+    +sort()
+  }
+  class java_org_herac_tuxguitar_io_ptb_base_PTSong["PTSong"] {
+    -info : PTSongInfo
+    -track1 : PTTrack
+    -track2 : PTTrack
+    +PTSong()
+    +getInfo() PTSongInfo
+    +getTrack1() PTTrack
+    +getTrack2() PTTrack
+  }
+  class java_org_herac_tuxguitar_io_ptb_base_PTSongInfo["PTSongInfo"] {
+    -album : String
+    -albumType : int
+    -arrenger : String
+    -author : String
+    -bassInstructions : String
+    -bassTranscriber : String
+    -classification : int
+    -copyright : String
+    -day : int
+    -guitarInstructions : String
+    -guitarTranscriber : String
+    -instructions : String
+    -interpret : String
+    -level : int
+    -liveRecording : boolean
+    -lyricist : String
+    -lyrics : String
+    -month : int
+    -name : String
+    -releaseType : int
+    -style : int
+    -year : int
+    +PTSongInfo()
+    +copy(info: PTSongInfo)
+    +getAlbum() String
+    +getAlbumType() int
+    +getArrenger() String
+    +getAuthor() String
+    +getBassInstructions() String
+    +getBassTranscriber() String
+    +getClassification() int
+    +getCopyright() String
+    +getDay() int
+    +getGuitarInstructions() String
+    +getGuitarTranscriber() String
+    +getInstructions() String
+    +getInterpret() String
+    +getLevel() int
+    +getLyricist() String
+    +getLyrics() String
+    +getMonth() int
+    +getName() String
+    +getReleaseType() int
+    +getStyle() int
+    +getYear() int
+    +isLiveRecording() boolean
+    +setAlbum(album: String)
+    +setAlbumType(albumType: int)
+    +setArrenger(arrenger: String)
+    +setAuthor(author: String)
+    +setBassInstructions(bassInstructions: String)
+    +setBassTranscriber(bassTranscriber: String)
+    +setClassification(classification: int)
+    +setCopyright(copyright: String)
+    +setDay(day: int)
+    +setGuitarInstructions(guitarInstructions: String)
+    +setGuitarTranscriber(guitarTranscriber: String)
+    +setInstructions(instructions: String)
+    +setInterpret(interpret: String)
+    +setLevel(level: int)
+    +setLiveRecording(liveRecording: boolean)
+    +setLyricist(lyricist: String)
+    +setLyrics(lyrics: String)
+    +setMonth(month: int)
+    +setName(name: String)
+    +setReleaseType(releaseType: int)
+    +setStyle(style: int)
+    +setYear(year: int)
+  }
+  class java_org_herac_tuxguitar_io_ptb_base_PTSymbol["PTSymbol"] {
+    -endNumber : int
+    +PTSymbol()
+    +getClone() PTComponent
+    +getEndNumber() int
+    +setEndNumber(endNumber: int)
+  }
+  class java_org_herac_tuxguitar_io_ptb_base_PTTempo["PTTempo"] {
+    -tempo : int
+    -tripletFeel : int
+    +PTTempo(tempo: int, tripletFeel: int)
+    +getClone() PTComponent
+    +getTempo() int
+    +getTripletFeel() int
+  }
+  class java_org_herac_tuxguitar_io_ptb_base_PTTrack["PTTrack"] {
+    -infos : List<PTTrackInfo>
+    -sections : List<PTSection>
+    +PTTrack()
+    +getDefaultInfo() PTTrackInfo
+    +getInfo(number: int) PTTrackInfo
+    +getInfos() List<PTTrackInfo>
+    +getSection(index: int) PTSection
+    +getSections() List<PTSection>
+  }
+  class java_org_herac_tuxguitar_io_ptb_base_PTTrackInfo["PTTrackInfo"] {
+    -balance : int
+    -chorus : int
+    -instrument : int
+    -name : String
+    -number : int
+    -phaser : int
+    -reverb : int
+    -strings : int[]
+    -tremolo : int
+    -volume : int
+    +PTTrackInfo()
+    +getBalance() int
+    +getChorus() int
+    +getClone() PTTrackInfo
+    +getInstrument() int
+    +getName() String
+    +getNumber() int
+    +getPhaser() int
+    +getReverb() int
+    +getStrings() int[]
+    +getTremolo() int
+    +getVolume() int
+    +setBalance(balance: int)
+    +setChorus(chorus: int)
+    +setInstrument(instrument: int)
+    +setName(name: String)
+    +setNumber(number: int)
+    +setPhaser(phaser: int)
+    +setReverb(reverb: int)
+    +setStrings(strings: int[])
+    +setTremolo(tremolo: int)
+    +setVolume(volume: int)
+  }
+  java_org_herac_tuxguitar_io_ptb_base_PTBar ..|> java_org_herac_tuxguitar_io_ptb_base_PTComponent
+  java_org_herac_tuxguitar_io_ptb_base_PTBeat --> java_org_herac_tuxguitar_io_ptb_base_PTNote : notes
+  java_org_herac_tuxguitar_io_ptb_base_PTBeat ..|> java_org_herac_tuxguitar_io_ptb_base_PTComponent
+  java_org_herac_tuxguitar_io_ptb_base_PTDirection ..|> java_org_herac_tuxguitar_io_ptb_base_PTComponent
+  java_org_herac_tuxguitar_io_ptb_base_PTGuitarIn ..|> java_org_herac_tuxguitar_io_ptb_base_PTComponent
+  java_org_herac_tuxguitar_io_ptb_base_PTPosition --> java_org_herac_tuxguitar_io_ptb_base_PTComponent : components
+  java_org_herac_tuxguitar_io_ptb_base_PTSection --> java_org_herac_tuxguitar_io_ptb_base_PTPosition : positions
+  java_org_herac_tuxguitar_io_ptb_base_PTSong --> java_org_herac_tuxguitar_io_ptb_base_PTSongInfo : info
+  java_org_herac_tuxguitar_io_ptb_base_PTSong --> java_org_herac_tuxguitar_io_ptb_base_PTTrack : track1
+  java_org_herac_tuxguitar_io_ptb_base_PTSong --> java_org_herac_tuxguitar_io_ptb_base_PTTrack : track2
+  java_org_herac_tuxguitar_io_ptb_base_PTSymbol ..|> java_org_herac_tuxguitar_io_ptb_base_PTComponent
+  java_org_herac_tuxguitar_io_ptb_base_PTTempo ..|> java_org_herac_tuxguitar_io_ptb_base_PTComponent
+  java_org_herac_tuxguitar_io_ptb_base_PTTrack --> java_org_herac_tuxguitar_io_ptb_base_PTSection : sections
+  java_org_herac_tuxguitar_io_ptb_base_PTTrack --> java_org_herac_tuxguitar_io_ptb_base_PTTrackInfo : infos

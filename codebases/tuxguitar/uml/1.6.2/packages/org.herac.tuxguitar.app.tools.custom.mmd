@@ -1,0 +1,34 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_tools_custom_TGCustomTool["TGCustomTool"] {
+    -action : String
+    -name : String
+    +TGCustomTool(name: String, action: String)
+    +getAction() String
+    +getName() String
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_TGCustomToolManager["TGCustomToolManager"] {
+    -instance : TGCustomToolManager
+    -tools : List<TGCustomTool>
+    +TGCustomToolManager()
+    +addCustomTool(tool: TGCustomTool)
+    +getCustomTools() Iterator<TGCustomTool>
+    +instance() TGCustomToolManager
+    +removeCustomTool(tool: TGCustomTool)
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_TGToolItemPlugin["TGToolItemPlugin"] {
+    <<abstract>>
+    -tool : TGCustomTool
+    -toolAction : TGCustomToolAction
+    +connect(context: TGContext)
+    +disconnect(context: TGContext)
+    #doAction(context: TGContext)
+    #getItemName() String
+  }
+  class java_org_herac_tuxguitar_app_tools_custom_TGToolItemPlugin_TGCustomToolAction["TGToolItemPlugin.TGCustomToolAction"] {
+    +TGCustomToolAction(context: TGContext, name: String)
+    #processAction(context: TGActionContext)
+  }
+  java_org_herac_tuxguitar_app_tools_custom_TGCustomToolManager --> java_org_herac_tuxguitar_app_tools_custom_TGCustomTool : tools
+  java_org_herac_tuxguitar_app_tools_custom_TGCustomToolManager --> java_org_herac_tuxguitar_app_tools_custom_TGCustomToolManager : instance
+  java_org_herac_tuxguitar_app_tools_custom_TGToolItemPlugin --> java_org_herac_tuxguitar_app_tools_custom_TGCustomTool : tool
+  java_org_herac_tuxguitar_app_tools_custom_TGToolItemPlugin --> java_org_herac_tuxguitar_app_tools_custom_TGToolItemPlugin_TGCustomToolAction : toolAction

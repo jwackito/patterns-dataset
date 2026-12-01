@@ -1,0 +1,16 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_message_TGMessageDialog["TGMessageDialog"] {
+    +ATTRIBUTE_MESSAGE : String
+    +ATTRIBUTE_STYLE : String
+    +ATTRIBUTE_TITLE : String
+    +STYLE_ERROR : Integer
+    +STYLE_INFO : Integer
+    +STYLE_WARNING : Integer
+    +WRAP_WIDTH : Float
+    +resolveImage(context: TGContext, style: Integer) UIImage
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_message_TGMessageDialogController["TGMessageDialogController"] {
+    +TGMessageDialogController()
+    +openView(context: TGViewContext)
+  }

@@ -1,0 +1,71 @@
+classDiagram
+  class java_org_herac_tuxguitar_graphics_control_painters_TGClefPainter["TGClefPainter"] {
+    -ALTO_MODEL : TGPaintCommand
+    -BASS_MODEL : TGPaintCommand
+    -NEUTRAL_MODEL : TGPaintCommand
+    -TENOR_MODEL : TGPaintCommand
+    -TREBLE_MODEL : TGPaintCommand
+    +paintAlto(painter: UIPainter, x: float, y: float, scale: float)
+    +paintBass(painter: UIPainter, x: float, y: float, scale: float)
+    +paintNeutral(painter: UIPainter, x: float, y: float, scale: float)
+    +paintTenor(painter: UIPainter, x: float, y: float, scale: float)
+    +paintTreble(painter: UIPainter, x: float, y: float, scale: float)
+  }
+  class java_org_herac_tuxguitar_graphics_control_painters_TGKeySignaturePainter["TGKeySignaturePainter"] {
+    -FLAT_MODEL : TGPaintCommand
+    -NATURAL_MODEL : TGPaintCommand
+    -SHARP_MODEL : TGPaintCommand
+    +paintFlat(painter: UIPainter, x: float, y: float, scale: float)
+    +paintNatural(painter: UIPainter, x: float, y: float, scale: float)
+    +paintSharp(painter: UIPainter, x: float, y: float, scale: float)
+  }
+  class java_org_herac_tuxguitar_graphics_control_painters_TGNotePainter["TGNotePainter"] {
+    -FOOTER_DOWN_MODEL : TGPaintCommand
+    -FOOTER_UP_MODEL : TGPaintCommand
+    -HARMONIC_MODEL : TGPaintCommand
+    -NOTE_MODEL : TGPaintCommand
+    -PERCUSSION_CYMBAL_MODEL : TGPaintCommand
+    -PERCUSSION_TRIANGLE_MODEL : TGPaintCommand
+    -PERCUSSION_X_MODEL : TGPaintCommand
+    +paintEffectCymbalXNote(painter: UIPainter, x: float, y: float, scale: float)
+    +paintFooter(painter: UIPainter, x: float, y: float, dir: int, scale: float)
+    +paintHarmonic(painter: UIPainter, x: float, y: float, scale: float)
+    +paintNote(painter: UIPainter, x: float, y: float, scale: float)
+    +paintTriangle(painter: UIPainter, x: float, y: float, scale: float)
+    +paintXNote(painter: UIPainter, x: float, y: float, scale: float)
+  }
+  class java_org_herac_tuxguitar_graphics_control_painters_TGNumberPainter["TGNumberPainter"] {
+    -MARGIN : float
+    -NUMBER_MODELS : TGPaintModel[]
+    +fillDigits(number: int, digits: List<Integer>)
+    +get(index: int) TGPaintModel
+    +getDigits(number: int) List<Integer>
+    +getDigitsWidth(number: int, scale: float) float
+    +paint(index: int, painter: UIPainter, x: float, y: float, scale: float)
+    +paintDigits(number: int, painter: UIPainter, x: float, y: float, scale: float)
+  }
+  class java_org_herac_tuxguitar_graphics_control_painters_TGSilencePainter["TGSilencePainter"] {
+    -EIGHTH_MODEL : TGPaintCommand
+    -HALF_MODEL : TGPaintCommand
+    -QUARTER_MODEL : TGPaintCommand
+    -SIXTEENTH_MODEL : TGPaintCommand
+    -SIXTY_FOURTH_MODEL : TGPaintCommand
+    -THIRTY_SECOND_MODEL : TGPaintCommand
+    -WHOLE_MODEL : TGPaintCommand
+    +paintEighth(painter: UIPainter, x: float, y: float, scale: float)
+    +paintHalf(painter: UIPainter, x: float, y: float, scale: float)
+    +paintQuarter(painter: UIPainter, x: float, y: float, scale: float)
+    +paintSixteenth(painter: UIPainter, x: float, y: float, scale: float)
+    +paintSixtyFourth(painter: UIPainter, x: float, y: float, scale: float)
+    +paintThirtySecond(painter: UIPainter, x: float, y: float, scale: float)
+    +paintWhole(painter: UIPainter, x: float, y: float, scale: float)
+  }
+  class java_org_herac_tuxguitar_graphics_control_painters_TGTempoPainter["TGTempoPainter"] {
+    +paintTempo(painter: UIPainter, x: float, y: float, scale: float)
+  }
+  class java_org_herac_tuxguitar_graphics_control_painters_TGTripletFeelPainter["TGTripletFeelPainter"] {
+    +paintTripletFeel16(painter: UIPainter, x: float, y: float, scale: float) int
+    +paintTripletFeel8(painter: UIPainter, x: float, y: float, scale: float)
+    +paintTripletFeelNone16(painter: UIPainter, x: float, y: float, scale: float) int
+    +paintTripletFeelNone8(painter: UIPainter, x: float, y: float, scale: float)
+  }

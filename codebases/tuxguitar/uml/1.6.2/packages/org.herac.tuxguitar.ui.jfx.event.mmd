@@ -1,0 +1,139 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXCheckTableSelectionListenerManager["JFXCheckTableSelectionListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXCheckTableSelectionListenerManager(control: JFXEventReceiver<?>)
+    +fireEvent(checkedItem: UITableItem<T>)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXCloseListenerManager["JFXCloseListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXCloseListenerManager(control: JFXEventReceiver<?>)
+    +fireEvent()
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXDisposeListenerManager["JFXDisposeListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXDisposeListenerManager(control: JFXEventReceiver<?>)
+    +fireEvent()
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXFocusListenerManager["JFXFocusListenerManager"] {
+    -control : JFXEventReceiver<?>
+    -focusGainedListener : UIFocusGainedListenerManager
+    -focusLostListener : UIFocusLostListenerManager
+    +JFXFocusListenerManager(control: JFXEventReceiver<?>)
+    +addListener(listener: UIFocusGainedListener)
+    +addListener(listener: UIFocusLostListener)
+    +changed(observable: ObservableValue<? extends Boolean>, oldValue: Boolean, newValue: Boolean)
+    +isEmpty() boolean
+    +removeListener(listener: UIFocusGainedListener)
+    +removeListener(listener: UIFocusLostListener)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXKeyPressedListenerManager["JFXKeyPressedListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXKeyPressedListenerManager(control: JFXEventReceiver<?>)
+    +handle(event: KeyEvent)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXKeyReleasedListenerManager["JFXKeyReleasedListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXKeyReleasedListenerManager(control: JFXEventReceiver<?>)
+    +handle(event: KeyEvent)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXLinkListenerManager["JFXLinkListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXLinkListenerManager(control: JFXEventReceiver<?>)
+    +fireEvent(link: String)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXMenuHideListenerManager["JFXMenuHideListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXMenuHideListenerManager(control: JFXEventReceiver<?>)
+    +handle(event: WindowEvent)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXMenuShowListenerManager["JFXMenuShowListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXMenuShowListenerManager(control: JFXEventReceiver<?>)
+    +handle(event: WindowEvent)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXModifyListenerManager["JFXModifyListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXModifyListenerManager(control: JFXEventReceiver<?>)
+    +changed(observable: ObservableValue<? extends T>, oldValue: T, newValue: T)
+    +fireEvent()
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXMouseDoubleClickListenerManager["JFXMouseDoubleClickListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXMouseDoubleClickListenerManager(control: JFXEventReceiver<?>)
+    +handle(event: MouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXMouseDownListenerManager["JFXMouseDownListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXMouseDownListenerManager(control: JFXEventReceiver<?>)
+    +handle(event: MouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXMouseDragListenerManager["JFXMouseDragListenerManager"] {
+    -control : JFXEventReceiver<?>
+    -startPosition : UIPosition
+    +JFXMouseDragListenerManager(control: JFXEventReceiver<?>)
+    +handle(event: MouseEvent)
+    +onMouseDown(event: UIMouseEvent)
+    +onMouseUp(event: UIMouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXMouseEnterListenerManager["JFXMouseEnterListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXMouseEnterListenerManager(control: JFXEventReceiver<?>)
+    +handle(event: MouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXMouseExitListenerManager["JFXMouseExitListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXMouseExitListenerManager(control: JFXEventReceiver<?>)
+    +handle(event: MouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXMouseMoveListenerManager["JFXMouseMoveListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXMouseMoveListenerManager(control: JFXEventReceiver<?>)
+    +handle(event: MouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXMouseUpListenerManager["JFXMouseUpListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXMouseUpListenerManager(control: JFXEventReceiver<?>)
+    +handle(event: MouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXMouseWheelListenerManager["JFXMouseWheelListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXMouseWheelListenerManager(control: JFXEventReceiver<?>)
+    +handle(event: ScrollEvent)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXPaintListenerManager["JFXPaintListenerManager"] {
+    -control : JFXCanvas
+    +JFXPaintListenerManager(control: JFXCanvas)
+    +fireEvent()
+    +getControl() JFXCanvas
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXPaintListenerManagerAsync["JFXPaintListenerManagerAsync"] {
+    +JFXPaintListenerManagerAsync(control: JFXCanvas)
+    +fireEvent()
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXResizeListenerManager["JFXResizeListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXResizeListenerManager(control: JFXEventReceiver<?>)
+    +changed(observable: ObservableValue<? extends Number>, oldValue: Number, newValue: Number)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXSelectionListenerChangeManager["JFXSelectionListenerChangeManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXSelectionListenerChangeManager(control: JFXEventReceiver<?>)
+    +changed(observable: ObservableValue<? extends T>, oldValue: T, newValue: T)
+    +fireEvent()
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXSelectionListenerChangeManagerAsync["JFXSelectionListenerChangeManagerAsync"] {
+    +JFXSelectionListenerChangeManagerAsync(control: JFXEventReceiver<?>)
+    +fireEvent()
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXSelectionListenerManager["JFXSelectionListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXSelectionListenerManager(control: JFXEventReceiver<?>)
+    +handle(event: T)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_event_JFXZoomListenerManager["JFXZoomListenerManager"] {
+    -control : JFXEventReceiver<?>
+    +JFXZoomListenerManager(control: JFXEventReceiver<?>)
+    +handle(event: ScrollEvent)
+  }
+  java_org_herac_tuxguitar_ui_jfx_event_JFXPaintListenerManagerAsync --|> java_org_herac_tuxguitar_ui_jfx_event_JFXPaintListenerManager
+  java_org_herac_tuxguitar_ui_jfx_event_JFXSelectionListenerChangeManagerAsync --|> java_org_herac_tuxguitar_ui_jfx_event_JFXSelectionListenerChangeManager

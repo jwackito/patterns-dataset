@@ -1,0 +1,8 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_tg_util_TGStringLimitUtil["TGStringLimitUtil"] {
+    +MAXIMUM : int
+    +MINIMUM : int
+    -createDefaultStrings(track: TGTrack, count: int) List<TGString>
+    +createWritableStrings(track: TGTrack) List<TGString>
+    +createWritableStrings(track: TGTrack, minimum: int, maximum: int) List<TGString>
+  }

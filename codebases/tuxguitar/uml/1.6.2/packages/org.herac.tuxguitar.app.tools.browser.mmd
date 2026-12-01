@@ -1,0 +1,93 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_tools_browser_TGBrowserCollection["TGBrowserCollection"] {
+    -data : TGBrowserSettings
+    -type : String
+    +TGBrowserCollection()
+    +getData() TGBrowserSettings
+    +getType() String
+    +setData(data: TGBrowserSettings)
+    +setType(type: String)
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_TGBrowserConnection["TGBrowserConnection"] {
+    -browser : TGBrowser
+    -handler : TGBrowserConnectionHandler
+    -lock : TGLock
+    -locked : boolean
+    +TGBrowserConnection(context: TGContext, handler: TGBrowserConnectionHandler)
+    +cdElement(callback: TGBrowserCallBack<Object>, element: TGBrowserElement)
+    +cdRoot(callback: TGBrowserCallBack<Object>)
+    +cdUp(callback: TGBrowserCallBack<Object>)
+    +close(callback: TGBrowserCallBack<Object>, force: boolean)
+    -getBrowser() TGBrowser
+    -internalCdElement(callback: TGBrowserCallBack<Object>, element: TGBrowserElement)
+    -internalCdRoot(callback: TGBrowserCallBack<Object>)
+    -internalCdUp(callback: TGBrowserCallBack<Object>)
+    -internalClose(callback: TGBrowserCallBack<Object>)
+    -internalListElements(callback: TGBrowserCallBack<List<TGBrowserElement>>)
+    -internalOpen(callback: TGBrowserCallBack<Object>, browser: TGBrowser)
+    -internalOpenStream(callback: TGBrowserCallBack<InputStream>, element: TGBrowserElement)
+    +isLocked() boolean
+    +isOpen() boolean
+    +listElements(callback: TGBrowserCallBack<List<TGBrowserElement>>)
+    +open(callback: TGBrowserCallBack<Object>, browser: TGBrowser)
+    +openStream(callback: TGBrowserCallBack<InputStream>, element: TGBrowserElement)
+    -setBrowser(browser: TGBrowser)
+    -tryLock() boolean
+    -unlock()
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_TGBrowserConnection_TGBrowserCallBackUnlockWrapper["TGBrowserConnection.TGBrowserCallBackUnlockWrapper"] {
+    +TGBrowserCallBackUnlockWrapper(callback: TGBrowserCallBack<T>)
+    +handleError(throwable: Throwable)
+    +onSuccess(data: T)
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_TGBrowserConnection_TGBrowserCallBackWrapper["TGBrowserConnection.TGBrowserCallBackWrapper"] {
+    -callback : TGBrowserCallBack<T>
+    +TGBrowserCallBackWrapper(callback: TGBrowserCallBack<T>)
+    +handleError(throwable: Throwable)
+    +onSuccess(data: T)
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_TGBrowserConnectionHandler["TGBrowserConnectionHandler"] {
+    <<interface>>
+    ~notifyLockStatusChanged()
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_TGBrowserException["TGBrowserException"] {
+    -serialVersionUID : long
+    +TGBrowserException()
+    +TGBrowserException(cause: Throwable)
+    +TGBrowserException(message: String)
+    +TGBrowserException(message: String, cause: Throwable)
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_TGBrowserFactoryListener["TGBrowserFactoryListener"] {
+    <<interface>>
+    +notifyAdded()
+    +notifyRemoved()
+  }
+  class java_org_herac_tuxguitar_app_tools_browser_TGBrowserManager["TGBrowserManager"] {
+    -changes : boolean
+    -collections : List<TGBrowserCollection>
+    -context : TGContext
+    -factories : List<TGBrowserFactory>
+    -handler : TGBrowserFactoryListener
+    -TGBrowserManager(context: TGContext)
+    +addCollection(collection: TGBrowserCollection) TGBrowserCollection
+    -addDefaultFactory()
+    +addFactory(factory: TGBrowserFactory)
+    +countCollections() int
+    +getCollection(index: int) TGBrowserCollection
+    +getCollection(type: String, data: TGBrowserSettings) TGBrowserCollection
+    +getCollections() Iterator<TGBrowserCollection>
+    -getCollectionsFileName() String
+    +getContext() TGContext
+    +getFactories() Iterator<TGBrowserFactory>
+    +getFactory(type: String) TGBrowserFactory
+    +getInstance(context: TGContext) TGBrowserManager
+    +readCollections()
+    +removeCollection(collection: TGBrowserCollection)
+    +removeFactory(factory: TGBrowserFactory)
+    +setFactoryHandler(handler: TGBrowserFactoryListener)
+    +writeCollections()
+  }
+  java_org_herac_tuxguitar_app_tools_browser_TGBrowserConnection --> java_org_herac_tuxguitar_app_tools_browser_TGBrowserConnectionHandler : handler
+  java_org_herac_tuxguitar_app_tools_browser_TGBrowserConnection_TGBrowserCallBackUnlockWrapper --|> java_org_herac_tuxguitar_app_tools_browser_TGBrowserConnection_TGBrowserCallBackWrapper
+  java_org_herac_tuxguitar_app_tools_browser_TGBrowserManager --> java_org_herac_tuxguitar_app_tools_browser_TGBrowserCollection : collections
+  java_org_herac_tuxguitar_app_tools_browser_TGBrowserManager --> java_org_herac_tuxguitar_app_tools_browser_TGBrowserFactoryListener : handler

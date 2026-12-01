@@ -1,0 +1,109 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_editors_tab_Caret["Caret"] {
+    -changes : boolean
+    -position : long
+    -restBeat : boolean
+    -selectedBeat : TGBeat
+    -selectedDuration : TGDuration
+    -selectedMeasure : TGMeasureImpl
+    -selectedNote : TGNote
+    -selectedString : TGString
+    -selectedTrack : TGTrackImpl
+    -selectedVoice : TGVoice
+    -string : int
+    -tablature : Tablature
+    -velocity : int
+    -voice : int
+    +Caret(tablature: Tablature)
+    +changeDuration(duration: TGDuration)
+    -checkTransport()
+    -findBeat(position: long, measure: TGMeasureImpl) TGBeat
+    -findMeasure(position: long, track: TGTrackImpl) TGMeasureImpl
+    -findTrack(number: int) TGTrackImpl
+    +getDuration() TGDuration
+    +getMeasure() TGMeasureImpl
+    +getPosition() long
+    +getSelectedBeat() TGBeatImpl
+    +getSelectedNote() TGNote
+    +getSelectedString() TGString
+    +getSelectedVoice() TGVoice
+    +getSong() TGSong
+    +getSongManager() TGSongManager
+    +getStringNumber() int
+    +getTrack() TGTrackImpl
+    +getVelocity() int
+    +getVoice() int
+    +goToTickPosition()
+    +hasChanges() boolean
+    +isRestBeatSelected() boolean
+    +moveDown()
+    +moveLeft()
+    +moveRight() boolean
+    +moveTo(selectedTrack: TGTrackImpl, selectedMeasure: TGMeasureImpl, selectedBeat: TGBeat, string: int)
+    +moveUp()
+    +paintCaret(layout: TGLayout, painter: AWTPainter)
+    +setChanges(changes: boolean)
+    +setSelectedDuration(selectedDuration: TGDuration)
+    +setStringNumber(number: int)
+    +setVelocity(velocity: int)
+    +setVoice(voice: int)
+    +update()
+    +update(trackNumber: int)
+    +update(trackNumber: int, position: long, string: int)
+    +update(trackNumber: int, position: long, string: int, velocity: int)
+    -updateBeat()
+    -updateDuration()
+    -updateNote()
+    -updatePosition()
+    -updateString()
+    -updateVoice()
+  }
+  class java_org_herac_tuxguitar_app_editors_tab_Tablature["Tablature"] {
+    -caret : Caret
+    -component : Component
+    -documentManager : TGDocumentManager
+    -height : float
+    #lastHScrollTime : long
+    #lastVScrollTime : long
+    -painting : boolean
+    -resetScroll : boolean
+    -resourceBuffer : TGResourceBuffer
+    -scroll : TGScrollBar
+    -scrollY : float
+    -viewLayout : TGLayout
+    +Tablature(component: Component, scroll: TGScrollBar)
+    +beforeRedraw()
+    +checkScroll()
+    +createRectangle(rectangle: Rectangle) UIRectangle
+    +dispose()
+    +getCaret() Caret
+    +getDocumentManager() TGDocumentManager
+    +getResourceBuffer() TGResourceBuffer
+    +getResourceFactory() UIResourceFactory
+    +getSong() TGSong
+    +getSongManager() TGSongManager
+    +getStyles() TGLayoutStyles
+    +getTrackSelection() int
+    +getViewLayout() TGLayout
+    +initCaret()
+    +initDefaults()
+    +isLoopEHeader(measureHeader: TGMeasureHeader) boolean
+    +isLoopSHeader(measureHeader: TGMeasureHeader) boolean
+    +isPainting() boolean
+    +isRunning(beat: TGBeat) boolean
+    +isRunning(measure: TGMeasure) boolean
+    +moveScrollTo(measure: TGMeasureImpl) boolean
+    +moveScrollTo(measure: TGMeasureImpl, area: Rectangle) boolean
+    +paintTablature(painter: AWTPainter)
+    -redrawPlayingMode(painter: AWTPainter)
+    +reloadStyles()
+    +reloadViewLayout()
+    +resetScroll()
+    +setDocumentManager(documentManager: TGDocumentManager)
+    +setPainting(painting: boolean)
+    +setViewLayout(viewLayout: TGLayout)
+    +updateScroll()
+    +updateTablature()
+  }
+  java_org_herac_tuxguitar_app_editors_tab_Caret --> java_org_herac_tuxguitar_app_editors_tab_Tablature : tablature
+  java_org_herac_tuxguitar_app_editors_tab_Tablature --> java_org_herac_tuxguitar_app_editors_tab_Caret : caret

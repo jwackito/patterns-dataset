@@ -1,0 +1,58 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_chooser_UIColorChooser["UIColorChooser"] {
+    <<interface>>
+    ~choose(selectionHandler: UIColorChooserHandler)
+    ~setDefaultModel(defaultModel: UIColorModel)
+    ~setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_chooser_UIColorChooserHandler["UIColorChooserHandler"] {
+    <<interface>>
+    ~onSelectColor(model: UIColorModel)
+  }
+  class java_org_herac_tuxguitar_ui_chooser_UIDirectoryChooser["UIDirectoryChooser"] {
+    <<interface>>
+    ~choose(selectionHandler: UIDirectoryChooserHandler)
+    ~setDefaultPath(defaultPath: File)
+    ~setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_chooser_UIDirectoryChooserHandler["UIDirectoryChooserHandler"] {
+    <<interface>>
+    ~onSelectDirectory(file: File)
+  }
+  class java_org_herac_tuxguitar_ui_chooser_UIFileChooser["UIFileChooser"] {
+    <<interface>>
+    ~choose(selectionHandler: UIFileChooserHandler)
+    ~setDefaultPath(defaultPath: File)
+    ~setSupportedFormats(supportedFormats: List<UIFileChooserFormat>)
+    ~setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_chooser_UIFileChooserFormat["UIFileChooserFormat"] {
+    -extensions : List<String>
+    -name : String
+    +UIFileChooserFormat(name: String)
+    +UIFileChooserFormat(name: String, extensions: List<String>)
+    +getExtensions() List<String>
+    +getName() String
+  }
+  class java_org_herac_tuxguitar_ui_chooser_UIFileChooserHandler["UIFileChooserHandler"] {
+    <<interface>>
+    ~onSelectFile(file: File)
+  }
+  class java_org_herac_tuxguitar_ui_chooser_UIFontChooser["UIFontChooser"] {
+    <<interface>>
+    ~choose(selectionHandler: UIFontChooserHandler)
+    ~setDefaultModel(defaultModel: UIFontModel)
+    ~setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_chooser_UIFontChooserHandler["UIFontChooserHandler"] {
+    <<interface>>
+    ~onSelectFont(model: UIFontModel)
+  }
+  class java_org_herac_tuxguitar_ui_chooser_UIPrinterChooser["UIPrinterChooser"] {
+    <<interface>>
+    ~choose(selectionHandler: UIPrinterChooserHandler)
+  }
+  class java_org_herac_tuxguitar_ui_chooser_UIPrinterChooserHandler["UIPrinterChooserHandler"] {
+    <<interface>>
+    ~onSelectPrinter(printer: UIPrinter)
+  }

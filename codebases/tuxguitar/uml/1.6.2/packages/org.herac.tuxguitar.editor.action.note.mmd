@@ -1,0 +1,158 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_action_note_TGChangeNoteAction["TGChangeNoteAction"] {
+    +NAME : String
+    +TGChangeNoteAction(context: TGContext)
+    -addNote(songManager: TGSongManager, measure: TGMeasure, voice: TGVoice, duration: TGDuration, string: TGString, start: long, value: int, velocity: int)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGChangeStrokeAction["TGChangeStrokeAction"] {
+    +ATTRIBUTE_STROKE_DIRECTION : String
+    +ATTRIBUTE_STROKE_VALUE : String
+    +NAME : String
+    +TGChangeStrokeAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGChangeTiedNoteAction["TGChangeTiedNoteAction"] {
+    +NAME : String
+    +TGChangeTiedNoteAction(context: TGContext)
+    #processAction(context: TGActionContext)
+    -setTiedNoteValue(songManager: TGSongManager, measure: TGMeasure, beat: TGBeat, voice: TGVoice, note: TGNote)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGChangeVelocityAction["TGChangeVelocityAction"] {
+    +NAME : String
+    +TGChangeVelocityAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGCleanBeatAction["TGCleanBeatAction"] {
+    +NAME : String
+    +TGCleanBeatAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGDecrementNoteSemitoneAction["TGDecrementNoteSemitoneAction"] {
+    +NAME : String
+    +TGDecrementNoteSemitoneAction(context: TGContext)
+    #canTransposeSemiTone(measureManager: TGMeasureManager, measure: TGMeasure, beat: TGBeat, note: TGNote) boolean
+    #transposeSemiTone(measureManager: TGMeasureManager, measure: TGMeasure, beat: TGBeat, note: TGNote) boolean
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGDeleteNoteAction["TGDeleteNoteAction"] {
+    +NAME : String
+    +TGDeleteNoteAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGDeleteNoteOrRestAction["TGDeleteNoteOrRestAction"] {
+    +NAME : String
+    +TGDeleteNoteOrRestAction(context: TGContext)
+    #processAction(context: TGActionContext)
+    -removeNote(context: TGActionContext, measure: TGMeasure, beat: TGBeat, voice: TGVoice, string: int)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGIncrementNoteSemitoneAction["TGIncrementNoteSemitoneAction"] {
+    +NAME : String
+    +TGIncrementNoteSemitoneAction(context: TGContext)
+    #canTransposeSemiTone(measureManager: TGMeasureManager, measure: TGMeasure, beat: TGBeat, note: TGNote) boolean
+    #transposeSemiTone(measureManager: TGMeasureManager, measure: TGMeasure, beat: TGBeat, note: TGNote) boolean
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGInsertChordAction["TGInsertChordAction"] {
+    +NAME : String
+    +TGInsertChordAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGInsertRestBeatAction["TGInsertRestBeatAction"] {
+    +NAME : String
+    +TGInsertRestBeatAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGInsertTextAction["TGInsertTextAction"] {
+    +ATTRIBUTE_TEXT_VALUE : String
+    +NAME : String
+    +TGInsertTextAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGMoveBeatsAction["TGMoveBeatsAction"] {
+    +ATTRIBUTE_MOVE : String
+    +NAME : String
+    +TGMoveBeatsAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGMoveBeatsLeftAction["TGMoveBeatsLeftAction"] {
+    +NAME : String
+    +TGMoveBeatsLeftAction(context: TGContext)
+    #processAction(tgActionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGMoveBeatsRightAction["TGMoveBeatsRightAction"] {
+    +NAME : String
+    +TGMoveBeatsRightAction(context: TGContext)
+    #processAction(tgActionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGRemoveChordAction["TGRemoveChordAction"] {
+    +NAME : String
+    +TGRemoveChordAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGRemoveTextAction["TGRemoveTextAction"] {
+    +NAME : String
+    +TGRemoveTextAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGRemoveUnusedVoiceAction["TGRemoveUnusedVoiceAction"] {
+    +NAME : String
+    +TGRemoveUnusedVoiceAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGSetNoteFretNumberAction["TGSetNoteFretNumberAction"] {
+    -DELAY : int
+    +NAME_PREFIX : String
+    -lastAddedFret : int
+    -lastAddedStart : long
+    -lastAddedString : int
+    -lastAddedTime : long
+    -number : int
+    +TGSetNoteFretNumberAction(context: TGContext, number: int)
+    +getActionName(number: int) String
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGSetVoiceAutoAction["TGSetVoiceAutoAction"] {
+    +NAME : String
+    +TGSetVoiceAutoAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGSetVoiceDownAction["TGSetVoiceDownAction"] {
+    +NAME : String
+    +TGSetVoiceDownAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGSetVoiceUpAction["TGSetVoiceUpAction"] {
+    +NAME : String
+    +TGSetVoiceUpAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGShiftNoteAction["TGShiftNoteAction"] {
+    <<abstract>>
+    #sortStringsAscending : boolean
+    +TGShiftNoteAction(context: TGContext, name: String)
+    #canShiftIndividualNote(measureManager: TGMeasureManager, note: TGNote) boolean
+    #processAction(context: TGActionContext)
+    #shiftNote(measureManager: TGMeasureManager, note: TGNote) int
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGShiftNoteDownAction["TGShiftNoteDownAction"] {
+    +NAME : String
+    +TGShiftNoteDownAction(context: TGContext)
+    #canShiftIndividualNote(measureManager: TGMeasureManager, note: TGNote) boolean
+    #shiftNote(measureManager: TGMeasureManager, note: TGNote) int
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGShiftNoteUpAction["TGShiftNoteUpAction"] {
+    +NAME : String
+    +TGShiftNoteUpAction(context: TGContext)
+    #canShiftIndividualNote(measureManager: TGMeasureManager, note: TGNote) boolean
+    #shiftNote(measureManager: TGMeasureManager, note: TGNote) int
+  }
+  class java_org_herac_tuxguitar_editor_action_note_TGTransposeNoteSemitoneAction["TGTransposeNoteSemitoneAction"] {
+    <<abstract>>
+    +TGTransposeNoteSemitoneAction(context: TGContext, name: String)
+    #canTransposeSemiTone(measureManager: TGMeasureManager, measure: TGMeasure, beat: TGBeat, note: TGNote) boolean
+    #processAction(context: TGActionContext)
+    #transposeSemiTone(measureManager: TGMeasureManager, measure: TGMeasure, beat: TGBeat, note: TGNote) boolean
+  }
+  java_org_herac_tuxguitar_editor_action_note_TGDecrementNoteSemitoneAction --|> java_org_herac_tuxguitar_editor_action_note_TGTransposeNoteSemitoneAction
+  java_org_herac_tuxguitar_editor_action_note_TGIncrementNoteSemitoneAction --|> java_org_herac_tuxguitar_editor_action_note_TGTransposeNoteSemitoneAction
+  java_org_herac_tuxguitar_editor_action_note_TGShiftNoteDownAction --|> java_org_herac_tuxguitar_editor_action_note_TGShiftNoteAction
+  java_org_herac_tuxguitar_editor_action_note_TGShiftNoteUpAction --|> java_org_herac_tuxguitar_editor_action_note_TGShiftNoteAction

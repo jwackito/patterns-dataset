@@ -1,0 +1,35 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_plugin_TGSongExporterPlugin["TGSongExporterPlugin"] {
+    <<abstract>>
+    -exporter : TGSongExporter
+    +connect(context: TGContext)
+    #createExporter(context: TGContext) TGSongExporter
+    +disconnect(context: TGContext)
+  }
+  class java_org_herac_tuxguitar_io_plugin_TGSongImporterPlugin["TGSongImporterPlugin"] {
+    <<abstract>>
+    -importer : TGSongImporter
+    +connect(context: TGContext)
+    #createImporter(context: TGContext) TGSongImporter
+    +disconnect(context: TGContext)
+  }
+  class java_org_herac_tuxguitar_io_plugin_TGSongReaderPlugin["TGSongReaderPlugin"] {
+    <<abstract>>
+    -commonFileFormat : boolean
+    -detector : TGFileFormatDetector
+    -stream : TGSongReader
+    +TGSongReaderPlugin(commonFileFormat: boolean)
+    +connect(context: TGContext)
+    #createFileFormatDetector(context: TGContext) TGFileFormatDetector
+    #createInputStream(context: TGContext) TGSongReader
+    +disconnect(context: TGContext)
+  }
+  class java_org_herac_tuxguitar_io_plugin_TGSongWriterPlugin["TGSongWriterPlugin"] {
+    <<abstract>>
+    -commonFileFormat : boolean
+    -stream : TGSongWriter
+    +TGSongWriterPlugin(commonFileFormat: boolean)
+    +connect(context: TGContext)
+    #createOutputStream(context: TGContext) TGSongWriter
+    +disconnect(context: TGContext)
+  }

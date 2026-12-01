@@ -1,0 +1,13 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_synchronizer_TGRunnable["TGRunnable"] {
+    -context : TGContext
+    -runnable : Runnable
+    +TGRunnable(context: TGContext, runnable: Runnable)
+    +run()
+  }
+  class java_org_herac_tuxguitar_android_synchronizer_TGSynchronizerControllerImpl["TGSynchronizerControllerImpl"] {
+    -context : TGContext
+    -handler : Handler
+    +TGSynchronizerControllerImpl(context: TGContext)
+    +executeLater(target: Runnable)
+  }

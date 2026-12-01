@@ -1,0 +1,40 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_system_plugins_TGPluginInfoHandler["TGPluginInfoHandler"] {
+    -RESOURCE_PREFIX : String
+    -RESOURCE_SUFFIX : String
+    +TGPluginInfoHandler(context: TGContext)
+  }
+  class java_org_herac_tuxguitar_app_system_plugins_TGPluginPropertiesHandler["TGPluginPropertiesHandler"] {
+    -DEFAULTS_PREFIX : String
+    -DEFAULTS_SUFFIX : String
+    -RESOURCE : String
+    -RESOURCE_PREFIX : String
+    -RESOURCE_SUFFIX : String
+    -STORED_PREFIX : String
+    -STORED_SUFFIX : String
+    +TGPluginPropertiesHandler(context: TGContext)
+  }
+  class java_org_herac_tuxguitar_app_system_plugins_TGPluginSettingsAdapter["TGPluginSettingsAdapter"] {
+    <<abstract>>
+    -handler : TGPluginSettingsHandler
+    +connect(context: TGContext)
+    #createHandler(context: TGContext) TGPluginSettingsHandler
+    +disconnect(context: TGContext)
+  }
+  class java_org_herac_tuxguitar_app_system_plugins_TGPluginSettingsHandler["TGPluginSettingsHandler"] {
+    <<interface>>
+    +openSettingsDialog(parent: UIWindow)
+  }
+  class java_org_herac_tuxguitar_app_system_plugins_TGPluginSettingsManager["TGPluginSettingsManager"] {
+    -handlers : Map<String, TGPluginSettingsHandler>
+    -instance : TGPluginSettingsManager
+    +TGPluginSettingsManager()
+    +addPluginSettingsHandler(moduleId: String, pluginSettingsHandler: TGPluginSettingsHandler)
+    +containsPluginSettingsHandler(moduleId: String) boolean
+    +getInstance() TGPluginSettingsManager
+    +openPluginSettingsDialog(moduleId: String, parent: UIWindow)
+    +removePluginSettingsHandler(moduleId: String)
+  }
+  java_org_herac_tuxguitar_app_system_plugins_TGPluginSettingsAdapter --> java_org_herac_tuxguitar_app_system_plugins_TGPluginSettingsHandler : handler
+  java_org_herac_tuxguitar_app_system_plugins_TGPluginSettingsManager --> java_org_herac_tuxguitar_app_system_plugins_TGPluginSettingsHandler : handlers
+  java_org_herac_tuxguitar_app_system_plugins_TGPluginSettingsManager --> java_org_herac_tuxguitar_app_system_plugins_TGPluginSettingsManager : instance

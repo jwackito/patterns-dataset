@@ -1,0 +1,28 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_about_TGAboutContentReader["TGAboutContentReader"] {
+    +AUTHORS : String
+    +DESCRIPTION : String
+    -EXTENSION : String
+    +LICENSE : String
+    -PREFIX : String
+    -context : TGContext
+    +TGAboutContentReader(context: TGContext)
+    +read(doc: String) StringBuffer
+    +read(is: InputStream) StringBuffer
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_about_TGAboutDialog["TGAboutDialog"] {
+    -IMAGE_HEIGHT : float
+    -IMAGE_WIDTH : float
+    -PROPERTY_PREFIX : String
+    -RELEASE_NAME : String
+    -TAB_ITEM_HEIGHT : float
+    -TAB_ITEM_WIDTH : float
+    #image : UIImage
+    #imageComposite : UICanvas
+    +TGAboutDialog()
+    -createTabItem(uiFactory: UIFactory, tabFolder: UITabFolder, itemName: String, itemText: String)
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_about_TGAboutDialogController["TGAboutDialogController"] {
+    +openView(context: TGViewContext)
+  }

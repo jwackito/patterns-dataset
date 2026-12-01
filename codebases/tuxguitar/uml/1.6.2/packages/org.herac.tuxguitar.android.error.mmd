@@ -1,0 +1,14 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_error_TGErrorHandlerImpl["TGErrorHandlerImpl"] {
+    -EOL : String
+    -LOG_FILE : String
+    -MSG_TITLE : String
+    -activity : TGActivity
+    +TGErrorHandlerImpl(activity: TGActivity)
+    +createFullErrorMessage(throwable: Throwable) String
+    +createHumanErrorMessage(throwable: Throwable) String
+    +getStackTrace(throwable: Throwable) String
+    +handleError(throwable: Throwable)
+    +logError(throwable: Throwable)
+    +showUserMessage(throwable: Throwable)
+  }

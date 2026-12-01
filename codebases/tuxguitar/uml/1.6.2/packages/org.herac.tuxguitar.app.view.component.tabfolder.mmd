@@ -1,0 +1,43 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_component_tabfolder_TGTabEventListener["TGTabEventListener"] {
+    -context : TGContext
+    -redrawPlayModeProcess : TGSyncProcessLocked
+    -redrawProcess : TGSyncProcessLocked
+    +TGTabEventListener(context: TGContext)
+    +createSyncProcesses()
+    +findTabControl() TGControl
+    +processEvent(event: TGEvent)
+    +processRedrawEvent(event: TGEvent)
+    +redraw()
+    +redrawPlayingMode()
+  }
+  class java_org_herac_tuxguitar_app_view_component_tabfolder_TGTabFolder["TGTabFolder"] {
+    -context : TGContext
+    -currentUnsaved : boolean
+    -ignoreEvents : boolean
+    -tabFolder : UITabFolder
+    -tabItems : List<UITabItem>
+    -updateDocumentProcess : TGSyncProcessLocked
+    -updateSelectionProcess : TGSyncProcessLocked
+    +TGTabFolder(context: TGContext)
+    +appendListeners()
+    +closeDocument(document: TGDocument)
+    +createSyncProcesses()
+    +createTabItemLabel(document: TGDocument) String
+    +disposeOrphanItems()
+    +findControl(index: int) TGControl
+    +findSelectedControl() TGControl
+    +findTabItem(index: int) UITabItem
+    +getControl() UITabFolder
+    +getInstance(context: TGContext) TGTabFolder
+    +init(parent: UIContainer)
+    +isDisposed() boolean
+    +loadDocument(document: TGDocument)
+    +loadSelectedDocument()
+    +onTabItemSelected()
+    +processEvent(event: TGEvent)
+    +updateDocument()
+    +updateFocus()
+    +updateSelection()
+    +updateTabItems()
+  }

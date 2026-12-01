@@ -1,0 +1,19 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_action_listener_thread_TGSyncThreadAction["TGSyncThreadAction"] {
+    <<abstract>>
+    -context : TGContext
+    +TGSyncThreadAction(context: TGContext)
+    +executeInterceptedAction(actionId: String, context: TGActionContext)
+    +getContext() TGContext
+    +isUiThread() boolean
+    +runInUiThread(id: String, context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_thread_TGSyncThreadInterceptor["TGSyncThreadInterceptor"] {
+    -actionIds : List<String>
+    +TGSyncThreadInterceptor(context: TGContext)
+    +addActionId(id: String)
+    +containsActionId(id: String) boolean
+    +intercept(id: String, context: TGActionContext) boolean
+    +removeActionId(id: String)
+  }
+  java_org_herac_tuxguitar_android_action_listener_thread_TGSyncThreadInterceptor --|> java_org_herac_tuxguitar_android_action_listener_thread_TGSyncThreadAction

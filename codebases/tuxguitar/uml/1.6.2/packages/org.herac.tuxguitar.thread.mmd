@@ -1,0 +1,81 @@
+classDiagram
+  class java_org_herac_tuxguitar_thread_TGExclusiveThreadHandler["TGExclusiveThreadHandler"] {
+    +TGExclusiveThreadHandler()
+    +dispose()
+    +getThreadId() Object
+    +loop(loop: TGThreadLoop)
+    +start(priority: TGThreadPriority, runnable: Runnable)
+    +yield()
+  }
+  class java_org_herac_tuxguitar_thread_TGMultiThreadHandler["TGMultiThreadHandler"] {
+    -defaultHandler : TGThreadHandler
+    -exclusiveHandler : TGThreadHandler
+    -exclusiveThreads : List<Object>
+    +TGMultiThreadHandler()
+    +dispose()
+    -getInternalThreadId() Object
+    -getTargetHandler() TGThreadHandler
+    +getThreadId() Object
+    +loop(loop: TGThreadLoop)
+    -markAsExclusive()
+    +start(priority: TGThreadPriority, runnable: Runnable)
+    -unmarkAsExclusive()
+    +yield()
+  }
+  class java_org_herac_tuxguitar_thread_TGMultiThreadHandler_TGExclusiveRunnable["TGMultiThreadHandler.TGExclusiveRunnable"] {
+    -handler : TGMultiThreadHandler
+    -target : Runnable
+    +TGExclusiveRunnable(handler: TGMultiThreadHandler, target: Runnable)
+    +run()
+  }
+  class java_org_herac_tuxguitar_thread_TGPooledThreadHandler["TGPooledThreadHandler"] {
+    -WORKER_COUNT : int
+    -mutex : Object
+    -queue : List<Runnable>
+    -running : boolean
+    +TGPooledThreadHandler()
+    +dispose()
+    +getThreadId() Object
+    +initialize()
+    +loop(loop: TGThreadLoop)
+    +processNext()
+    +run()
+    +start(priority: TGThreadPriority, runnable: Runnable)
+    +waitForNextThread()
+    +yield()
+  }
+  class java_org_herac_tuxguitar_thread_TGThreadHandler["TGThreadHandler"] {
+    <<interface>>
+    ~dispose()
+    ~getThreadId() Object
+    ~loop(loop: TGThreadLoop)
+    ~start(priority: TGThreadPriority, runnable: Runnable)
+    ~yield()
+  }
+  class java_org_herac_tuxguitar_thread_TGThreadLoop["TGThreadLoop"] {
+    <<interface>>
+    ~BREAK : Long
+    ~process() Long
+  }
+  class java_org_herac_tuxguitar_thread_TGThreadManager["TGThreadManager"] {
+    -handler : TGThreadHandler
+    -TGThreadManager()
+    +dispose()
+    +getInstance(context: TGContext) TGThreadManager
+    +getThreadHandler() TGThreadHandler
+    +getThreadId() Object
+    +loop(loop: TGThreadLoop)
+    +setThreadHandler(handler: TGThreadHandler)
+    +start(priority: TGThreadPriority, runnable: Runnable)
+    +start(runnable: Runnable)
+    +yield()
+  }
+  class java_org_herac_tuxguitar_thread_TGThreadPriority["TGThreadPriority"]
+  java_org_herac_tuxguitar_thread_TGExclusiveThreadHandler ..|> java_org_herac_tuxguitar_thread_TGThreadHandler
+  java_org_herac_tuxguitar_thread_TGMultiThreadHandler --> java_org_herac_tuxguitar_thread_TGThreadHandler : defaultHandler
+  java_org_herac_tuxguitar_thread_TGMultiThreadHandler --> java_org_herac_tuxguitar_thread_TGThreadHandler : exclusiveHandler
+  java_org_herac_tuxguitar_thread_TGMultiThreadHandler ..|> java_org_herac_tuxguitar_thread_TGThreadHandler
+  java_org_herac_tuxguitar_thread_TGMultiThreadHandler_TGExclusiveRunnable --> java_org_herac_tuxguitar_thread_TGMultiThreadHandler : handler
+  java_org_herac_tuxguitar_thread_TGPooledThreadHandler ..|> java_org_herac_tuxguitar_thread_TGThreadHandler
+  java_org_herac_tuxguitar_thread_TGThreadManager --> java_org_herac_tuxguitar_thread_TGThreadHandler : handler
+  java_org_herac_tuxguitar_thread_TGThreadManager ..|> java_org_herac_tuxguitar_thread_TGThreadHandler

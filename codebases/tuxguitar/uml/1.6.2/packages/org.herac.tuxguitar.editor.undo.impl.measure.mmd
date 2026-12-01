@@ -1,0 +1,54 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_undo_impl_measure_TGUndoableAddMeasure["TGUndoableAddMeasure"] {
+    -doAction : int
+    -number : int
+    -TGUndoableAddMeasure(context: TGContext)
+    +addMeasure(context: TGActionContext, song: TGSong, number: Integer)
+    +canRedo() boolean
+    +canUndo() boolean
+    +endUndo() TGUndoableAddMeasure
+    +redo(actionContext: TGActionContext)
+    +removeMeasure(context: TGActionContext, song: TGSong, number: Integer)
+    +startUndo(context: TGContext, number: int) TGUndoableAddMeasure
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_measure_TGUndoableAddMeasureController["TGUndoableAddMeasureController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_measure_TGUndoableMeasureGeneric["TGUndoableMeasureGeneric"] {
+    -doAction : int
+    -redoMeasure : TGMeasure
+    -trackNumber : int
+    -undoMeasure : TGMeasure
+    -TGUndoableMeasureGeneric(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +copyMeasureFrom(context: TGActionContext, measure: TGMeasure, from: TGMeasure)
+    +endUndo(measure: TGMeasure) TGUndoableMeasureGeneric
+    +getMeasure(number: int) TGMeasure
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext, measure: TGMeasure) TGUndoableMeasureGeneric
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_measure_TGUndoableMeasureGenericController["TGUndoableMeasureGenericController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_measure_TGUndoableRemoveMeasure["TGUndoableRemoveMeasure"] {
+    -doAction : int
+    -number : int
+    -tracksMeasures : TGSongSegment
+    +TGUndoableRemoveMeasure(context: TGContext, number: int)
+    +canRedo() boolean
+    +canUndo() boolean
+    +endUndo() TGUndoableRemoveMeasure
+    +insertMeasures(context: TGActionContext, song: TGSong, segment: TGSongSegment, fromNumber: int, toTrack: int, theMove: long)
+    +redo(actionContext: TGActionContext)
+    +removeMeasure(context: TGActionContext, song: TGSong, number: Integer)
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_measure_TGUndoableRemoveMeasureController["TGUndoableRemoveMeasureController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }

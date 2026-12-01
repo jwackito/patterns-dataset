@@ -1,0 +1,14 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_trill_TGTrillDialog["TGTrillDialog"] {
+    -fretSpinner : UISpinner
+    -sixTeenthButton : UIRadioButton
+    -sixtyFourthButton : UIRadioButton
+    -thirtySecondButton : UIRadioButton
+    +TGTrillDialog()
+    +changeTrill(context: TGContext, noteRange: TGNoteRange, effect: TGEffectTrill)
+    +getTrill() TGEffectTrill
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_trill_TGTrillDialogController["TGTrillDialogController"] {
+    +openView(context: TGViewContext)
+  }

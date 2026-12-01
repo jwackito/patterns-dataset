@@ -1,0 +1,39 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_tools_scale_ScaleEvent["ScaleEvent"] {
+    +EVENT_TYPE : String
+    +ScaleEvent()
+  }
+  class java_org_herac_tuxguitar_app_tools_scale_ScaleInfo["ScaleInfo"] {
+    -keys : String
+    -name : String
+    +ScaleInfo(name: String, keys: String)
+    +getKeys() String
+    +getName() String
+  }
+  class java_org_herac_tuxguitar_app_tools_scale_ScaleManager["ScaleManager"] {
+    -KEY_NAMES : String[]
+    -KEY_SEPARATOR : String
+    +NONE_SELECTION : int
+    -context : TGContext
+    -scale : TGScale
+    -scales : List<ScaleInfo>
+    -selectionIndex : int
+    -selectionKey : int
+    -ScaleManager(context: TGContext)
+    +addListener(listener: TGEventListener)
+    +countScales() int
+    +fireListeners()
+    +getInstance(context: TGContext) ScaleManager
+    +getKeyName(index: int) String
+    +getKeyNames() String[]
+    +getScale() TGScale
+    +getScaleKeys(index: int) String
+    +getScaleName(index: int) String
+    +getScaleNames() String[]
+    +getSelectionIndex() int
+    +getSelectionKey() int
+    -loadScales()
+    +removeListener(listener: TGEventListener)
+    +selectScale(index: int, key: int)
+  }
+  java_org_herac_tuxguitar_app_tools_scale_ScaleManager --> java_org_herac_tuxguitar_app_tools_scale_ScaleInfo : scales

@@ -1,0 +1,72 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_gpx_GPXDocumentParser["GPXDocumentParser"] {
+    -GP_BEND_POSITION : float
+    -GP_BEND_SEMITONE : float
+    -GP_WHAMMY_BAR_POSITION : float
+    -GP_WHAMMY_BAR_SEMITONE : float
+    -document : GPXDocument
+    -factory : TGFactory
+    +GPXDocumentParser(factory: TGFactory, document: GPXDocument)
+    -fixFirstMeasureStartPositions(tgMeasure: TGMeasure)
+    -getBeat(measure: TGMeasure, start: long) TGBeat
+    -getStringFor(tgBeat: TGBeat, value: int) TGString
+    +parse() TGSong
+    -parseBar(bar: GPXBar, tgMeasure: TGMeasure)
+    -parseBend(note: GPXNote) TGEffectBend
+    -parseBendPosition(gpOffset: Integer) int
+    -parseBendValue(gpValue: Integer) int
+    -parseDynamic(beat: GPXBeat) int
+    -parseFadeIn(beat: GPXBeat) boolean
+    -parseHarmonic(note: GPXNote) TGEffectHarmonic
+    -parseMasterBars(tgSong: TGSong)
+    -parseNote(gpNote: GPXNote, tgVoice: TGVoice, tgVelocity: int, gpBeat: GPXBeat)
+    -parseRhythm(gpRhythm: GPXRhythm, tgDuration: TGDuration)
+    -parseScore(tgSong: TGSong)
+    -parseStroke(beat: GPXBeat) int
+    -parseTracks(tgSong: TGSong)
+    -parseTremoloBar(beat: GPXBeat) TGEffectTremoloBar
+    -parseTremoloBarPosition(gpOffset: Integer) int
+    -parseTremoloBarValue(gpValue: Integer) int
+    -parseTremoloPicking(gpBeat: GPXBeat, gpNote: GPXNote) TGEffectTremoloPicking
+    -parseTrill(gpNote: GPXNote) TGEffectTrill
+    -parseTripletFeel(gpMasterBar: GPXMasterBar) int
+  }
+  class java_org_herac_tuxguitar_io_gpx_GPXDocumentReader["GPXDocumentReader"] {
+    +GP6 : Integer
+    +GP7 : Integer
+    -gpxDocument : GPXDocument
+    -version : Integer
+    -xmlDocument : Document
+    +GPXDocumentReader(stream: InputStream, version: Integer)
+    -getAttributeBooleanValue(node: Node, attribute: String) boolean
+    -getAttributeIntegerValue(node: Node, attribute: String) int
+    -getAttributeValue(node: Node, attribute: String) String
+    -getChildNode(node: Node, name: String) Node
+    -getChildNodeBooleanContent(node: Node, name: String) boolean
+    -getChildNodeContent(node: Node, name: String) String
+    -getChildNodeIntegerContent(node: Node, name: String) int
+    -getChildNodeIntegerContent(node: Node, name: String, defaultValue: Integer) Integer
+    -getChildNodeIntegerContentArray(node: Node, name: String) int[]
+    -getChildNodeIntegerContentArray(node: Node, name: String, regex: String) int[]
+    -getChildNodeList(node: Node, name: String) NodeList
+    -getDocument(stream: InputStream) Document
+    +read() GPXDocument
+    +readAutomations()
+    +readBars()
+    +readBeats()
+    +readChords(propertiesNode: NodeList)
+    +readMasterBars()
+    +readNotes()
+    +readRhythms()
+    +readScore()
+    +readTracks()
+    +readVoices()
+  }
+  class java_org_herac_tuxguitar_io_gpx_GPXFormatException["GPXFormatException"] {
+    -serialVersionUID : long
+    +GPXFormatException(message: String)
+    +GPXFormatException(message: String, cause: Throwable)
+  }
+  class java_org_herac_tuxguitar_io_gpx_GPXPlugin["GPXPlugin"] {
+    +MODULE_ID : String
+  }

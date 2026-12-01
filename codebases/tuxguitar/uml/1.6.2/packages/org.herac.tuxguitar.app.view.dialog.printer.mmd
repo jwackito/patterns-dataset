@@ -1,0 +1,52 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_printer_TGPrintPreviewDialog["TGPrintPreviewDialog"] {
+    +ATTRIBUTE_PAGES : String
+    +ATTRIBUTE_SIZE : String
+    -COLOR_BACKGROUND : String
+    +ENTER_KEY_CONVINATION : UIKeyCombination
+    -SCROLL_INCREMENT : int
+    -context : TGViewContext
+    -currentPage : int
+    -currentText : UITextField
+    -dialog : UIWindow
+    -next : UIButton
+    -pageComposite : UICanvas
+    -pages : List<UIImage>
+    -previewComposite : UIScrollBarPanel
+    -previous : UIButton
+    -size : UISize
+    +TGPrintPreviewDialog(context: TGViewContext)
+    #changePage(index: int)
+    +getContext() TGViewContext
+    +getUIAppearance() UIAppearance
+    +getUIFactory() UIFactory
+    -initPreviewComposite()
+    -initToolBar()
+    +show()
+    #updateScroll()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_printer_TGPrintPreviewDialogController["TGPrintPreviewDialogController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_printer_TGPrintSettingsDialog["TGPrintSettingsDialog"] {
+    +ATTRIBUTE_HANDLER : String
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_printer_TGPrintSettingsDialogController["TGPrintSettingsDialogController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_printer_TGPrintSettingsHandler["TGPrintSettingsHandler"] {
+    <<interface>>
+    ~updatePrintSettings(settings: TGPrintSettings)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_printer_TGPrinterChooserDialog["TGPrinterChooserDialog"] {
+    +ATTRIBUTE_HANDLER : String
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_printer_TGPrinterChooserDialogController["TGPrinterChooserDialogController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_printer_TGPrinterChooserHandler["TGPrinterChooserHandler"] {
+    <<interface>>
+    ~updatePrinter(printer: UIPrinter)
+  }

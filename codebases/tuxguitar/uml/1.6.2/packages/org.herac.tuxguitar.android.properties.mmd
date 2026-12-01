@@ -1,0 +1,54 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_properties_TGPropertiesAdapter["TGPropertiesAdapter"] {
+    +addFactory(context: TGContext)
+    +addReader(context: TGContext, resource: String, reader: TGPropertiesReader)
+    +addWriter(context: TGContext, resource: String, writer: TGPropertiesWriter)
+    +createSharedPreferencesReader(context: TGContext, activity: Activity, module: String, resource: String) TGPropertiesReader
+    +createSharedPreferencesWriter(activity: Activity, module: String, resource: String) TGPropertiesWriter
+    +initialize(context: TGContext, activity: Activity)
+  }
+  class java_org_herac_tuxguitar_android_properties_TGPropertiesFactoryImpl["TGPropertiesFactoryImpl"] {
+    +createProperties() TGProperties
+  }
+  class java_org_herac_tuxguitar_android_properties_TGPropertiesImpl["TGPropertiesImpl"] {
+    -properties : Map<String, String>
+    +TGPropertiesImpl()
+    +clear()
+    +getMap() Map<String, String>
+    +getValue(key: String) String
+    +remove(key: String)
+    +setValue(key: String, value: String)
+    +update(newProperties: Properties)
+  }
+  class java_org_herac_tuxguitar_android_properties_TGResourcePropertiesReader["TGResourcePropertiesReader"] {
+    -context : TGContext
+    -modulePrefix : String
+    -moduleSuffix : String
+    +TGResourcePropertiesReader(context: TGContext, modulePrefix: String, moduleSuffix: String)
+    +readProperties(targetProperties: TGProperties, module: String)
+  }
+  class java_org_herac_tuxguitar_android_properties_TGSharedPreferencesHandler["TGSharedPreferencesHandler"] {
+    <<abstract>>
+    -activity : Activity
+    -module : String
+    -resource : String
+    +TGSharedPreferencesHandler(activity: Activity, module: String, resource: String)
+    +getSharedPreferences() SharedPreferences
+  }
+  class java_org_herac_tuxguitar_android_properties_TGSharedPreferencesReader["TGSharedPreferencesReader"] {
+    -defaultReader : TGPropertiesReader
+    +TGSharedPreferencesReader(activity: Activity, module: String, resource: String, defaultReader: TGPropertiesReader)
+    -readDefaultProperties(properties: TGProperties, module: String)
+    +readProperties(properties: TGProperties, module: String)
+    +readStoredProperties(properties: TGProperties, module: String)
+  }
+  class java_org_herac_tuxguitar_android_properties_TGSharedPreferencesUtil["TGSharedPreferencesUtil"] {
+    +getPreferencesPrefix(activity: Activity) String
+    +getSharedPreferencesName(activity: Activity, module: String, resource: String) String
+  }
+  class java_org_herac_tuxguitar_android_properties_TGSharedPreferencesWriter["TGSharedPreferencesWriter"] {
+    +TGSharedPreferencesWriter(activity: Activity, module: String, resource: String)
+    +writeProperties(properties: TGProperties, module: String)
+  }
+  java_org_herac_tuxguitar_android_properties_TGSharedPreferencesReader --|> java_org_herac_tuxguitar_android_properties_TGSharedPreferencesHandler
+  java_org_herac_tuxguitar_android_properties_TGSharedPreferencesWriter --|> java_org_herac_tuxguitar_android_properties_TGSharedPreferencesHandler

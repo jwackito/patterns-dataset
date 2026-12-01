@@ -1,0 +1,115 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiControlChangeMessage_73e3ae75["MidiControlChangeMessage"] {
+    +MidiControlChangeMessage(channel: int, controller: int, value: int)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiControlChangeMessage_89161095["MidiControlChangeMessage"] {
+    +MidiControlChangeMessage(channel: int, controller: int, value: int)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiMessageFactory_26410d17["MidiMessageFactory"] {
+    +controlChange(channel: int, controller: int, value: int) MidiMessage
+    +controlChangeGM(channel: int, controller: int, value: int) MidiMessage
+    -fixValue(value: int) int
+    +noteOff(channel: int, note: int, velocity: int, voice: int, bendMode: boolean) MidiMessage
+    +noteOffGM(channel: int, note: int, velocity: int) MidiMessage
+    +noteOn(channel: int, note: int, velocity: int, voice: int, bendMode: boolean) MidiMessage
+    +noteOnGM(channel: int, note: int, velocity: int) MidiMessage
+    +pitchBend(channel: int, value: int, voice: int, bendMode: boolean) MidiMessage
+    +pitchBendGM(channel: int, value: int) MidiMessage
+    +programChange(channel: int, instrument: int) MidiMessage
+    +programChangeGM(channel: int, instrument: int) MidiMessage
+    +systemReset() MidiMessage
+    +systemResetGM() MidiMessage
+    +tempoInUSQ(usq: int) MidiMessage
+    +timeSignature(tgTimeSignature: TGTimeSignature) MidiMessage
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiMessageFactory_99d3bda3["MidiMessageFactory"] {
+    +controlChange(channel: int, controller: int, value: int) MidiMessage
+    +controlChangeGM(channel: int, controller: int, value: int) MidiMessage
+    -fixValue(value: int) int
+    +noteOff(channel: int, note: int, velocity: int, voice: int, bendMode: boolean) MidiMessage
+    +noteOffGM(channel: int, note: int, velocity: int) MidiMessage
+    +noteOn(channel: int, note: int, velocity: int, voice: int, bendMode: boolean) MidiMessage
+    +noteOnGM(channel: int, note: int, velocity: int) MidiMessage
+    +pitchBend(channel: int, value: int, voice: int, bendMode: boolean) MidiMessage
+    +pitchBendGM(channel: int, value: int) MidiMessage
+    +programChange(channel: int, instrument: int) MidiMessage
+    +programChangeGM(channel: int, instrument: int) MidiMessage
+    +systemReset() MidiMessage
+    +systemResetGM() MidiMessage
+    +tempoInUSQ(usq: int) MidiMessage
+    +timeSignature(tgTimeSignature: TGTimeSignature) MidiMessage
+    +trackName(name: String) MidiMessage
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiNoteOffMessage_2f5da986["MidiNoteOffMessage"] {
+    +MidiNoteOffMessage(channel: int, note: int, velocity: int, voice: int, bendMode: boolean)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiNoteOffMessage_4ba6887a["MidiNoteOffMessage"] {
+    +MidiNoteOffMessage(channel: int, note: int, velocity: int, voice: int, bendMode: boolean)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiNoteOnMessage_353201f9["MidiNoteOnMessage"] {
+    +MidiNoteOnMessage(channel: int, note: int, velocity: int, voice: int, bendMode: boolean)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiNoteOnMessage_dc3d203d["MidiNoteOnMessage"] {
+    +MidiNoteOnMessage(channel: int, note: int, velocity: int, voice: int, bendMode: boolean)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiPitchBendMessage_00a675bb["MidiPitchBendMessage"] {
+    +MidiPitchBendMessage(channel: int, value: int, voice: int, bendMode: boolean)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiPitchBendMessage_d9c68c39["MidiPitchBendMessage"] {
+    +MidiPitchBendMessage(channel: int, value: int, voice: int, bendMode: boolean)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiProgramChangeMessage_2ad17d3c["MidiProgramChangeMessage"] {
+    +MidiProgramChangeMessage(channel: int, instrument: int)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiProgramChangeMessage_617d0d9a["MidiProgramChangeMessage"] {
+    +MidiProgramChangeMessage(channel: int, instrument: int)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiShortMessage_5d6a388f["MidiShortMessage"] {
+    +DEFAULT_BEND_MODE : boolean
+    +DEFAULT_VOICE : int
+    -bendMode : boolean
+    -channel : int
+    -voice : int
+    +MidiShortMessage()
+    +getChannel() int
+    +getVoice() int
+    +isBendMode() boolean
+    +setBendMode(bendMode: boolean)
+    +setChannel(channel: int)
+    +setVoice(voice: int)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiShortMessage_b0ac1500["MidiShortMessage"] {
+    +DEFAULT_BEND_MODE : boolean
+    +DEFAULT_VOICE : int
+    -bendMode : boolean
+    -channel : int
+    -voice : int
+    +MidiShortMessage()
+    +getChannel() int
+    +getVoice() int
+    +isBendMode() boolean
+    +setBendMode(bendMode: boolean)
+    +setChannel(channel: int)
+    +setVoice(voice: int)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiSystemResetMessage_8dbfad97["MidiSystemResetMessage"] {
+    +MidiSystemResetMessage()
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiSystemResetMessage_9255ffd0["MidiSystemResetMessage"] {
+    +MidiSystemResetMessage()
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiTempoInUsqMessage_65eead67["MidiTempoInUsqMessage"] {
+    +MidiTempoInUsqMessage(usq: int)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiTempoInUsqMessage_b91fe54f["MidiTempoInUsqMessage"] {
+    +MidiTempoInUsqMessage(usq: int)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiTimeSignatureMessage_185191a6["MidiTimeSignatureMessage"] {
+    +MidiTimeSignatureMessage(ts: TGTimeSignature)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiTimeSignatureMessage_3e6ee9a9["MidiTimeSignatureMessage"] {
+    +MidiTimeSignatureMessage(ts: TGTimeSignature)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_message_MidiTrackNameMessage["MidiTrackNameMessage"] {
+    +MidiTrackNameMessage(name: String)
+  }

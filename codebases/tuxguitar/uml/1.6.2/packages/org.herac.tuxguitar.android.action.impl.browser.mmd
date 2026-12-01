@@ -1,0 +1,121 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserActionCallBack["TGBrowserActionCallBack"] {
+    <<abstract>>
+    +TGBrowserActionCallBack(action: TGActionBase, actionContext: TGActionContext)
+    +callRunnableActionInCurrentThread(successData: T)
+    +callRunnableActionInNewThread(successData: T)
+    +createOnActionSuccessRunnable(successData: T) Runnable
+    +onActionSuccess(actionContext: TGActionContext, successData: T)
+    +onActionSuccess(successData: T)
+    +onSuccess(successData: T)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserAddCollectionAction["TGBrowserAddCollectionAction"] {
+    +ATTRIBUTE_COLLECTION : String
+    +NAME : String
+    +TGBrowserAddCollectionAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserCdElementAction["TGBrowserCdElementAction"] {
+    +ATTRIBUTE_ELEMENT : String
+    +ATTRIBUTE_SESSION : String
+    +NAME : String
+    +TGBrowserCdElementAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserCdRootAction["TGBrowserCdRootAction"] {
+    +ATTRIBUTE_SESSION : String
+    +NAME : String
+    +TGBrowserCdRootAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserCdUpAction["TGBrowserCdUpAction"] {
+    +ATTRIBUTE_SESSION : String
+    +NAME : String
+    +TGBrowserCdUpAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserCloseAction["TGBrowserCloseAction"] {
+    +ATTRIBUTE_SESSION : String
+    +NAME : String
+    +TGBrowserCloseAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserCloseSessionAction["TGBrowserCloseSessionAction"] {
+    +NAME : String
+    +TGBrowserCloseSessionAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserLoadSessionAction["TGBrowserLoadSessionAction"] {
+    +ATTRIBUTE_BROWSER : String
+    +ATTRIBUTE_COLLECTION : String
+    +ATTRIBUTE_SESSION : String
+    +NAME : String
+    +TGBrowserLoadSessionAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserOpenElementAction["TGBrowserOpenElementAction"] {
+    +ATTRIBUTE_ELEMENT : String
+    +ATTRIBUTE_FORMAT_CODE : String
+    +ATTRIBUTE_SESSION : String
+    +NAME : String
+    +TGBrowserOpenElementAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserOpenSessionAction["TGBrowserOpenSessionAction"] {
+    +ATTRIBUTE_COLLECTION : String
+    +NAME : String
+    +TGBrowserOpenSessionAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserPrepareForReadAction["TGBrowserPrepareForReadAction"] {
+    +ATTRIBUTE_SESSION : String
+    +NAME : String
+    +TGBrowserPrepareForReadAction(context: TGContext)
+    #processAction(tgActionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserPrepareForWriteAction["TGBrowserPrepareForWriteAction"] {
+    +ATTRIBUTE_SESSION : String
+    +NAME : String
+    +TGBrowserPrepareForWriteAction(context: TGContext)
+    #processAction(tgActionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserRefreshAction["TGBrowserRefreshAction"] {
+    +ATTRIBUTE_SESSION : String
+    +NAME : String
+    +TGBrowserRefreshAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserRemoveCollectionAction["TGBrowserRemoveCollectionAction"] {
+    +ATTRIBUTE_COLLECTION : String
+    +NAME : String
+    +TGBrowserRemoveCollectionAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserRunnableAction["TGBrowserRunnableAction"] {
+    +ATTRIBUTE_RUNNABLE : String
+    +NAME : String
+    +TGBrowserRunnableAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserSaveCurrentElementAction["TGBrowserSaveCurrentElementAction"] {
+    +ATTRIBUTE_SESSION : String
+    +NAME : String
+    +TGBrowserSaveCurrentElementAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserSaveElementAction["TGBrowserSaveElementAction"] {
+    +ATTRIBUTE_ELEMENT : String
+    +ATTRIBUTE_FORMAT : String
+    +ATTRIBUTE_FORMAT_CODE : String
+    +ATTRIBUTE_SESSION : String
+    +NAME : String
+    +TGBrowserSaveElementAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_browser_TGBrowserSaveNewElementAction["TGBrowserSaveNewElementAction"] {
+    +ATTRIBUTE_NAME : String
+    +ATTRIBUTE_SESSION : String
+    +NAME : String
+    +TGBrowserSaveNewElementAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }

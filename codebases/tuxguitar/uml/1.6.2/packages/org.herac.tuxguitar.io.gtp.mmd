@@ -1,0 +1,501 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_gtp_GP1InputStream["GP1InputStream"] {
+    +FILE_FORMAT : TGFileFormat
+    +SUPPORTED_VERSIONS : GTPFileFormatVersion[]
+    -TRACK_CHANNELS : short
+    -keySignature : int
+    -trackCount : int
+    +GP1InputStream(settings: GTPSettings)
+    -getBeat(measure: TGMeasure, start: long) TGBeat
+    -getBeat(track: TGTrack, measure: TGMeasure, start: long) TGBeat
+    -getClef(track: TGTrack) int
+    +getFileFormat() TGFileFormat
+    -isPercussionChannel(song: TGSong, channelId: int) boolean
+    -parseRepeatAlternative(song: TGSong, measure: int, value: int) int
+    -readBeat(track: TGTrack, measure: TGMeasure, start: long, lastReadedStart: long) long
+    -readBeatEffects(effect: TGNoteEffect)
+    -readBend(effect: TGNoteEffect)
+    -readChord(strings: int, beat: TGBeat)
+    -readDuration() TGDuration
+    -readInfo(song: TGSong)
+    -readNoteEffects(effect: TGNoteEffect)
+    +readSong() TGSong
+    -readText(beat: TGBeat)
+    -readTimeSignature(timeSignature: TGTimeSignature)
+    -readTrack(track: TGTrack, channel: TGChannel)
+    -readTrackMeasures(song: TGSong, header: TGMeasureHeader, lastReadedStarts: long[])
+    -updateChannelNames(songManager: TGSongManager, song: TGSong)
+  }
+  class java_org_herac_tuxguitar_io_gtp_GP1InputStreamPlugin["GP1InputStreamPlugin"] {
+    +GP1InputStreamPlugin()
+    +createFileFormatDetector(context: TGContext) TGFileFormatDetector
+    #createInputStream(context: TGContext) TGSongReader
+  }
+  class java_org_herac_tuxguitar_io_gtp_GP2InputStream["GP2InputStream"] {
+    +FILE_FORMAT : TGFileFormat
+    +SUPPORTED_VERSIONS : GTPFileFormatVersion[]
+    -TRACK_CHANNELS : short
+    -TRACK_COUNT : int
+    -keySignature : int
+    +GP2InputStream(settings: GTPSettings)
+    -getBeat(measure: TGMeasure, start: long) TGBeat
+    -getBeat(track: TGTrack, measure: TGMeasure, start: long) TGBeat
+    -getClef(track: TGTrack) int
+    +getFileFormat() TGFileFormat
+    -isPercussionChannel(song: TGSong, channelId: int) boolean
+    -parseRepeatAlternative(song: TGSong, measure: int, value: int) int
+    -readBeat(track: TGTrack, measure: TGMeasure, start: long, lastReadedStart: long) long
+    -readBeatEffects(effect: TGNoteEffect)
+    -readBend(effect: TGNoteEffect)
+    -readChord(strings: int, beat: TGBeat)
+    -readDuration() TGDuration
+    -readGraceNote()
+    -readInfo(song: TGSong)
+    -readMixChange(tempo: TGTempo)
+    -readNoteEffects(effect: TGNoteEffect)
+    +readSong() TGSong
+    -readText(beat: TGBeat)
+    -readTimeSignature(timeSignature: TGTimeSignature)
+    -readTrack(track: TGTrack, channel: TGChannel)
+    -readTrackMeasures(song: TGSong, header: TGMeasureHeader, lastReadedStarts: long[])
+    -updateChannelNames(songManager: TGSongManager, song: TGSong)
+  }
+  class java_org_herac_tuxguitar_io_gtp_GP2InputStreamPlugin["GP2InputStreamPlugin"] {
+    +GP2InputStreamPlugin()
+    +createFileFormatDetector(context: TGContext) TGFileFormatDetector
+    #createInputStream(context: TGContext) TGSongReader
+  }
+  class java_org_herac_tuxguitar_io_gtp_GP3InputStream["GP3InputStream"] {
+    +FILE_FORMAT : TGFileFormat
+    -GP_BEND_POSITION : float
+    -GP_BEND_SEMITONE : float
+    +SUPPORTED_VERSIONS : GTPFileFormatVersion[]
+    -keySignature : int
+    -keySignatures : int[]
+    -tripletFeel : int
+    +GP3InputStream(settings: GTPSettings)
+    -getClef(track: TGTrack) int
+    +getFileFormat() TGFileFormat
+    -getTiedNoteValue(string: int, track: TGTrack) int
+    -isPercussionChannel(song: TGSong, channelId: int) boolean
+    -parseRepeatAlternative(song: TGSong, measure: int, value: int) int
+    -readBeat(start: long, measure: TGMeasure, track: TGTrack, tempo: TGTempo) long
+    -readBeatEffects(beat: TGBeat, effect: TGNoteEffect)
+    -readBend(effect: TGNoteEffect)
+    -readChannel(song: TGSong, track: TGTrack, channels: List<TGChannel>)
+    -readChannels() List<TGChannel>
+    -readChord(strings: int, beat: TGBeat)
+    -readColor(color: TGColor)
+    -readDuration(flags: int) TGDuration
+    -readGrace(effect: TGNoteEffect)
+    -readInfo(song: TGSong)
+    -readKeySignature() int
+    -readMarker(measure: int) TGMarker
+    -readMeasure(measure: TGMeasure, track: TGTrack, tempo: TGTempo)
+    -readMeasureHeader(number: int, song: TGSong, timeSignature: TGTimeSignature) TGMeasureHeader
+    -readMeasureHeaders(song: TGSong, count: int)
+    -readMeasures(song: TGSong, measures: int, tracks: int, tempoValue: int)
+    -readMixChange(tempo: TGTempo)
+    -readNote(string: TGString, track: TGTrack, effect: TGNoteEffect) TGNote
+    -readNoteEffects(effect: TGNoteEffect)
+    +readSong() TGSong
+    -readText(beat: TGBeat)
+    -readTrack(song: TGSong, number: int, channels: List<TGChannel>) TGTrack
+    -readTracks(song: TGSong, count: int, channels: List<TGChannel>)
+    -readTremoloBar(noteEffect: TGNoteEffect)
+    -toChannelShort(b: byte) short
+    -toStrokeValue(value: int) int
+  }
+  class java_org_herac_tuxguitar_io_gtp_GP3InputStreamPlugin["GP3InputStreamPlugin"] {
+    +GP3InputStreamPlugin()
+    +createFileFormatDetector(context: TGContext) TGFileFormatDetector
+    #createInputStream(context: TGContext) TGSongReader
+  }
+  class java_org_herac_tuxguitar_io_gtp_GP3OutputStream["GP3OutputStream"] {
+    -GP3_VERSION : String
+    -GP_BEND_POSITION : int
+    -GP_BEND_SEMITONE : int
+    +GP3OutputStream(settings: GTPSettings)
+    -createTrack(track: TGTrack)
+    +getFileFormat() TGFileFormat
+    -makeChannels(song: TGSong) TGChannel[]
+    -parseDuration(duration: TGDuration) byte
+    -toChannelByte(s: short) byte
+    -toCommentLines(comments: String) List<String>
+    -toStrokeValue(stroke: TGStroke) int
+    -writeBeat(beat: TGBeat, measure: TGMeasure, changeTempo: boolean)
+    -writeBeatEffects(beat: TGBeat, noteEffect: TGNoteEffect)
+    -writeBend(bend: TGEffectBend)
+    -writeChannels(song: TGSong)
+    -writeColor(color: TGColor)
+    -writeGrace(grace: TGEffectGrace)
+    -writeInfo(song: TGSong)
+    -writeMarker(marker: TGMarker)
+    -writeMeasure(srcMeasure: TGMeasure, changeTempo: boolean)
+    -writeMeasureHeader(measure: TGMeasureHeader, timeSignature: TGTimeSignature)
+    -writeMeasureHeaders(song: TGSong)
+    -writeMeasures(song: TGSong, tempo: TGTempo)
+    -writeMixChange(tempo: TGTempo)
+    -writeNote(note: TGNote)
+    -writeNoteEffects(effect: TGNoteEffect)
+    +writeSong(song: TGSong)
+    -writeText(text: TGText)
+    -writeTracks(song: TGSong)
+  }
+  class java_org_herac_tuxguitar_io_gtp_GP3OutputStreamPlugin["GP3OutputStreamPlugin"] {
+    +GP3OutputStreamPlugin()
+    #createOutputStream(context: TGContext) TGSongWriter
+  }
+  class java_org_herac_tuxguitar_io_gtp_GP4InputStream["GP4InputStream"] {
+    +FILE_FORMAT : TGFileFormat
+    -GP_BEND_POSITION : float
+    -GP_BEND_SEMITONE : float
+    +SUPPORTED_VERSIONS : GTPFileFormatVersion[]
+    -keySignature : int
+    -keySignatures : int[]
+    -tripletFeel : int
+    +GP4InputStream(settings: GTPSettings)
+    -getClef(track: TGTrack) int
+    +getFileFormat() TGFileFormat
+    -getTiedNoteValue(string: int, track: TGTrack) int
+    -isPercussionChannel(song: TGSong, channelId: int) boolean
+    -parseRepeatAlternative(song: TGSong, measure: int, value: int) int
+    -readBeat(start: long, measure: TGMeasure, track: TGTrack, tempo: TGTempo) long
+    -readBeatEffects(beat: TGBeat, noteEffect: TGNoteEffect)
+    -readBend(effect: TGNoteEffect)
+    -readChannel(song: TGSong, track: TGTrack, channels: List<TGChannel>)
+    -readChannels() List<TGChannel>
+    -readChord(strings: int, beat: TGBeat)
+    -readColor(color: TGColor)
+    -readDuration(flags: int) TGDuration
+    -readGrace(effect: TGNoteEffect)
+    -readInfo(song: TGSong)
+    -readKeySignature() int
+    -readLyrics() TGLyric
+    -readMarker(measure: int) TGMarker
+    -readMeasure(measure: TGMeasure, track: TGTrack, tempo: TGTempo)
+    -readMeasureHeader(number: int, song: TGSong, timeSignature: TGTimeSignature) TGMeasureHeader
+    -readMeasureHeaders(song: TGSong, count: int)
+    -readMeasures(song: TGSong, measures: int, tracks: int, tempoValue: int)
+    -readMixChange(tempo: TGTempo)
+    -readNote(string: TGString, track: TGTrack, effect: TGNoteEffect) TGNote
+    -readNoteEffects(noteEffect: TGNoteEffect)
+    +readSong() TGSong
+    -readText(beat: TGBeat)
+    -readTrack(song: TGSong, number: int, channels: List<TGChannel>, lyrics: TGLyric) TGTrack
+    -readTracks(song: TGSong, count: int, channels: List<TGChannel>, lyric: TGLyric, lyricTrack: int)
+    -readTremoloBar(effect: TGNoteEffect)
+    +readTremoloPicking(effect: TGNoteEffect)
+    -toChannelShort(b: byte) short
+    -toStrokeValue(value: int) int
+  }
+  class java_org_herac_tuxguitar_io_gtp_GP4InputStreamPlugin["GP4InputStreamPlugin"] {
+    +GP4InputStreamPlugin()
+    +createFileFormatDetector(context: TGContext) TGFileFormatDetector
+    #createInputStream(context: TGContext) TGSongReader
+  }
+  class java_org_herac_tuxguitar_io_gtp_GP4OutputStream["GP4OutputStream"] {
+    -GP4_VERSION : String
+    -GP_BEND_POSITION : int
+    -GP_BEND_SEMITONE : int
+    +GP4OutputStream(settings: GTPSettings)
+    +getFileFormat() TGFileFormat
+    -makeChannels(song: TGSong) TGChannel[]
+    -parseDuration(duration: TGDuration) byte
+    -toChannelByte(s: short) byte
+    -toCommentLines(comments: String) List<String>
+    -toStrokeValue(stroke: TGStroke) int
+    -writeBeat(beat: TGBeat, measure: TGMeasure, changeTempo: boolean)
+    -writeBeatEffects(beat: TGBeat, effect: TGNoteEffect)
+    -writeBend(bend: TGEffectBend)
+    -writeChannels(song: TGSong)
+    -writeChord(chord: TGChord)
+    -writeColor(color: TGColor)
+    -writeGrace(grace: TGEffectGrace)
+    -writeInfo(song: TGSong)
+    -writeLyrics(song: TGSong)
+    -writeMarker(marker: TGMarker)
+    -writeMeasure(srcMeasure: TGMeasure, changeTempo: boolean)
+    -writeMeasureHeader(measure: TGMeasureHeader, timeSignature: TGTimeSignature)
+    -writeMeasures(song: TGSong)
+    -writeMeasures(song: TGSong, tempo: TGTempo)
+    -writeMixChange(tempo: TGTempo)
+    -writeNote(note: TGNote)
+    -writeNoteEffects(effect: TGNoteEffect)
+    +writeSong(song: TGSong)
+    -writeText(text: TGText)
+    -writeTrack(track: TGTrack)
+    -writeTracks(song: TGSong)
+    -writeTremoloBar(effect: TGEffectTremoloBar)
+    +writeTremoloPicking(effect: TGEffectTremoloPicking)
+  }
+  class java_org_herac_tuxguitar_io_gtp_GP4OutputStreamPlugin["GP4OutputStreamPlugin"] {
+    +GP4OutputStreamPlugin()
+    #createOutputStream(context: TGContext) TGSongWriter
+  }
+  class java_org_herac_tuxguitar_io_gtp_GP5InputStream["GP5InputStream"] {
+    +FILE_FORMAT : TGFileFormat
+    -GP_BEND_POSITION : float
+    -GP_BEND_SEMITONE : float
+    +SUPPORTED_VERSIONS : GTPFileFormatVersion[]
+    -keySignature : int
+    -keySignatures : int[]
+    +GP5InputStream(settings: GTPSettings)
+    -getBeat(measure: TGMeasure, start: long) TGBeat
+    -getClef(track: TGTrack) int
+    +getFileFormat() TGFileFormat
+    -getTiedNoteValue(string: int, track: TGTrack) int
+    -isPercussionChannel(song: TGSong, channelId: int) boolean
+    -readArtificialHarmonic(effect: TGNoteEffect, noteFret: int)
+    -readBeat(start: long, measure: TGMeasure, track: TGTrack, tempo: TGTempo, voiceIndex: int) long
+    -readBeatEffects(beat: TGBeat, noteEffect: TGNoteEffect)
+    -readBend(effect: TGNoteEffect)
+    -readChannel(song: TGSong, track: TGTrack, channels: List<TGChannel>)
+    -readChannels() List<TGChannel>
+    -readChord(strings: int, beat: TGBeat)
+    -readColor(color: TGColor)
+    -readDuration(flags: int) TGDuration
+    -readGrace(effect: TGNoteEffect)
+    -readInfo(song: TGSong)
+    -readKeySignature() int
+    -readLyrics() TGLyric
+    -readMarker(measure: int) TGMarker
+    -readMeasure(measure: TGMeasure, track: TGTrack, tempo: TGTempo)
+    -readMeasureHeader(index: int, timeSignature: TGTimeSignature) TGMeasureHeader
+    -readMeasureHeaders(song: TGSong, count: int)
+    -readMeasures(song: TGSong, measures: int, tracks: int, tempoValue: int)
+    -readMixChange(tempo: TGTempo)
+    -readNote(string: TGString, track: TGTrack, effect: TGNoteEffect) TGNote
+    -readNoteEffects(noteEffect: TGNoteEffect, noteFret: int)
+    -readPageSetup()
+    +readSong() TGSong
+    -readText(beat: TGBeat)
+    -readTrack(song: TGSong, number: int, channels: List<TGChannel>, lyrics: TGLyric) TGTrack
+    -readTracks(song: TGSong, count: int, channels: List<TGChannel>, lyric: TGLyric, lyricTrack: int)
+    -readTremoloBar(effect: TGNoteEffect)
+    +readTremoloPicking(effect: TGNoteEffect)
+    -readTrill(effect: TGNoteEffect)
+    -toChannelShort(b: byte) short
+    -toStrokeValue(value: int) int
+  }
+  class java_org_herac_tuxguitar_io_gtp_GP5InputStreamPlugin["GP5InputStreamPlugin"] {
+    +GP5InputStreamPlugin()
+    +createFileFormatDetector(context: TGContext) TGFileFormatDetector
+    #createInputStream(context: TGContext) TGSongReader
+  }
+  class java_org_herac_tuxguitar_io_gtp_GP5OutputStream["GP5OutputStream"] {
+    -GP5_VERSION : String
+    -GP_BEND_POSITION : int
+    -GP_BEND_SEMITONE : int
+    -PAGE_SETUP_LINES : String[]
+    +GP5OutputStream(settings: GTPSettings)
+    +getFileFormat() TGFileFormat
+    -makeBeamEighthNoteBytes(ts: TGTimeSignature) byte[]
+    -makeChannels(song: TGSong) TGChannel[]
+    -parseDuration(duration: TGDuration) byte
+    -toChannelByte(s: short) byte
+    -toCommentLines(comments: String) List<String>
+    -toStrokeValue(stroke: TGStroke) int
+    -writeBeat(voice: TGVoice, beat: TGBeat, measure: TGMeasure, changeTempo: boolean)
+    -writeBeatEffects(beat: TGBeat, effect: TGNoteEffect)
+    -writeBend(bend: TGEffectBend)
+    -writeChannels(song: TGSong)
+    -writeChord(chord: TGChord)
+    -writeColor(color: TGColor)
+    -writeGrace(grace: TGEffectGrace)
+    -writeInfo(song: TGSong)
+    -writeLyrics(song: TGSong)
+    -writeMarker(marker: TGMarker)
+    -writeMeasure(measure: TGMeasure, changeTempo: boolean)
+    -writeMeasureHeader(measure: TGMeasureHeader, timeSignature: TGTimeSignature)
+    -writeMeasureHeaders(song: TGSong)
+    -writeMeasures(song: TGSong, tempo: TGTempo)
+    -writeMixChange(tempo: TGTempo)
+    -writeNote(note: TGNote)
+    -writeNoteEffects(effect: TGNoteEffect, fret: int)
+    -writePageSetup()
+    +writeSong(song: TGSong)
+    -writeText(text: TGText)
+    -writeTrack(track: TGTrack)
+    -writeTracks(song: TGSong)
+    -writeTremoloBar(tremoloBar: TGEffectTremoloBar)
+    -writeTremoloPicking(tremoloPicking: TGEffectTremoloPicking)
+    -writeTrill(trill: TGEffectTrill)
+  }
+  class java_org_herac_tuxguitar_io_gtp_GP5OutputStreamPlugin["GP5OutputStreamPlugin"] {
+    +GP5OutputStreamPlugin()
+    #createOutputStream(context: TGContext) TGSongWriter
+  }
+  class java_org_herac_tuxguitar_io_gtp_GTPFileFormat["GTPFileFormat"] {
+    +DEFAULT_TG_CHARSET : String
+    +DEFAULT_VERSION_CHARSET : String
+    -factory : TGFactory
+    -settings : GTPSettings
+    +GTPFileFormat(settings: GTPSettings)
+    #getFactory() TGFactory
+    #getSettings() GTPSettings
+    +init(factory: TGFactory)
+  }
+  class java_org_herac_tuxguitar_io_gtp_GTPFileFormatDetector["GTPFileFormatDetector"] {
+    -supportedVersions : GTPFileFormatVersion[]
+    +GTPFileFormatDetector()
+    +getFileFormat(is: InputStream) TGFileFormat
+    +getFileFormatVersion(is: InputStream) GTPFileFormatVersion
+    +readVersion(is: InputStream) String
+  }
+  class java_org_herac_tuxguitar_io_gtp_GTPFileFormatVersion["GTPFileFormatVersion"] {
+    -fileFormat : TGFileFormat
+    -version : String
+    -versionCode : int
+    +GTPFileFormatVersion(fileFormat: TGFileFormat, version: String, versionCode: int)
+    +getFileFormat() TGFileFormat
+    +getVersion() String
+    +getVersionCode() int
+    +setVersionCode(versionCode: int)
+  }
+  class java_org_herac_tuxguitar_io_gtp_GTPFormatException["GTPFormatException"] {
+    -serialVersionUID : long
+    +GTPFormatException(s: String)
+  }
+  class java_org_herac_tuxguitar_io_gtp_GTPInputStream["GTPInputStream"] {
+    <<abstract>>
+    -stream : InputStream
+    -version : GTPFileFormatVersion
+    -versions : GTPFileFormatVersion[]
+    +GTPInputStream(settings: GTPSettings, versions: GTPFileFormatVersion[])
+    #close()
+    #getVersion() GTPFileFormatVersion
+    -newString(bytes: byte[], length: int, charset: String) String
+    #read() int
+    #read(bytes: byte[]) int
+    #read(bytes: byte[], off: int, len: int) int
+    +read(handle: TGSongReaderHandle)
+    #readBoolean() boolean
+    #readByte() byte
+    #readInt() int
+    #readLong() long
+    +readSong() TGSong
+    #readString(length: int) String
+    #readString(length: int, charset: String) String
+    #readString(size: int, len: int, charset: String) String
+    #readStringByte(size: int) String
+    #readStringByte(size: int, charset: String) String
+    #readStringByteSizeOfByte() String
+    #readStringByteSizeOfByte(charset: String) String
+    #readStringByteSizeOfInteger() String
+    #readStringByteSizeOfInteger(charset: String) String
+    #readStringInteger() String
+    #readStringInteger(charset: String) String
+    #readUnsignedByte() int
+    #readVersion()
+    #skip(bytes: int)
+  }
+  class java_org_herac_tuxguitar_io_gtp_GTPInputStreamPlugin["GTPInputStreamPlugin"] {
+    <<abstract>>
+    +GTPInputStreamPlugin()
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_gtp_GTPOutputStream["GTPOutputStream"] {
+    <<abstract>>
+    -channelRouter : GMChannelRouter
+    -keySignatures : int[]
+    -outputStream : OutputStream
+    +GTPOutputStream(settings: GTPSettings)
+    #close()
+    #configureChannelRouter(song: TGSong)
+    #createDefaultStrings(track: TGTrack, count: int) List<TGString>
+    #createWritableStrings(track: TGTrack) List<TGString>
+    #getChannelRoute(channelId: int) GMChannelRoute
+    #isNewKeySignature(index: int) boolean
+    #isPercussionChannel(song: TGSong, channelId: int) boolean
+    #makeKeySignatures(song: TGSong)
+    #skipBytes(count: int)
+    #translateKeySignature(index: int) byte
+    +write(handle: TGSongWriterHandle)
+    #writeBoolean(v: boolean)
+    #writeByte(v: byte)
+    #writeBytes(v: byte[])
+    #writeInt(v: int)
+    +writeSong(song: TGSong)
+    #writeString(bytes: byte[], maximumLength: int)
+    #writeStringByte(string: String, size: int)
+    #writeStringByte(string: String, size: int, charset: String)
+    #writeStringByteSizeOfInteger(string: String)
+    #writeStringByteSizeOfInteger(string: String, charset: String)
+    #writeStringInteger(string: String)
+    #writeStringInteger(string: String, charset: String)
+    #writeUnsignedByte(v: int)
+  }
+  class java_org_herac_tuxguitar_io_gtp_GTPOutputStreamPlugin["GTPOutputStreamPlugin"] {
+    <<abstract>>
+    +GTPOutputStreamPlugin()
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_gtp_GTPPlugin["GTPPlugin"] {
+    +MODULE_ID : String
+  }
+  class java_org_herac_tuxguitar_io_gtp_GTPSettings["GTPSettings"] {
+    +DEFAULT_CHARSET : String
+    -charset : String
+    +GTPSettings()
+    +getCharset() String
+    +setCharset(charset: String)
+  }
+  class java_org_herac_tuxguitar_io_gtp_GTPSettingsManager["GTPSettingsManager"] {
+    +KEY_CHARSET : String
+    -config : TGConfigManager
+    -context : TGContext
+    -settings : GTPSettings
+    -GTPSettingsManager(context: TGContext)
+    +getConfig() TGConfigManager
+    +getInstance(context: TGContext) GTPSettingsManager
+    +getSettings() GTPSettings
+    +loadSettings()
+    +saveSettings()
+  }
+  class java_org_herac_tuxguitar_io_gtp_GTPSongNormalizer["GTPSongNormalizer"] {
+    +PERCUSSION_CHANNEL_INDEX : String
+    -factory : TGFactory
+    -song : TGSong
+    +GTPSongNormalizer(factory: TGFactory, song: TGSong)
+    -ensureChannelParameter(channel: TGChannel, key: String, value: String)
+    -ensurePercussionAttributes(channel: TGChannel)
+    -normalizeChannels()
+    +process()
+  }
+  class java_org_herac_tuxguitar_io_gtp_GTPVoiceJoiner["GTPVoiceJoiner"] {
+    -factory : TGFactory
+    -measure : TGMeasure
+    +GTPVoiceJoiner(factory: TGFactory, measure: TGMeasure)
+    +joinBeats()
+    +orderBeats()
+    +process() TGMeasure
+  }
+  java_org_herac_tuxguitar_io_gtp_GP1InputStream --* java_org_herac_tuxguitar_io_gtp_GTPFileFormatVersion : SUPPORTED_VERSIONS
+  java_org_herac_tuxguitar_io_gtp_GP1InputStream --|> java_org_herac_tuxguitar_io_gtp_GTPInputStream
+  java_org_herac_tuxguitar_io_gtp_GP1InputStreamPlugin --|> java_org_herac_tuxguitar_io_gtp_GTPInputStreamPlugin
+  java_org_herac_tuxguitar_io_gtp_GP2InputStream --* java_org_herac_tuxguitar_io_gtp_GTPFileFormatVersion : SUPPORTED_VERSIONS
+  java_org_herac_tuxguitar_io_gtp_GP2InputStream --|> java_org_herac_tuxguitar_io_gtp_GTPInputStream
+  java_org_herac_tuxguitar_io_gtp_GP2InputStreamPlugin --|> java_org_herac_tuxguitar_io_gtp_GTPInputStreamPlugin
+  java_org_herac_tuxguitar_io_gtp_GP3InputStream --* java_org_herac_tuxguitar_io_gtp_GTPFileFormatVersion : SUPPORTED_VERSIONS
+  java_org_herac_tuxguitar_io_gtp_GP3InputStream --|> java_org_herac_tuxguitar_io_gtp_GTPInputStream
+  java_org_herac_tuxguitar_io_gtp_GP3InputStreamPlugin --|> java_org_herac_tuxguitar_io_gtp_GTPInputStreamPlugin
+  java_org_herac_tuxguitar_io_gtp_GP3OutputStream --|> java_org_herac_tuxguitar_io_gtp_GTPOutputStream
+  java_org_herac_tuxguitar_io_gtp_GP3OutputStreamPlugin --|> java_org_herac_tuxguitar_io_gtp_GTPOutputStreamPlugin
+  java_org_herac_tuxguitar_io_gtp_GP4InputStream --* java_org_herac_tuxguitar_io_gtp_GTPFileFormatVersion : SUPPORTED_VERSIONS
+  java_org_herac_tuxguitar_io_gtp_GP4InputStream --|> java_org_herac_tuxguitar_io_gtp_GTPInputStream
+  java_org_herac_tuxguitar_io_gtp_GP4InputStreamPlugin --|> java_org_herac_tuxguitar_io_gtp_GTPInputStreamPlugin
+  java_org_herac_tuxguitar_io_gtp_GP4OutputStream --|> java_org_herac_tuxguitar_io_gtp_GTPOutputStream
+  java_org_herac_tuxguitar_io_gtp_GP4OutputStreamPlugin --|> java_org_herac_tuxguitar_io_gtp_GTPOutputStreamPlugin
+  java_org_herac_tuxguitar_io_gtp_GP5InputStream --* java_org_herac_tuxguitar_io_gtp_GTPFileFormatVersion : SUPPORTED_VERSIONS
+  java_org_herac_tuxguitar_io_gtp_GP5InputStream --|> java_org_herac_tuxguitar_io_gtp_GTPInputStream
+  java_org_herac_tuxguitar_io_gtp_GP5InputStreamPlugin --|> java_org_herac_tuxguitar_io_gtp_GTPInputStreamPlugin
+  java_org_herac_tuxguitar_io_gtp_GP5OutputStream --|> java_org_herac_tuxguitar_io_gtp_GTPOutputStream
+  java_org_herac_tuxguitar_io_gtp_GP5OutputStreamPlugin --|> java_org_herac_tuxguitar_io_gtp_GTPOutputStreamPlugin
+  java_org_herac_tuxguitar_io_gtp_GTPFileFormat --> java_org_herac_tuxguitar_io_gtp_GTPSettings : settings
+  java_org_herac_tuxguitar_io_gtp_GTPFileFormatDetector --> java_org_herac_tuxguitar_io_gtp_GTPFileFormatVersion : supportedVersions
+  java_org_herac_tuxguitar_io_gtp_GTPInputStream --> java_org_herac_tuxguitar_io_gtp_GTPFileFormatVersion : version
+  java_org_herac_tuxguitar_io_gtp_GTPInputStream --> java_org_herac_tuxguitar_io_gtp_GTPFileFormatVersion : versions
+  java_org_herac_tuxguitar_io_gtp_GTPInputStream --|> java_org_herac_tuxguitar_io_gtp_GTPFileFormat
+  java_org_herac_tuxguitar_io_gtp_GTPOutputStream --|> java_org_herac_tuxguitar_io_gtp_GTPFileFormat
+  java_org_herac_tuxguitar_io_gtp_GTPSettingsManager --> java_org_herac_tuxguitar_io_gtp_GTPSettings : settings

@@ -1,0 +1,91 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateAddedMeasureController["TGUpdateAddedMeasureController"] {
+    +TGUpdateAddedMeasureController()
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateAddedTrackController["TGUpdateAddedTrackController"] {
+    +TGUpdateAddedTrackController()
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateCacheController["TGUpdateCacheController"] {
+    -updateItems : boolean
+    +TGUpdateCacheController(updateItems: boolean)
+    +findUpdateBuffer(context: TGContext) TGUpdateBuffer
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateChannelsController["TGUpdateChannelsController"] {
+    +TGUpdateChannelsController()
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateItemsController["TGUpdateItemsController"] {
+    +TGUpdateItemsController()
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateLoadedSongController["TGUpdateLoadedSongController"] {
+    +TGUpdateLoadedSongController()
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateMeasureController["TGUpdateMeasureController"] {
+    +TGUpdateMeasureController()
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateModifiedChannelController["TGUpdateModifiedChannelController"] {
+    +TGUpdateModifiedChannelController()
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateModifiedDurationController["TGUpdateModifiedDurationController"] {
+    +TGUpdateModifiedDurationController()
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateModifiedNoteController["TGUpdateModifiedNoteController"] {
+    +TGUpdateModifiedNoteController()
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateModifiedVelocityController["TGUpdateModifiedVelocityController"] {
+    +TGUpdateModifiedVelocityController()
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdatePlayerTracksController["TGUpdatePlayerTracksController"] {
+    +TGUpdatePlayerTracksController()
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateRemovedMeasureController["TGUpdateRemovedMeasureController"] {
+    +TGUpdateRemovedMeasureController()
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateRemovedTrackController["TGUpdateRemovedTrackController"] {
+    +TGUpdateRemovedTrackController()
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateSavedSongController["TGUpdateSavedSongController"] {
+    +TGUpdateSavedSongController()
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateShiftedNoteController["TGUpdateShiftedNoteController"] {
+    +TGUpdateShiftedNoteController()
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateSongController["TGUpdateSongController"] {
+    +TGUpdateSongController()
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateTransportPositionController["TGUpdateTransportPositionController"] {
+    +TGUpdateTransportPositionController()
+    +update(context: TGContext, actionContext: TGActionContext)
+  }
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateAddedMeasureController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateItemsController
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateAddedTrackController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateSongController
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateChannelsController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateItemsController
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateItemsController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateCacheController
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateLoadedSongController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateItemsController
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateMeasureController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateItemsController
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateModifiedChannelController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateItemsController
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateModifiedDurationController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateItemsController
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateModifiedNoteController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateMeasureController
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateModifiedVelocityController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateItemsController
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdatePlayerTracksController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateItemsController
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateRemovedMeasureController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateItemsController
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateRemovedTrackController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateSongController
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateSavedSongController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateItemsController
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateShiftedNoteController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateItemsController
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateSongController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateItemsController
+  java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateTransportPositionController --|> java_org_herac_tuxguitar_android_action_listener_cache_controller_TGUpdateItemsController

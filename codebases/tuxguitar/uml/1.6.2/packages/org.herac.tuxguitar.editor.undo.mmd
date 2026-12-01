@@ -1,0 +1,62 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_undo_TGCannotRedoException["TGCannotRedoException"] {
+    -serialVersionUID : long
+    +TGCannotRedoException()
+    +TGCannotRedoException(cause: Throwable)
+    +TGCannotRedoException(message: String)
+    +TGCannotRedoException(message: String, cause: Throwable)
+  }
+  class java_org_herac_tuxguitar_editor_undo_TGCannotUndoException["TGCannotUndoException"] {
+    -serialVersionUID : long
+    +TGCannotUndoException()
+    +TGCannotUndoException(cause: Throwable)
+    +TGCannotUndoException(message: String)
+    +TGCannotUndoException(message: String, cause: Throwable)
+  }
+  class java_org_herac_tuxguitar_editor_undo_TGUndoableActionController["TGUndoableActionController"] {
+    <<interface>>
+    ~endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    ~startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_TGUndoableBuffer["TGUndoableBuffer"] {
+    -edits : List<TGUndoableEdit>
+    -indexOfNextAdd : int
+    +TGUndoableBuffer()
+    +getEdits() List<TGUndoableEdit>
+    +getIndexOfNextAdd() int
+    +setEdits(edits: List<TGUndoableEdit>)
+    +setIndexOfNextAdd(indexOfNextAdd: int)
+  }
+  class java_org_herac_tuxguitar_editor_undo_TGUndoableEdit["TGUndoableEdit"] {
+    <<interface>>
+    +REDO_ACTION : int
+    +UNDO_ACTION : int
+    +canRedo() boolean
+    +canUndo() boolean
+    +redo(actionContext: TGActionContext)
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_TGUndoableManager["TGUndoableManager"] {
+    -LIMIT : int
+    -buffer : TGUndoableBuffer
+    +TGUndoableManager()
+    +addEdit(anEdit: TGUndoableEdit)
+    +canRedo() boolean
+    +canUndo() boolean
+    -checkForLimit()
+    -checkForUnused()
+    -decrementIndexOfNextAdd()
+    +discardAllEdits()
+    -editToBeRedone() TGUndoableEdit
+    -editToBeUndone() TGUndoableEdit
+    -getBuffer() TGUndoableBuffer
+    +getInstance(context: TGContext) TGUndoableManager
+    -incrementIndexOfNextAdd()
+    +redo(actionContext: TGActionContext)
+    -remove(edit: TGUndoableEdit)
+    -reset()
+    +setBuffer(buffer: TGUndoableBuffer)
+    +undo(actionContext: TGActionContext)
+  }
+  java_org_herac_tuxguitar_editor_undo_TGUndoableBuffer --> java_org_herac_tuxguitar_editor_undo_TGUndoableEdit : edits
+  java_org_herac_tuxguitar_editor_undo_TGUndoableManager --> java_org_herac_tuxguitar_editor_undo_TGUndoableBuffer : buffer

@@ -1,0 +1,29 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_harmonic_TGHarmonicDialog["TGHarmonicDialog"] {
+    +TGHarmonicDialog()
+    +cleanEffect()
+    +createDataValues(type: int) TGSelectableItem[]
+    +createHarmonic() TGEffectHarmonic
+    +fillData()
+    +fillData(type: int, selection: int)
+    +fillHarmonic(id: int, value: int, selection: int, enabled: boolean)
+    +fillHarmonics()
+    +findSelectedData() int
+    +findSelectedHarmonic() int
+    +getBeat() TGBeat
+    +getCurrentType() int
+    +getMeasure() TGMeasure
+    +getNote() TGNote
+    +getSongManager() TGSongManager
+    +getString() TGString
+    +getTypeLabel(type: int) String
+    +isNaturalHarmonicAvailable() boolean
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +updateEffect()
+    +updateEffect(effect: TGEffectHarmonic)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_harmonic_TGHarmonicDialogController["TGHarmonicDialogController"] {
+    +createNewInstance() TGHarmonicDialog
+  }

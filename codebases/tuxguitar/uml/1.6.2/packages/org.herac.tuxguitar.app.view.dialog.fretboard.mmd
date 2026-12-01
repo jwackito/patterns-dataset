@@ -1,0 +1,176 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_fretboard_TGFretBoard["TGFretBoard"] {
+    +BOTTOM_SPACING : int
+    +MAX_FRETS : int
+    -STRING_SPACING : int
+    +TOP_SPACING : int
+    -beat : TGBeat
+    -changes : boolean
+    -config : TGFretBoardConfig
+    -context : TGContext
+    -control : UIPanel
+    -decrement : UIButton
+    -duration : int
+    -durationLabel : UIImageView
+    -externalBeat : TGBeat
+    -fretBoard : UIImage
+    #fretBoardComposite : UICanvas
+    -fretSpacing : float
+    -frets : int[]
+    -goLeft : UIButton
+    -goRight : UIButton
+    #handSelector : UIDropDownSelect<Integer>
+    -increment : UIButton
+    -lastSize : UISize
+    -scale : UIButton
+    -scaleName : UILabel
+    -settings : UIButton
+    -strings : int[]
+    -toolComposite : UIPanel
+    +TGFretBoard(context: TGContext, parent: UIContainer)
+    -addNote(fret: int, string: int)
+    -calculateFretSpacing(width: float)
+    +computePackedSize()
+    +configure()
+    +createControlLayout()
+    -createToolBarLayout()
+    -createToolItemLayout(uiControl: UIControl, column: int)
+    -createToolItemLayout(uiControl: UIControl, column: int, alignX: Integer, alignY: Integer, fillX: Boolean, fillY: Boolean)
+    -createToolSeparator(uiFactory: UIFactory, column: int)
+    +dispose()
+    -disposeFretBoardImage()
+    +getControl() UIPanel
+    -getDirection(value: int) int
+    +getExternalBeat() TGBeat
+    +getFretBoardComposite() UICanvas
+    -getFretIndex(x: float) int
+    -getOvalSize() int
+    -getStringCount() int
+    -getStringIndex(y: float) int
+    -getTrack() TGTrack
+    +getUIFactory() UIFactory
+    +getWidth() int
+    +hasChanges() boolean
+    #hit(x: float, y: float)
+    -initEditor()
+    #initFrets(fromX: int)
+    -initStrings(count: int)
+    -initToolBar()
+    +isDisposed() boolean
+    +isVisible() boolean
+    +layout(width: float)
+    -loadDurationImage(force: boolean)
+    +loadIcons()
+    +loadProperties()
+    +loadScale()
+    -loadScaleName()
+    #paintEditor(painter: UIPainter)
+    -paintFretBoard(painter: UIPainter)
+    -paintFretPoints(painter: UIPainter, fretIndex: int)
+    -paintKeyOval(painter: UIPainter, background: UIColor, x: int, y: int)
+    -paintKeyText(painter: UIPainter, foreground: UIColor, x: int, y: int, text: String)
+    -paintNotes(painter: UIPainter)
+    -paintScale(painter: UIPainter)
+    +redraw()
+    +redrawPlayingMode()
+    +reloadFromConfig()
+    -removeNote(fret: int, string: int) boolean
+    -selectString(number: int)
+    +setChanges(changes: boolean)
+    +setExternalBeat(externalBeat: TGBeat)
+    +setVisible(visible: boolean)
+    #updateDirection(direction: int)
+    -updateEditor()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_fretboard_TGFretBoard_TGFretBoardMouseListener["TGFretBoard.TGFretBoardMouseListener"] {
+    -context : TGContext
+    +TGFretBoardMouseListener(context: TGContext)
+    +onMouseUp(event: UIMouseEvent)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_fretboard_TGFretBoard_TGFretBoardPainterListener["TGFretBoard.TGFretBoardPainterListener"] {
+    +TGFretBoardPainterListener()
+    +getPaintableControl() UICanvas
+    +paintControl(painter: UIPainter)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_fretboard_TGFretBoardConfig["TGFretBoardConfig"] {
+    +DIRECTION_LEFT : int
+    +DIRECTION_RIGHT : int
+    +DISPLAY_TEXT_NOTE : int
+    +DISPLAY_TEXT_SCALE : int
+    -MINIMUM_BUTTON_HEIGHT : float
+    -MINIMUM_BUTTON_WIDTH : float
+    -MINIMUM_CONTROL_WIDTH : float
+    -colorBackground : UIColor
+    -colorFretPoint : UIColor
+    -colorKeyTextBackground : UIColor
+    -colorNote : UIColor
+    -colorScale : UIColor
+    -colorString : UIColor
+    -context : TGContext
+    -direction : int
+    -font : UIFont
+    -style : int
+    +TGFretBoardConfig(context: TGContext)
+    #applyChanges()
+    +configure(parent: UIWindow)
+    +createColor(factory: UIFactory, cm: UIColorModel) UIColor
+    +createFont(factory: UIFactory, fm: UIFontModel) UIFont
+    +defaults()
+    +dispose()
+    +getColorBackground() UIColor
+    -getColorChooser(window: UIWindow, parent: UILayoutContainer, title: String, rgb: UIColor, row: int) UIColorModel
+    +getColorFretPoint() UIColor
+    +getColorKeyTextBackground() UIColor
+    +getColorNote() UIColor
+    +getColorScale() UIColor
+    +getColorString() UIColor
+    +getDirection() int
+    +getFont() UIFont
+    -getFontChooser(window: UIWindow, parent: UILayoutContainer, title: String, font: UIFont, row: int) UIFontModel
+    +getStyle() int
+    +getUIFactory() UIFactory
+    +load()
+    +save(style: int, direction: int, fm: UIFontModel, rgbBackground: UIColorModel, rgbString: UIColorModel, rgbFretPoint: UIColorModel, rgbNote: UIColorModel, rgbScale: UIColorModel)
+    +saveDirection(direction: int)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_fretboard_TGFretBoardConfig_ButtonColor["TGFretBoardConfig.ButtonColor"] {
+    -button : UIButton
+    -color : UIColor
+    -value : UIColorModel
+    -window : UIWindow
+    +ButtonColor(window: UIWindow, parent: UIContainer, text: String)
+    +addListeners()
+    +disposeColor()
+    +getControl() UIControl
+    +getValue() UIColorModel
+    +loadColor(cm: UIColorModel)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_fretboard_TGFretBoardEditor["TGFretBoardEditor"] {
+    -context : TGContext
+    -fretBoard : TGFretBoard
+    -visible : boolean
+    +TGFretBoardEditor(context: TGContext)
+    +appendListeners()
+    +createFretBoard(parent: UIPanel, visible: boolean)
+    +dispose()
+    +getFretBoard() TGFretBoard
+    +getInstance(context: TGContext) TGFretBoardEditor
+    +hideExternalBeat()
+    +hideFretBoard()
+    +isVisible() boolean
+    +loadIcons()
+    +loadProperties()
+    +loadScale()
+    +processEvent(event: TGEvent)
+    +processExternalBeatEvent(event: TGEvent)
+    +processRedrawEvent(event: TGEvent)
+    +redraw()
+    +redrawPlayingMode()
+    +showExternalBeat(beat: TGBeat)
+    +showFretBoard()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_fretboard_TGFretBoardEditorController["TGFretBoardEditorController"] {
+    +toggleView(context: TGViewContext)
+  }
+  java_org_herac_tuxguitar_app_view_dialog_fretboard_TGFretBoard --> java_org_herac_tuxguitar_app_view_dialog_fretboard_TGFretBoardConfig : config
+  java_org_herac_tuxguitar_app_view_dialog_fretboard_TGFretBoardEditor --> java_org_herac_tuxguitar_app_view_dialog_fretboard_TGFretBoard : fretBoard

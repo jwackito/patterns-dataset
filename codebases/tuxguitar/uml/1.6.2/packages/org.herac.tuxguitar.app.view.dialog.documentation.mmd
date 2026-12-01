@@ -1,0 +1,13 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_documentation_TGDocumentationDialog["TGDocumentationDialog"] {
+    -RESOURCE_PATH : String
+    -TEMPORAL_PATH : String
+    -context : TGViewContext
+    +TGDocumentationDialog(context: TGViewContext)
+    -copyTemporalResources(dstPath: String, resourcePath: String, resources: String[])
+    -getIndexUrl() URL
+    +show()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_documentation_TGDocumentationDialogController["TGDocumentationDialogController"] {
+    +openView(context: TGViewContext)
+  }

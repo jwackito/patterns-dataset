@@ -1,0 +1,29 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_swt_printer_SWTPrinter["SWTPrinter"] {
+    -data : PrinterData
+    -resourceFactory : UIResourceFactory
+    +SWTPrinter(data: PrinterData)
+    +createJob(name: String) UIPrinterJob
+    +dispose()
+    +getBounds() UIRectangle
+    +getDpiFontScale() Float
+    +getDpiScale() Float
+    +getEndPage() Integer
+    +getResourceFactory() UIResourceFactory
+    +getStartPage() Integer
+    +isDisposed() boolean
+  }
+  class java_org_herac_tuxguitar_ui_swt_printer_SWTPrinterJob["SWTPrinterJob"] {
+    -started : boolean
+    +SWTPrinterJob(printer: Printer, jobName: String)
+    +createPage() UIPrinterPage
+    +dispose()
+    +isDisposed() boolean
+  }
+  class java_org_herac_tuxguitar_ui_swt_printer_SWTPrinterPage["SWTPrinterPage"] {
+    -painter : UIPainter
+    +SWTPrinterPage(printer: Printer)
+    +dispose()
+    +getPainter() UIPainter
+    +isDisposed() boolean
+  }

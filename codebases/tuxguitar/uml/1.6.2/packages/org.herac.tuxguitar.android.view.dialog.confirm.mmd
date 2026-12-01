@@ -1,0 +1,17 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_confirm_TGConfirmDialog["TGConfirmDialog"] {
+    +TGConfirmDialog()
+    +getCancelRunnable() Runnable
+    +getMessage() String
+    +getRunnable() Runnable
+    +onCancel()
+    +onCreateDialog() Dialog
+    +onSuccess()
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_confirm_TGConfirmDialogController["TGConfirmDialogController"] {
+    +ATTRIBUTE_CANCEL_RUNNABLE : String
+    +ATTRIBUTE_MESSAGE : String
+    +ATTRIBUTE_RUNNABLE : String
+    +TGConfirmDialogController()
+    +createNewInstance() TGConfirmDialog
+  }

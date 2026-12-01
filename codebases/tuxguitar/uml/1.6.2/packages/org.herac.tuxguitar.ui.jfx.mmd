@@ -1,0 +1,108 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_jfx_JFXApplication["JFXApplication"] {
+    -uiAppearance : UIAppearance
+    -uiFactory : UIFactory
+    +JFXApplication()
+    +dispose()
+    +getAppearance() UIAppearance
+    +getFactory() UIFactory
+    +isInUiThread() boolean
+    +openUrl(url: URL)
+    +runInUiThread(runnable: Runnable)
+    +start(runnable: Runnable)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_JFXApplicationFactory["JFXApplicationFactory"] {
+    +createApplication(name: String) UIApplication
+  }
+  class java_org_herac_tuxguitar_ui_jfx_JFXApplicationHandle["JFXApplicationHandle"] {
+    -instance : JFXApplicationHandle
+    -runnable : Runnable
+    -stage : Stage
+    -started : boolean
+    +getInstance() JFXApplicationHandle
+    +getRunnable() Runnable
+    +getStage() Stage
+    +isStarted() boolean
+    +start(runnable: Runnable)
+    +start(stage: Stage)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_JFXApplicationLauncher["JFXApplicationLauncher"] {
+    +launch()
+    +start(stage: Stage)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_JFXComponent["JFXComponent"] {
+    <<abstract>>
+    -component : T
+    -data : Map<String, Object>
+    -disposed : boolean
+    +JFXComponent(component: T)
+    +clearData()
+    +dispose()
+    +getControl() T
+    +getData() Map<String, Object>
+    +getData(key: String) Data
+    +isDisposed() boolean
+    +setData(key: String, data: Data)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_JFXFactory["JFXFactory"] {
+    -application : JFXApplication
+    -resourceFactory : UIResourceFactory
+    +JFXFactory(application: JFXApplication)
+    +createBrowser(parent: UIWindow) UIBrowser
+    +createButton(parent: UIContainer) UIButton
+    +createCanvas(parent: UIContainer, bordered: boolean) UICanvas
+    +createCheckBox(parent: UIContainer) UICheckBox
+    +createCheckTable(parent: UIContainer, headerVisible: boolean) UICheckTable<T>
+    +createColor(model: UIColorModel) UIColor
+    +createColor(red: int, green: int, blue: int) UIColor
+    +createColorChooser(parent: UIWindow) UIColorChooser
+    +createDirectoryChooser(parent: UIWindow) UIDirectoryChooser
+    +createDropDownSelect(parent: UIContainer) UIDropDownSelect<T>
+    +createFont(model: UIFontModel) UIFont
+    +createFont(name: String, height: float, bold: boolean, italic: boolean) UIFont
+    +createFontChooser(parent: UIWindow) UIFontChooser
+    +createHorizontalDivider(parent: UIContainer) UIDivider
+    +createHorizontalScale(parent: UIContainer) UIScale
+    +createHorizontalSeparator(parent: UIContainer) UISeparator
+    +createHorizontalSlider(parent: UIContainer) UISlider
+    +createHorizontalToolBar(parent: UIContainer) UIToolBar
+    +createImage(inputStream: InputStream) UIImage
+    +createImage(width: float, height: float) UIImage
+    +createImageView(parent: UIContainer) UIImageView
+    +createIndeterminateProgressBar(parent: UIContainer) UIIndeterminateProgressBar
+    +createKnob(parent: UIContainer) UIKnob
+    +createLabel(parent: UIContainer) UILabel
+    +createLegendPanel(parent: UIContainer) UILegendPanel
+    +createLinkLabel(parent: UIContainer) UILinkLabel
+    +createListBoxSelect(parent: UIContainer) UIListBoxSelect<T>
+    +createMenuBar(parent: UIWindow) UIMenuBar
+    +createOpenFileChooser(parent: UIWindow) UIFileChooser
+    +createPanel(parent: UIContainer, bordered: boolean) UIPanel
+    +createPasswordField(parent: UIContainer) UIPasswordField
+    +createPopupMenu(parent: UIWindow) UIPopupMenu
+    +createPrinterChooser(parent: UIWindow) UIPrinterChooser
+    +createProgressBar(parent: UIContainer) UIProgressBar
+    +createRadioButton(parent: UIContainer) UIRadioButton
+    +createReadOnlyTextBox(parent: UIContainer, vScroll: boolean, hScroll: boolean) UIReadOnlyTextBox
+    +createReadOnlyTextField(parent: UIContainer) UIReadOnlyTextField
+    +createSaveFileChooser(parent: UIWindow) UIFileChooser
+    +createScrollBarPanel(parent: UIContainer, vScroll: boolean, hScroll: boolean, bordered: boolean) UIScrollBarPanel
+    +createSpinner(parent: UIContainer) UISpinner
+    +createSplashWindow() UISplashWindow
+    +createTabFolder(parent: UIContainer, showClose: boolean) UITabFolder
+    +createTable(parent: UIContainer, headerVisible: boolean) UITable<T>
+    +createTextArea(parent: UIContainer, vScroll: boolean, hScroll: boolean) UITextArea
+    +createTextField(parent: UIContainer) UITextField
+    +createToggleButton(parent: UIContainer) UIToggleButton
+    +createVerticalDivider(parent: UIContainer) UIDivider
+    +createVerticalScale(parent: UIContainer) UIScale
+    +createVerticalSeparator(parent: UIContainer) UISeparator
+    +createVerticalSlider(parent: UIContainer) UISlider
+    +createVerticalToolBar(parent: UIContainer) UIToolBar
+    +createWindow() UIWindow
+    +createWindow(parent: UIWindow, modal: boolean, resizable: boolean) UIWindow
+    +createWrapLabel(parent: UIContainer) UIWrapLabel
+  }
+  java_org_herac_tuxguitar_ui_jfx_JFXApplication --|> java_org_herac_tuxguitar_ui_jfx_JFXComponent
+  java_org_herac_tuxguitar_ui_jfx_JFXApplicationHandle --> java_org_herac_tuxguitar_ui_jfx_JFXApplicationHandle : instance
+  java_org_herac_tuxguitar_ui_jfx_JFXFactory --> java_org_herac_tuxguitar_ui_jfx_JFXApplication : application

@@ -1,0 +1,224 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableAltRepeat["TGUndoableAltRepeat"] {
+    -doAction : int
+    -position : long
+    -redoRepeatAlternative : int
+    -undoRepeatAlternative : int
+    -TGUndoableAltRepeat(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +changeAlternativeRepeat(context: TGActionContext, header: TGMeasureHeader, repeatAlternative: Integer)
+    +endUndo(redoRepeatAlternative: int) TGUndoableAltRepeat
+    +getMeasureHeaderAt(start: Long) TGMeasureHeader
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext, header: TGMeasureHeader) TGUndoableAltRepeat
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableAltRepeatController["TGUndoableAltRepeatController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableBeatRangeController["TGUndoableBeatRangeController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableClef["TGUndoableClef"] {
+    -doAction : int
+    -nextClefPositions : List<Object>
+    -position : long
+    -redoableClef : int
+    -toEnd : boolean
+    -track : TGTrack
+    -undoableClef : int
+    -TGUndoableClef(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +changeClef(context: TGActionContext, track: TGTrack, measure: TGMeasure, clef: Integer, applyToEnd: Boolean)
+    +endUndo(clef: int, toEnd: boolean) TGUndoableClef
+    +getMeasureAt(track: TGTrack, start: Long) TGMeasure
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext, track: TGTrack, measure: TGMeasure) TGUndoableClef
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableClef_ClefPosition["TGUndoableClef.ClefPosition"] {
+    -clef : int
+    -position : long
+    +ClefPosition(position: long, clef: int)
+    +getClef() int
+    +getPosition() long
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableClefController["TGUndoableClefController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableCloseRepeat["TGUndoableCloseRepeat"] {
+    -doAction : int
+    -position : long
+    -redoRepeatClose : int
+    -undoRepeatClose : int
+    -TGUndoableCloseRepeat(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +changeCloseRepeat(context: TGActionContext, header: TGMeasureHeader, repeatCount: Integer)
+    +endUndo(redoRepeatClose: int) TGUndoableCloseRepeat
+    +getMeasureHeaderAt(start: Long) TGMeasureHeader
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext, header: TGMeasureHeader) TGUndoableCloseRepeat
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableCloseRepeatController["TGUndoableCloseRepeatController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableKeySignature["TGUndoableKeySignature"] {
+    -doAction : int
+    -nextKeySignaturePositions : List<Object>
+    -position : long
+    -redoableKeySignature : int
+    -toEnd : boolean
+    -track : TGTrack
+    -undoableKeySignature : int
+    -TGUndoableKeySignature(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +changeKeySignature(context: TGActionContext, track: TGTrack, measure: TGMeasure, keySignature: Integer, applyToEnd: Boolean)
+    +endUndo(keySignature: int, toEnd: boolean) TGUndoableKeySignature
+    +getMeasureAt(track: TGTrack, start: Long) TGMeasure
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext, track: TGTrack, measure: TGMeasure) TGUndoableKeySignature
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableKeySignature_KeySignaturePosition["TGUndoableKeySignature.KeySignaturePosition"] {
+    -keySignature : int
+    -position : long
+    +KeySignaturePosition(position: long, keySignature: int)
+    +getKeySignature() int
+    +getPosition() long
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableKeySignatureController["TGUndoableKeySignatureController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableNoteRangeController["TGUndoableNoteRangeController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableOpenRepeat["TGUndoableOpenRepeat"] {
+    -doAction : int
+    -position : long
+    -TGUndoableOpenRepeat(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +changeOpenRepeat(context: TGActionContext, header: TGMeasureHeader)
+    +endUndo() TGUndoableOpenRepeat
+    +getMeasureHeaderAt(start: Long) TGMeasureHeader
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext, header: TGMeasureHeader) TGUndoableOpenRepeat
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableOpenRepeatController["TGUndoableOpenRepeatController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableSongInfo["TGUndoableSongInfo"] {
+    -doAction : int
+    -redoAlbum : String
+    -redoArtist : String
+    -redoAuthor : String
+    -redoComments : String
+    -redoCopyright : String
+    -redoDate : String
+    -redoName : String
+    -redoTranscriber : String
+    -redoWriter : String
+    -undoAlbum : String
+    -undoArtist : String
+    -undoAuthor : String
+    -undoComments : String
+    -undoCopyright : String
+    -undoDate : String
+    -undoName : String
+    -undoTranscriber : String
+    -undoWriter : String
+    -TGUndoableSongInfo(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +changeInfo(context: TGActionContext, song: TGSong, name: String, artist: String, album: String, author: String, date: String, copyright: String, writer: String, transcriber: String, comments: String)
+    +endUndo() TGUndoableSongInfo
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext) TGUndoableSongInfo
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableSongInfoController["TGUndoableSongInfoController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableTempo["TGUndoableTempo"] {
+    -doAction : int
+    -position : long
+    -redoableTempo : TGTempo
+    -undoableTempo : TGTempo
+    -TGUndoableTempo(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +changeTempo(context: TGActionContext, header: TGMeasureHeader, tempo: TGTempo)
+    +createTempoClone(header: TGMeasureHeader) TGTempo
+    +endUndo(header: TGMeasureHeader) TGUndoableTempo
+    +getMeasureHeaderAt(start: Long) TGMeasureHeader
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext, header: TGMeasureHeader) TGUndoableTempo
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableTempoController["TGUndoableTempoController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableTimeSignature["TGUndoableTimeSignature"] {
+    -doAction : int
+    -song : TGSong
+    -ts : TGTimeSignature
+    -tsStart : long
+    -tsToEnd : boolean
+    -TGUndoableTimeSignature(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +changeTimeSignature(context: TGActionContext, song: TGSong, header: TGMeasureHeader, timeSignature: TGTimeSignature, toEnd: Boolean)
+    +copySongFrom(context: TGActionContext, song: TGSong, from: TGSong)
+    +endUndo(timeSignature: TGTimeSignature, start: long, toEnd: boolean) TGUndoableTimeSignature
+    +getMeasureHeaderAt(start: Long) TGMeasureHeader
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext) TGUndoableTimeSignature
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableTimeSignatureController["TGUndoableTimeSignatureController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableTripletFeel["TGUndoableTripletFeel"] {
+    -doAction : int
+    -nextTripletFeelPositions : List<Object>
+    -position : long
+    -redoableTripletFeel : int
+    -toEnd : boolean
+    -undoableTripletFeel : int
+    -TGUndoableTripletFeel(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +changeTripletFeel(context: TGActionContext, song: TGSong, header: TGMeasureHeader, tripletFeel: Integer, applyToEnd: Boolean)
+    +endUndo(tripletFeel: int, toEnd: boolean) TGUndoableTripletFeel
+    +getMeasureHeaderAt(start: Long) TGMeasureHeader
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext, header: TGMeasureHeader) TGUndoableTripletFeel
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableTripletFeel_TripletFeelPosition["TGUndoableTripletFeel.TripletFeelPosition"] {
+    -position : long
+    -tripletFeel : int
+    +TripletFeelPosition(position: long, tripletFeel: int)
+    +getPosition() long
+    +getTripletFeel() int
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_custom_TGUndoableTripletFeelController["TGUndoableTripletFeelController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }

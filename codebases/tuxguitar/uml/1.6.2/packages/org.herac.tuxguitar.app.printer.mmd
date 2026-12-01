@@ -1,0 +1,31 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_printer_PrintController["PrintController"] {
+    +PrintController(context: TGContext, song: TGSong, songManager: TGSongManager, resourceFactory: UIResourceFactory)
+  }
+  class java_org_herac_tuxguitar_app_printer_PrintLayoutStyles["PrintLayoutStyles"] {
+    -DEFAULT_BACKGROUND_COLOR : UIColorModel
+    -DEFAULT_CHORD_FRET_INDEX_SPACING : int
+    -DEFAULT_CHORD_FRET_SPACING : int
+    -DEFAULT_CHORD_LINE_WIDTH : int
+    -DEFAULT_CHORD_NOTE_SIZE : int
+    -DEFAULT_CHORD_STRING_SPACING : int
+    -DEFAULT_CLEF_SPACING : int
+    -DEFAULT_DIVISION_TYPE_SPACING : int
+    -DEFAULT_DURATION_WIDTHS : float[]
+    -DEFAULT_EFFECT_SPACING : int
+    -DEFAULT_FIRST_NOTE_SPACING : int
+    -DEFAULT_FIRST_TRACK_SPACING : int
+    -DEFAULT_FOREGROUND_COLOR : UIColorModel
+    -DEFAULT_HORIZONTAL_SPACING : int
+    -DEFAULT_LINE_WIDTHS : float[]
+    -DEFAULT_MARKER_SPACING : int
+    -DEFAULT_MIN_BUFFER_SEPARATOR : int
+    -DEFAULT_MIN_SCORE_TAB_SPACING : int
+    -DEFAULT_MIN_TOP_SPACING : int
+    -DEFAULT_REPEAT_ENDING_SPACING : int
+    -DEFAULT_SCORE_LINE_SPACING : int
+    -DEFAULT_STRING_SPACING : int
+    -DEFAULT_TEXT_SPACING : int
+    -DEFAULT_TRACK_SPACING : int
+    +PrintLayoutStyles(config: TGConfigManager)
+  }

@@ -1,0 +1,18 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_undo_impl_song_TGUndoableSongGeneric["TGUndoableSongGeneric"] {
+    -doAction : int
+    -redoSong : TGSong
+    -undoSong : TGSong
+    -TGUndoableSongGeneric(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +copySongFrom(context: TGActionContext, song: TGSong, from: TGSong)
+    +endUndo() TGUndoableSongGeneric
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext) TGUndoableSongGeneric
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_song_TGUndoableSongGenericController["TGUndoableSongGenericController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }

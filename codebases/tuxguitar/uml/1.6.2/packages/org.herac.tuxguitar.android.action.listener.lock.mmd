@@ -1,0 +1,16 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_action_listener_lock_TGLockableActionListener["TGLockableActionListener"] {
+    -INTERCEPTOR_BY_PASS : String
+    -actionIds : List<String>
+    +TGLockableActionListener(context: TGContext)
+    +addActionId(id: String)
+    +checkForLock(actionId: String)
+    +checkForUnlock(actionId: String)
+    +containsActionId(id: String) boolean
+    +executeInterceptedAction(actionId: String, context: TGActionContext)
+    +intercept(id: String, context: TGActionContext) boolean
+    +isByPassInContext(context: TGActionContext) boolean
+    +processEvent(event: TGEvent)
+    +removeActionId(id: String)
+    +setByPassInContext(context: TGActionContext, byPass: boolean)
+  }

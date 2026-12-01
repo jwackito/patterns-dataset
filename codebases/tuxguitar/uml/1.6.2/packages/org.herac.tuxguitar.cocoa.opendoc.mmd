@@ -1,0 +1,23 @@
+classDiagram
+  class java_org_herac_tuxguitar_cocoa_opendoc_OpenDocAction["OpenDocAction"] {
+    +saveAndOpen(file: String)
+  }
+  class java_org_herac_tuxguitar_cocoa_opendoc_OpenDocListener["OpenDocListener"] {
+    -enabled : boolean
+    +sel_application_openFile_ : long
+    +OpenDocListener()
+    +callbackProc(id: long, sel: long, arg0: long, arg1: long) long
+    +callbackProc32(id: int, sel: int, arg0: int, arg1: int) int
+    +callbackProc64(id: long, sel: long, arg0: long, arg1: long) long
+    +init()
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+  }
+  class java_org_herac_tuxguitar_cocoa_opendoc_OpenDocPlugin["OpenDocPlugin"] {
+    -openDocListener : OpenDocListener
+    +connect(context: TGContext)
+    +disconnect(context: TGContext)
+    +getModuleId() String
+    +setEnabled(enabled: boolean)
+  }
+  java_org_herac_tuxguitar_cocoa_opendoc_OpenDocPlugin --> java_org_herac_tuxguitar_cocoa_opendoc_OpenDocListener : openDocListener

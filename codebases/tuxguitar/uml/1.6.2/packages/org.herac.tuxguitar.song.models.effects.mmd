@@ -1,0 +1,122 @@
+classDiagram
+  class java_org_herac_tuxguitar_song_models_effects_TGEffectBend["TGEffectBend"] {
+    <<abstract>>
+    +MAX_POSITION_LENGTH : int
+    +MAX_VALUE_LENGTH : int
+    +SEMITONE_LENGTH : int
+    -movements : List<Integer>
+    -points : List<BendPoint>
+    +TGEffectBend()
+    +addPoint(position: int, value: int)
+    +clone(factory: TGFactory) TGEffectBend
+    +getMovements() List<Integer>
+    +getPoints() List<BendPoint>
+    -updateMovements()
+  }
+  class java_org_herac_tuxguitar_song_models_effects_TGEffectBend_BendPoint["TGEffectBend.BendPoint"] {
+    -position : int
+    -value : int
+    +BendPoint(position: int, value: int)
+    +clone() Object
+    +getPosition() int
+    +getTime(duration: long) long
+    +getValue() int
+  }
+  class java_org_herac_tuxguitar_song_models_effects_TGEffectGrace["TGEffectGrace"] {
+    <<abstract>>
+    +TRANSITION_BEND : int
+    +TRANSITION_HAMMER : int
+    +TRANSITION_NONE : int
+    +TRANSITION_SLIDE : int
+    -dead : boolean
+    -duration : int
+    -dynamic : int
+    -fret : int
+    -onBeat : boolean
+    -transition : int
+    +TGEffectGrace()
+    +clone(factory: TGFactory) TGEffectGrace
+    +getDuration() int
+    +getDurationTime() int
+    +getDynamic() int
+    +getFret() int
+    +getTransition() int
+    +isDead() boolean
+    +isOnBeat() boolean
+    +setDead(dead: boolean)
+    +setDuration(duration: int)
+    +setDynamic(dynamic: int)
+    +setFret(fret: int)
+    +setOnBeat(onBeat: boolean)
+    +setTransition(transition: int)
+  }
+  class java_org_herac_tuxguitar_song_models_effects_TGEffectHarmonic["TGEffectHarmonic"] {
+    <<abstract>>
+    +KEY_ARTIFICIAL : String
+    +KEY_NATURAL : String
+    +KEY_PINCH : String
+    +KEY_SEMI : String
+    +KEY_TAPPED : String
+    +MAX_ARTIFICIAL_OFFSET : int
+    +MAX_TAPPED_OFFSET : int
+    +MIN_ARTIFICIAL_OFFSET : int
+    +NATURAL_FREQUENCIES : int
+    +TYPE_ARTIFICIAL : int
+    +TYPE_NATURAL : int
+    +TYPE_PINCH : int
+    +TYPE_SEMI : int
+    +TYPE_TAPPED : int
+    -data : int
+    -type : int
+    +TGEffectHarmonic()
+    +clone(factory: TGFactory) TGEffectHarmonic
+    +getData() int
+    +getType() int
+    +isArtificial() boolean
+    +isNatural() boolean
+    +isPinch() boolean
+    +isSemi() boolean
+    +isTapped() boolean
+    +setData(data: int)
+    +setType(type: int)
+  }
+  class java_org_herac_tuxguitar_song_models_effects_TGEffectTremoloBar["TGEffectTremoloBar"] {
+    <<abstract>>
+    +MAX_POSITION_LENGTH : int
+    +MAX_VALUE_LENGTH : int
+    -points : List<TremoloBarPoint>
+    +TGEffectTremoloBar()
+    +addPoint(position: int, value: int)
+    +clone(factory: TGFactory) TGEffectTremoloBar
+    +getPoints() List<TremoloBarPoint>
+  }
+  class java_org_herac_tuxguitar_song_models_effects_TGEffectTremoloBar_TremoloBarPoint["TGEffectTremoloBar.TremoloBarPoint"] {
+    -position : int
+    -value : int
+    +TremoloBarPoint(position: int, value: int)
+    +clone() Object
+    +getPosition() int
+    +getTime(duration: long) long
+    +getValue() int
+  }
+  class java_org_herac_tuxguitar_song_models_effects_TGEffectTremoloPicking["TGEffectTremoloPicking"] {
+    <<abstract>>
+    -duration : TGDuration
+    +TGEffectTremoloPicking(factory: TGFactory)
+    +clone(factory: TGFactory) TGEffectTremoloPicking
+    +getDuration() TGDuration
+    +setDuration(duration: TGDuration)
+  }
+  class java_org_herac_tuxguitar_song_models_effects_TGEffectTrill["TGEffectTrill"] {
+    <<abstract>>
+    -duration : TGDuration
+    -fret : int
+    +TGEffectTrill(factory: TGFactory)
+    +clone(factory: TGFactory) TGEffectTrill
+    +getDuration() TGDuration
+    +getFret() int
+    +setDuration(duration: TGDuration)
+    +setFret(fret: int)
+  }
+  java_org_herac_tuxguitar_song_models_effects_TGEffectBend --> java_org_herac_tuxguitar_song_models_effects_TGEffectBend_BendPoint : points
+  java_org_herac_tuxguitar_song_models_effects_TGEffectTremoloBar --> java_org_herac_tuxguitar_song_models_effects_TGEffectTremoloBar_TremoloBarPoint : points

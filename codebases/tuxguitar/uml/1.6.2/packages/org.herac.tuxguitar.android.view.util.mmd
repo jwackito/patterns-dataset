@@ -1,0 +1,44 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_util_TGProcess["TGProcess"] {
+    <<interface>>
+    ~process()
+  }
+  class java_org_herac_tuxguitar_android_view_util_TGSelectableAdapter["TGSelectableAdapter"] {
+    +TGSelectableAdapter(context: Context, resource: int, items: List<TGSelectableItem>)
+    +getDropDownView(position: int, convertView: View, parent: ViewGroup) View
+    +getView(position: int, convertView: View, parent: ViewGroup) View
+    +updateTextView(view: View, text: String)
+  }
+  class java_org_herac_tuxguitar_android_view_util_TGSelectableItem["TGSelectableItem"] {
+    -dropDownLabel : String
+    -item : Object
+    -label : String
+    +TGSelectableItem(item: Object, label: String)
+    +TGSelectableItem(item: Object, label: String, dropDownLabel: String)
+    +equals(o: Object) boolean
+    +getDropDownLabel() String
+    +getItem() Object
+    +getLabel() String
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_android_view_util_TGSyncProcess["TGSyncProcess"] {
+    -context : TGContext
+    -pending : boolean
+    -runnable : Runnable
+    +TGSyncProcess(context: TGContext, runnable: Runnable)
+    +process()
+    -processLater()
+    -processRunnable()
+  }
+  class java_org_herac_tuxguitar_android_view_util_TGSyncProcessLocked["TGSyncProcessLocked"] {
+    -context : TGContext
+    -pending : boolean
+    -runnable : Runnable
+    +TGSyncProcessLocked(context: TGContext, runnable: Runnable)
+    -findLockControl() TGLock
+    +process()
+    -processLaterLocked()
+    -processRunnable()
+  }
+  java_org_herac_tuxguitar_android_view_util_TGSyncProcess ..|> java_org_herac_tuxguitar_android_view_util_TGProcess
+  java_org_herac_tuxguitar_android_view_util_TGSyncProcessLocked ..|> java_org_herac_tuxguitar_android_view_util_TGProcess

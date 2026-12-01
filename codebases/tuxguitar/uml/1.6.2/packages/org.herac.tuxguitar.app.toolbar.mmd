@@ -1,0 +1,14 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_toolbar_TGToolBar["TGToolBar"] {
+    -buttonPlay : AbstractButton
+    -buttonSetup : AbstractButton
+    -buttonTrack : AbstractButton
+    -buttons : JPanel
+    -context : TGContext
+    +TGToolBar(context: TGContext)
+    -getImageButton(button: AbstractButton, iconPrefix: String, iconSuffix: String) AbstractButton
+    -getLinkButton(button: AbstractButton) AbstractButton
+    +getPanel() Component
+    +init()
+    +updateItems()
+  }

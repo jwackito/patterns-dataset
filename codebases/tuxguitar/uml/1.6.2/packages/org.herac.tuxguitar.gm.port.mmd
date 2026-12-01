@@ -1,0 +1,90 @@
+classDiagram
+  class java_org_herac_tuxguitar_gm_port_GMChannel["GMChannel"] {
+    +PERCUSSION_BANK : short
+    -percussionChannel : boolean
+    -program : GMProgram
+    -receiver : GMReceiver
+    -route : GMChannelRoute
+    -router : GMChannelRouter
+    +GMChannel(channelId: int, router: GMChannelRouter, receiver: GMReceiver)
+    +getRoute() GMChannelRoute
+    -resolveChannel(bendMode: boolean) int
+    +sendAllNotesOff()
+    +sendControlChange(controller: int, value: int)
+    +sendNoteOff(key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendNoteOn(key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendParameter(key: String, value: String)
+    +sendPitchBend(value: int, voice: int, bendMode: boolean)
+    +sendProgramChange(value: int)
+    +sendProgramUpdated()
+  }
+  class java_org_herac_tuxguitar_gm_port_GMOutputPort["GMOutputPort"] {
+    <<abstract>>
+    -midiSynthesizer : GMSynthesizer
+    +GMOutputPort()
+    +getReceiver() GMReceiver
+    +getSynthesizer() MidiSynthesizer
+  }
+  class java_org_herac_tuxguitar_gm_port_GMProgram["GMProgram"] {
+    -channel1 : Integer
+    -channel2 : Integer
+    -controllers : Integer[]
+    -program : Integer
+    +GMProgram()
+    +getChannel1() Integer
+    +getChannel2() Integer
+    +getController(controller: Integer) Integer
+    +getControllers() Integer[]
+    +getProgram() Integer
+    +isSameChannel(channel1: Integer, channel2: Integer) boolean
+    +setChannel1(channel1: Integer)
+    +setChannel2(channel2: Integer)
+    +setController(controller: Integer, value: Integer)
+    +setProgram(program: Integer)
+  }
+  class java_org_herac_tuxguitar_gm_port_GMReceiver["GMReceiver"] {
+    <<interface>>
+    +sendAllNotesOff()
+    +sendControlChange(channel: int, controller: int, value: int)
+    +sendNoteOff(channel: int, key: int, velocity: int)
+    +sendNoteOn(channel: int, key: int, velocity: int)
+    +sendPitchBend(channel: int, value: int)
+    +sendProgramChange(channel: int, value: int)
+  }
+  class java_org_herac_tuxguitar_gm_port_GMReceiverProxy["GMReceiverProxy"] {
+    -receiver : GMReceiver
+    +GMReceiverProxy(receiver: GMReceiver)
+    +isValidChannel(channel: int) boolean
+    +sendAllNotesOff()
+    +sendControlChange(channel: int, controller: int, value: int)
+    +sendNoteOff(channel: int, key: int, velocity: int)
+    +sendNoteOn(channel: int, key: int, velocity: int)
+    +sendPitchBend(channel: int, value: int)
+    +sendProgramChange(channel: int, value: int)
+  }
+  class java_org_herac_tuxguitar_gm_port_GMSynthesizer["GMSynthesizer"] {
+    -channels : List<GMChannel>
+    -outputPort : GMOutputPort
+    -router : GMChannelRouter
+    +GMSynthesizer(midiOutputPort: GMOutputPort)
+    +closeChannel(midiChannel: MidiChannel)
+    +getChannel(channelId: int) MidiChannel
+    +getChannels() List<GMChannel>
+    +getRouter() GMChannelRouter
+    +isBusy() boolean
+    +isChannelOpen(midiChannel: MidiChannel) boolean
+    +openChannel(channelId: int) MidiChannel
+  }
+  class java_org_herac_tuxguitar_gm_port_GMSynthesizerRouter["GMSynthesizerRouter"] {
+    -synth : GMSynthesizer
+    +GMSynthesizerRouter(synth: GMSynthesizer)
+    +configureRoutes(route: GMChannelRoute, percussionChannel: boolean)
+  }
+  java_org_herac_tuxguitar_gm_port_GMChannel --> java_org_herac_tuxguitar_gm_port_GMProgram : program
+  java_org_herac_tuxguitar_gm_port_GMChannel --> java_org_herac_tuxguitar_gm_port_GMReceiver : receiver
+  java_org_herac_tuxguitar_gm_port_GMOutputPort --> java_org_herac_tuxguitar_gm_port_GMSynthesizer : midiSynthesizer
+  java_org_herac_tuxguitar_gm_port_GMReceiverProxy --> java_org_herac_tuxguitar_gm_port_GMReceiver : receiver
+  java_org_herac_tuxguitar_gm_port_GMReceiverProxy ..|> java_org_herac_tuxguitar_gm_port_GMReceiver
+  java_org_herac_tuxguitar_gm_port_GMSynthesizer --> java_org_herac_tuxguitar_gm_port_GMChannel : channels
+  java_org_herac_tuxguitar_gm_port_GMSynthesizer --> java_org_herac_tuxguitar_gm_port_GMOutputPort : outputPort
+  java_org_herac_tuxguitar_gm_port_GMSynthesizerRouter --> java_org_herac_tuxguitar_gm_port_GMSynthesizer : synth

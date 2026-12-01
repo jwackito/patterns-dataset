@@ -1,0 +1,78 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_action_listener_undoable_TGUndoableActionListener["TGUndoableActionListener"] {
+    -context : TGContext
+    -controllers : TGActionMap<TGUndoableActionController>
+    +TGUndoableActionListener(context: TGContext)
+    +getControllers() TGActionMap<TGUndoableActionController>
+    +isByPassUndoable(actionContext: TGActionContext) boolean
+    +processEvent(event: TGEvent)
+    +processPostExecution(actionId: String, actionContext: TGActionContext)
+    +processPostExecution(event: TGEvent)
+    +processPreExecution(actionId: String, actionContext: TGActionContext)
+    +processPreExecution(event: TGEvent)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_undoable_TGUndoableCaretState["TGUndoableCaretState"] {
+    -doAction : int
+    -redoableState : SelectionState
+    -undoableState : SelectionState
+    +TGUndoableCaretState(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +endUndo()
+    -findCurrentState() SelectionState
+    -getCaret() TGCaret
+    +redo(actionContext: TGActionContext)
+    +startUndo()
+    +undo(actionContext: TGActionContext)
+    -updateCaret(state: SelectionState)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_undoable_TGUndoableCaretState_SelectionState["TGUndoableCaretState.SelectionState"] {
+    -duration : TGDuration
+    -position : long
+    -string : int
+    -track : int
+    -velocity : int
+    +SelectionState()
+    +getDuration() TGDuration
+    +getPosition() long
+    +getString() int
+    +getTrack() int
+    +getVelocity() int
+    +setDuration(duration: TGDuration)
+    +setPosition(position: long)
+    +setString(string: int)
+    +setTrack(track: int)
+    +setVelocity(velocity: int)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_undoable_TGUndoableContext["TGUndoableContext"] {
+    -level : Integer
+    -undoable : TGUndoableJoined
+    -undoableEdits : Map<Object, TGUndoableEdit>
+    +TGUndoableContext()
+    +addUndoableToCurrentLevel(undoableEdit: TGUndoableEdit)
+    +decrementLevel()
+    +getInstance(actionContext: TGActionContext) TGUndoableContext
+    +getLevel() Integer
+    +getUndoable() TGUndoableJoined
+    +getUndoableEdits() Map<Object, TGUndoableEdit>
+    +getUndoableFromCurrentLevel() TGUndoableEdit
+    +incrementLevel()
+    +reset()
+    +setUndoable(undoable: TGUndoableJoined)
+    +setUndoableEdits(undoableEdits: Map<Object, TGUndoableEdit>)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_undoable_TGUndoableJoined["TGUndoableJoined"] {
+    -doAction : int
+    -undoableState : TGUndoableCaretState
+    -undoables : List<Object>
+    +TGUndoableJoined(context: TGContext)
+    +addUndoableEdit(undoable: TGUndoableEdit)
+    +canRedo() boolean
+    +canUndo() boolean
+    +endUndo() TGUndoableJoined
+    +isEmpty() boolean
+    +redo(actionContext: TGActionContext)
+    +undo(actionContext: TGActionContext)
+  }
+  java_org_herac_tuxguitar_android_action_listener_undoable_TGUndoableContext --> java_org_herac_tuxguitar_android_action_listener_undoable_TGUndoableJoined : undoable
+  java_org_herac_tuxguitar_android_action_listener_undoable_TGUndoableJoined --> java_org_herac_tuxguitar_android_action_listener_undoable_TGUndoableCaretState : undoableState

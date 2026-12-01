@@ -1,0 +1,49 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_qt_chooser_QTColorChooser["QTColorChooser"] {
+    -defaultModel : UIColorModel
+    -text : String
+    -window : QTAbstractWindow<?>
+    +QTColorChooser(window: QTAbstractWindow<?>)
+    +choose(selectionHandler: UIColorChooserHandler)
+    +setDefaultModel(defaultModel: UIColorModel)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_qt_chooser_QTDirectoryChooser["QTDirectoryChooser"] {
+    -defaultPath : File
+    -text : String
+    -window : QTAbstractWindow<?>
+    +QTDirectoryChooser(window: QTAbstractWindow<?>)
+    +choose(selectionHandler: UIDirectoryChooserHandler)
+    +setDefaultPath(defaultPath: File)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_qt_chooser_QTFileChooser["QTFileChooser"] {
+    +STYLE_OPEN : int
+    +STYLE_SAVE : int
+    -defaultPath : File
+    -style : int
+    -supportedFormats : List<UIFileChooserFormat>
+    -text : String
+    -window : QTAbstractWindow<?>
+    +QTFileChooser(window: QTAbstractWindow<?>, style: int)
+    +choose(selectionHandler: UIFileChooserHandler)
+    +createExtensionFilters() String
+    +createInitialFileName() String
+    +setDefaultPath(defaultPath: File)
+    +setSupportedFormats(supportedFormats: List<UIFileChooserFormat>)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_qt_chooser_QTFontChooser["QTFontChooser"] {
+    -defaultModel : UIFontModel
+    -text : String
+    -window : QTAbstractWindow<?>
+    +QTFontChooser(window: QTAbstractWindow<?>)
+    +choose(selectionHandler: UIFontChooserHandler)
+    +setDefaultModel(defaultModel: UIFontModel)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_qt_chooser_QTPrinterChooser["QTPrinterChooser"] {
+    -window : QTAbstractWindow<?>
+    +QTPrinterChooser(window: QTAbstractWindow<?>)
+    +choose(selectionHandler: UIPrinterChooserHandler)
+  }

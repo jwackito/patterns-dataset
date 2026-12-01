@@ -1,0 +1,180 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_system_keybindings_KeyBinding["KeyBinding"] {
+    +MASK_SEPARATOR : String
+    -key : int
+    -mask : int
+    +KeyBinding()
+    +KeyBinding(key: int, mask: int)
+    +clone() Object
+    +getKey() int
+    -getKeyCode(key: String) int
+    +getMask() int
+    -getSpecialCode(key: String) int
+    -getSpecialKey() String
+    -getSpecialMask() String
+    +isSameAs(kb: KeyBinding) boolean
+    +parse(keyString: String) KeyBinding
+    +setKey(key: int)
+    +setMask(mask: int)
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_app_system_keybindings_KeyBindingAction_e0f34f85["KeyBindingAction"] {
+    -action : String
+    -keyBinding : KeyBinding
+    +KeyBindingAction(action: String, keyBinding: KeyBinding)
+    +getAction() String
+    +getKeyBinding() KeyBinding
+    +setAction(action: String)
+    +setKeyBinding(keyBinding: KeyBinding)
+  }
+  class java_org_herac_tuxguitar_app_system_keybindings_KeyBindingAction_e51f4bcb["KeyBindingAction"] {
+    -action : String
+    -combination : UIKeyCombination
+    +KeyBindingAction(action: String, combination: UIKeyCombination)
+    +getAction() String
+    +getCombination() UIKeyCombination
+    +setAction(action: String)
+    +setCombination(combination: UIKeyCombination)
+  }
+  class java_org_herac_tuxguitar_app_system_keybindings_KeyBindingActionDefaults["KeyBindingActionDefaults"] {
+    -DEFAULT_SHORTCUT_FILE : String
+    +getDefaultKeyBindings(context: TGContext) List<KeyBindingAction>
+  }
+  class java_org_herac_tuxguitar_app_system_keybindings_KeyBindingActionList["KeyBindingActionList"] {
+    -KB_ACTIONS : KeyBindingAction[]
+    +getActionForKeyBinding(kb: KeyBinding) String
+    +getKeyBindingForAction(action: String) KeyBinding
+    +isReserved(kb: KeyBinding) boolean
+  }
+  class java_org_herac_tuxguitar_app_system_keybindings_KeyBindingActionManager_3cd92578["KeyBindingActionManager"] {
+    -context : TGContext
+    -keyBindingsActions : List<KeyBindingAction>
+    -listener : KeyBindingListener
+    -KeyBindingActionManager(context: TGContext)
+    +appendListenersTo(control: UIControl)
+    +getActionForKeyBinding(kb: UIKeyCombination) String
+    +getInstance(context: TGContext) KeyBindingActionManager
+    +getKeyBindingActions() List<KeyBindingAction>
+    +getKeyBindingForAction(action: String) UIKeyCombination
+    -getUserFileName() String
+    +init()
+    +isKeyBindingAvailable(keyBindingAction: KeyBindingAction) boolean
+    +processKeyBinding(kb: UIKeyCombination)
+    +reset(keyBindings: List<KeyBindingAction>)
+    +saveKeyBindings()
+  }
+  class java_org_herac_tuxguitar_app_system_keybindings_KeyBindingActionManager_f4e173e2["KeyBindingActionManager"] {
+    -context : TGContext
+    -listener : KeyBindingListener
+    +KeyBindingActionManager(context: TGContext)
+    +appendListenersTo(control: Component)
+    +getActionForKeyBinding(kb: KeyBinding) String
+    +getKeyBindingForAction(action: String) KeyBinding
+    +init()
+    +processKeyBinding(kb: KeyBinding)
+  }
+  class java_org_herac_tuxguitar_app_system_keybindings_KeyBindingActionManager_KeyBindingListener["KeyBindingActionManager.KeyBindingListener"] {
+    +keyPressed(event: KeyEvent)
+  }
+  class java_org_herac_tuxguitar_app_system_keybindings_KeyBindingConstants["KeyBindingConstants"] {
+    +ALT : int
+    +BACKSPACE : int
+    +CONTROL : int
+    +DELETE : int
+    +DOWN : int
+    +END : int
+    +ENTER : int
+    +ESC : int
+    +F1 : int
+    +F10 : int
+    +F11 : int
+    +F12 : int
+    +F2 : int
+    +F3 : int
+    +F4 : int
+    +F5 : int
+    +F6 : int
+    +F7 : int
+    +F8 : int
+    +F9 : int
+    +HOME : int
+    +INSERT : int
+    +KEYPAD_0 : int
+    +KEYPAD_1 : int
+    +KEYPAD_2 : int
+    +KEYPAD_3 : int
+    +KEYPAD_4 : int
+    +KEYPAD_5 : int
+    +KEYPAD_6 : int
+    +KEYPAD_7 : int
+    +KEYPAD_8 : int
+    +KEYPAD_9 : int
+    +KEYPAD_DECIMAL : int
+    +KEYPAD_DIVIDE : int
+    +KEYPAD_MULTIPLY : int
+    +KEY_A : int
+    +KEY_B : int
+    +KEY_C : int
+    +KEY_D : int
+    +KEY_E : int
+    +KEY_F : int
+    +KEY_G : int
+    +KEY_H : int
+    +KEY_I : int
+    +KEY_J : int
+    +KEY_K : int
+    +KEY_L : int
+    +KEY_M : int
+    +KEY_N : int
+    +KEY_O : int
+    +KEY_P : int
+    +KEY_Q : int
+    +KEY_R : int
+    +KEY_S : int
+    +KEY_T : int
+    +KEY_U : int
+    +KEY_V : int
+    +KEY_W : int
+    +KEY_X : int
+    +KEY_Y : int
+    +KEY_Z : int
+    +LEFT : int
+    +MINUS : int
+    +NUMBER_0 : int
+    +NUMBER_1 : int
+    +NUMBER_2 : int
+    +NUMBER_3 : int
+    +NUMBER_4 : int
+    +NUMBER_5 : int
+    +NUMBER_6 : int
+    +NUMBER_7 : int
+    +NUMBER_8 : int
+    +NUMBER_9 : int
+    +PAGE_DOWN : int
+    +PAGE_UP : int
+    +PAUSE : int
+    +PLUS : int
+    +PRINT_SCREEN : int
+    +RIGHT : int
+    +SHIFT : int
+    +SPACE : int
+    +TAB : int
+    +UP : int
+  }
+  class java_org_herac_tuxguitar_app_system_keybindings_KeyBindingListener["KeyBindingListener"] {
+    -keyBindingActionManager : KeyBindingActionManager
+    +KeyBindingListener(keyBindingActionManager: KeyBindingActionManager)
+    +onKeyPressed(event: UIKeyEvent)
+  }
+  class java_org_herac_tuxguitar_app_system_keybindings_KeyConversion["KeyConversion"] {
+    -code : int
+    -key : String
+    #relations : KeyConversion[]
+    -KeyConversion(key: String, code: int)
+    +getCode() int
+    +getKey() String
+  }
+  java_org_herac_tuxguitar_app_system_keybindings_KeyBindingActionManager_3cd92578 --> java_org_herac_tuxguitar_app_system_keybindings_KeyBindingListener : listener
+  java_org_herac_tuxguitar_app_system_keybindings_KeyBindingActionManager_f4e173e2 --> java_org_herac_tuxguitar_app_system_keybindings_KeyBindingListener : listener
+  java_org_herac_tuxguitar_app_system_keybindings_KeyBindingAction_e0f34f85 --> java_org_herac_tuxguitar_app_system_keybindings_KeyBinding : keyBinding
+  java_org_herac_tuxguitar_app_system_keybindings_KeyConversion --* java_org_herac_tuxguitar_app_system_keybindings_KeyConversion : relations

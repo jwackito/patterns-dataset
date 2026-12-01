@@ -1,0 +1,12 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_system_error_TGErrorAdapter["TGErrorAdapter"] {
+    +initialize(context: TGContext)
+  }
+  class java_org_herac_tuxguitar_app_system_error_TGGuiOutErrorHandler["TGGuiOutErrorHandler"] {
+    -context : TGContext
+    +TGGuiOutErrorHandler(context: TGContext)
+    +handleError(throwable: Throwable)
+  }
+  class java_org_herac_tuxguitar_app_system_error_TGStdOutErrorHandler["TGStdOutErrorHandler"] {
+    +handleError(throwable: Throwable)
+  }

@@ -1,0 +1,23 @@
+classDiagram
+  class java_org_herac_tuxguitar_community_startup_TGCommunityStartupPlugin["TGCommunityStartupPlugin"] {
+    -done : boolean
+    +TGCommunityStartupPlugin()
+    +connect(context: TGContext)
+    +disconnect(context: TGContext)
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_community_startup_TGCommunityStartupScreen["TGCommunityStartupScreen"] {
+    -WRAP_WIDTH : float
+    -context : TGContext
+    +TGCommunityStartupScreen(context: TGContext)
+    -addComment(factory: UIFactory, parent: UIContainer, row: Integer, col: Integer, text: String, wrapWidth: Float)
+    -addLayout(control: UIControl, row: Integer, col: Integer, alignX: Integer, alignY: Integer, fillX: Boolean, fillY: Boolean, fixedWidth: Float, fixedHeight: Float)
+    -addTipComment(factory: UIFactory, parent: UIContainer, row: Integer, col: Integer, text: String, wrapWidth: Float)
+    -addTipItem(factory: UIFactory, parent: UIContainer, row: Integer, col: Integer)
+    -addTitle(factory: UIFactory, parent: UILayoutContainer, row: Integer, col: Integer, text: String)
+    +getContext() TGContext
+    +isDisabled() boolean
+    +open()
+    #open(parent: UIWindow)
+    +setDisabled(enabled: boolean)
+  }

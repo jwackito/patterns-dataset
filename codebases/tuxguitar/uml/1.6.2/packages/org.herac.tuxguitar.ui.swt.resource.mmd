@@ -1,0 +1,114 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_swt_resource_SWTColor["SWTColor"] {
+    +SWTColor(device: Device, red: int, green: int, blue: int)
+    +SWTColor(handle: Color)
+    +dispose()
+    +getBlue() int
+    +getGreen() int
+    +getHandle() Color
+    +getRed() int
+    +isDisposed() boolean
+  }
+  class java_org_herac_tuxguitar_ui_swt_resource_SWTCursor["SWTCursor"] {
+    -CURSOR_MAP : Map<UICursor, Integer>
+    -SWTCursor()
+    -createCursorMap() Map<UICursor, Integer>
+    +getCursor(control: Control, cursor: UICursor) Cursor
+    +getCursorStyle(cursor: UICursor) Integer
+  }
+  class java_org_herac_tuxguitar_ui_swt_resource_SWTFont["SWTFont"] {
+    -alignment : UIFontAlignment
+    +SWTFont(device: Device, fm: UIFontModel)
+    +SWTFont(handle: Font)
+    +checkName(name: String) String
+    +dispose()
+    +getAlignment() UIFontAlignment
+    +getHandle() Font
+    +getHeight() float
+    +getName() String
+    +isBold() boolean
+    +isDisposed() boolean
+    +isItalic() boolean
+  }
+  class java_org_herac_tuxguitar_ui_swt_resource_SWTImage["SWTImage"] {
+    +SWTImage(device: Device, inputStream: InputStream)
+    +SWTImage(device: Device, width: float, height: float)
+    +SWTImage(handle: Image)
+    +createPainter() UIPainter
+    +dispose()
+    +getHandle() Image
+    +getHeight() float
+    +getWidth() float
+    +isDisposed() boolean
+  }
+  class java_org_herac_tuxguitar_ui_swt_resource_SWTKey["SWTKey"] {
+    -KEY_MAP : SWTKeyMap[]
+    +getCombination(keyCode: int, stateMask: int, character: Character) UIKeyCombination
+    +getKey(keyCode: int) UIKey
+  }
+  class java_org_herac_tuxguitar_ui_swt_resource_SWTKey_SWTKeyMap["SWTKey.SWTKeyMap"] {
+    -code : int
+    -key : UIKey
+    +SWTKeyMap(code: int, key: UIKey)
+    +getCode() int
+    +getKey() UIKey
+  }
+  class java_org_herac_tuxguitar_ui_swt_resource_SWTPainter["SWTPainter"] {
+    -FORCE_OS_DEFAULTS : boolean
+    -fontAlignment : UIFontAlignment
+    -path : Path
+    -pathEmpty : boolean
+    -style : int
+    +SWTPainter()
+    +SWTPainter(gc: GC)
+    +SWTPainter(image: Image)
+    +addCircle(x: float, y: float, width: float)
+    +addRectangle(rectangle: Rectangle)
+    +addRectangle(x: float, y: float, width: float, height: float)
+    +closePath()
+    +cubicTo(arg0: float, arg1: float, arg2: float, arg3: float, arg4: float, arg5: float)
+    +dispose()
+    +drawImage(image: UIImage, srcX: float, srcY: float, srcWidth: float, srcHeight: float, destX: float, destY: float, destWidth: float, destHeight: float)
+    +drawImage(image: UIImage, x: float, y: float)
+    +drawString(string: String, x: float, y: float)
+    +getColor(color: UIColor) Color
+    +getFMAscent() float
+    +getFMBaseLine() float
+    +getFMHeight() float
+    +getFMMiddleLine() float
+    +getFMTopLine() float
+    +getFMWidth(text: String) float
+    +getFont(font: UIFont) Font
+    +getFontAlignment(font: UIFont) UIFontAlignment
+    +getFontSize() float
+    +getGC() GC
+    +getImage(image: UIImage) Image
+    +initPath()
+    +initPath(style: int)
+    +isDisposed() boolean
+    +lineTo(arg0: float, arg1: float)
+    +moveTo(arg0: float, arg1: float)
+    +setAdvanced(advanced: boolean)
+    +setAlpha(alpha: int)
+    +setAntialias(enabled: boolean)
+    +setBackground(color: UIColor)
+    +setFont(font: UIFont)
+    +setForeground(color: UIColor)
+    +setLineStyleDash()
+    +setLineStyleDashDot()
+    +setLineStyleDot()
+    +setLineStyleSolid()
+    +setLineWidth(width: float)
+    +toInt(value: float) int
+  }
+  class java_org_herac_tuxguitar_ui_swt_resource_SWTResourceFactory["SWTResourceFactory"] {
+    -device : Device
+    +SWTResourceFactory(device: Device)
+    +createColor(model: UIColorModel) UIColor
+    +createColor(red: int, green: int, blue: int) UIColor
+    +createFont(model: UIFontModel) UIFont
+    +createFont(name: String, height: float, bold: boolean, italic: boolean) UIFont
+    +createImage(inputStream: InputStream) UIImage
+    +createImage(width: float, height: float) UIImage
+  }
+  java_org_herac_tuxguitar_ui_swt_resource_SWTKey --* java_org_herac_tuxguitar_ui_swt_resource_SWTKey_SWTKeyMap : KEY_MAP

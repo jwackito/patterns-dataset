@@ -1,0 +1,40 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_undo_impl_channel_TGUndoableChannelGeneric["TGUndoableChannelGeneric"] {
+    -doAction : int
+    -redoChannels : List<TGChannel>
+    -undoChannels : List<TGChannel>
+    -TGUndoableChannelGeneric(context: TGContext)
+    +canRedo() boolean
+    +canUndo() boolean
+    +cloneChannels(factory: TGFactory, channels: List<TGChannel>) List<TGChannel>
+    +endUndo() TGUndoableChannelGeneric
+    -getClonedChannels() List<TGChannel>
+    +redo(actionContext: TGActionContext)
+    +setChannels(context: TGActionContext, song: TGSong, channels: List<TGChannel>)
+    +startUndo(context: TGContext) TGUndoableChannelGeneric
+    +undo(actionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_channel_TGUndoableChannelGenericController["TGUndoableChannelGenericController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_channel_TGUndoableModifyChannel["TGUndoableModifyChannel"] {
+    -channelId : int
+    -doAction : int
+    -redoChannel : TGChannel
+    -undoChannel : TGChannel
+    -TGUndoableModifyChannel(context: TGContext, channelId: int)
+    +canRedo() boolean
+    +canUndo() boolean
+    -cloneChannel(channel: TGChannel) TGChannel
+    +endUndo() TGUndoableModifyChannel
+    -getChannel() TGChannel
+    +redo(actionContext: TGActionContext)
+    +startUndo(context: TGContext, channelId: int) TGUndoableModifyChannel
+    +undo(actionContext: TGActionContext)
+    +updateChannel(context: TGActionContext, song: TGSong, channel: TGChannel)
+  }
+  class java_org_herac_tuxguitar_editor_undo_impl_channel_TGUndoableModifyChannelController["TGUndoableModifyChannelController"] {
+    +endUndoable(context: TGContext, actionContext: TGActionContext, undoableEdit: TGUndoableEdit) TGUndoableEdit
+    +startUndoable(context: TGContext, actionContext: TGActionContext) TGUndoableEdit
+  }

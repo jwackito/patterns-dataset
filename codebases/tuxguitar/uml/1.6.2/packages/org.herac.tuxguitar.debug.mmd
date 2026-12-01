@@ -1,0 +1,66 @@
+classDiagram
+  class java_org_herac_tuxguitar_debug_TGDeadLockDebugPlugin["TGDeadLockDebugPlugin"] {
+    +connect(context: TGContext)
+    +disconnect(context: TGContext)
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_debug_TGDeadLockDebugThread["TGDeadLockDebugThread"] {
+    -THREAD_DELAY : long
+    -TIMEOUT : long
+    -context : TGContext
+    -running : boolean
+    +TGDeadLockDebugThread(context: TGContext)
+    +deadLockDetected(ownerTest: String)
+    +getInstance(context: TGContext) TGDeadLockDebugThread
+    +run()
+    +start()
+    +stop()
+  }
+  class java_org_herac_tuxguitar_debug_TGDeadLockDebugThread_TGLockTest["TGDeadLockDebugThread.TGLockTest"] {
+    -startTime : long
+    -success : boolean
+    +doLock()
+    +doTest()
+  }
+  class java_org_herac_tuxguitar_debug_TGDeadLockDebugThread_TGSyncThreadTest["TGDeadLockDebugThread.TGSyncThreadTest"] {
+    -startTime : long
+    -success : boolean
+    +doSyncProcess()
+    +doTest()
+  }
+  class java_org_herac_tuxguitar_debug_TGDeadLockDebugThread_TGThreadLogger["TGDeadLockDebugThread.TGThreadLogger"] {
+    -getLogDir(logId: String) File
+    +getStackTrace(stackTraceElements: StackTraceElement[]) String
+    +getStackTrace(thread: Thread) String
+    +getThreadBodyMessage(thread: Thread) String
+    +getThreadLabel(thread: Thread) String
+    +logThread(thread: Thread, logId: String)
+    +logThreads()
+  }
+  class java_org_herac_tuxguitar_debug_TGDebugHelperPlugin["TGDebugHelperPlugin"] {
+    +MODULE_ID : String
+  }
+  class java_org_herac_tuxguitar_debug_TGSystemOutManager["TGSystemOutManager"] {
+    -defaultSystemErr : PrintStream
+    -defaultSystemOut : PrintStream
+    -fileOutputStream : OutputStream
+    +TGSystemOutManager()
+    +closeFileOutputStream()
+    +createPrintStream(defaultStream: OutputStream) PrintStream
+    +getInstance(context: TGContext) TGSystemOutManager
+    +install()
+    +openFileOutputStream()
+    +uninstall()
+  }
+  class java_org_herac_tuxguitar_debug_TGSystemOutPlugin["TGSystemOutPlugin"] {
+    +connect(context: TGContext)
+    +disconnect(context: TGContext)
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_debug_TGSystemOutStreamWrapper["TGSystemOutStreamWrapper"] {
+    -outputStreams : List<OutputStream>
+    +TGSystemOutStreamWrapper(outputStreams: List<OutputStream>)
+    +close()
+    +flush()
+    +write(b: int)
+  }

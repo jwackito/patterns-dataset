@@ -1,0 +1,216 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_qt_event_QTCheckTableSelectionListenerManager["QTCheckTableSelectionListenerManager"] {
+    +SIGNAL_METHOD : String
+    -control : QTTable<T>
+    +QTCheckTableSelectionListenerManager(control: QTTable<T>)
+    +handle(row: Integer, column: Integer)
+    +handle(selectedItem: UITableItem<T>)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTCloseListenerManager["QTCloseListenerManager"] {
+    -control : QTComponent<?>
+    +QTCloseListenerManager(control: QTComponent<?>)
+    +getControl() QTComponent<?>
+    +handle()
+    +handle(event: QEvent) boolean
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTDisposeListenerManager["QTDisposeListenerManager"] {
+    -control : QTComponent<?>
+    +QTDisposeListenerManager(control: QTComponent<?>)
+    +handle(event: QEvent) boolean
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTEventFilter["QTEventFilter"] {
+    -eventsMap : List<QTEventMap>
+    -ignoreEvents : boolean
+    +QTEventFilter()
+    +connect(eventType: Type, eventHandler: QTEventHandler)
+    +disconnect(eventType: Type, eventHandler: QTEventHandler)
+    +eventFilter(obj: QObject, event: QEvent) boolean
+    +findEventMap(eventType: Type, eventHandler: QTEventHandler) QTEventMap
+    +setIgnoreEvents(ignoreEvents: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTEventHandler["QTEventHandler"] {
+    <<interface>>
+    ~handle(event: QEvent) boolean
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTEventMap["QTEventMap"] {
+    -eventHandler : QTEventHandler
+    -eventType : Type
+    +QTEventMap(eventType: Type, eventHandler: QTEventHandler)
+    +getEventHandler() QTEventHandler
+    +getEventType() Type
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTFocusGainedListenerManager["QTFocusGainedListenerManager"] {
+    -control : QTComponent<?>
+    +QTFocusGainedListenerManager(control: QTComponent<?>)
+    +handle(event: QEvent) boolean
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTFocusLostListenerManager["QTFocusLostListenerManager"] {
+    -control : QTComponent<?>
+    +QTFocusLostListenerManager(control: QTComponent<?>)
+    +handle(event: QEvent) boolean
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTKeyPressedListenerManager["QTKeyPressedListenerManager"] {
+    -control : QTComponent<?>
+    +QTKeyPressedListenerManager(control: QTComponent<?>)
+    +handle(event: QEvent) boolean
+    +handle(event: QKeyEvent)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTKeyReleasedListenerManager["QTKeyReleasedListenerManager"] {
+    -control : QTComponent<?>
+    +QTKeyReleasedListenerManager(control: QTComponent<?>)
+    +handle(event: QEvent) boolean
+    +handle(event: QKeyEvent)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTLinkListenerManager["QTLinkListenerManager"] {
+    +SIGNAL_METHOD : String
+    -control : QTComponent<?>
+    +QTLinkListenerManager(control: QTComponent<?>)
+    +handle(link: String)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTMenuHideListenerManager["QTMenuHideListenerManager"] {
+    -control : QTComponent<?>
+    +QTMenuHideListenerManager(control: QTComponent<?>)
+    +handle()
+    +handle(event: QEvent) boolean
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTMenuOpenListenerManager["QTMenuOpenListenerManager"] {
+    -control : QTWidget<?>
+    +QTMenuOpenListenerManager(control: QTWidget<?>)
+    +onMouseDown(event: UIMouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTMenuShowListenerManager["QTMenuShowListenerManager"] {
+    -control : QTComponent<?>
+    +QTMenuShowListenerManager(control: QTComponent<?>)
+    +handle()
+    +handle(event: QEvent) boolean
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTModifyListenerManager["QTModifyListenerManager"] {
+    -control : QTComponent<?>
+    +QTModifyListenerManager(control: QTComponent<?>)
+    +handle()
+    +handle(event: QEvent) boolean
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTMouseDoubleClickListenerManager["QTMouseDoubleClickListenerManager"] {
+    -control : QTComponent<?>
+    +QTMouseDoubleClickListenerManager(control: QTComponent<?>)
+    +handle(event: QEvent) boolean
+    +handle(event: QMouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTMouseDownListenerManager["QTMouseDownListenerManager"] {
+    -control : QTComponent<?>
+    +QTMouseDownListenerManager(control: QTComponent<?>)
+    +handle(event: QEvent) boolean
+    +handle(event: QMouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTMouseDragListenerManager["QTMouseDragListenerManager"] {
+    -control : QTComponent<?>
+    -startPosition : UIPosition
+    +QTMouseDragListenerManager(control: QTComponent<?>)
+    +onMouseDown(event: UIMouseEvent)
+    +onMouseMove(event: UIMouseEvent)
+    +onMouseUp(event: UIMouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTMouseEnterListenerManager["QTMouseEnterListenerManager"] {
+    -control : QTComponent<?>
+    +QTMouseEnterListenerManager(control: QTComponent<?>)
+    +handle(event: QEvent) boolean
+    +handle(event: QHoverEvent)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTMouseExitListenerManager["QTMouseExitListenerManager"] {
+    -control : QTComponent<?>
+    +QTMouseExitListenerManager(control: QTComponent<?>)
+    +handle(event: QEvent) boolean
+    +handle(event: QHoverEvent)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTMouseMoveListenerManager["QTMouseMoveListenerManager"] {
+    -control : QTComponent<?>
+    +QTMouseMoveListenerManager(control: QTComponent<?>)
+    +handle(event: QEvent) boolean
+    +handle(event: QMouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTMouseUpListenerManager["QTMouseUpListenerManager"] {
+    -control : QTComponent<?>
+    +QTMouseUpListenerManager(control: QTComponent<?>)
+    +handle(event: QEvent) boolean
+    +handle(event: QMouseEvent)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTMouseWheelListenerManager["QTMouseWheelListenerManager"] {
+    -control : QTComponent<?>
+    +QTMouseWheelListenerManager(control: QTComponent<?>)
+    +handle(event: QEvent) boolean
+    +handle(event: QWheelEvent)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTPaintListenerManager["QTPaintListenerManager"] {
+    -control : QTCanvas
+    +QTPaintListenerManager(control: QTCanvas)
+    +handle(event: QEvent) boolean
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTResizeListenerManager["QTResizeListenerManager"] {
+    -control : QTComponent<?>
+    +QTResizeListenerManager(control: QTComponent<?>)
+    +handle(event: QEvent) boolean
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTSelectionListenerManager["QTSelectionListenerManager"] {
+    -control : QTComponent<?>
+    +QTSelectionListenerManager(control: QTComponent<?>)
+    +getControl() QTComponent<?>
+    +handle()
+    +handle(event: QEvent) boolean
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTSignalHandler["QTSignalHandler"] {
+    <<interface>>
+    ~SIGNAL_METHOD : String
+    ~handle()
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTTabFolderCloseListenerManager["QTTabFolderCloseListenerManager"] {
+    +SIGNAL_METHOD : String
+    -control : QTTabFolder
+    +QTTabFolderCloseListenerManager(control: QTTabFolder)
+    +handle(row: Integer)
+    +handle(selectedItem: UITabItem)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTTabFolderSelectionListenerManager["QTTabFolderSelectionListenerManager"] {
+    +SIGNAL_METHOD : String
+    -control : QTTabFolder
+    +QTTabFolderSelectionListenerManager(control: QTTabFolder)
+    +handle(row: Integer)
+    +handle(selectedItem: UITabItem)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTTableDoubleClickListenerManager["QTTableDoubleClickListenerManager"] {
+    +SIGNAL_METHOD : String
+    -control : QTComponent<?>
+    +QTTableDoubleClickListenerManager(control: QTComponent<?>)
+    +handle(item: QTableWidgetItem)
+  }
+  class java_org_herac_tuxguitar_ui_qt_event_QTZoomListenerManager["QTZoomListenerManager"] {
+    -control : QTComponent<?>
+    +QTZoomListenerManager(control: QTComponent<?>)
+    +handle(event: QEvent) boolean
+    +handle(event: QWheelEvent) boolean
+  }
+  java_org_herac_tuxguitar_ui_qt_event_QTCloseListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTDisposeListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTEventFilter --> java_org_herac_tuxguitar_ui_qt_event_QTEventMap : eventsMap
+  java_org_herac_tuxguitar_ui_qt_event_QTEventMap --> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler : eventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTFocusGainedListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTFocusLostListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTKeyPressedListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTKeyReleasedListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTMenuHideListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTMenuHideListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTSignalHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTMenuShowListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTMenuShowListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTSignalHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTModifyListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTModifyListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTSignalHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTMouseDoubleClickListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTMouseDownListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTMouseEnterListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTMouseExitListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTMouseMoveListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTMouseUpListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTMouseWheelListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTPaintListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTResizeListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTSelectionListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTSelectionListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTSignalHandler
+  java_org_herac_tuxguitar_ui_qt_event_QTZoomListenerManager ..|> java_org_herac_tuxguitar_ui_qt_event_QTEventHandler

@@ -1,0 +1,46 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_bend_TGBendDialog["TGBendDialog"] {
+    -COLOR_BACKGROUND : String
+    -COLOR_BEND_LINE : String
+    -COLOR_BEND_POINT : String
+    -COLOR_BORDER : String
+    -COLOR_LINE_1 : String
+    -COLOR_LINE_2 : String
+    -COLOR_LINE_3 : String
+    -X_LENGTH : int
+    -X_SPACING : int
+    -Y_LENGTH : int
+    -Y_SPACING : int
+    -colorManager : TGColorManager
+    -editor : UICanvas
+    -height : int
+    -points : List<UIPosition>
+    -width : int
+    -x : int[]
+    -y : int[]
+    +TGBendDialog()
+    -addBendPoint(effect: TGEffectBend, point: UIPosition)
+    #addPoint(point: UIPosition)
+    +changeBend(context: TGContext, noteRange: TGNoteRange, effect: TGEffectBend)
+    #checkPoint(x: float, y: float)
+    -createPresetItems() List<UISelectItem<TGEffectBend>>
+    +getBend() TGEffectBend
+    +getHeight() int
+    +getWidth() int
+    #getX(pointX: float) float
+    #getY(pointY: float) float
+    -init()
+    +isEmpty() boolean
+    -makePoint(bendPoint: TGEffectBend.BendPoint)
+    #orderPoints()
+    -paintEditor(painter: UIPainter)
+    #removePoint(point: UIPosition) boolean
+    #removePointsAtXLine(x: float)
+    +setBend(effect: TGEffectBend)
+    -setStyleX(painter: UIPainter, i: int)
+    -setStyleY(painter: UIPainter, i: int)
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_bend_TGBendDialogController["TGBendDialogController"] {
+    +openView(context: TGViewContext)
+  }

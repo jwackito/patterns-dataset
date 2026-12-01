@@ -1,0 +1,9 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_info_TGSongInfoDialog["TGSongInfoDialog"] {
+    -GROUP_WIDTH : float
+    +show(context: TGViewContext)
+    +updateSongInfo(context: TGContext, song: TGSong, name: String, artist: String, album: String, author: String, date: String, copyright: String, writer: String, transcriber: String, comments: String)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_info_TGSongInfoDialogController["TGSongInfoDialogController"] {
+    +openView(context: TGViewContext)
+  }

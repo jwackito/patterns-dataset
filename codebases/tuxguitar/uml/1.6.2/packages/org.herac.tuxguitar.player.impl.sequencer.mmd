@@ -1,0 +1,165 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_impl_sequencer_MidiEvent["MidiEvent"] {
+    +ALL_TRACKS : int
+    +MIDI_EVENT_CONTROL_CHANGE : int
+    +MIDI_EVENT_NOTEOFF : int
+    +MIDI_EVENT_NOTEON : int
+    +MIDI_EVENT_PITCH_BEND : int
+    +MIDI_EVENT_PROGRAM_CHANGE : int
+    +MIDI_EVENT_TRACK_NAME : int
+    +MIDI_SYSTEM_EVENT : int
+    -data : byte[]
+    -tick : long
+    -track : int
+    -type : int
+    +MidiEvent(tick: long, type: int, data: byte[])
+    +MidiEvent(tick: long, type: int, track: int, data: byte[])
+    +controlChange(tick: long, track: int, channel: int, controller: int, value: int) MidiEvent
+    +getData() byte[]
+    +getTick() long
+    +getTrack() int
+    +getType() int
+    +noteOff(tick: long, track: int, channel: int, key: int, velocity: int, voice: int, bendMode: boolean) MidiEvent
+    +noteOn(tick: long, track: int, channel: int, key: int, velocity: int, voice: int, bendMode: boolean) MidiEvent
+    +pitchBend(tick: long, track: int, channel: int, value: int, voice: int, bendMode: boolean) MidiEvent
+    +programChange(tick: long, track: int, channel: int, value: int) MidiEvent
+    +systemReset(tick: long) MidiEvent
+    +tempoInUSQ(tick: long, usq: int) MidiEvent
+    +trackName(tick: long, track: int, name: String) MidiEvent
+  }
+  class java_org_herac_tuxguitar_player_impl_sequencer_MidiEventDispacher["MidiEventDispacher"] {
+    -sequencer : MidiSequencerImpl
+    +MidiEventDispacher(sequencer: MidiSequencerImpl)
+    +dispatch(event: MidiEvent)
+  }
+  class java_org_herac_tuxguitar_player_impl_sequencer_MidiEventPlayer["MidiEventPlayer"] {
+    -events : List<MidiEvent>
+    -lastTick : long
+    -reset : boolean
+    -sequencer : MidiSequencerImpl
+    -tick : long
+    +MidiEventPlayer(sequencer: MidiSequencerImpl)
+    +addEvent(event: MidiEvent)
+    +clearEvents()
+    +process()
+    +reset()
+    -shouldSend(event: MidiEvent, tick: long, lastTick: long) boolean
+  }
+  class java_org_herac_tuxguitar_player_impl_sequencer_MidiSequenceHandlerImpl["MidiSequenceHandlerImpl"] {
+    -seq : MidiSequencerImpl
+    +MidiSequenceHandlerImpl(seq: MidiSequencerImpl, tracks: int)
+    +addControlChange(tick: long, track: int, channel: int, controller: int, value: int)
+    +addNoteOff(tick: long, track: int, channel: int, note: int, velocity: int, voice: int, bendMode: boolean)
+    +addNoteOn(tick: long, track: int, channel: int, note: int, velocity: int, voice: int, bendMode: boolean)
+    +addPitchBend(tick: long, track: int, channel: int, value: int, voice: int, bendMode: boolean)
+    +addProgramChange(tick: long, track: int, channel: int, instrument: int)
+    +addTempoInUSQ(tick: long, track: int, usq: int)
+    +addTimeSignature(tick: long, track: int, ts: TGTimeSignature)
+    +addTrackName(tick: long, track: int, name: String)
+    +notifyFinish()
+  }
+  class java_org_herac_tuxguitar_player_impl_sequencer_MidiSequencerImpl["MidiSequencerImpl"] {
+    -context : TGContext
+    -lock : Object
+    -midiEventDispacher : MidiEventDispacher
+    -midiEventPlayer : MidiEventPlayer
+    -midiTickPlayer : MidiTickPlayer
+    -midiTrackController : MidiTrackController
+    -reset : boolean
+    -running : boolean
+    -stopped : boolean
+    -transmitter : MidiTransmitter
+    +MidiSequencerImpl(context: TGContext)
+    +addEvent(event: MidiEvent)
+    +check()
+    +close()
+    +createSequence(tracks: int) MidiSequenceHandler
+    +getContext() TGContext
+    +getKey() String
+    +getMidiTrackController() MidiTrackController
+    +getName() String
+    +getTickLength() long
+    +getTickPosition() long
+    +getTransmitter() MidiTransmitter
+    +isRunning() boolean
+    +open()
+    #process() boolean
+    +reset()
+    +sendEvent(event: MidiEvent)
+    +setMute(index: int, mute: boolean)
+    +setRunning(running: boolean)
+    +setSolo(index: int, solo: boolean)
+    +setTempo(tempo: int)
+    +setTickPosition(tickPosition: long)
+    +setTransmitter(transmitter: MidiTransmitter)
+    +start()
+    +stop()
+  }
+  class java_org_herac_tuxguitar_player_impl_sequencer_MidiSequencerImpl_MidiTimer["MidiSequencerImpl.MidiTimer"] {
+    -TIMER_DELAY : long
+    -sequencer : MidiSequencerImpl
+    -threadHandler : TGThreadHandler
+    +MidiTimer(sequencer: MidiSequencerImpl)
+    +processLoop() boolean
+    +run()
+    +start()
+  }
+  class java_org_herac_tuxguitar_player_impl_sequencer_MidiSequencerProviderImpl["MidiSequencerProviderImpl"] {
+    -context : TGContext
+    -sequencers : List<MidiSequencer>
+    +MidiSequencerProviderImpl(context: TGContext)
+    +closeAll()
+    +listSequencers() List<MidiSequencer>
+  }
+  class java_org_herac_tuxguitar_player_impl_sequencer_MidiTickPlayer["MidiTickPlayer"] {
+    -SECOND_IN_NANOS : long
+    -lastTime : long
+    -tempo : int
+    -tick : long
+    -tickChanged : boolean
+    -tickLength : long
+    -time : long
+    +MidiTickPlayer()
+    +clearTick()
+    +getTempo() int
+    +getTick() long
+    +getTickLength() long
+    +notifyTick(tick: long)
+    +process()
+    +setTempo(tempo: int)
+    +setTick(tick: long)
+  }
+  class java_org_herac_tuxguitar_player_impl_sequencer_MidiTrack["MidiTrack"] {
+    -mute : boolean
+    -solo : boolean
+    +MidiTrack()
+    +isMute() boolean
+    +isSolo() boolean
+    +setMute(mute: boolean)
+    +setSolo(solo: boolean)
+  }
+  class java_org_herac_tuxguitar_player_impl_sequencer_MidiTrackController["MidiTrackController"] {
+    -anySolo : boolean
+    -sequencer : MidiSequencerImpl
+    -tracks : List<MidiTrack>
+    +MidiTrackController(sequencer: MidiSequencerImpl)
+    +checkAnySolo()
+    +clearTracks()
+    +init(count: int)
+    +isAnySolo() boolean
+    +isMute(index: int) boolean
+    +isSolo(index: int) boolean
+    +setMute(index: int, mute: boolean)
+    +setSolo(index: int, solo: boolean)
+  }
+  java_org_herac_tuxguitar_player_impl_sequencer_MidiEventDispacher --> java_org_herac_tuxguitar_player_impl_sequencer_MidiSequencerImpl : sequencer
+  java_org_herac_tuxguitar_player_impl_sequencer_MidiEventPlayer --> java_org_herac_tuxguitar_player_impl_sequencer_MidiEvent : events
+  java_org_herac_tuxguitar_player_impl_sequencer_MidiEventPlayer --> java_org_herac_tuxguitar_player_impl_sequencer_MidiSequencerImpl : sequencer
+  java_org_herac_tuxguitar_player_impl_sequencer_MidiSequenceHandlerImpl --> java_org_herac_tuxguitar_player_impl_sequencer_MidiSequencerImpl : seq
+  java_org_herac_tuxguitar_player_impl_sequencer_MidiSequencerImpl --> java_org_herac_tuxguitar_player_impl_sequencer_MidiEventDispacher : midiEventDispacher
+  java_org_herac_tuxguitar_player_impl_sequencer_MidiSequencerImpl --> java_org_herac_tuxguitar_player_impl_sequencer_MidiEventPlayer : midiEventPlayer
+  java_org_herac_tuxguitar_player_impl_sequencer_MidiSequencerImpl --> java_org_herac_tuxguitar_player_impl_sequencer_MidiTickPlayer : midiTickPlayer
+  java_org_herac_tuxguitar_player_impl_sequencer_MidiSequencerImpl --> java_org_herac_tuxguitar_player_impl_sequencer_MidiTrackController : midiTrackController
+  java_org_herac_tuxguitar_player_impl_sequencer_MidiSequencerImpl_MidiTimer --> java_org_herac_tuxguitar_player_impl_sequencer_MidiSequencerImpl : sequencer
+  java_org_herac_tuxguitar_player_impl_sequencer_MidiTrackController --> java_org_herac_tuxguitar_player_impl_sequencer_MidiSequencerImpl : sequencer
+  java_org_herac_tuxguitar_player_impl_sequencer_MidiTrackController --> java_org_herac_tuxguitar_player_impl_sequencer_MidiTrack : tracks

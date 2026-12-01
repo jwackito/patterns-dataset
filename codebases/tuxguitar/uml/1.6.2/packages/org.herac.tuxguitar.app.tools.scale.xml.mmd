@@ -1,0 +1,9 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_tools_scale_xml_ScaleReader["ScaleReader"] {
+    -KEYS_ATTRIBUTE : String
+    -NAME_ATTRIBUTE : String
+    -SCALE_TAG : String
+    -getDocument(stream: InputStream) Document
+    -loadScales(scales: List<ScaleInfo>, node: Node)
+    +loadScales(scales: List<ScaleInfo>, stream: InputStream)
+  }

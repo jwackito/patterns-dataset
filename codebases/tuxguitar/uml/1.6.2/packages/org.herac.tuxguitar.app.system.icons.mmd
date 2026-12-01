@@ -1,0 +1,471 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_system_icons_TGColorManager["TGColorManager"] {
+    +COLOR_BLACK : String
+    +COLOR_BLUE : String
+    +COLOR_DARK_BLUE : String
+    +COLOR_DARK_RED : String
+    +COLOR_GRAY : String
+    +COLOR_RED : String
+    +COLOR_WHITE : String
+    -colors : Map<String, UIColor>
+    -context : TGContext
+    -skinnableColors : List<TGSkinnableColor>
+    -TGColorManager(context: TGContext)
+    +appendSkinnableColor(skinnableColor: TGSkinnableColor, skinProperties: TGProperties)
+    +appendSkinnableColors(skinnableColors: TGSkinnableColor[])
+    -appendStaticColors()
+    +disposeColors()
+    +getColor(colorId: String) UIColor
+    +getInstance(context: TGContext) TGColorManager
+    +onSkinChange()
+    +onSkinDisposed()
+    +updateSkinnableColor(skinnableColor: TGSkinnableColor, skinProperties: TGProperties)
+    +updateSkinnableColors()
+  }
+  class java_org_herac_tuxguitar_app_system_icons_TGColorManager_TGSkinnableColor["TGColorManager.TGSkinnableColor"] {
+    -colorId : String
+    -defaultModel : UIColorModel
+    +TGSkinnableColor(colorId: String, defaultModel: UIColorModel)
+    +equals(obj: Object) boolean
+    +getColorId() String
+    +getDefaultModel() UIColorModel
+  }
+  class java_org_herac_tuxguitar_app_system_icons_TGIconManager["TGIconManager"] {
+    -aboutAuthors : UIImage
+    -aboutDescription : UIImage
+    -aboutLicense : UIImage
+    -appIcon : UIImage
+    -appSplash : UIImage
+    -arrowDown : UIImage
+    -arrowLeft : UIImage
+    -arrowRight : UIImage
+    -arrowUp : UIImage
+    -browserBack : UIImage
+    -browserCollection : UIImage
+    -browserFile : UIImage
+    -browserFolder : UIImage
+    -browserFolderRemote : UIImage
+    -browserNew : UIImage
+    -browserRefresh : UIImage
+    -browserRoot : UIImage
+    -chord : UIImage
+    -compositionClef : UIImage
+    -compositionKeySignature : UIImage
+    -compositionRepeatAlternative : UIImage
+    -compositionRepeatClose : UIImage
+    -compositionRepeatOpen : UIImage
+    -compositionTempo : UIImage
+    -compositionTimeSignature : UIImage
+    -compositionTripletFeel : UIImage
+    -context : TGContext
+    -divisionType : UIImage
+    -durationDotted : UIImage
+    -durationDoubleDotted : UIImage
+    -durations : UIImage[]
+    -dynamicF : UIImage
+    -dynamicFF : UIImage
+    -dynamicFFF : UIImage
+    -dynamicMF : UIImage
+    -dynamicMP : UIImage
+    -dynamicP : UIImage
+    -dynamicPP : UIImage
+    -dynamicPPP : UIImage
+    -editCopy : UIImage
+    -editCut : UIImage
+    -editModeEdition : UIImage
+    -editModeEditionNotNatural : UIImage
+    -editModeSelection : UIImage
+    -editPaste : UIImage
+    -editRedo : UIImage
+    -editRepeat : UIImage
+    -editUndo : UIImage
+    -editVoice1 : UIImage
+    -editVoice2 : UIImage
+    -effectAccentuated : UIImage
+    -effectBend : UIImage
+    -effectDead : UIImage
+    -effectFadeIn : UIImage
+    -effectGhost : UIImage
+    -effectGrace : UIImage
+    -effectHammer : UIImage
+    -effectHarmonic : UIImage
+    -effectHeavyAccentuated : UIImage
+    -effectLetRing : UIImage
+    -effectPalmMute : UIImage
+    -effectPopping : UIImage
+    -effectSlapping : UIImage
+    -effectSlide : UIImage
+    -effectStaccato : UIImage
+    -effectTapping : UIImage
+    -effectTremoloBar : UIImage
+    -effectTremoloPicking : UIImage
+    -effectTrill : UIImage
+    -effectVibrato : UIImage
+    -fileClose : UIImage
+    -fileExit : UIImage
+    -fileExport : UIImage
+    -fileHistory : UIImage
+    -fileImport : UIImage
+    -fileNew : UIImage
+    -fileOpen : UIImage
+    -filePrint : UIImage
+    -filePrintPreview : UIImage
+    -fileSave : UIImage
+    -fileSaveAs : UIImage
+    -fretboard : UIImage
+    -fretboardFirstFret : UIImage
+    -fretboardFret : UIImage
+    -goHome : UIImage
+    -helpAbout : UIImage
+    -helpDoc : UIImage
+    -instruments : UIImage
+    -layoutCompact : UIImage
+    -layoutLinear : UIImage
+    -layoutMultitrack : UIImage
+    -layoutPage : UIImage
+    -layoutScore : UIImage
+    -layoutTablature : UIImage
+    -listAdd : UIImage
+    -listEdit : UIImage
+    -listMoveDown : UIImage
+    -listMoveUp : UIImage
+    -listRemove : UIImage
+    -marker : UIImage
+    -markerAdd : UIImage
+    -markerFirst : UIImage
+    -markerLast : UIImage
+    -markerList : UIImage
+    -markerNext : UIImage
+    -markerPrevious : UIImage
+    -matrix : UIImage
+    -measureAdd : UIImage
+    -measureClean : UIImage
+    -measureCopy : UIImage
+    -measureFirst : UIImage
+    -measureLast : UIImage
+    -measureNext : UIImage
+    -measurePaste : UIImage
+    -measurePrevious : UIImage
+    -measureRemove : UIImage
+    -mute : UIImage
+    -muteDim : UIImage
+    -muteDisabled : UIImage
+    -muteDisabledDim : UIImage
+    -noteTied : UIImage
+    -optionLanguage : UIImage
+    -optionMain : UIImage
+    -optionSkin : UIImage
+    -optionSound : UIImage
+    -optionStyle : UIImage
+    -piano : UIImage
+    -settings : UIImage
+    -solo : UIImage
+    -soloDim : UIImage
+    -soloDisabled : UIImage
+    -soloDisabledDim : UIImage
+    -songProperties : UIImage
+    -statusError : UIImage
+    -statusInfo : UIImage
+    -statusQuestion : UIImage
+    -statusWarning : UIImage
+    -strokeDown : UIImage
+    -strokeUp : UIImage
+    -tableViewer : UIImage
+    -text : UIImage
+    -theme : TGIconTheme
+    -themeCache : Map<String, TGIconTheme>
+    -toolbarEdit : UIImage
+    -toolbarMain : UIImage
+    -toolsPlugins : UIImage
+    -toolsSettings : UIImage
+    -toolsShortcuts : UIImage
+    -trackAdd : UIImage
+    -trackClone : UIImage
+    -trackFirst : UIImage
+    -trackLast : UIImage
+    -trackMute : UIImage
+    -trackNext : UIImage
+    -trackPrevious : UIImage
+    -trackRemove : UIImage
+    -trackSolo : UIImage
+    -transport : UIImage
+    -transportCountIn : UIImage
+    -transportFirst1 : UIImage
+    -transportFirst2 : UIImage
+    -transportIconFirst1 : UIImage
+    -transportIconFirst2 : UIImage
+    -transportIconLast1 : UIImage
+    -transportIconLast2 : UIImage
+    -transportIconNext1 : UIImage
+    -transportIconNext2 : UIImage
+    -transportIconPause : UIImage
+    -transportIconPlay1 : UIImage
+    -transportIconPlay2 : UIImage
+    -transportIconPrevious1 : UIImage
+    -transportIconPrevious2 : UIImage
+    -transportIconStop1 : UIImage
+    -transportIconStop2 : UIImage
+    -transportLast1 : UIImage
+    -transportLast2 : UIImage
+    -transportLoopEnd : UIImage
+    -transportLoopStart : UIImage
+    -transportMetronome : UIImage
+    -transportMode : UIImage
+    -transportNext1 : UIImage
+    -transportNext2 : UIImage
+    -transportPause : UIImage
+    -transportPlay1 : UIImage
+    -transportPlay2 : UIImage
+    -transportPrevious1 : UIImage
+    -transportPrevious2 : UIImage
+    -transportStop1 : UIImage
+    -transportStop2 : UIImage
+    -zoomIn : UIImage
+    -zoomOut : UIImage
+    -zoomReset : UIImage
+    -TGIconManager(context: TGContext)
+    +disposeTheme(theme: TGIconTheme)
+    +disposeThemes()
+    +findConfiguredThemeName() String
+    +findIconTheme(theme: String) TGIconTheme
+    +getAboutAuthors() UIImage
+    +getAboutDescription() UIImage
+    +getAboutLicense() UIImage
+    +getAppIcon() UIImage
+    +getAppSplash() UIImage
+    +getArrowDown() UIImage
+    +getArrowLeft() UIImage
+    +getArrowRight() UIImage
+    +getArrowUp() UIImage
+    +getBrowserBack() UIImage
+    +getBrowserCollection() UIImage
+    +getBrowserFile() UIImage
+    +getBrowserFolder() UIImage
+    +getBrowserFolderRemote() UIImage
+    +getBrowserNew() UIImage
+    +getBrowserRefresh() UIImage
+    +getBrowserRoot() UIImage
+    +getChord() UIImage
+    +getCompositionClef() UIImage
+    +getCompositionKeySignature() UIImage
+    +getCompositionRepeatAlternative() UIImage
+    +getCompositionRepeatClose() UIImage
+    +getCompositionRepeatOpen() UIImage
+    +getCompositionTempo() UIImage
+    +getCompositionTimeSignature() UIImage
+    +getCompositionTripletFeel() UIImage
+    +getDivisionType() UIImage
+    +getDuration(value: int) UIImage
+    +getDurationDotted() UIImage
+    +getDurationDoubleDotted() UIImage
+    +getDynamicF() UIImage
+    +getDynamicFF() UIImage
+    +getDynamicFFF() UIImage
+    +getDynamicMF() UIImage
+    +getDynamicMP() UIImage
+    +getDynamicP() UIImage
+    +getDynamicPP() UIImage
+    +getDynamicPPP() UIImage
+    +getEditCopy() UIImage
+    +getEditCut() UIImage
+    +getEditModeEdition() UIImage
+    +getEditModeEditionNotNatural() UIImage
+    +getEditModeSelection() UIImage
+    +getEditPaste() UIImage
+    +getEditRedo() UIImage
+    +getEditRepeat() UIImage
+    +getEditUndo() UIImage
+    +getEditVoice1() UIImage
+    +getEditVoice2() UIImage
+    +getEffectAccentuated() UIImage
+    +getEffectBend() UIImage
+    +getEffectDead() UIImage
+    +getEffectFadeIn() UIImage
+    +getEffectGhost() UIImage
+    +getEffectGrace() UIImage
+    +getEffectHammer() UIImage
+    +getEffectHarmonic() UIImage
+    +getEffectHeavyAccentuated() UIImage
+    +getEffectLetRing() UIImage
+    +getEffectPalmMute() UIImage
+    +getEffectPopping() UIImage
+    +getEffectSlapping() UIImage
+    +getEffectSlide() UIImage
+    +getEffectStaccato() UIImage
+    +getEffectTapping() UIImage
+    +getEffectTremoloBar() UIImage
+    +getEffectTremoloPicking() UIImage
+    +getEffectTrill() UIImage
+    +getEffectVibrato() UIImage
+    +getFileClose() UIImage
+    +getFileExit() UIImage
+    +getFileExport() UIImage
+    +getFileHistory() UIImage
+    +getFileImport() UIImage
+    +getFileNew() UIImage
+    +getFileOpen() UIImage
+    +getFilePrint() UIImage
+    +getFilePrintPreview() UIImage
+    +getFileSave() UIImage
+    +getFileSaveAs() UIImage
+    +getFretboard() UIImage
+    +getFretboardFirstFret() UIImage
+    +getFretboardFret() UIImage
+    +getGoHome() UIImage
+    +getHelpAbout() UIImage
+    +getHelpDoc() UIImage
+    +getInstance(context: TGContext) TGIconManager
+    +getInstruments() UIImage
+    +getLayoutCompact() UIImage
+    +getLayoutLinear() UIImage
+    +getLayoutMultitrack() UIImage
+    +getLayoutPage() UIImage
+    +getLayoutScore() UIImage
+    +getLayoutTablature() UIImage
+    +getListAdd() UIImage
+    +getListEdit() UIImage
+    +getListMoveDown() UIImage
+    +getListMoveUp() UIImage
+    +getListRemove() UIImage
+    +getMarker() UIImage
+    +getMarkerAdd() UIImage
+    +getMarkerFirst() UIImage
+    +getMarkerLast() UIImage
+    +getMarkerList() UIImage
+    +getMarkerNext() UIImage
+    +getMarkerPrevious() UIImage
+    +getMatrix() UIImage
+    +getMeasureAdd() UIImage
+    +getMeasureClean() UIImage
+    +getMeasureCopy() UIImage
+    +getMeasureFirst() UIImage
+    +getMeasureLast() UIImage
+    +getMeasureNext() UIImage
+    +getMeasurePaste() UIImage
+    +getMeasurePrevious() UIImage
+    +getMeasureRemove() UIImage
+    +getMute() UIImage
+    +getMuteDim() UIImage
+    +getMuteDisabled() UIImage
+    +getMuteDisabledDim() UIImage
+    +getNoteTied() UIImage
+    +getOptionLanguage() UIImage
+    +getOptionMain() UIImage
+    +getOptionSkin() UIImage
+    +getOptionSound() UIImage
+    +getOptionStyle() UIImage
+    +getPiano() UIImage
+    +getSettings() UIImage
+    +getSolo() UIImage
+    +getSoloDim() UIImage
+    +getSoloDisabled() UIImage
+    +getSoloDisabledDim() UIImage
+    +getSongProperties() UIImage
+    +getStatusError() UIImage
+    +getStatusInfo() UIImage
+    +getStatusQuestion() UIImage
+    +getStatusWarning() UIImage
+    +getStrokeDown() UIImage
+    +getStrokeUp() UIImage
+    +getTableViewer() UIImage
+    +getText() UIImage
+    +getToolbarEdit() UIImage
+    +getToolbarMain() UIImage
+    +getToolsPlugins() UIImage
+    +getToolsSettings() UIImage
+    +getToolsShortcuts() UIImage
+    +getTrackAdd() UIImage
+    +getTrackClone() UIImage
+    +getTrackFirst() UIImage
+    +getTrackLast() UIImage
+    +getTrackMute() UIImage
+    +getTrackNext() UIImage
+    +getTrackPrevious() UIImage
+    +getTrackRemove() UIImage
+    +getTrackSolo() UIImage
+    +getTransport() UIImage
+    +getTransportCountIn() UIImage
+    +getTransportFirst1() UIImage
+    +getTransportFirst2() UIImage
+    +getTransportIconFirst1() UIImage
+    +getTransportIconFirst2() UIImage
+    +getTransportIconLast1() UIImage
+    +getTransportIconLast2() UIImage
+    +getTransportIconNext1() UIImage
+    +getTransportIconNext2() UIImage
+    +getTransportIconPause() UIImage
+    +getTransportIconPlay1() UIImage
+    +getTransportIconPlay2() UIImage
+    +getTransportIconPrevious1() UIImage
+    +getTransportIconPrevious2() UIImage
+    +getTransportIconStop1() UIImage
+    +getTransportIconStop2() UIImage
+    +getTransportLast1() UIImage
+    +getTransportLast2() UIImage
+    +getTransportLoopEnd() UIImage
+    +getTransportLoopStart() UIImage
+    +getTransportMetronome() UIImage
+    +getTransportMode() UIImage
+    +getTransportNext1() UIImage
+    +getTransportNext2() UIImage
+    +getTransportPause() UIImage
+    +getTransportPlay1() UIImage
+    +getTransportPlay2() UIImage
+    +getTransportPrevious1() UIImage
+    +getTransportPrevious2() UIImage
+    +getTransportStop1() UIImage
+    +getTransportStop2() UIImage
+    +getZoomIn() UIImage
+    +getZoomOut() UIImage
+    +getZoomReset() UIImage
+    -loadIcon(name: String) UIImage
+    +loadIcons()
+    +onSkinChange()
+    +onSkinDisposed()
+  }
+  class java_org_herac_tuxguitar_app_system_icons_TGIconTheme["TGIconTheme"] {
+    -name : String
+    -resources : Map<String, UIImage>
+    +TGIconTheme(name: String)
+    +getName() String
+    +getResource(name: String) UIImage
+    +getResources() Map<String, UIImage>
+    +setResource(name: String, resource: UIImage) UIImage
+  }
+  class java_org_herac_tuxguitar_app_system_icons_TGSkinEvent["TGSkinEvent"] {
+    +EVENT_TYPE : String
+    +TGSkinEvent()
+  }
+  class java_org_herac_tuxguitar_app_system_icons_TGSkinInfoHandler["TGSkinInfoHandler"] {
+    +RESOURCE : String
+    +RESOURCE_PREFIX : String
+    +RESOURCE_SUFFIX : String
+    +TGSkinInfoHandler(context: TGContext)
+  }
+  class java_org_herac_tuxguitar_app_system_icons_TGSkinManager["TGSkinManager"] {
+    -context : TGContext
+    -currentSkin : String
+    -TGSkinManager(context: TGContext)
+    +addLoader(listener: TGEventListener)
+    +dispose()
+    -fireChanges()
+    +getCurrentSkin() String
+    +getCurrentSkinInfo() TGProperties
+    +getCurrentSkinProperties() TGProperties
+    +getInstance(context: TGContext) TGSkinManager
+    +getSkinInfo(skin: String) TGProperties
+    +getSkinProperties(skin: String) TGProperties
+    +loadSkin()
+    +reloadSkin()
+    +removeLoader(listener: TGEventListener)
+    +shouldReload() boolean
+  }
+  class java_org_herac_tuxguitar_app_system_icons_TGSkinPropertiesHandler["TGSkinPropertiesHandler"] {
+    +RESOURCE : String
+    +RESOURCE_PREFIX : String
+    +RESOURCE_SUFFIX : String
+    +TGSkinPropertiesHandler(context: TGContext)
+  }
+  java_org_herac_tuxguitar_app_system_icons_TGColorManager --> java_org_herac_tuxguitar_app_system_icons_TGColorManager_TGSkinnableColor : skinnableColors
+  java_org_herac_tuxguitar_app_system_icons_TGIconManager --> java_org_herac_tuxguitar_app_system_icons_TGIconTheme : theme
+  java_org_herac_tuxguitar_app_system_icons_TGIconManager --> java_org_herac_tuxguitar_app_system_icons_TGIconTheme : themeCache

@@ -1,0 +1,12 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_util_MidiTickUtil["MidiTickUtil"] {
+    +getEHeader(context: TGContext) int
+    +getSHeader(context: TGContext) int
+    +getStart(context: TGContext, tick: long) long
+    -getStartPoint(context: TGContext) long
+    +getTick(context: TGContext, start: long) long
+  }
+  class java_org_herac_tuxguitar_android_util_TGStreamUtil["TGStreamUtil"] {
+    +getInputStream(in: InputStream) InputStream
+    +write(in: InputStream, out: OutputStream)
+  }

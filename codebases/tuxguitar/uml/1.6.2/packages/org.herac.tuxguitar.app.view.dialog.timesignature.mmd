@@ -1,0 +1,9 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_timesignature_TGTimeSignatureDialog["TGTimeSignatureDialog"] {
+    +changeTimeSignature(context: TGContext, song: TGSong, header: TGMeasureHeader, timeSignature: TGTimeSignature, applyToEnd: Boolean)
+    +parseTimeSignature(songManager: TGSongManager, numerator: UIDropDownSelect<Integer>, denominator: UIDropDownSelect<Integer>) TGTimeSignature
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_timesignature_TGTimeSignatureDialogController["TGTimeSignatureDialogController"] {
+    +openView(context: TGViewContext)
+  }

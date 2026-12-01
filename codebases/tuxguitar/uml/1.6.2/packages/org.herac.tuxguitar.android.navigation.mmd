@@ -1,0 +1,39 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_navigation_TGNavigationEvent["TGNavigationEvent"] {
+    +EVENT_TYPE : String
+    +PROPERTY_BACK_FROM : String
+    +PROPERTY_LOADED_FRAGMENT : String
+    +TGNavigationEvent(nf: TGNavigationFragment, backFrom: TGNavigationFragment)
+  }
+  class java_org_herac_tuxguitar_android_navigation_TGNavigationFragment["TGNavigationFragment"] {
+    -controller : TGFragmentController<?>
+    -tagId : String
+    +TGNavigationFragment()
+    +equals(o: Object) boolean
+    +getController() TGFragmentController<?>
+    +getTagId() String
+    +hashCode() int
+    +setController(controller: TGFragmentController<?>)
+    +setTagId(tagId: String)
+  }
+  class java_org_herac_tuxguitar_android_navigation_TGNavigationManager["TGNavigationManager"] {
+    -activity : TGActivity
+    -navigationFragments : List<TGNavigationFragment>
+    +TGNavigationManager(activity: TGActivity)
+    +addNavigationListener(listener: TGEventListener)
+    +callOpenFragment(controller: TGFragmentController<?>)
+    +callOpenFragment(controller: TGFragmentController<?>, tagId: String)
+    +callOpenFragment(nf: TGNavigationFragment)
+    +callOpenPreviousFragment() boolean
+    +findContext() TGContext
+    +fireNavigationEvent(nf: TGNavigationFragment, backFrom: TGNavigationFragment)
+    +getCurrentFragment() TGNavigationFragment
+    +getPreviousFragment() TGNavigationFragment
+    +hasPreviousFragment() boolean
+    +initialize()
+    +processLoadFragment(controller: TGFragmentController<?>, tagId: String)
+    +processLoadFragment(nf: TGNavigationFragment)
+    +removeLastFragment()
+    +removeNavigationListener(listener: TGEventListener)
+  }
+  java_org_herac_tuxguitar_android_navigation_TGNavigationManager --> java_org_herac_tuxguitar_android_navigation_TGNavigationFragment : navigationFragments

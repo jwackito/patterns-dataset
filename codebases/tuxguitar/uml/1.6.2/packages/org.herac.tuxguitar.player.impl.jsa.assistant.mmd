@@ -1,0 +1,65 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_impl_jsa_assistant_SBAssistant["SBAssistant"] {
+    +URLS : SBUrl[]
+    -context : TGContext
+    -synthesizer : MidiPortSynthesizer
+    +SBAssistant(context: TGContext, synthesizer: MidiPortSynthesizer)
+    #getSelection(buttons: UIRadioButton[]) URL
+    #install(url: URL)
+    #open()
+    +process()
+    -toURL(s: String) URL
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_assistant_SBInstaller["SBInstaller"] {
+    -SB_EXTENSION : String
+    -SB_PREFIX : String
+    -cancelled : boolean
+    -context : TGContext
+    -dstPath : File
+    -listener : SBInstallerlistener
+    -synthesizer : MidiPortSynthesizer
+    -tmpPath : File
+    -url : URL
+    +SBInstaller(context: TGContext, url: URL, tmpPath: File, dstPath: File, synthesizer: MidiPortSynthesizer, listener: SBInstallerlistener)
+    -download(url: URL, dst: File) boolean
+    -install(file: File)
+    +isCancelled() boolean
+    +process()
+    +setCancelled(cancelled: boolean)
+    -uncompress(file: File) File
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_assistant_SBInstallerGui["SBInstallerGui"] {
+    -SB_PATH : String
+    -context : TGContext
+    -dialog : UIWindow
+    -installer : SBInstaller
+    -progressLabel : UILabel
+    +SBInstallerGui(context: TGContext, url: URL, synthesizer: MidiPortSynthesizer)
+    +getDialog() UIWindow
+    +getInstaller() SBInstaller
+    +getProgressLabel() UILabel
+    +initInstaller(url: URL, synthesizer: MidiPortSynthesizer)
+    +isDisposed() boolean
+    +notifyFailed(throwable: Throwable)
+    +notifyFinish()
+    +notifyProcess(process: String)
+    +open()
+    -process()
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_assistant_SBInstallerlistener["SBInstallerlistener"] {
+    <<interface>>
+    +notifyFailed(throwable: Throwable)
+    +notifyFinish()
+    +notifyProcess(process: String)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_assistant_SBUrl["SBUrl"] {
+    -name : String
+    -url : URL
+    +SBUrl(url: URL, name: String)
+    +getName() String
+    +getUrl() URL
+  }
+  java_org_herac_tuxguitar_player_impl_jsa_assistant_SBAssistant --* java_org_herac_tuxguitar_player_impl_jsa_assistant_SBUrl : URLS
+  java_org_herac_tuxguitar_player_impl_jsa_assistant_SBInstaller --> java_org_herac_tuxguitar_player_impl_jsa_assistant_SBInstallerlistener : listener
+  java_org_herac_tuxguitar_player_impl_jsa_assistant_SBInstallerGui --> java_org_herac_tuxguitar_player_impl_jsa_assistant_SBInstaller : installer
+  java_org_herac_tuxguitar_player_impl_jsa_assistant_SBInstallerGui ..|> java_org_herac_tuxguitar_player_impl_jsa_assistant_SBInstallerlistener

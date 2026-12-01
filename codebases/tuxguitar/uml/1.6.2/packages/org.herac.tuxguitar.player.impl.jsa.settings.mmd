@@ -1,0 +1,10 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_impl_jsa_settings_MidiSettingsHandler["MidiSettingsHandler"] {
+    -context : TGContext
+    +MidiSettingsHandler(context: TGContext)
+    +openSettingsDialog(parent: UIWindow)
+  }
+  class java_org_herac_tuxguitar_player_impl_jsa_settings_MidiSettingsPlugin["MidiSettingsPlugin"] {
+    #createHandler(context: TGContext) TGPluginSettingsHandler
+    +getModuleId() String
+  }

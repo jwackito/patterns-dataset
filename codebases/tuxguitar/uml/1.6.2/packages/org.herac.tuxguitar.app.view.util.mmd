@@ -1,0 +1,44 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_util_TGBufferedPainterListenerLocked["TGBufferedPainterListenerLocked"] {
+    +TGBufferedPainterListenerLocked(context: TGContext, handle: TGBufferedPainterHandle)
+    +onPaint(event: UIPaintEvent)
+  }
+  class java_org_herac_tuxguitar_app_view_util_TGBufferedPainterLocked["TGBufferedPainterLocked"] {
+    -buffer : UIImage
+    -context : TGContext
+    -handle : TGBufferedPainterHandle
+    +TGBufferedPainterLocked(context: TGContext, handle: TGBufferedPainterHandle)
+    +disposePaintBuffer()
+    +fillPaintBuffer()
+    +getContext() TGContext
+    +getResourceFactory() UIResourceFactory
+    +paintBufferLocked(painter: UIPainter)
+    +redrawLater()
+  }
+  class java_org_herac_tuxguitar_app_view_util_TGBufferedPainterLocked_TGBufferedPainterHandle["TGBufferedPainterLocked.TGBufferedPainterHandle"] {
+    <<interface>>
+    ~getPaintableControl() UICanvas
+    ~paintControl(painter: UIPainter)
+  }
+  class java_org_herac_tuxguitar_app_view_util_TGCursorController["TGCursorController"] {
+    -context : TGContext
+    -control : UIControl
+    -cursor : UICursor
+    -process : TGSyncProcess
+    +TGCursorController(context: TGContext, control: UIControl)
+    +createSyncProcess()
+    +getControl() UIControl
+    +isControlling(control: UIControl) boolean
+    +loadCursor(cursor: UICursor)
+    -updateCursor()
+  }
+  class java_org_herac_tuxguitar_app_view_util_TGDialogUtil["TGDialogUtil"] {
+    +OPEN_STYLE_CENTER : int
+    +OPEN_STYLE_LAYOUT : int
+    +OPEN_STYLE_MAXIMIZED : int
+    +OPEN_STYLE_PACK : int
+    +openDialog(dialog: UIWindow, parent: UIWindow, style: int)
+    +openDialog(dialog: UIWindow, style: int)
+  }
+  java_org_herac_tuxguitar_app_view_util_TGBufferedPainterListenerLocked --|> java_org_herac_tuxguitar_app_view_util_TGBufferedPainterLocked
+  java_org_herac_tuxguitar_app_view_util_TGBufferedPainterLocked --> java_org_herac_tuxguitar_app_view_util_TGBufferedPainterLocked_TGBufferedPainterHandle : handle

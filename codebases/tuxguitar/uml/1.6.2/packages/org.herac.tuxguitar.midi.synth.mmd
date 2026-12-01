@@ -1,0 +1,329 @@
+classDiagram
+  class java_org_herac_tuxguitar_midi_synth_TGAbstractProcessorFactory["TGAbstractProcessorFactory"] {
+    <<interface>>
+    ~createProcessor() T
+    ~getType() String
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGAudioBuffer["TGAudioBuffer"] {
+    +BIGENDIAN : boolean
+    +BUFFER_SIZE : int
+    +CHANNELS : int
+    +SAMPLE_RATE : float
+    -buffer : byte[]
+    -buffers : int
+    +TGAudioBuffer()
+    +balance(volumes: float[])
+    +clear()
+    +clip()
+    +getBuffer() byte[]
+    +getLength() int
+    +mix(buffer: TGAudioBuffer)
+    +mix(sample: byte[])
+    +read(bufferToFill: float[][])
+    +write(buffer: TGAudioBuffer)
+    +write(sample: byte[])
+    +write(sample: float[][])
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGAudioBufferProcessor["TGAudioBufferProcessor"] {
+    -buffer : TGAudioBuffer
+    -synthesizer : TGSynthModel
+    +TGAudioBufferProcessor(synthesizer: TGSynthModel)
+    +getBuffer() TGAudioBuffer
+    +process()
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGAudioLine["TGAudioLine"] {
+    +AUDIO_FORMAT : AudioFormat
+    -line : SourceDataLine
+    +TGAudioLine(synthesizer: TGSynthesizer)
+    +write(buffer: TGAudioBuffer)
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGAudioProcessor["TGAudioProcessor"] {
+    <<interface>>
+    ~close()
+    ~fillBuffer(buffer: TGAudioBuffer)
+    ~finalize()
+    ~isBusy() boolean
+    ~isOpen() boolean
+    ~restoreParameters(parameters: Map<String, String>)
+    ~storeParameters(parameters: Map<String, String>)
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGAudioProcessorFactory["TGAudioProcessorFactory"] {
+    <<interface>>
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGAudioSync["TGAudioSync"] {
+    -duration : long
+    -lastDelay : long
+    -lastSync : long
+    -lock : Object
+    +TGAudioSync()
+    +sync()
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGMidiProcessor["TGMidiProcessor"] {
+    <<interface>>
+    ~sendControlChange(controller: int, value: int)
+    ~sendNoteOff(key: int, velocity: int, voice: int, bendMode: boolean)
+    ~sendNoteOn(key: int, velocity: int, voice: int, bendMode: boolean)
+    ~sendPitchBend(value: int, voice: int, bendMode: boolean)
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGMidiProcessorFactory["TGMidiProcessorFactory"] {
+    <<interface>>
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGProgram["TGProgram"] {
+    -outputs : List<TGProgramElement>
+    -receiver : TGProgramElement
+    +TGProgram()
+    +addOutput(output: TGProgramElement)
+    +copyFrom(program: TGProgram)
+    +countOutputs() int
+    +getOutput(index: int) TGProgramElement
+    +getReceiver() TGProgramElement
+    +moveOutputDown(output: TGProgramElement)
+    +moveOutputUp(output: TGProgramElement)
+    +removeOutput(output: TGProgramElement)
+    +setReceiver(receiver: TGProgramElement)
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGProgramElement["TGProgramElement"] {
+    -enabled : boolean
+    -id : String
+    -parameters : Map<String, String>
+    -type : String
+    +TGProgramElement()
+    +copyFrom(element: TGProgramElement)
+    +equals(obj: Object) boolean
+    +getId() String
+    +getParameters() Map<String, String>
+    +getType() String
+    +hashCode() int
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+    +setId(id: String)
+    +setParameter(key: String, value: String)
+    +setType(type: String)
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGProgramPropertiesUtil["TGProgramPropertiesUtil"] {
+    +getElement(properties: TGProperties, keyPrefix: String) TGProgramElement
+    +getProgram(properties: TGProperties, prefix: String) TGProgram
+    +setElement(properties: TGProperties, prefix: String, element: TGProgramElement)
+    +setProgram(properties: TGProperties, prefix: String, program: TGProgram)
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGSynthChannel["TGSynthChannel"] {
+    +CUSTOM_PROGRAM_PREFIX : String
+    -balance : int
+    -customProgram : boolean
+    -id : int
+    -midiBank : int
+    -midiProgram : int
+    -parameters : TGSynthChannelProperties
+    -pendingEvents : TGSynthChannelPendingQueue
+    -processor : TGSynthChannelProcessor
+    -program : TGProgram
+    -synthesizer : TGSynthModel
+    -volume : int
+    +TGSynthChannel(synthesizer: TGSynthModel, id: int)
+    +closeProcessor()
+    +fillBuffer(buffer: TGAudioBuffer)
+    +getId() int
+    +getProcessor() TGSynthChannelProcessor
+    +getProgram() TGProgram
+    +isBusy() boolean
+    +loadProgram(program: TGProgram)
+    +openProcessor()
+    +sendAllNotesOff()
+    +sendControlChange(controller: int, value: int)
+    +sendNoteOff(key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendNoteOn(key: int, velocity: int, voice: int, bendMode: boolean)
+    +sendParameter(key: String, value: String)
+    +sendPitchBend(value: int, voice: int, bendMode: boolean)
+    +sendProgramChange(value: int)
+    +updateProgram()
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGSynthChannelPendingQueue["TGSynthChannelPendingQueue"] {
+    -channel : TGSynthChannel
+    -queue : List<MidiEvent>
+    +TGSynthChannelPendingQueue(channel: TGSynthChannel)
+    +addControlChange(controller: int, value: int)
+    +addPitchBend(value: int, voice: int, bendMode: boolean)
+    +clear()
+    +dispatch()
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGSynthChannelPendingQueue_MidiEvent["TGSynthChannelPendingQueue.MidiEvent"] {
+    <<interface>>
+    ~process(channel: TGSynthChannel)
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGSynthChannelProcessor["TGSynthChannelProcessor"] {
+    -buffer : TGAudioBuffer
+    -lock : Object
+    -outputs : List<TGAudioProcessor>
+    -processor : TGMidiProcessor
+    -processorMap : Map<TGProgramElement, TGAudioProcessor>
+    +TGSynthChannelProcessor()
+    +addOutput(effect: TGAudioProcessor)
+    +addOutputProcessor(element: TGProgramElement, processor: TGAudioProcessor)
+    +addProcessor(element: TGProgramElement, processor: TGAudioProcessor)
+    +balance(buffer: TGAudioBuffer, volume: int, balance: int)
+    +close()
+    +closeOrphanProcessors(program: TGProgram)
+    +closeProcessor(element: TGProgramElement)
+    +countOutputs() int
+    +fillBuffer(buffer: TGAudioBuffer, processor: TGAudioProcessor)
+    +fillBuffer(buffer: TGAudioBuffer, volume: int, balance: int)
+    +getAudioProcessor(element: TGProgramElement) TGAudioProcessor
+    +getElement(processor: TGAudioProcessor) TGProgramElement
+    +getOutput(index: int) TGAudioProcessor
+    +getProcessor() TGMidiProcessor
+    +isBusy() boolean
+    +isEnabled(processor: TGAudioProcessor) boolean
+    +open(context: TGContext, program: TGProgram)
+    +openOutput(context: TGContext, output: TGProgramElement)
+    +openOutputs(context: TGContext, program: TGProgram)
+    +openReceiver(context: TGContext, receiver: TGProgramElement)
+    +restoreParameters(element: TGProgramElement, processor: TGAudioProcessor)
+    +setMidiProcessor(element: TGProgramElement, processor: TGMidiProcessor)
+    +shouldCloseProcessor(program: TGProgram, element: TGProgramElement) boolean
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGSynthChannelProperties["TGSynthChannelProperties"] {
+    -properties : Map<String, String>
+    +TGSynthChannelProperties()
+    +clear()
+    +getProperties() Map<String, String>
+    +getValue(key: String) String
+    +remove(key: String)
+    +setValue(key: String, value: String)
+    +update(newProperties: Properties)
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGSynthExtension["TGSynthExtension"] {
+    -extension : T
+    -extensionClass : Class<T>
+    +TGSynthExtension(extensionClass: Class<T>, extension: T)
+    +getExtension() T
+    +getExtensionClass() Class<T>
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGSynthExtensionPlugin["TGSynthExtensionPlugin"] {
+    <<abstract>>
+    -extensions : List<TGSynthExtension<?>>
+    +TGSynthExtensionPlugin()
+    +connect(context: TGContext)
+    +createExtensions(context: TGContext) List<TGSynthExtension<?>>
+    +disconnect(context: TGContext)
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGSynthManager["TGSynthManager"] {
+    -extensions : Map<Class<?>, Object>
+    -TGSynthManager()
+    +addExtension(cls: Class<T>, extension: T)
+    +findAudioProcessorFactory(type: String) TGAudioProcessorFactory
+    +findMidiProcessorFactory(type: String) TGMidiProcessorFactory
+    +getAllSupportedAudioTypes() List<String>
+    +getAllSupportedMidiTypes() List<String>
+    -getAllSupportedTypes(factories: List<? extends TGAbstractProcessorFactory<?>>) List<String>
+    +getExtensions(cls: Class<T>) List<T>
+    +getInstance(context: TGContext) TGSynthManager
+    +removeExtension(cls: Class<T>, extension: T)
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGSynthModel["TGSynthModel"] {
+    +BANKS_LENGTH : int
+    +PROGRAMS_LENGTH : int
+    -channels : List<TGSynthChannel>
+    -context : TGContext
+    -programs : TGProgram[][]
+    +TGSynthModel(context: TGContext)
+    +closeChannel(midiChannel: MidiChannel)
+    +closeChannels()
+    +countChannels() int
+    +getChannel(index: int) TGSynthChannel
+    +getChannelById(channelId: int) TGSynthChannel
+    +getContext() TGContext
+    +getProgram(bank: int, program: int) TGProgram
+    +isBusy() boolean
+    +isChannelOpen(midiChannel: MidiChannel) boolean
+    +openChannel(channelId: int) MidiChannel
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGSynthPlugin["TGSynthPlugin"] {
+    +MODULE_ID : String
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGSynthPort["TGSynthPort"] {
+    -context : TGContext
+    -key : String
+    -name : String
+    -synthesizer : TGSynthesizer
+    +TGSynthPort(context: TGContext, key: String, name: String)
+    +check()
+    +close()
+    +getKey() String
+    +getName() String
+    +getSynthesizer() MidiSynthesizer
+    +open()
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGSynthPortProvider["TGSynthPortProvider"] {
+    -port : TGSynthPort
+    +TGSynthPortProvider(context: TGContext)
+    +closeAll()
+    +listPorts() List<MidiOutputPort>
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGSynthPortProviderPlugin["TGSynthPortProviderPlugin"] {
+    #createProvider(context: TGContext) MidiOutputPortProvider
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGSynthSettings["TGSynthSettings"] {
+    -AUDIO_BUFFER_SIZE : String
+    -DEFAULT_AUDIO_BUFFER_SIZE : Integer
+    -MIDI_PROGRAM_PREFIX : String
+    -REMOTE_HOST_DEFAULT_SERVER_PORT : String
+    -REMOTE_HOST_DEFAULT_SERVER_PORT_VALUE : Integer
+    -config : TGConfigManager
+    -context : TGContext
+    +TGSynthSettings(context: TGContext)
+    +getAudioBufferSize() Integer
+    +getConfig() TGConfigManager
+    +getRemoteHostServerPort() Integer
+    +loadProgram(synthesizer: TGSynthModel, bank: int, program: int)
+    +loadPrograms(synthesizer: TGSynthModel)
+    +save()
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGSynthThread["TGSynthThread"] {
+    -finished : boolean
+    -running : boolean
+    -synthesizer : TGSynthesizer
+    +TGSynthThread(synthesizer: TGSynthesizer)
+    +isRunning() boolean
+    +run()
+    +start()
+    -startThread()
+    +stop()
+    -waitThread()
+  }
+  class java_org_herac_tuxguitar_midi_synth_TGSynthesizer["TGSynthesizer"] {
+    -settings : TGSynthSettings
+    -synthesizerThread : TGSynthThread
+    +TGSynthesizer(context: TGContext)
+    +close()
+    +getSettings() TGSynthSettings
+    +isOpen() boolean
+    +open()
+  }
+  java_org_herac_tuxguitar_midi_synth_TGAudioBufferProcessor --> java_org_herac_tuxguitar_midi_synth_TGAudioBuffer : buffer
+  java_org_herac_tuxguitar_midi_synth_TGAudioBufferProcessor --> java_org_herac_tuxguitar_midi_synth_TGSynthModel : synthesizer
+  java_org_herac_tuxguitar_midi_synth_TGAudioProcessorFactory --|> java_org_herac_tuxguitar_midi_synth_TGAbstractProcessorFactory
+  java_org_herac_tuxguitar_midi_synth_TGMidiProcessor --|> java_org_herac_tuxguitar_midi_synth_TGAudioProcessor
+  java_org_herac_tuxguitar_midi_synth_TGMidiProcessorFactory --|> java_org_herac_tuxguitar_midi_synth_TGAbstractProcessorFactory
+  java_org_herac_tuxguitar_midi_synth_TGProgram --> java_org_herac_tuxguitar_midi_synth_TGProgramElement : outputs
+  java_org_herac_tuxguitar_midi_synth_TGProgram --> java_org_herac_tuxguitar_midi_synth_TGProgramElement : receiver
+  java_org_herac_tuxguitar_midi_synth_TGSynthChannel --> java_org_herac_tuxguitar_midi_synth_TGProgram : program
+  java_org_herac_tuxguitar_midi_synth_TGSynthChannel --> java_org_herac_tuxguitar_midi_synth_TGSynthChannelPendingQueue : pendingEvents
+  java_org_herac_tuxguitar_midi_synth_TGSynthChannel --> java_org_herac_tuxguitar_midi_synth_TGSynthChannelProcessor : processor
+  java_org_herac_tuxguitar_midi_synth_TGSynthChannel --> java_org_herac_tuxguitar_midi_synth_TGSynthChannelProperties : parameters
+  java_org_herac_tuxguitar_midi_synth_TGSynthChannel --> java_org_herac_tuxguitar_midi_synth_TGSynthModel : synthesizer
+  java_org_herac_tuxguitar_midi_synth_TGSynthChannelPendingQueue --> java_org_herac_tuxguitar_midi_synth_TGSynthChannel : channel
+  java_org_herac_tuxguitar_midi_synth_TGSynthChannelProcessor --> java_org_herac_tuxguitar_midi_synth_TGAudioBuffer : buffer
+  java_org_herac_tuxguitar_midi_synth_TGSynthChannelProcessor --> java_org_herac_tuxguitar_midi_synth_TGAudioProcessor : outputs
+  java_org_herac_tuxguitar_midi_synth_TGSynthChannelProcessor --> java_org_herac_tuxguitar_midi_synth_TGAudioProcessor : processorMap
+  java_org_herac_tuxguitar_midi_synth_TGSynthChannelProcessor --> java_org_herac_tuxguitar_midi_synth_TGMidiProcessor : processor
+  java_org_herac_tuxguitar_midi_synth_TGSynthChannelProcessor --> java_org_herac_tuxguitar_midi_synth_TGProgramElement : processorMap
+  java_org_herac_tuxguitar_midi_synth_TGSynthExtensionPlugin --> java_org_herac_tuxguitar_midi_synth_TGSynthExtension : extensions
+  java_org_herac_tuxguitar_midi_synth_TGSynthModel --> java_org_herac_tuxguitar_midi_synth_TGProgram : programs
+  java_org_herac_tuxguitar_midi_synth_TGSynthModel --> java_org_herac_tuxguitar_midi_synth_TGSynthChannel : channels
+  java_org_herac_tuxguitar_midi_synth_TGSynthPort --> java_org_herac_tuxguitar_midi_synth_TGSynthesizer : synthesizer
+  java_org_herac_tuxguitar_midi_synth_TGSynthPortProvider --> java_org_herac_tuxguitar_midi_synth_TGSynthPort : port
+  java_org_herac_tuxguitar_midi_synth_TGSynthThread --> java_org_herac_tuxguitar_midi_synth_TGSynthesizer : synthesizer
+  java_org_herac_tuxguitar_midi_synth_TGSynthesizer --> java_org_herac_tuxguitar_midi_synth_TGSynthSettings : settings
+  java_org_herac_tuxguitar_midi_synth_TGSynthesizer --> java_org_herac_tuxguitar_midi_synth_TGSynthThread : synthesizerThread
+  java_org_herac_tuxguitar_midi_synth_TGSynthesizer --|> java_org_herac_tuxguitar_midi_synth_TGSynthModel

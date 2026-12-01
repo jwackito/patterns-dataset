@@ -1,0 +1,21 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_action_listener_transport_TGDisableOnPlayInterceptor["TGDisableOnPlayInterceptor"] {
+    -actionIds : List<String>
+    -context : TGContext
+    +TGDisableOnPlayInterceptor(context: TGContext)
+    +addActionId(id: String)
+    +containsActionId(id: String) boolean
+    +intercept(id: String, context: TGActionContext) boolean
+    +removeActionId(id: String)
+  }
+  class java_org_herac_tuxguitar_android_action_listener_transport_TGStopTransportInterceptor["TGStopTransportInterceptor"] {
+    -actionIds : List<String>
+    -context : TGContext
+    +TGStopTransportInterceptor(context: TGContext)
+    +addActionId(id: String)
+    +containsActionId(id: String) boolean
+    +executeInterceptedAction(actionId: String, context: TGActionContext)
+    +executeInterceptedActionThread(actionId: String, context: TGActionContext) Runnable
+    +intercept(id: String, context: TGActionContext) boolean
+    +removeActionId(id: String)
+  }

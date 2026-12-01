@@ -1,0 +1,224 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_midi_MidiFileException["MidiFileException"] {
+    -serialVersionUID : long
+    +MidiFileException(message: String)
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiFileFormat["MidiFileFormat"] {
+    +FILE_FORMAT : TGFileFormat
+    +MidiFileFormat()
+    +getFileFormat() TGFileFormat
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiFileHeader["MidiFileHeader"] {
+    <<interface>>
+    +HEADER_LENGTH : int
+    +HEADER_MAGIC : int
+    +TRACK_MAGIC : int
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiFileReader["MidiFileReader"] {
+    +CANCEL_RUNNING_STATUS_ON_META_AND_SYSEX : boolean
+    -STATUS_META : int
+    -STATUS_NONE : int
+    -STATUS_ONE_BYTE : int
+    -STATUS_SYSEX : int
+    -STATUS_TWO_BYTES : int
+    +getSequence(stream: InputStream) MidiSequence
+    -getType(statusByte: int) int
+    -readEvent(in: DataInputStream, helper: MidiTrackReaderHelper) MidiEvent
+    -readTrack(in: DataInputStream, track: MidiTrack)
+    +readUnsignedByte(dataInputStream: DataInputStream, helper: MidiTrackReaderHelper) int
+    +readVariableLengthQuantity(in: DataInputStream, helper: MidiTrackReaderHelper) long
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiFileReader_MidiTrackReaderHelper["MidiFileReader.MidiTrackReaderHelper"] {
+    #remainingBytes : long
+    #runningStatusByte : int
+    #ticks : long
+    #MidiTrackReaderHelper(ticks: long, remainingBytes: long, runningStatusByte: int)
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiFileWriter["MidiFileWriter"] {
+    +write(sequence: MidiSequence, type: int, stream: OutputStream)
+    -writeEvent(event: MidiEvent, previous: MidiEvent, out: OutputStream) int
+    -writeMetaMessage(message: MidiMessage, out: OutputStream) int
+    -writeShortMessage(message: MidiMessage, out: OutputStream) int
+    -writeTrack(track: MidiTrack, out: DataOutputStream) int
+    -writeVariableLengthQuantity(value: long, out: OutputStream) int
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiMessageUtils["MidiMessageUtils"] {
+    +TICK_MOVE : byte
+    +controlChange(channel: int, controller: int, value: int) MidiMessage
+    +endOfTrack() MidiMessage
+    -fixChannel(channel: int) int
+    -fixValue(value: int) int
+    +noteOff(channel: int, note: int, velocity: int) MidiMessage
+    +noteOn(channel: int, note: int, velocity: int) MidiMessage
+    +pitchBend(channel: int, value: int) MidiMessage
+    +programChange(channel: int, instrument: int) MidiMessage
+    +systemReset() MidiMessage
+    +tempoInUSQ(usq: int) MidiMessage
+    +timeSignature(ts: TGTimeSignature) MidiMessage
+    +trackName(trackName: String) MidiMessage
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiPlugin["MidiPlugin"] {
+    +MODULE_ID : String
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiSequenceHandlerImpl["MidiSequenceHandlerImpl"] {
+    -router : GMChannelRouter
+    -sequence : MidiSequence
+    -stream : OutputStream
+    +MidiSequenceHandlerImpl(tracks: int, router: GMChannelRouter, stream: OutputStream)
+    +addControlChange(tick: long, track: int, channelId: int, controller: int, value: int)
+    +addEvent(track: int, event: MidiEvent)
+    +addNoteOff(tick: long, track: int, channelId: int, note: int, velocity: int, voice: int, bendMode: boolean)
+    +addNoteOn(tick: long, track: int, channelId: int, note: int, velocity: int, voice: int, bendMode: boolean)
+    +addPitchBend(tick: long, track: int, channelId: int, value: int, voice: int, bendMode: boolean)
+    +addProgramChange(tick: long, track: int, channelId: int, instrument: int)
+    +addTempoInUSQ(tick: long, track: int, usq: int)
+    +addTimeSignature(tick: long, track: int, ts: TGTimeSignature)
+    +addTrackName(tick: long, track: int, name: String)
+    +getSequence() MidiSequence
+    -init()
+    +notifyFinish()
+    -resolveChannel(gmChannel: GMChannelRoute, bendMode: boolean) int
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiSettings["MidiSettings"] {
+    -transpose : int
+    +MidiSettings()
+    +getDefaults() MidiSettings
+    +getTranspose() int
+    +setTranspose(transpose: int)
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiSettingsDialog["MidiSettingsDialog"] {
+    +MAX_TRANSPOSE : int
+    +MIN_TRANSPOSE : int
+    -context : TGContext
+    +MidiSettingsDialog(context: TGContext)
+    +open(settings: MidiSettings, onSuccess: Runnable)
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiSettingsHandler["MidiSettingsHandler"] {
+    -context : TGContext
+    +MidiSettingsHandler(context: TGContext)
+    +getFileFormat() TGFileFormat
+    +getMode() TGPersistenceSettingsMode
+    +handleSettings(context: TGSongStreamContext, callback: Runnable)
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiSettingsHandlerPlugin["MidiSettingsHandlerPlugin"] {
+    +createSettingsHandler(context: TGContext) TGPersistenceSettingsHandler
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiSongReader["MidiSongReader"] {
+    -MIN_DURATION_VALUE : int
+    -channelRouter : GMChannelRouter
+    -channels : List<TGChannel>
+    -factory : TGFactory
+    -headers : List<TGMeasureHeader>
+    -resolution : int
+    -sequenceName : String
+    -settings : MidiSettings
+    -tempChannels : List<TempChannel>
+    -tempNotes : List<TempNote>
+    -trackTuningHelpers : List<TrackTuningHelper>
+    -tracks : List<TGTrack>
+    +MidiSongReader()
+    -checkAll(songManager: TGSongManager)
+    -checkChannels()
+    -checkTracks(songManager: TGSongManager)
+    -createNote(tick: long, track: int, channel: int, value: int)
+    -createTempNotesBefore(tick: long, track: int)
+    -getBeat(measure: TGMeasure, start: long) TGBeat
+    -getHeader(tick: long) TGMeasureHeader
+    -getLastHeader() TGMeasureHeader
+    -getMeasure(track: TGTrack, tick: long) TGMeasure
+    -getNextTrackNumber() int
+    +getTempChannel(channel: int) TempChannel
+    -getTempNote(track: int, channel: int, value: int, purge: boolean) TempNote
+    -getTrack(number: int) TGTrack
+    #getTrackTuningHelper(track: int) TrackTuningHelper
+    -initFields(sequence: MidiSequence)
+    -isNoteOff(event: MidiEvent) boolean
+    #newDuration(value: int) TGDuration
+    -parseControlChange(data: byte[])
+    -parseEvents(events: List<MidiEvent>, seqTrackNb: int, trackNumber: int)
+    -parseMessage(trackIdx: int, trackNumber: int, tick: long, message: MidiMessage)
+    -parseNoteOff(track: int, tick: long, data: byte[])
+    -parseNoteOn(track: int, tick: long, data: byte[])
+    -parseProgramChange(data: byte[])
+    -parseTempo(tick: long, data: byte[])
+    -parseTick(tick: long) long
+    -parseTimeSignature(tick: long, data: byte[])
+    -parseTrackName(trackIdx: int, trackNumber: int, data: byte[])
+    +read(handle: TGSongReaderHandle)
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiSongReader_SongAdjuster["MidiSongReader.SongAdjuster"] {
+    -factory : TGFactory
+    -minDurationTime : long
+    -song : TGSong
+    +SongAdjuster(factory: TGFactory, song: TGSong)
+    +adjustSong() TGSong
+    -adjustStrings(beat: TGBeat)
+    -adjustStrings(measure: TGMeasure)
+    -adjustTrack(track: TGTrack)
+    -getStringForValue(strings: List<TGString>, value: int) int
+    +joinBeats(measure: TGMeasure)
+    +orderBeats(measure: TGMeasure)
+    +process(measure: TGMeasure)
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiSongReader_TempChannel["MidiSongReader.TempChannel"] {
+    -balance : int
+    -channel : int
+    -instrument : int
+    -tracks : Set<Integer>
+    -volume : int
+    +TempChannel(channel: int)
+    +addTrack(track: int)
+    +clearTracks()
+    +getBalance() int
+    +getChannel() int
+    +getInstrument() int
+    +getTracks() Set<Integer>
+    +getVolume() int
+    +setBalance(balance: int)
+    +setInstrument(instrument: int)
+    +setVolume(volume: int)
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiSongReader_TempNote["MidiSongReader.TempNote"] {
+    -channel : int
+    -tick : long
+    -track : int
+    -value : int
+    +TempNote(track: int, channel: int, value: int, tick: long)
+    +getChannel() int
+    +getTick() long
+    +getTrack() int
+    +getValue() int
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiSongReader_TrackTuningHelper["MidiSongReader.TrackTuningHelper"] {
+    -maxValue : int
+    -minValue : int
+    -track : int
+    +TrackTuningHelper(track: int)
+    +checkValue(value: int)
+    +getStrings() List<TGString>
+    +getTrack() int
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiSongReaderPlugin["MidiSongReaderPlugin"] {
+    +MidiSongReaderPlugin()
+    #createFileFormatDetector(context: TGContext) TGFileFormatDetector
+    #createInputStream(context: TGContext) TGSongReader
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiSongWriter["MidiSongWriter"] {
+    +MidiSongWriter()
+    +write(handle: TGSongWriterHandle)
+  }
+  class java_org_herac_tuxguitar_io_midi_MidiSongWriterPlugin["MidiSongWriterPlugin"] {
+    +MidiSongWriterPlugin()
+    #createOutputStream(context: TGContext) TGSongWriter
+    +getModuleId() String
+  }
+  java_org_herac_tuxguitar_io_midi_MidiFileReader ..|> java_org_herac_tuxguitar_io_midi_MidiFileHeader
+  java_org_herac_tuxguitar_io_midi_MidiFileWriter ..|> java_org_herac_tuxguitar_io_midi_MidiFileHeader
+  java_org_herac_tuxguitar_io_midi_MidiSongReader --> java_org_herac_tuxguitar_io_midi_MidiSettings : settings
+  java_org_herac_tuxguitar_io_midi_MidiSongReader --> java_org_herac_tuxguitar_io_midi_MidiSongReader_TempChannel : tempChannels
+  java_org_herac_tuxguitar_io_midi_MidiSongReader --> java_org_herac_tuxguitar_io_midi_MidiSongReader_TempNote : tempNotes
+  java_org_herac_tuxguitar_io_midi_MidiSongReader --> java_org_herac_tuxguitar_io_midi_MidiSongReader_TrackTuningHelper : trackTuningHelpers
+  java_org_herac_tuxguitar_io_midi_MidiSongReader --|> java_org_herac_tuxguitar_io_midi_MidiFileFormat
+  java_org_herac_tuxguitar_io_midi_MidiSongWriter --|> java_org_herac_tuxguitar_io_midi_MidiFileFormat

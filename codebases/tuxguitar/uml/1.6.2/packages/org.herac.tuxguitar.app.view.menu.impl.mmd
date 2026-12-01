@@ -1,0 +1,336 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_menu_impl_BeatMenuItem["BeatMenuItem"] {
+    -chordMenuItem : ChordMenuItem
+    -cleanBeat : UIMenuActionItem
+    -deleteNoteOrRest : UIMenuActionItem
+    -durationMenuItem : DurationMenuItem
+    -dynamicMenuItem : DynamicMenuItem
+    -effectMenuItem : NoteEffectsMenuItem
+    -insertRestBeat : UIMenuActionItem
+    -insertText : UIMenuActionItem
+    -moveBeatsCustom : UIMenuActionItem
+    -moveBeatsLeft : UIMenuActionItem
+    -moveBeatsRight : UIMenuActionItem
+    -noteMenuItem : UIMenuSubMenuItem
+    -removeVoice : UIMenuActionItem
+    -semitoneDown : UIMenuActionItem
+    -semitoneUp : UIMenuActionItem
+    -shiftDown : UIMenuActionItem
+    -shiftUp : UIMenuActionItem
+    -strokeDown : UIMenuCheckableItem
+    -strokeUp : UIMenuCheckableItem
+    -tiedNote : UIMenuCheckableItem
+    -voiceAuto : UIMenuActionItem
+    -voiceDown : UIMenuActionItem
+    -voiceUp : UIMenuActionItem
+    +BeatMenuItem(parent: UIMenu)
+    +loadIcons()
+    +loadProperties()
+    +showItems()
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_menu_impl_ChordMenuItem["ChordMenuItem"] {
+    -chordMenuItem : UIMenuSubMenuItem
+    -insertChord : UIMenuActionItem
+    -lastEdit : long
+    -subMenuItems : UIMenuActionItem[]
+    +ChordMenuItem(chordMenuItem: UIMenuSubMenuItem)
+    +ChordMenuItem(parent: UIMenu)
+    +addItems()
+    +createInsertChordAction(chord: TGChord) TGActionProcessorListener
+    +disposeItems()
+    +loadIcons()
+    +loadProperties()
+    +showItems()
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_menu_impl_CompositionMenuItem["CompositionMenuItem"] {
+    -clef : UIMenuActionItem
+    -compositionMenuItem : UIMenuSubMenuItem
+    -keySignature : UIMenuActionItem
+    -properties : UIMenuActionItem
+    -repeatAlternative : UIMenuActionItem
+    -repeatClose : UIMenuActionItem
+    -repeatOpen : UIMenuActionItem
+    -tempo : UIMenuActionItem
+    -timeSignature : UIMenuActionItem
+    -tripletFeel : UIMenuActionItem
+    +CompositionMenuItem(parent: UIMenu)
+    +loadIcons()
+    +loadProperties()
+    +showItems()
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_menu_impl_DurationMenuItem["DurationMenuItem"] {
+    -division : UIMenuActionItem
+    -dotted : UIMenuActionItem
+    -doubleDotted : UIMenuActionItem
+    -durationMenuItem : UIMenuSubMenuItem
+    -eighth : UIMenuActionItem
+    -half : UIMenuActionItem
+    -quarter : UIMenuActionItem
+    -sixteenth : UIMenuActionItem
+    -sixtyFourth : UIMenuActionItem
+    -thirtySecond : UIMenuActionItem
+    -whole : UIMenuActionItem
+    +DurationMenuItem(durationMenuItem: UIMenuSubMenuItem)
+    +DurationMenuItem(parent: UIMenu)
+    -createDivisionType(tgDivisionTypeSrc: TGDivisionType) TGDivisionType
+    -createDivisionTypeAction(tgDivisionType: TGDivisionType) TGActionProcessorListener
+    +loadIcons()
+    +loadProperties()
+    +showItems()
+    -toggleDivisionType()
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_menu_impl_DynamicMenuItem["DynamicMenuItem"] {
+    -dynamicMenuItem : UIMenuSubMenuItem
+    -forte : UIMenuCheckableItem
+    -forteFortissimo : UIMenuCheckableItem
+    -fortissimo : UIMenuCheckableItem
+    -mezzoForte : UIMenuCheckableItem
+    -mezzoPiano : UIMenuCheckableItem
+    -pianissimo : UIMenuCheckableItem
+    -piano : UIMenuCheckableItem
+    -pianoPianissimo : UIMenuCheckableItem
+    +DynamicMenuItem(dynamicMenuItem: UIMenuSubMenuItem)
+    +DynamicMenuItem(parent: UIMenu)
+    +createChangeVelocityAction(velocity: Integer) TGActionProcessorListener
+    +loadIcons()
+    +loadProperties()
+    +showItems()
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_menu_impl_EditMenuItem["EditMenuItem"] {
+    -copy : UIMenuActionItem
+    -cut : UIMenuActionItem
+    -editMenuItem : UIMenuSubMenuItem
+    -modeEdition : UIMenuCheckableItem
+    -modeSelection : UIMenuCheckableItem
+    -notNaturalKey : UIMenuCheckableItem
+    -paste : UIMenuActionItem
+    -redo : UIMenuActionItem
+    -repeat : UIMenuActionItem
+    -undo : UIMenuActionItem
+    -voice1 : UIMenuCheckableItem
+    -voice2 : UIMenuCheckableItem
+    +EditMenuItem(parent: UIMenu)
+    +loadIcons()
+    +loadProperties()
+    +showItems()
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_menu_impl_FileMenuItem["FileMenuItem"] {
+    -close : UIMenuActionItem
+    -closeAll : UIMenuActionItem
+    -closeOthers : UIMenuActionItem
+    -deleteCustomTemplate : UIMenuActionItem
+    -exit : UIMenuActionItem
+    -exportItem : UIMenuSubMenuItem
+    -exportItems : List<UIMenuActionItem>
+    -fileMenuItem : UIMenuSubMenuItem
+    -historyFiles : UIMenuActionItem[]
+    -historyItem : UIMenuSubMenuItem
+    -importItem : UIMenuSubMenuItem
+    -importItems : List<UIMenuActionItem>
+    -newSong : UIMenuSubMenuItem
+    -newSongDefault : UIMenuActionItem
+    -open : UIMenuActionItem
+    -openURL : UIMenuActionItem
+    -print : UIMenuActionItem
+    -printPreview : UIMenuActionItem
+    -readerItems : List<UIMenuActionItem>
+    -save : UIMenuActionItem
+    -saveAs : UIMenuActionItem
+    -selectCustomTemplate : UIMenuActionItem
+    -writerItems : List<UIMenuActionItem>
+    +FileMenuItem(parent: UIMenu)
+    -addExporters(writers: List<TGSongWriter>, exporters: List<TGSongExporter>)
+    -addImporters(readers: List<TGSongReader>, importers: List<TGSongImporter>)
+    -addNewSongTemplates()
+    +createExportSongActionProcessor(exporter: TGSongExporter) TGActionProcessorListener
+    +createImportSongActionProcessor(importer: TGSongImporter) TGActionProcessorListener
+    +createNewSongFromTemplateActionProcessor(template: TGTemplate) TGActionProcessorListener
+    +createOpenFileActionProcessor(fileFormat: TGFileFormat) TGActionProcessorListener
+    +createOpenUrlActionProcessor(url: URL) TGActionProcessorListener
+    +createSaveAsFileActionProcessor(fileFormat: TGFileFormat) TGActionProcessorListener
+    -decode(url: String) String
+    -disposeHistoryFiles()
+    +loadIcons()
+    +loadProperties()
+    +showItems()
+    +update()
+    -updateHistoryFiles()
+  }
+  class java_org_herac_tuxguitar_app_view_menu_impl_HelpMenuItem["HelpMenuItem"] {
+    -about : UIMenuActionItem
+    -doc : UIMenuActionItem
+    -goHome : UIMenuActionItem
+    -helpMenuItem : UIMenuSubMenuItem
+    +HelpMenuItem(parent: UIMenu)
+    +loadIcons()
+    +loadProperties()
+    +showItems()
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_menu_impl_MarkerMenuItem["MarkerMenuItem"] {
+    -add : UIMenuActionItem
+    -first : UIMenuActionItem
+    -last : UIMenuActionItem
+    -list : UIMenuActionItem
+    -markerMenuItem : UIMenuSubMenuItem
+    -next : UIMenuActionItem
+    -previous : UIMenuActionItem
+    +MarkerMenuItem(parent: UIMenu)
+    +loadIcons()
+    +loadProperties()
+    +showItems()
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_menu_impl_MeasureMenuItem["MeasureMenuItem"] {
+    -addMeasure : UIMenuActionItem
+    -cleanMeasure : UIMenuActionItem
+    -copyMeasure : UIMenuActionItem
+    -first : UIMenuActionItem
+    -last : UIMenuActionItem
+    -measureMenuItem : UIMenuSubMenuItem
+    -next : UIMenuActionItem
+    -pasteMeasure : UIMenuActionItem
+    -previous : UIMenuActionItem
+    -removeMeasure : UIMenuActionItem
+    +MeasureMenuItem(parent: UIMenu)
+    +loadIcons()
+    +loadProperties()
+    +showItems()
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_menu_impl_NoteEffectsMenuItem["NoteEffectsMenuItem"] {
+    -accentuatedNote : UIMenuCheckableItem
+    -bend : UIMenuCheckableItem
+    -deadNote : UIMenuCheckableItem
+    -fadeIn : UIMenuCheckableItem
+    -ghostNote : UIMenuCheckableItem
+    -graceNote : UIMenuCheckableItem
+    -hammer : UIMenuCheckableItem
+    -harmonicNote : UIMenuCheckableItem
+    -heavyAccentuatedNote : UIMenuCheckableItem
+    -letRing : UIMenuCheckableItem
+    -noteEffectsMenuItem : UIMenuSubMenuItem
+    -palmMute : UIMenuCheckableItem
+    -popping : UIMenuCheckableItem
+    -slapping : UIMenuCheckableItem
+    -slide : UIMenuCheckableItem
+    -staccato : UIMenuCheckableItem
+    -tapping : UIMenuCheckableItem
+    -tremoloBar : UIMenuCheckableItem
+    -tremoloPicking : UIMenuCheckableItem
+    -trill : UIMenuCheckableItem
+    -vibrato : UIMenuCheckableItem
+    +NoteEffectsMenuItem(noteEffectsMenuItem: UIMenuSubMenuItem)
+    +NoteEffectsMenuItem(parent: UIMenu)
+    +loadIcons()
+    +loadProperties()
+    +showItems()
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_menu_impl_ToolMenuItem["ToolMenuItem"] {
+    -browser : UIMenuActionItem
+    -config : UIMenuActionItem
+    -keyBindings : UIMenuActionItem
+    -plugins : UIMenuActionItem
+    -pluginsMap : HashMap<UIMenuActionItem, String>
+    -scale : UIMenuActionItem
+    -settingsMenuItem : UIMenuSubMenuItem
+    -transpose : UIMenuActionItem
+    +ToolMenuItem(parent: UIMenu)
+    +loadIcons()
+    +loadProperties()
+    +showItems()
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_menu_impl_TrackMenu["TrackMenu"] {
+    -addTrack : UIMenuActionItem
+    -changeMute : UIMenuCheckableItem
+    -changeSolo : UIMenuCheckableItem
+    -cloneTrack : UIMenuActionItem
+    -first : UIMenuActionItem
+    -last : UIMenuActionItem
+    -lyrics : UIMenuActionItem
+    -menu : UIMenu
+    -moveDown : UIMenuActionItem
+    -moveUp : UIMenuActionItem
+    -next : UIMenuActionItem
+    -previous : UIMenuActionItem
+    -properties : UIMenuActionItem
+    -removeTrack : UIMenuActionItem
+    +TrackMenu(menu: UIMenu)
+    +dispose()
+    +getMenu() UIMenu
+    +isDisposed() boolean
+    +loadIcons()
+    +loadProperties()
+    +showItems()
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_menu_impl_TrackMenuItem["TrackMenuItem"] {
+    -menu : TrackMenu
+    -trackMenuItem : UIMenuSubMenuItem
+    +TrackMenuItem(parent: UIMenu)
+    +loadIcons()
+    +loadProperties()
+    +showItems()
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_menu_impl_TransportMenuItem["TransportMenuItem"] {
+    -STATUS_PAUSED : int
+    -STATUS_RUNNING : int
+    -STATUS_STOPPED : int
+    -countDown : UIMenuCheckableItem
+    -loopEHeader : UIMenuCheckableItem
+    -loopSHeader : UIMenuCheckableItem
+    -metronome : UIMenuCheckableItem
+    -mode : UIMenuActionItem
+    -play : UIMenuActionItem
+    -status : int
+    -stop : UIMenuActionItem
+    -transportMenuItem : UIMenuSubMenuItem
+    +TransportMenuItem(parent: UIMenu)
+    +loadIcons()
+    +loadIcons(force: boolean)
+    +loadProperties()
+    +showItems()
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_menu_impl_ViewMenuItem["ViewMenuItem"] {
+    -chordDiagram : UIMenuCheckableItem
+    -chordMenuItem : UIMenuSubMenuItem
+    -chordName : UIMenuCheckableItem
+    -compact : UIMenuCheckableItem
+    -layoutMenuItem : UIMenuSubMenuItem
+    -linearLayout : UIMenuCheckableItem
+    -multitrack : UIMenuCheckableItem
+    -pageLayout : UIMenuCheckableItem
+    -scoreEnabled : UIMenuCheckableItem
+    -showEditToolbar : UIMenuCheckableItem
+    -showFretBoard : UIMenuCheckableItem
+    -showInstruments : UIMenuCheckableItem
+    -showMainToolbar : UIMenuCheckableItem
+    -showMatrix : UIMenuCheckableItem
+    -showPiano : UIMenuCheckableItem
+    -showTableViewer : UIMenuCheckableItem
+    -showTransport : UIMenuCheckableItem
+    -tablatureEnabled : UIMenuCheckableItem
+    -zoomIn : UIMenuActionItem
+    -zoomOut : UIMenuActionItem
+    -zoomReset : UIMenuActionItem
+    +ViewMenuItem(parent: UIMenu)
+    +loadIcons()
+    +loadProperties()
+    +showItems()
+    +update()
+  }
+  java_org_herac_tuxguitar_app_view_menu_impl_BeatMenuItem --> java_org_herac_tuxguitar_app_view_menu_impl_ChordMenuItem : chordMenuItem
+  java_org_herac_tuxguitar_app_view_menu_impl_BeatMenuItem --> java_org_herac_tuxguitar_app_view_menu_impl_DurationMenuItem : durationMenuItem
+  java_org_herac_tuxguitar_app_view_menu_impl_BeatMenuItem --> java_org_herac_tuxguitar_app_view_menu_impl_DynamicMenuItem : dynamicMenuItem
+  java_org_herac_tuxguitar_app_view_menu_impl_BeatMenuItem --> java_org_herac_tuxguitar_app_view_menu_impl_NoteEffectsMenuItem : effectMenuItem
+  java_org_herac_tuxguitar_app_view_menu_impl_TrackMenuItem --> java_org_herac_tuxguitar_app_view_menu_impl_TrackMenu : menu

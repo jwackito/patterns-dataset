@@ -1,0 +1,17 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_resource_TGResourceLoaderImpl["TGResourceLoaderImpl"] {
+    -ASSET_BUFFER_SIZE : Integer
+    -ASSET_PLUGINS : String
+    -activity : TGActivity
+    -classLoader : ClassLoader
+    +TGResourceLoaderImpl(activity: TGActivity)
+    +createClassLoader() ClassLoader
+    +createLibraryPath() String
+    +createPath(fileNames: List<String>) String
+    +getClassLoader() ClassLoader
+    +getResource(name: String) URL
+    +getResourceAsStream(name: String) InputStream
+    +getResources(name: String) Enumeration<URL>
+    +loadClass(name: String) Class<T>
+    +unpackPlugins(path: String) List<String>
+  }

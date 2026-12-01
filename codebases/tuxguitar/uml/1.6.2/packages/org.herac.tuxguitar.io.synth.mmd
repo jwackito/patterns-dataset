@@ -1,0 +1,106 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_synth_TGSynthAudioFormat["TGSynthAudioFormat"] {
+    +TGSynthAudioFormat()
+    +TGSynthAudioFormat(settings: TGSynthAudioSettings)
+  }
+  class java_org_herac_tuxguitar_io_synth_TGSynthAudioSettings["TGSynthAudioSettings"] {
+    +DEFAULT_FORMAT : AudioFormat
+    +DEFAULT_TYPE : AudioFileFormat.Type
+    -format : AudioFormat
+    -type : AudioFileFormat.Type
+    +TGSynthAudioSettings()
+    +getFormat() AudioFormat
+    +getType() AudioFileFormat.Type
+    +setFormat(format: AudioFormat)
+    +setType(type: AudioFileFormat.Type)
+  }
+  class java_org_herac_tuxguitar_io_synth_TGSynthEvent["TGSynthEvent"] {
+    <<abstract>>
+    -tick : long
+    +TGSynthEvent(tick: long)
+    +controlChange(tick: long, channelId: int, controller: int, value: int) TGSynthEvent
+    +getTick() long
+    +noteOff(tick: long, channelId: int, key: int, velocity: int, voice: int, bendMode: boolean) TGSynthEvent
+    +noteOn(tick: long, channelId: int, key: int, velocity: int, voice: int, bendMode: boolean) TGSynthEvent
+    +pitchBend(tick: long, channelId: int, value: int, voice: int, bendMode: boolean) TGSynthEvent
+    +process(context: TGSynthSequencer)
+    +programChange(tick: long, channelId: int, value: int) TGSynthEvent
+    +tempoInUSQ(tick: long, usq: int) TGSynthEvent
+  }
+  class java_org_herac_tuxguitar_io_synth_TGSynthSequenceHandler["TGSynthSequenceHandler"] {
+    -events : List<TGSynthEvent>
+    +TGSynthSequenceHandler(tracks: int)
+    +addControlChange(tick: long, track: int, channelId: int, controller: int, value: int)
+    +addNoteOff(tick: long, track: int, channelId: int, key: int, velocity: int, voice: int, bendMode: boolean)
+    +addNoteOn(tick: long, track: int, channelId: int, key: int, velocity: int, voice: int, bendMode: boolean)
+    +addPitchBend(tick: long, track: int, channelId: int, value: int, voice: int, bendMode: boolean)
+    +addProgramChange(tick: long, track: int, channelId: int, value: int)
+    +addTempoInUSQ(tick: long, track: int, usq: int)
+    +addTimeSignature(tick: long, track: int, ts: TGTimeSignature)
+    +addTrackName(tick: long, track: int, name: String)
+    +getEvents() List<TGSynthEvent>
+    +notifyFinish()
+  }
+  class java_org_herac_tuxguitar_io_synth_TGSynthSequencer["TGSynthSequencer"] {
+    -SAMPLE_IN_NANOS : double
+    -SECOND_IN_NANOS : double
+    -currentIndex : int
+    -length : long
+    -midiEvents : List<TGSynthEvent>
+    -synth : TGSynthModel
+    -tempoInUsq : long
+    -tick : BigDecimal
+    +TGSynthSequencer(synth: TGSynthModel, midiEvents: List<TGSynthEvent>)
+    +dispatchEvents()
+    +forward()
+    +getLength() long
+    +getSynth() TGSynthModel
+    +getTempoInUsq() long
+    +isEnded() boolean
+    +setTempoInUsq(tempoInUsq: long)
+    -sortEvents()
+    +start()
+    +waitUntilReady()
+  }
+  class java_org_herac_tuxguitar_io_synth_TGSynthSettingsDialog["TGSynthSettingsDialog"] {
+    -context : TGContext
+    +TGSynthSettingsDialog(context: TGContext)
+    +getAvailableFormats() List<MidiToAudioFormat>
+    +isSameEncoding(f1: AudioFormat, f2: AudioFormat) boolean
+    +open(settings: TGSynthAudioSettings, onSuccess: Runnable)
+    -updateTypesCombo(settings: TGSynthAudioSettings, encodings: List<MidiToAudioFormat>, eCombo: UIDropDownSelect<MidiToAudioFormat>, tCombo: UIDropDownSelect<AudioFileFormat.Type>)
+  }
+  class java_org_herac_tuxguitar_io_synth_TGSynthSettingsDialog_MidiToAudioFormat["TGSynthSettingsDialog.MidiToAudioFormat"] {
+    -format : AudioFormat
+    -types : AudioFileFormat.Type[]
+    +MidiToAudioFormat(format: AudioFormat, types: AudioFileFormat.Type[])
+    +getFormat() AudioFormat
+    +getTypes() AudioFileFormat.Type[]
+  }
+  class java_org_herac_tuxguitar_io_synth_TGSynthSettingsHandler["TGSynthSettingsHandler"] {
+    -context : TGContext
+    +TGSynthSettingsHandler(context: TGContext)
+    +getFileFormat() TGFileFormat
+    +getMode() TGPersistenceSettingsMode
+    +handleSettings(context: TGSongStreamContext, callback: Runnable)
+  }
+  class java_org_herac_tuxguitar_io_synth_TGSynthSettingsHandlerPlugin["TGSynthSettingsHandlerPlugin"] {
+    +createSettingsHandler(context: TGContext) TGPersistenceSettingsHandler
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_synth_TGSynthSongWriter["TGSynthSongWriter"] {
+    +FILE_FORMAT : TGFileFormat
+    -context : TGContext
+    +TGSynthSongWriter(context: TGContext)
+    +getFileFormat() TGFileFormat
+    -loadSynthPrograms(tgSynthModel: TGSynthModel, tgSong: TGSong)
+    +write(handle: TGSongWriterHandle)
+  }
+  class java_org_herac_tuxguitar_io_synth_TGSynthSongWriterPlugin["TGSynthSongWriterPlugin"] {
+    +MODULE_ID : String
+    +TGSynthSongWriterPlugin()
+    #createOutputStream(context: TGContext) TGSongWriter
+    +getModuleId() String
+  }
+  java_org_herac_tuxguitar_io_synth_TGSynthSequenceHandler --> java_org_herac_tuxguitar_io_synth_TGSynthEvent : events
+  java_org_herac_tuxguitar_io_synth_TGSynthSequencer --> java_org_herac_tuxguitar_io_synth_TGSynthEvent : midiEvents

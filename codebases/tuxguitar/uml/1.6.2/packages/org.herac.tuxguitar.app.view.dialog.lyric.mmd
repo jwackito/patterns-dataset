@@ -1,0 +1,68 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_lyric_TGLyricEditor["TGLyricEditor"] {
+    +ATTRIBUTE_BYPASS_EVENTS_FROM : String
+    -EDITOR_HEIGHT : float
+    -EDITOR_WIDTH : float
+    -context : TGContext
+    -dialog : UIWindow
+    -from : UISpinner
+    -fromLabel : UILabel
+    -keyBindings : List<KeyBindingAction>
+    -label : UILabel
+    -lastMeasuseCount : int
+    -lastTrack : int
+    -lastTrackName : String
+    -listener : TGLyricModifyListener
+    -loadIconsProcess : TGProcess
+    -loadPropertiesProcess : TGProcess
+    -next : UIButton
+    -previous : UIButton
+    -text : UITextArea
+    -track : TGTrack
+    -updateItemsProcess : TGProcess
+    -updated : boolean
+    +TGLyricEditor(context: TGContext)
+    +addListeners()
+    +createLyrics() TGLyric
+    +createSyncProcesses()
+    +dispose()
+    +getContext() TGContext
+    +getInstance(context: TGContext) TGLyricEditor
+    +getTrack() TGTrack
+    +getUIFactory() UIFactory
+    +isByPassEvent(event: TGEvent) boolean
+    +isDisposed() boolean
+    -isMeasureCountChanged() boolean
+    -isTrackChanged() boolean
+    -isTrackLyricChanged() boolean
+    -isTrackNameChanged() boolean
+    -loadComposites()
+    +loadIcons()
+    +loadKeyBinding(actionId: String)
+    +loadKeyBindings()
+    -loadLyricText()
+    +loadProperties()
+    -loadToolBar()
+    +onDispose()
+    +processEvent(event: TGEvent)
+    +processUpdateEvent(event: TGEvent)
+    +removeListeners()
+    +show()
+    +update()
+    +updateItems()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_lyric_TGLyricEditorController["TGLyricEditorController"] {
+    +toggleView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_lyric_TGLyricModifyListener["TGLyricModifyListener"] {
+    -editor : TGLyricEditor
+    -enabled : boolean
+    +TGLyricModifyListener(editor: TGLyricEditor)
+    +isEnabled() boolean
+    +onModify(event: UIModifyEvent)
+    +onSelect(event: UISelectionEvent)
+    +processEvent()
+    +setEnabled(enabled: boolean)
+  }
+  java_org_herac_tuxguitar_app_view_dialog_lyric_TGLyricEditor --> java_org_herac_tuxguitar_app_view_dialog_lyric_TGLyricModifyListener : listener
+  java_org_herac_tuxguitar_app_view_dialog_lyric_TGLyricModifyListener --> java_org_herac_tuxguitar_app_view_dialog_lyric_TGLyricEditor : editor

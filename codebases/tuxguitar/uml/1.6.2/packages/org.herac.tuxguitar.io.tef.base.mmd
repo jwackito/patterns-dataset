@@ -1,0 +1,194 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_tef_base_TEChord["TEChord"] {
+    -name : String
+    -strings : byte[]
+    +TEChord(strings: byte[], name: String)
+    +getName() String
+    +getStrings() byte[]
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_tef_base_TEComponent["TEComponent"] {
+    <<abstract>>
+    -measure : int
+    -position : int
+    -string : int
+    +TEComponent(position: int, measure: int, string: int)
+    +getMeasure() int
+    +getPosition() int
+    +getString() int
+  }
+  class java_org_herac_tuxguitar_io_tef_base_TEComponentChord["TEComponentChord"] {
+    -chord : int
+    +TEComponentChord(position: int, measure: int, string: int, chord: int)
+    +getChord() int
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_tef_base_TEComponentNote["TEComponentNote"] {
+    -duration : int
+    -dynamic : int
+    -effect : int
+    -fret : int
+    +TEComponentNote(position: int, measure: int, string: int, fret: int, duration: int, dynamic: int, effect: int)
+    +getDuration() int
+    +getDynamic() int
+    +getEffect() int
+    +getFret() int
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_tef_base_TEInfo["TEInfo"] {
+    -comments : String
+    -notes : String
+    -subtitle : String
+    -title : String
+    +TEInfo(title: String, subtitle: String, comments: String)
+    +getComments() String
+    +getNotes() String
+    +getSubtitle() String
+    +getTitle() String
+    +setNotes(notes: String)
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_tef_base_TEPercussion["TEPercussion"] {
+    -name : String
+    -volume : int
+    +TEPercussion(name: String, volume: int)
+    +getName() String
+    +getVolume() int
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_tef_base_TERepeat["TERepeat"] {
+    -data1 : int
+    -data2 : int
+    +TERepeat(data1: int, data2: int)
+    +getData1() int
+    +getData2() int
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_tef_base_TERhythm["TERhythm"] {
+    -instrument : int
+    -name : String
+    -volume : int
+    +TERhythm(name: String, volume: int, instrument: int)
+    +getInstrument() int
+    +getName() String
+    +getVolume() int
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_tef_base_TESong["TESong"] {
+    -chords : TEChord[]
+    -components : List<TEComponent>
+    -info : TEInfo
+    -measures : int
+    -percussions : TEPercussion[]
+    -repeats : TERepeat[]
+    -rhythms : TERhythm[]
+    -strings : int
+    -tempo : TETempo
+    -texts : TEText[]
+    -timeSignature : TETimeSignature
+    -tracks : TETrack[]
+    -tsChanges : List<TETimeSignatureChange>
+    +TESong()
+    +addTimeSignatureChange(tsChange: TETimeSignatureChange)
+    +getChords() TEChord[]
+    +getComponents() List<TEComponent>
+    +getInfo() TEInfo
+    +getMeasures() int
+    +getPercussions() TEPercussion[]
+    +getRepeats() TERepeat[]
+    +getRhythms() TERhythm[]
+    +getStrings() int
+    +getTempo() TETempo
+    +getTexts() TEText[]
+    +getTimeSignature() TETimeSignature
+    +getTimeSignature(measure: int) TETimeSignature
+    +getTracks() TETrack[]
+    +setChord(index: int, chord: TEChord)
+    +setChords(length: int)
+    +setInfo(info: TEInfo)
+    +setMeasures(measures: int)
+    +setPercussion(index: int, percussions: TEPercussion)
+    +setPercussions(length: int)
+    +setRepeat(index: int, repeat: TERepeat)
+    +setRepeats(length: int)
+    +setRhythm(index: int, rhythm: TERhythm)
+    +setRhythms(length: int)
+    +setStrings(strings: int)
+    +setTempo(tempo: TETempo)
+    +setText(index: int, text: TEText)
+    +setTexts(length: int)
+    +setTimeSignature(timeSignature: TETimeSignature)
+    +setTrack(index: int, track: TETrack)
+    +setTracks(length: int)
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_tef_base_TETempo["TETempo"] {
+    -value : int
+    +TETempo(value: int)
+    +getValue() int
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_tef_base_TEText["TEText"] {
+    -value : String
+    +TEText(value: String)
+    +getValue() String
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_tef_base_TETimeSignature["TETimeSignature"] {
+    -denominator : int
+    -numerator : int
+    +TETimeSignature(numerator: int, denominator: int)
+    +getDenominator() int
+    +getNumerator() int
+  }
+  class java_org_herac_tuxguitar_io_tef_base_TETimeSignatureChange["TETimeSignatureChange"] {
+    -measure : int
+    -timeSignature : TETimeSignature
+    +TETimeSignatureChange(measure: int, timeSignature: TETimeSignature)
+    +getMeasure() int
+    +getTimeSignature() TETimeSignature
+    +toString() String
+  }
+  class java_org_herac_tuxguitar_io_tef_base_TETrack["TETrack"] {
+    +FLAG_DOUBLE_STRINGS : int
+    +FLAG_EFFECT_CHANNEL_DISABLED : int
+    +FLAG_LET_RING : int
+    +FLAG_PEDAL_STEEL_GUITAR : int
+    +FLAG_RHYTHM_TRACK : int
+    -capo : int
+    -clefNumber : int
+    -clefType : int
+    -flags : int
+    -instrument : int
+    -name : String
+    -pan : int
+    -percussion : boolean
+    -strings : int[]
+    -volume : int
+    +TETrack(percussion: boolean, instrument: int, capo: int, clefType: int, clefNumber: int, pan: int, volume: int, flags: int, strings: int[], name: String)
+    +getCapo() int
+    +getClefNumber() int
+    +getClefType() int
+    +getFlags() int
+    +getInstrument() int
+    +getName() String
+    +getPan() int
+    +getStrings() int[]
+    +getVolume() int
+    +isPercussion() boolean
+    +toString() String
+  }
+  java_org_herac_tuxguitar_io_tef_base_TEComponentChord --|> java_org_herac_tuxguitar_io_tef_base_TEComponent
+  java_org_herac_tuxguitar_io_tef_base_TEComponentNote --|> java_org_herac_tuxguitar_io_tef_base_TEComponent
+  java_org_herac_tuxguitar_io_tef_base_TESong --> java_org_herac_tuxguitar_io_tef_base_TEChord : chords
+  java_org_herac_tuxguitar_io_tef_base_TESong --> java_org_herac_tuxguitar_io_tef_base_TEComponent : components
+  java_org_herac_tuxguitar_io_tef_base_TESong --> java_org_herac_tuxguitar_io_tef_base_TEInfo : info
+  java_org_herac_tuxguitar_io_tef_base_TESong --> java_org_herac_tuxguitar_io_tef_base_TEPercussion : percussions
+  java_org_herac_tuxguitar_io_tef_base_TESong --> java_org_herac_tuxguitar_io_tef_base_TERepeat : repeats
+  java_org_herac_tuxguitar_io_tef_base_TESong --> java_org_herac_tuxguitar_io_tef_base_TERhythm : rhythms
+  java_org_herac_tuxguitar_io_tef_base_TESong --> java_org_herac_tuxguitar_io_tef_base_TETempo : tempo
+  java_org_herac_tuxguitar_io_tef_base_TESong --> java_org_herac_tuxguitar_io_tef_base_TEText : texts
+  java_org_herac_tuxguitar_io_tef_base_TESong --> java_org_herac_tuxguitar_io_tef_base_TETimeSignature : timeSignature
+  java_org_herac_tuxguitar_io_tef_base_TESong --> java_org_herac_tuxguitar_io_tef_base_TETimeSignatureChange : tsChanges
+  java_org_herac_tuxguitar_io_tef_base_TESong --> java_org_herac_tuxguitar_io_tef_base_TETrack : tracks
+  java_org_herac_tuxguitar_io_tef_base_TETimeSignatureChange --> java_org_herac_tuxguitar_io_tef_base_TETimeSignature : timeSignature

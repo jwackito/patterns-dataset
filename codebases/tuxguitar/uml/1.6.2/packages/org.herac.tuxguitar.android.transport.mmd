@@ -1,0 +1,81 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_transport_TGTransport["TGTransport"] {
+    -cache : TGTransportCache
+    -context : TGContext
+    +TGTransport(context: TGContext)
+    +getCache() TGTransportCache
+    +getInstance(context: TGContext) TGTransport
+    +getSong() TGSong
+    +getSongManager() TGSongManager
+    +goToTickPosition()
+    +gotoCaretPosition()
+    +gotoFirst()
+    +gotoLast()
+    +gotoMeasure(header: TGMeasureHeader)
+    +gotoMeasure(header: TGMeasureHeader, moveCaret: boolean)
+    +gotoNext()
+    +gotoPlayerPosition()
+    +gotoPrevious()
+    +play()
+    +stop()
+  }
+  class java_org_herac_tuxguitar_android_transport_TGTransportAdapter["TGTransportAdapter"] {
+    -context : TGContext
+    -TGTransportAdapter(context: TGContext)
+    +appendListeners()
+    +callLoadSettings()
+    +destroy()
+    +getInstance(context: TGContext) TGTransportAdapter
+    +initialize()
+    +loadSettings()
+    +playBeat(beat: TGBeat)
+  }
+  class java_org_herac_tuxguitar_android_transport_TGTransportCache["TGTransportCache"] {
+    -context : TGContext
+    -playBeat : TGBeatImpl
+    -playBeatEnd : long
+    -playChanges : boolean
+    -playMeasure : TGMeasureImpl
+    -playStart : long
+    -playTick : long
+    -playTrack : int
+    -playUpdate : boolean
+    +TGTransportCache(context: TGContext)
+    +getPlayBeat() TGBeatImpl
+    +getPlayMeasure() TGMeasureImpl
+    +getPlayStart() long
+    +getPlayTick() long
+    +isPlaying() boolean
+    +isPlaying(measure: TGMeasure) boolean
+    +isPlaying(measure: TGMeasure, b: TGBeat) boolean
+    +isPlayingCountDown() boolean
+    +reset()
+    +shouldRedraw() boolean
+    +updatePlayMode()
+  }
+  class java_org_herac_tuxguitar_android_transport_TGTransportDestroyListener["TGTransportDestroyListener"] {
+    -adapter : TGTransportAdapter
+    +TGTransportDestroyListener(adapter: TGTransportAdapter)
+    +processEvent(event: TGEvent)
+  }
+  class java_org_herac_tuxguitar_android_transport_TGTransportListener["TGTransportListener"] {
+    -context : TGContext
+    +TGTransportListener(context: TGContext)
+    +notifyStarted()
+    +notifyStopped()
+    +processEvent(event: TGEvent)
+    +processLoop() boolean
+    +startLoop()
+  }
+  class java_org_herac_tuxguitar_android_transport_TGTransportProperties["TGTransportProperties"] {
+    +MODULE : String
+    +PROPERTY_MIDI_OUTPUT_PORT : String
+    +RESOURCE : String
+    -context : TGContext
+    -properties : TGProperties
+    +TGTransportProperties(context: TGContext)
+    +getMidiOutputPort() String
+    +load()
+  }
+  java_org_herac_tuxguitar_android_transport_TGTransport --> java_org_herac_tuxguitar_android_transport_TGTransportCache : cache
+  java_org_herac_tuxguitar_android_transport_TGTransportDestroyListener --> java_org_herac_tuxguitar_android_transport_TGTransportAdapter : adapter

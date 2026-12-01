@@ -1,0 +1,47 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_menu_controller_TGMenuBase["TGMenuBase"] {
+    <<abstract>>
+    -activity : TGActivity
+    +TGMenuBase(activity: TGActivity)
+    +createActionProcessor(actionId: String) TGActionProcessorListener
+    +createConfirmableActionProcessor(actionProcessor: TGActionProcessor, confirmMessage: String) TGActionProcessorListener
+    +createContextMenuActionProcessor(controller: TGMenuController) TGActionProcessorListener
+    +createDialogActionProcessor(controller: TGDialogController) TGActionProcessorListener
+    +findContext() TGContext
+    +getActivity() TGActivity
+    +initializeItem(menu: Menu, id: int, contextMenuController: TGMenuController, enabled: boolean)
+    +initializeItem(menu: Menu, id: int, dialogController: TGDialogController, enabled: boolean)
+    +initializeItem(menu: Menu, id: int, listener: MenuItem.OnMenuItemClickListener, enabled: boolean)
+    +initializeItem(menu: Menu, id: int, listener: MenuItem.OnMenuItemClickListener, enabled: boolean, checked: boolean)
+  }
+  class java_org_herac_tuxguitar_android_menu_controller_TGMenuCabCallBack["TGMenuCabCallBack"] {
+    +ATTRIBUTE_BY_PASS_CLOSE_MENU : String
+    -actionMode : ActionMode
+    -context : TGContext
+    -controller : TGMenuController
+    -selectableView : View
+    +TGMenuCabCallBack(context: TGContext, controller: TGMenuController, selectableView: View)
+    +addEventListener()
+    +finish()
+    +onActionItemClicked(actionMode: ActionMode, menuItem: MenuItem) boolean
+    +onCreateActionMode(actionMode: ActionMode, menu: Menu) boolean
+    +onDestroyActionMode(actionMode: ActionMode)
+    +onPrepareActionMode(actionMode: ActionMode, menu: Menu) boolean
+    +processEvent(event: TGEvent)
+    +removeEventListener()
+    +shouldByPassEvent(event: TGEvent) boolean
+  }
+  class java_org_herac_tuxguitar_android_menu_controller_TGMenuContextualInflater["TGMenuContextualInflater"] {
+    -controller : TGMenuController
+    -TGMenuContextualInflater()
+    +getInstance(context: TGContext) TGMenuContextualInflater
+    +inflate(menu: Menu, inflater: MenuInflater)
+    +setController(controller: TGMenuController)
+  }
+  class java_org_herac_tuxguitar_android_menu_controller_TGMenuController["TGMenuController"] {
+    <<interface>>
+    ~inflate(menu: Menu, inflater: MenuInflater)
+  }
+  java_org_herac_tuxguitar_android_menu_controller_TGMenuBase ..|> java_org_herac_tuxguitar_android_menu_controller_TGMenuController
+  java_org_herac_tuxguitar_android_menu_controller_TGMenuCabCallBack --> java_org_herac_tuxguitar_android_menu_controller_TGMenuController : controller
+  java_org_herac_tuxguitar_android_menu_controller_TGMenuContextualInflater --> java_org_herac_tuxguitar_android_menu_controller_TGMenuController : controller

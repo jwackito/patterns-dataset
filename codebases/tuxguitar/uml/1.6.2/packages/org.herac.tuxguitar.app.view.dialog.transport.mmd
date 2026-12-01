@@ -1,0 +1,126 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_transport_TGTransportDialog["TGTransportDialog"] {
+    -COLOR_BACKGROUND : String
+    -COLOR_FOREGROUND : String
+    -PLAY_MODE_DELAY : int
+    -SKINNABLE_COLORS : TGSkinnableColor[]
+    +STATUS_PAUSED : int
+    +STATUS_RUNNING : int
+    +STATUS_STOPPED : int
+    -context : TGContext
+    -dialog : UIWindow
+    -editingTickScale : boolean
+    -first : UIToolActionItem
+    -headerMap : TreeMap<Long, TGMeasureHeader>
+    -label : UILabel
+    -last : UIToolActionItem
+    -loadIconsProcess : TGProcess
+    -loadPropertiesProcess : TGProcess
+    -metronome : UIToggleButton
+    -mode : UIButton
+    -next : UIToolActionItem
+    -play : UIToolActionItem
+    -previous : UIToolActionItem
+    -redrawPlayModeProcess : TGProcess
+    -redrawTime : long
+    -status : int
+    -stop : UIToolActionItem
+    -tickProgress : UIProgressBar
+    -toolBar : UIToolBar
+    -updateItemsProcess : TGProcess
+    +TGTransportDialog(context: TGContext)
+    +addListeners()
+    +createSyncProcesses()
+    +dispose()
+    +getDocumentManager() TGDocumentManager
+    +getInstance(context: TGContext) TGTransportDialog
+    +getSongManager() TGSongManager
+    +getStatus() int
+    +getUIFactory() UIFactory
+    +gotoMeasure(header: TGMeasureHeader, moveCaret: boolean)
+    -initComposites()
+    -initLabel(parent: UILayoutContainer)
+    -initOptions(parent: UILayoutContainer)
+    -initProgress(parent: UILayoutContainer)
+    -initScale(parent: UILayoutContainer)
+    -initToolBar()
+    +isDisposed() boolean
+    +isEditingTickScale() boolean
+    +loadIcons()
+    -loadOptionIcons()
+    +loadPlayText()
+    +loadProperties()
+    +processEvent(event: TGEvent)
+    +processRedrawEvent(event: TGEvent)
+    +processUpdateEvent(event: TGEvent)
+    +redrawPlayingMode()
+    +redrawProgress()
+    +removeListeners()
+    +setEditingTickScale(editingTickScale: boolean)
+    +setStatus(status: int)
+    +show()
+    -updateHeaderMap()
+    +updateItems()
+    +updateItems(force: boolean)
+    -updateProgressBar(x: float)
+    +updateTickLabel(value: String)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_transport_TGTransportDialogController["TGTransportDialogController"] {
+    +toggleView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_transport_TGTransportModeDialog["TGTransportModeDialog"] {
+    #MAX_SELECTION : int
+    #MIN_SELECTION : int
+    -context : TGViewContext
+    #custom : UIRadioButton
+    #customFrom : UISpinner
+    #customIncrement : UISpinner
+    #customTo : UISpinner
+    #loopEHeader : UIDropDownSelect<Integer>
+    #loopSHeader : UIDropDownSelect<Integer>
+    #simple : UIRadioButton
+    #simpleLoop : UICheckBox
+    #simplePercent : UISpinner
+    +TGTransportModeDialog(context: TGViewContext)
+    +changeTransportMode()
+    +show()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_transport_TGTransportModeDialog_MHeaderComboController["TGTransportModeDialog.MHeaderComboController"] {
+    #loopEHeader : UIDropDownSelect<Integer>
+    #loopSHeader : UIDropDownSelect<Integer>
+    +MHeaderComboController(loopSHeader: UIDropDownSelect<Integer>, loopEHeader: UIDropDownSelect<Integer>)
+    +appendListener()
+    +getItemText(header: TGMeasureHeader) String
+    +updateLoopEHeader()
+    +updateLoopEHeader(sHeader: Integer, eHeader: Integer)
+    +updateLoopSHeader(sHeader: int)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_transport_TGTransportModeDialog_MHeaderRangeStatus["TGTransportModeDialog.MHeaderRangeStatus"] {
+    -controls : List<UIControl>
+    -customLoop : UIRadioButton
+    -enabled : boolean
+    -simpleLoop : UICheckBox
+    -simpleMode : UIRadioButton
+    +MHeaderRangeStatus(simpleMode: UIRadioButton, simpleLoop: UICheckBox, customLoop: UIRadioButton)
+    +addControl(control: UIControl)
+    +onSelect(event: UISelectionEvent)
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_transport_TGTransportModeDialog_RadioSelectionAdapter["TGTransportModeDialog.RadioSelectionAdapter"] {
+    -control : UIRadioButton
+    -controls : List<UIControl>
+    +RadioSelectionAdapter(control: UIRadioButton)
+    +addControl(control: UIControl)
+    +onSelect(event: UISelectionEvent)
+    +update()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_transport_TGTransportModeDialog_SpinnerSelectionAdapter["TGTransportModeDialog.SpinnerSelectionAdapter"] {
+    -from : UISpinner
+    -increment : UISpinner
+    -to : UISpinner
+    +SpinnerSelectionAdapter(from: UISpinner, to: UISpinner, increment: UISpinner)
+    +onSelect(event: UISelectionEvent)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_transport_TGTransportModeDialogController["TGTransportModeDialogController"] {
+    +openView(context: TGViewContext)
+  }

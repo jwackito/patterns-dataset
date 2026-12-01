@@ -1,0 +1,96 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_jfx_menu_JFXAbstractMenu["JFXAbstractMenu"] {
+    -menuItems : List<UIMenuItem>
+    +JFXAbstractMenu(control: T)
+    +addItem(item: JFXMenuItem<? extends MenuItem>)
+    +createActionItem() UIMenuActionItem
+    +createCheckItem() UIMenuCheckableItem
+    +createRadioItem() UIMenuCheckableItem
+    +createSeparator() UIComponent
+    +createSubMenuItem() UIMenuSubMenuItem
+    +getItem(index: int) UIMenuItem
+    +getItemCount() Integer
+    +getItems() List<UIMenuItem>
+    +removeItem(item: JFXMenuItem<? extends MenuItem>)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_menu_JFXMenu["JFXMenu"] {
+    +JFXMenu(control: Menu)
+    +addItem(item: JFXMenuItem<? extends MenuItem>)
+    +removeItem(item: JFXMenuItem<? extends MenuItem>)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuActionItem["JFXMenuActionItem"] {
+    -selectionListener : JFXSelectionListenerManager<ActionEvent>
+    +JFXMenuActionItem(item: MenuItem, parent: JFXMenuItemContainer)
+    +JFXMenuActionItem(parent: JFXMenuItemContainer)
+    +addSelectionListener(listener: UISelectionListener)
+    +removeSelectionListener(listener: UISelectionListener)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuBar["JFXMenuBar"] {
+    +JFXMenuBar(window: JFXWindow)
+    +addItem(item: JFXMenuItem<? extends MenuItem>)
+    +removeItem(item: JFXMenuItem<? extends MenuItem>)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuCheckableItem["JFXMenuCheckableItem"] {
+    +JFXMenuCheckableItem(parent: JFXMenuItemContainer)
+    +isChecked() boolean
+    +setChecked(checked: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuItem["JFXMenuItem"] {
+    -image : UIImage
+    -keyCombination : UIKeyCombination
+    -parent : JFXMenuItemContainer
+    +JFXMenuItem(item: T, parent: JFXMenuItemContainer)
+    +dispose()
+    +getImage() UIImage
+    +getKeyCombination() UIKeyCombination
+    +getParent() JFXMenuItemContainer
+    +getText() String
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+    +setImage(image: UIImage)
+    +setKeyCombination(keyCombination: UIKeyCombination)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuItemContainer["JFXMenuItemContainer"] {
+    <<interface>>
+    ~addItem(uiControl: JFXMenuItem<? extends MenuItem>)
+    ~removeItem(uiControl: JFXMenuItem<? extends MenuItem>)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuRadioItem["JFXMenuRadioItem"] {
+    +JFXMenuRadioItem(parent: JFXMenuItemContainer)
+    +isChecked() boolean
+    +setChecked(checked: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuSeparatorItem["JFXMenuSeparatorItem"] {
+    +JFXMenuSeparatorItem(parent: JFXMenuItemContainer)
+  }
+  class java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuSubMenuItem["JFXMenuSubMenuItem"] {
+    -subMenu : JFXMenu
+    +JFXMenuSubMenuItem(parent: JFXMenuItemContainer)
+    +getMenu() UIMenu
+  }
+  class java_org_herac_tuxguitar_ui_jfx_menu_JFXPopupMenu["JFXPopupMenu"] {
+    -menuHideListener : JFXMenuHideListenerManager
+    -menuShowListener : JFXMenuShowListenerManager
+    -window : Window
+    +JFXPopupMenu(window: JFXWindow)
+    +JFXPopupMenu(window: Window)
+    +addItem(item: JFXMenuItem<? extends MenuItem>)
+    +addMenuHideListener(listener: UIMenuHideListener)
+    +addMenuShowListener(listener: UIMenuShowListener)
+    +open(position: UIPosition)
+    +removeItem(item: JFXMenuItem<? extends MenuItem>)
+    +removeMenuHideListener(listener: UIMenuHideListener)
+    +removeMenuShowListener(listener: UIMenuShowListener)
+  }
+  java_org_herac_tuxguitar_ui_jfx_menu_JFXAbstractMenu ..|> java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuItemContainer
+  java_org_herac_tuxguitar_ui_jfx_menu_JFXMenu --|> java_org_herac_tuxguitar_ui_jfx_menu_JFXAbstractMenu
+  java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuActionItem --|> java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuItem
+  java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuBar --|> java_org_herac_tuxguitar_ui_jfx_menu_JFXAbstractMenu
+  java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuCheckableItem --|> java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuActionItem
+  java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuItem --> java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuItemContainer : parent
+  java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuRadioItem --|> java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuActionItem
+  java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuSeparatorItem --|> java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuItem
+  java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuSubMenuItem --> java_org_herac_tuxguitar_ui_jfx_menu_JFXMenu : subMenu
+  java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuSubMenuItem --|> java_org_herac_tuxguitar_ui_jfx_menu_JFXMenuItem
+  java_org_herac_tuxguitar_ui_jfx_menu_JFXPopupMenu --|> java_org_herac_tuxguitar_ui_jfx_menu_JFXAbstractMenu

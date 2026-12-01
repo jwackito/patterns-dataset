@@ -1,0 +1,89 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_sound_TGAbstractLine["TGAbstractLine"] {
+    <<abstract>>
+    -controls : Control[]
+    -info : Info
+    -listeners : List<LineListener>
+    -open : boolean
+    +TGAbstractLine(info: Info)
+    +addLineListener(listener: LineListener)
+    +close()
+    +fireLineUpdateEvent(event: LineEvent)
+    +getControl(type: Type) Control
+    +getControls() Control[]
+    +getControls(controls: Control[])
+    +getLineInfo() Info
+    +isControlSupported(type: Type) boolean
+    +isOpen() boolean
+    +open()
+    +removeLineListener(listener: LineListener)
+  }
+  class java_org_herac_tuxguitar_android_sound_TGAudioFormat["TGAudioFormat"] {
+    -source : AudioFormat
+    +TGAudioFormat(source: AudioFormat)
+    +getAudioFormat() int
+    +getChannelConfig() int
+    +getSampleRateInHz() int
+    +getSource() AudioFormat
+  }
+  class java_org_herac_tuxguitar_android_sound_TGMixer["TGMixer"] {
+    +MIXER_INFO : Mixer.Info
+    -lines : Map<Class<?>, Line>
+    -sourceLineInfo : List<DataLine.Info>
+    -targetLineInfo : List<DataLine.Info>
+    +TGMixer()
+    +findOrCreateLine(lineClass: Class<?>, lineFactory: Callable<Line>) Line
+    +getLine(info: Line.Info) Line
+    +getMaxLines(info: Line.Info) int
+    +getMixerInfo() Mixer.Info
+    +getOpenedLines(lineClass: Class<?>) Line[]
+    +getSourceLineInfo() Line.Info[]
+    +getSourceLineInfo(info: Line.Info) Line.Info[]
+    +getSourceLines() Line[]
+    +getTargetLineInfo() Line.Info[]
+    +getTargetLineInfo(info: Line.Info) Line.Info[]
+    +getTargetLines() Line[]
+    +isLineSupported(info: Line.Info) boolean
+    +isSourceLineSupported(info: Line.Info) boolean
+    +isSynchronizationSupported(lines: Line[], maintainSync: boolean) boolean
+    +isTargetLineSupported(info: Line.Info) boolean
+    +synchronize(lines: Line[], maintainSync: boolean)
+    +unsynchronize(lines: Line[])
+  }
+  class java_org_herac_tuxguitar_android_sound_TGMixer_TGMixerInfo["TGMixer.TGMixerInfo"] {
+    -MIXER_DESCRIPTION : String
+    -MIXER_NAME : String
+    -MIXER_VENDOR : String
+    -MIXER_VERSION : String
+    +TGMixerInfo()
+  }
+  class java_org_herac_tuxguitar_android_sound_TGMixerProvider["TGMixerProvider"] {
+    +getMixer(info: Info) Mixer
+    +getMixerInfo() Info[]
+  }
+  class java_org_herac_tuxguitar_android_sound_TGSourceDataLine["TGSourceDataLine"] {
+    -BUFFER_SIZE : int
+    -audioTrack : AudioTrack
+    -format : TGAudioFormat
+    +TGSourceDataLine(info: Line.Info)
+    +available() int
+    +close()
+    +drain()
+    +flush()
+    +getBufferSize() int
+    +getFormat() AudioFormat
+    +getFramePosition() int
+    +getLevel() float
+    +getLongFramePosition() long
+    +getMicrosecondPosition() long
+    +isActive() boolean
+    +isRunning() boolean
+    +open(format: AudioFormat)
+    +open(format: AudioFormat, bufferSize: int)
+    +start()
+    +stop()
+    +write(b: byte[], off: int, len: int) int
+  }
+  java_org_herac_tuxguitar_android_sound_TGMixer --|> java_org_herac_tuxguitar_android_sound_TGAbstractLine
+  java_org_herac_tuxguitar_android_sound_TGSourceDataLine --> java_org_herac_tuxguitar_android_sound_TGAudioFormat : format
+  java_org_herac_tuxguitar_android_sound_TGSourceDataLine --|> java_org_herac_tuxguitar_android_sound_TGAbstractLine

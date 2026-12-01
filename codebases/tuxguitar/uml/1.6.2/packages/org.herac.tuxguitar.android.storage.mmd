@@ -1,0 +1,40 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_storage_TGStorageEventListener["TGStorageEventListener"] {
+    -UPDATABLE_ACTION_IDS : String[]
+    -context : TGContext
+    +TGStorageEventListener(context: TGContext)
+    +checkForUpdateSession(event: TGEvent)
+    +isUpdatableAction(actionId: String) boolean
+    +processEvent(event: TGEvent)
+  }
+  class java_org_herac_tuxguitar_android_storage_TGStorageManager["TGStorageManager"] {
+    -context : TGContext
+    -provider : TGStorageProvider
+    -TGStorageManager(context: TGContext)
+    +createListeners()
+    +getInstance(context: TGContext) TGStorageManager
+    +getProvider() TGStorageProvider
+    +loadSettings()
+    +openDocument()
+    +saveDocument()
+    +saveDocumentAs()
+    +updateSession(source: TGAbstractContext)
+  }
+  class java_org_herac_tuxguitar_android_storage_TGStorageProperties["TGStorageProperties"] {
+    +MODULE : String
+    +PROPERTY_SAF_PROVIDER : String
+    +RESOURCE : String
+    -context : TGContext
+    -properties : TGProperties
+    +TGStorageProperties(context: TGContext)
+    +isUseSafProvider() boolean
+    +load()
+  }
+  class java_org_herac_tuxguitar_android_storage_TGStorageProvider["TGStorageProvider"] {
+    <<interface>>
+    ~openDocument()
+    ~saveDocument()
+    ~saveDocumentAs()
+    ~updateSession(source: TGAbstractContext)
+  }
+  java_org_herac_tuxguitar_android_storage_TGStorageManager --> java_org_herac_tuxguitar_android_storage_TGStorageProvider : provider

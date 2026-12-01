@@ -1,0 +1,63 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_remote_command_LV2ProcessAudioCommand["LV2ProcessAudioCommand"] {
+    +COMMAND_ID : Integer
+    -inputs : float[][]
+    -outputs : float[][]
+    +LV2ProcessAudioCommand(connection: TGConnection, inputs: float[][], outputs: float[][])
+    +process() Boolean
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_remote_command_LV2ProcessCloseUICommand["LV2ProcessCloseUICommand"] {
+    +COMMAND_ID : Integer
+    +LV2ProcessCloseUICommand(connection: TGConnection)
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_remote_command_LV2ProcessFocusUICommand["LV2ProcessFocusUICommand"] {
+    +COMMAND_ID : Integer
+    +LV2ProcessFocusUICommand(connection: TGConnection)
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_remote_command_LV2ProcessGetControlPortValueCommand["LV2ProcessGetControlPortValueCommand"] {
+    +COMMAND_ID : Integer
+    -index : Integer
+    +LV2ProcessGetControlPortValueCommand(connection: TGConnection, index: Integer)
+    +process() Float
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_remote_command_LV2ProcessGetStateCommand["LV2ProcessGetStateCommand"] {
+    +COMMAND_ID : Integer
+    +LV2ProcessGetStateCommand(connection: TGConnection)
+    +process() String
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_remote_command_LV2ProcessIsUIAvailableCommand["LV2ProcessIsUIAvailableCommand"] {
+    +COMMAND_ID : Integer
+    +LV2ProcessIsUIAvailableCommand(connection: TGConnection)
+    +process() Boolean
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_remote_command_LV2ProcessIsUIOpenCommand["LV2ProcessIsUIOpenCommand"] {
+    +COMMAND_ID : Integer
+    +LV2ProcessIsUIOpenCommand(connection: TGConnection)
+    +process() Boolean
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_remote_command_LV2ProcessMidiMessageCommand["LV2ProcessMidiMessageCommand"] {
+    +COMMAND_ID : Integer
+    -messages : List<byte[]>
+    +LV2ProcessMidiMessageCommand(connection: TGConnection, messages: List<byte[]>)
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_remote_command_LV2ProcessOpenUICommand["LV2ProcessOpenUICommand"] {
+    +COMMAND_ID : Integer
+    +LV2ProcessOpenUICommand(connection: TGConnection)
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_remote_command_LV2ProcessSetControlPortValueCommand["LV2ProcessSetControlPortValueCommand"] {
+    +COMMAND_ID : Integer
+    -index : Integer
+    -value : Float
+    +LV2ProcessSetControlPortValueCommand(connection: TGConnection, index: Integer, value: Float)
+    +process() Void
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_remote_command_LV2ProcessSetStateCommand["LV2ProcessSetStateCommand"] {
+    +COMMAND_ID : Integer
+    -state : String
+    +LV2ProcessSetStateCommand(connection: TGConnection, state: String)
+    +process() Void
+  }

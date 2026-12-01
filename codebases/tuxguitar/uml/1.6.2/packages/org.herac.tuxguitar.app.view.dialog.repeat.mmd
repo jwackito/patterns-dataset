@@ -1,0 +1,17 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_repeat_TGRepeatAlternativeDialog["TGRepeatAlternativeDialog"] {
+    +changeRepeatAlternative(context: TGContext, song: TGSong, header: TGMeasureHeader, repeatAlternative: Integer)
+    #getDefaultEndings(existentEndings: int) int
+    #getExistentEndings(song: TGSong, header: TGMeasureHeader) int
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_repeat_TGRepeatAlternativeDialogController["TGRepeatAlternativeDialogController"] {
+    +openView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_repeat_TGRepeatCloseDialog["TGRepeatCloseDialog"] {
+    +changeRepeatClose(context: TGContext, song: TGSong, header: TGMeasureHeader, repeatCount: Integer)
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_repeat_TGRepeatCloseDialogController["TGRepeatCloseDialogController"] {
+    +openView(context: TGViewContext)
+  }

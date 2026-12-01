@@ -1,0 +1,178 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_tg_v11_TGSongReaderImpl["TGSongReaderImpl"] {
+    +SUPPORTED_FORMAT : TGFileFormatVersion
+    -dataInputStream : DataInputStream
+    -factory : TGFactory
+    +TGSongReaderImpl()
+    -read() TGSong
+    +read(handle: TGSongReaderHandle)
+    -readBeat(header: int, measure: TGMeasure, data: TGBeatData)
+    -readBeats(measure: TGMeasure, data: TGBeatData)
+    -readBendEffect() TGEffectBend
+    -readByte() byte
+    -readChannel(song: TGSong, track: TGTrack)
+    -readChord(beat: TGBeat)
+    -readDivisionType(divisionType: TGDivisionType)
+    -readDuration(duration: TGDuration)
+    -readGraceEffect() TGEffectGrace
+    -readHarmonicEffect() TGEffectHarmonic
+    -readHeader() int
+    -readHeader(bCount: int) int
+    -readInstrumentString(number: int) TGString
+    -readIntegerString() String
+    -readLyrics(lyrics: TGLyric)
+    -readMarker(measure: int) TGMarker
+    -readMeasure(measureHeader: TGMeasureHeader, lastMeasure: TGMeasure) TGMeasure
+    -readMeasureHeader(number: int, start: long, lastMeasureHeader: TGMeasureHeader) TGMeasureHeader
+    -readNote(header: int, voice: TGVoice, data: TGBeatData)
+    -readNoteEffect(effect: TGNoteEffect)
+    -readNotes(voice: TGVoice, data: TGBeatData)
+    -readRGBColor(color: TGColor)
+    -readShort() short
+    -readString(length: int) String
+    -readStroke(stroke: TGStroke)
+    -readTempo(tempo: TGTempo)
+    -readText(beat: TGBeat)
+    -readTimeSignature(timeSignature: TGTimeSignature)
+    -readTrack(number: int, song: TGSong) TGTrack
+    -readTremoloBarEffect() TGEffectTremoloBar
+    -readTremoloPickingEffect() TGEffectTremoloPicking
+    -readTrillEffect() TGEffectTrill
+    -readUnsignedByteString() String
+    -readVoices(header: int, beat: TGBeat, data: TGBeatData)
+  }
+  class java_org_herac_tuxguitar_io_tg_v11_TGSongReaderPluginImpl["TGSongReaderPluginImpl"] {
+    #createFileFormatDetector(context: TGContext) TGFileFormatDetector
+    #createInputStream(context: TGContext) TGSongReader
+  }
+  class java_org_herac_tuxguitar_io_tg_v11_TGSongWriterImpl["TGSongWriterImpl"] {
+    -channelRouter : GMChannelRouter
+    -dataOutputStream : DataOutputStream
+    -factory : TGFactory
+    +TGSongWriterImpl()
+    -configureChannelRouter(song: TGSong)
+    -getChannel(song: TGSong, track: TGTrack) TGChannel
+    -getChannelRoute(channelId: int) GMChannelRoute
+    +write(handle: TGSongWriterHandle)
+    -write(song: TGSong)
+    -writeBeat(beat: TGBeat, data: TGBeatData, hasNext: boolean)
+    -writeBeats(measure: TGMeasure, data: TGBeatData)
+    -writeBendEffect(effect: TGEffectBend)
+    +writeByte(v: int)
+    -writeChannel(channel: TGChannel)
+    -writeChord(chord: TGChord)
+    -writeDivisionType(divisionType: TGDivisionType)
+    -writeDuration(duration: TGDuration)
+    -writeGraceEffect(effect: TGEffectGrace)
+    -writeHarmonicEffect(effect: TGEffectHarmonic)
+    +writeHeader(v: int)
+    +writeHeader(v: int, bCount: int)
+    -writeInstrumentString(string: TGString)
+    -writeIntegerString(v: String)
+    -writeLyrics(lyrics: TGLyric)
+    -writeMarker(marker: TGMarker)
+    -writeMeasure(measure: TGMeasure, lastMeasure: TGMeasure)
+    -writeMeasureHeader(measureheader: TGMeasureHeader, lastMeasureHeader: TGMeasureHeader)
+    -writeNote(header: int, note: TGNote)
+    -writeNoteEffect(effect: TGNoteEffect)
+    -writeNotes(voice: TGVoice, data: TGBeatData)
+    -writeRGBColor(color: TGColor)
+    +writeShort(v: short)
+    -writeStroke(stroke: TGStroke)
+    -writeTempo(tempo: TGTempo)
+    -writeText(text: TGText)
+    -writeTimeSignature(timeSignature: TGTimeSignature)
+    -writeTrack(track: TGTrack)
+    -writeTremoloBarEffect(effect: TGEffectTremoloBar)
+    -writeTremoloPickingEffect(effect: TGEffectTremoloPicking)
+    -writeTrillEffect(effect: TGEffectTrill)
+    -writeUnsignedByteString(v: String)
+    -writeVersion()
+    -writeVoices(header: int, beat: TGBeat, data: TGBeatData)
+  }
+  class java_org_herac_tuxguitar_io_tg_v11_TGSongWriterPluginImpl["TGSongWriterPluginImpl"] {
+    #createOutputStream(context: TGContext) TGSongWriter
+  }
+  class java_org_herac_tuxguitar_io_tg_v11_TGStream["TGStream"] {
+    +BEAT_HAS_CHORD : int
+    +BEAT_HAS_NEXT : int
+    +BEAT_HAS_STROKE : int
+    +BEAT_HAS_TEXT : int
+    +BEAT_HAS_VOICE : int
+    +BEAT_HAS_VOICE_CHANGES : int
+    +DURATION_DOTTED : int
+    +DURATION_DOUBLE_DOTTED : int
+    +DURATION_NO_TUPLET : int
+    +EFFECT_ACCENTUATED : int
+    +EFFECT_BEND : int
+    +EFFECT_DEAD : int
+    +EFFECT_FADE_IN : int
+    +EFFECT_GHOST : int
+    +EFFECT_GRACE : int
+    +EFFECT_HAMMER : int
+    +EFFECT_HARMONIC : int
+    +EFFECT_HEAVY_ACCENTUATED : int
+    +EFFECT_PALM_MUTE : int
+    +EFFECT_POPPING : int
+    +EFFECT_SLAPPING : int
+    +EFFECT_SLIDE : int
+    +EFFECT_STACCATO : int
+    +EFFECT_TAPPING : int
+    +EFFECT_TREMOLO_BAR : int
+    +EFFECT_TREMOLO_PICKING : int
+    +EFFECT_TRILL : int
+    +EFFECT_VIBRATO : int
+    +GRACE_FLAG_DEAD : int
+    +GRACE_FLAG_ON_BEAT : int
+    +MEASURE_CLEF : int
+    +MEASURE_HEADER_MARKER : int
+    +MEASURE_HEADER_REPEAT_ALTERNATIVE : int
+    +MEASURE_HEADER_REPEAT_CLOSE : int
+    +MEASURE_HEADER_REPEAT_OPEN : int
+    +MEASURE_HEADER_TEMPO : int
+    +MEASURE_HEADER_TIMESIGNATURE : int
+    +MEASURE_HEADER_TRIPLET_FEEL : int
+    +MEASURE_KEYSIGNATURE : int
+    +NOTE_EFFECT : int
+    +NOTE_HAS_NEXT : int
+    +NOTE_TIED : int
+    +NOTE_VELOCITY : int
+    +TG_FORMAT : TGFileFormat
+    +TG_FORMAT_EXTENSION : String
+    +TG_FORMAT_NAME : String
+    +TG_FORMAT_VERSION : String
+    +TRACK_LYRICS : int
+    +TRACK_MUTE : int
+    +TRACK_SOLO : int
+    +VOICE_DIRECTION_DOWN : int
+    +VOICE_DIRECTION_UP : int
+    +VOICE_HAS_NOTES : int
+    +VOICE_NEXT_DURATION : int
+    +getFileFormat() TGFileFormat
+  }
+  class java_org_herac_tuxguitar_io_tg_v11_TGStream_TGBeatData["TGStream.TGBeatData"] {
+    -currentStart : long
+    -voices : TGVoiceData[]
+    +TGBeatData(measure: TGMeasure)
+    +getCurrentStart() long
+    +getVoice(index: int) TGVoiceData
+    -init(measure: TGMeasure)
+  }
+  class java_org_herac_tuxguitar_io_tg_v11_TGStream_TGVoiceData["TGStream.TGVoiceData"] {
+    -duration : TGDuration
+    -flags : int
+    -start : long
+    -velocity : int
+    +TGVoiceData(measure: TGMeasure)
+    +getDuration() TGDuration
+    +getFlags() int
+    +getStart() long
+    +getVelocity() int
+    -init(measure: TGMeasure)
+    +setDuration(duration: TGDuration)
+    +setFlags(flags: int)
+    +setStart(start: long)
+    +setVelocity(velocity: int)
+  }
+  java_org_herac_tuxguitar_io_tg_v11_TGSongReaderImpl --|> java_org_herac_tuxguitar_io_tg_v11_TGStream
+  java_org_herac_tuxguitar_io_tg_v11_TGSongWriterImpl --|> java_org_herac_tuxguitar_io_tg_v11_TGStream

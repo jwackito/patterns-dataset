@@ -1,0 +1,17 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_text_TGTextDialog["TGTextDialog"] {
+    +TGTextDialog()
+    +doInsertText()
+    +doRemoveText()
+    +fillTextValue()
+    +findTextValue() String
+    +getBeat() TGBeat
+    +getTextFieldValue(textFieldId: int) String
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +setTextFieldValue(textFieldId: int, value: String)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_text_TGTextDialogController["TGTextDialogController"] {
+    +createNewInstance() TGTextDialog
+  }

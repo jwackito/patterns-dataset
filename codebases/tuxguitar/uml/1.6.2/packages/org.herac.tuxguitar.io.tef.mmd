@@ -1,0 +1,59 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_tef_TEInputStream["TEInputStream"] {
+    -song : TESong
+    -stream : InputStream
+    +TEInputStream(stream: InputStream)
+    #close()
+    #readByte() int
+    #readBytes(length: int) byte[]
+    -readChords()
+    -readComponents()
+    -readInfo()
+    -readNotes(notes: boolean)
+    -readPercussions()
+    -readRepeats()
+    -readRhythms()
+    #readShort() int
+    +readSong() TESong
+    -readTempo()
+    -readTexts()
+    -readTimeSignature()
+    -readTracks()
+    #skip(count: int)
+  }
+  class java_org_herac_tuxguitar_io_tef_TESongParser["TESongParser"] {
+    -PERCUSSION_TUNINGS : int[][]
+    -manager : TGSongManager
+    +TESongParser(factory: TGFactory)
+    -addChord(chords: TEChord[], component: TEComponentChord, tgTrack: TGTrack, tgMeasure: TGMeasure)
+    -addComponents(tgSong: TGSong, song: TESong)
+    -addMeasureValues(tgSong: TGSong, song: TESong)
+    -addNote(track: TETrack, note: TEComponentNote, string: int, strings: int, tgMeasure: TGMeasure)
+    -addTrackValues(tgSong: TGSong, tracks: TETrack[])
+    -addTracksAndHeaders(song: TGSong, tracks: int, measures: int, tempo: int)
+    -getBeat(measure: TGMeasure, start: long) TGBeat
+    -getDuration(duration: int) TGDuration
+    -getStart(duration: TGDuration, measure: TGMeasure, position: int) long
+    +parseSong(song: TESong) TGSong
+    +sortComponents(song: TESong)
+  }
+  class java_org_herac_tuxguitar_io_tef_TESongReader["TESongReader"] {
+    +TESongReader()
+    +getFileFormat() TGFileFormat
+    +read(handle: TGSongReaderHandle)
+  }
+  class java_org_herac_tuxguitar_io_tef_TESongReaderPlugin["TESongReaderPlugin"] {
+    +MODULE_ID : String
+    +TESongReaderPlugin()
+    #createFileFormatDetector(context: TGContext) TGFileFormatDetector
+    #createInputStream(context: TGContext) TGSongReader
+    +getModuleId() String
+  }
+  class java_org_herac_tuxguitar_io_tef_TGSongAdjuster["TGSongAdjuster"] {
+    #manager : TGSongManager
+    #song : TGSong
+    +TGSongAdjuster(manager: TGSongManager, song: TGSong)
+    +adjustBeats(measure: TGMeasure)
+    +process() TGSong
+    +process(measure: TGMeasure)
+  }

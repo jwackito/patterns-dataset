@@ -1,0 +1,34 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_tg_v07_TGSongReaderImpl["TGSongReaderImpl"] {
+    +SUPPORTED_FORMAT : TGFileFormatVersion
+    +TG_FORMAT : TGFileFormat
+    +TG_VERSION : String
+    -dataInputStream : DataInputStream
+    -factory : TGFactory
+    +TGSongReaderImpl()
+    +getFileFormat() TGFileFormat
+    -read() TGSong
+    +read(handle: TGSongReaderHandle)
+    -readBendEffect() TGEffectBend
+    -readBoolean() boolean
+    -readChannel(song: TGSong, track: TGTrack)
+    -readColor(color: TGColor)
+    -readDivisionType(divisionType: TGDivisionType)
+    -readDuration(duration: TGDuration)
+    -readInstrumentString() TGString
+    -readInt() int
+    -readLong() long
+    -readMeasure(header: TGMeasureHeader) TGMeasure
+    -readNote(measure: TGMeasure, previous: TGBeat) TGBeat
+    -readNoteEffect(effect: TGNoteEffect)
+    -readShort() short
+    -readSilence(measure: TGMeasure, previous: TGBeat) TGBeat
+    -readString() String
+    -readTempo(tempo: TGTempo)
+    -readTimeSignature(timeSignature: TGTimeSignature)
+    -readTrack(song: TGSong) TGTrack
+  }
+  class java_org_herac_tuxguitar_io_tg_v07_TGSongReaderPluginImpl["TGSongReaderPluginImpl"] {
+    #createFileFormatDetector(context: TGContext) TGFileFormatDetector
+    #createInputStream(context: TGContext) TGSongReader
+  }

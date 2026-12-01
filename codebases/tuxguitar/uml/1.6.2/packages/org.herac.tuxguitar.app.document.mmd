@@ -1,0 +1,78 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_document_TGDocument["TGDocument"] {
+    -caretBeat : TGBeat
+    -caretString : int
+    -selectionEnd : TGBeat
+    -selectionStart : TGBeat
+    -song : TGSong
+    -undoableBuffer : TGUndoableBuffer
+    -unsaved : boolean
+    -unwanted : boolean
+    -uri : URI
+    +TGDocument()
+    +getCaretBeat() TGBeat
+    +getCaretString() int
+    +getSelectionEnd() TGBeat
+    +getSelectionStart() TGBeat
+    +getSong() TGSong
+    +getUndoableBuffer() TGUndoableBuffer
+    +getUri() URI
+    +isUnsaved() boolean
+    +isUnwanted() boolean
+    +setCaretBeat(caretBeat: TGBeat)
+    +setCaretString(caretString: int)
+    +setSelectionEnd(selectionEnd: TGBeat)
+    +setSelectionStart(selectionStart: TGBeat)
+    +setSong(song: TGSong)
+    +setUndoableBuffer(undoableBuffer: TGUndoableBuffer)
+    +setUnsaved(unsaved: boolean)
+    +setUnwanted(unwanted: boolean)
+    +setUri(uri: URI)
+  }
+  class java_org_herac_tuxguitar_app_document_TGDocumentFileManager["TGDocumentFileManager"] {
+    -context : TGContext
+    +TGDocumentFileManager(context: TGContext)
+    +chooseFileNameForOpen(format: TGFileFormat, handler: TGFileChooserHandler)
+    +chooseFileNameForOpen(formats: List<TGFileFormat>, handler: TGFileChooserHandler)
+    +chooseFileNameForSave(format: TGFileFormat, handler: TGFileChooserHandler)
+    +chooseFileNameForSave(formats: List<TGFileFormat>, handler: TGFileChooserHandler)
+    +createFileName(formats: List<TGFileFormat>, defaultName: String, replaceExtension: boolean) String
+    -decode(url: String) String
+    +findFileNameForSave(formats: List<TGFileFormat>, handler: TGFileChooserHandler)
+    +getCurrentFileName(defaultName: String) String
+    +getCurrentFilePath() String
+    +getCurrentURI() URI
+    -getDefaultFileName() String
+    +getFilePath(uri: URI) String
+    +getInstance(context: TGContext) TGDocumentFileManager
+    +isLocalFile() boolean
+    +isNewFile() boolean
+    +toFileFormatList(format: TGFileFormat) List<TGFileFormat>
+  }
+  class java_org_herac_tuxguitar_app_document_TGDocumentListAttributes["TGDocumentListAttributes"] {
+    +ATTRIBUTE_DOCUMENT : String
+    +ATTRIBUTE_DOCUMENTS : String
+    +ATTRIBUTE_DOCUMENT_URI : String
+    +ATTRIBUTE_UNWANTED : String
+  }
+  class java_org_herac_tuxguitar_app_document_TGDocumentListManager["TGDocumentListManager"] {
+    -context : TGContext
+    -documents : List<TGDocument>
+    +TGDocumentListManager(context: TGContext)
+    +containsDocument(document: TGDocument) boolean
+    +countDocuments() int
+    +findCurrentDocument() TGDocument
+    +findCurrentDocumentIndex() int
+    +findDocument(song: TGSong) TGDocument
+    +findDocumentIndex(document: TGDocument) int
+    +findUnwantedDocumentsToRemove() List<TGDocument>
+    +getDocumentName(document: TGDocument) String
+    +getDocuments() List<TGDocument>
+    +getInstance(context: TGContext) TGDocumentListManager
+    +getLoadedSong() TGSong
+    +removeDocument(document: TGDocument)
+    +removeDocuments(documents: List<TGDocument>)
+    +removeUnwantedDocument()
+    +updateLoadedDocument()
+  }
+  java_org_herac_tuxguitar_app_document_TGDocumentListManager --> java_org_herac_tuxguitar_app_document_TGDocument : documents

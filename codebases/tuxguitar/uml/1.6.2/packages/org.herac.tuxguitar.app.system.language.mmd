@@ -1,0 +1,21 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_system_language_TGLanguageEvent["TGLanguageEvent"] {
+    +EVENT_TYPE : String
+    +TGLanguageEvent()
+  }
+  class java_org_herac_tuxguitar_app_system_language_TGLanguageManager["TGLanguageManager"] {
+    +EXTENSION : String
+    +PACKAGE : String
+    +PREFIX : String
+    -context : TGContext
+    -languages : String[]
+    +TGLanguageManager(context: TGContext)
+    +addLoader(listener: TGEventListener)
+    -fireChanges()
+    +getLanguages() String[]
+    -getLocale(lang: String) Locale
+    -isSupportedLanguage(lang: String) boolean
+    -loadLanguages()
+    +removeLoader(listener: TGEventListener)
+    +setLanguage(lang: String)
+  }

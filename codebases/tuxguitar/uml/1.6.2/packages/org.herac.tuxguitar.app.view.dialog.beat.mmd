@@ -1,0 +1,17 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_beat_TGBeatMoveDialog["TGBeatMoveDialog"] {
+    +TGBeatMoveDialog()
+    +createDivisionTypes() UISelectItem<int[]>[]
+    +createMoveDirections() UISelectItem<Integer>[]
+    +createMoveDurationTypes() UISelectItem<boolean[]>[]
+    +createMoveDurations() UISelectItem<Integer>[]
+    +getDirection(directionCombo: UIDropDownSelect<Integer>) int
+    +getDuration1(durationCombo: UIDropDownSelect<Integer>, count: int) long
+    +getDuration2(durationCombo: UIDropDownSelect<Integer>, typeCombo: UIDropDownSelect<boolean[]>, divisionCombo: UIDropDownSelect<int[]>, count: int) long
+    +moveBeats(context: TGContext, track: TGTrack, measure: TGMeasure, beat: TGBeat, theMove: Long)
+    +show(context: TGViewContext)
+    +updateControls(count: int, controls: List<UIControl>)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_beat_TGBeatMoveDialogController["TGBeatMoveDialogController"] {
+    +openView(context: TGViewContext)
+  }

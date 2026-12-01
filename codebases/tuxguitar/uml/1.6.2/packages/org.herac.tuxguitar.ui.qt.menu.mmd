@@ -1,0 +1,108 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_qt_menu_QTAbstractMenu["QTAbstractMenu"] {
+    <<abstract>>
+    -menuItems : List<UIMenuItem>
+    +QTAbstractMenu(control: T)
+    +addItem(item: QTMenuItem<? extends QObject>)
+    +createActionItem() UIMenuActionItem
+    +createCheckItem() UIMenuCheckableItem
+    +createNativeAction() QAction
+    +createNativeMenu() QMenu
+    +createNativeSeparator() QAction
+    +createRadioItem() UIMenuCheckableItem
+    +createSeparator() UIComponent
+    +createSubMenuItem() UIMenuSubMenuItem
+    +dispose()
+    +getItem(index: int) UIMenuItem
+    +getItemCount() Integer
+    +getItems() List<UIMenuItem>
+    +removeItem(item: QTMenuItem<? extends QObject>)
+  }
+  class java_org_herac_tuxguitar_ui_qt_menu_QTMenu["QTMenu"] {
+    +QTMenu(control: QMenu)
+    +createNativeAction() QAction
+    +createNativeMenu() QMenu
+    +createNativeSeparator() QAction
+  }
+  class java_org_herac_tuxguitar_ui_qt_menu_QTMenuActionItem["QTMenuActionItem"] {
+    -selectionListener : QTSelectionListenerManager
+    +QTMenuActionItem(parent: QTAbstractMenu<?>)
+    +addSelectionListener(listener: UISelectionListener)
+    +getText() String
+    +isEnabled() boolean
+    +removeSelectionListener(listener: UISelectionListener)
+    +setEnabled(enabled: boolean)
+    +setImage(image: UIImage)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_qt_menu_QTMenuActionItem_QTAsyncSelectionListenerManager["QTMenuActionItem.QTAsyncSelectionListenerManager"] {
+    +QTAsyncSelectionListenerManager(control: QTComponent<?>)
+    +handle()
+  }
+  class java_org_herac_tuxguitar_ui_qt_menu_QTMenuBar["QTMenuBar"] {
+    -window : QTAbstractWindow<?>
+    +QTMenuBar(window: QTAbstractWindow<?>)
+    +createNativeAction() QAction
+    +createNativeMenu() QMenu
+    +createNativeSeparator() QAction
+    +dispose()
+    +updateVisibility()
+  }
+  class java_org_herac_tuxguitar_ui_qt_menu_QTMenuCheckableItem["QTMenuCheckableItem"] {
+    +QTMenuCheckableItem(parent: QTAbstractMenu<?>)
+    +isChecked() boolean
+    +setChecked(checked: boolean)
+  }
+  class java_org_herac_tuxguitar_ui_qt_menu_QTMenuItem["QTMenuItem"] {
+    <<abstract>>
+    -image : UIImage
+    -keyCombination : UIKeyCombination
+    -parent : QTAbstractMenu<?>
+    +QTMenuItem(item: T, parent: QTAbstractMenu<?>)
+    +dispose()
+    +getImage() UIImage
+    +getKeyCombination() UIKeyCombination
+    +getParent() QTAbstractMenu<?>
+    +setImage(image: UIImage)
+    +setKeyCombination(keyCombination: UIKeyCombination)
+  }
+  class java_org_herac_tuxguitar_ui_qt_menu_QTMenuRadioItem["QTMenuRadioItem"] {
+    +QTMenuRadioItem(parent: QTAbstractMenu<?>)
+    +findActionGroup() QActionGroup
+  }
+  class java_org_herac_tuxguitar_ui_qt_menu_QTMenuSeparatorItem["QTMenuSeparatorItem"] {
+    +QTMenuSeparatorItem(parent: QTAbstractMenu<?>)
+    +getText() String
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_qt_menu_QTMenuSubMenuItem["QTMenuSubMenuItem"] {
+    -subMenu : QTMenu
+    +QTMenuSubMenuItem(parent: QTAbstractMenu<?>)
+    +getMenu() UIMenu
+    +getText() String
+    +isEnabled() boolean
+    +setEnabled(enabled: boolean)
+    +setText(text: String)
+  }
+  class java_org_herac_tuxguitar_ui_qt_menu_QTPopupMenu["QTPopupMenu"] {
+    -menuHideListener : QTMenuHideListenerManager
+    -menuShowListener : QTMenuShowListenerManager
+    +QTPopupMenu()
+    +addMenuHideListener(listener: UIMenuHideListener)
+    +addMenuShowListener(listener: UIMenuShowListener)
+    +open(position: UIPosition)
+    +removeMenuHideListener(listener: UIMenuHideListener)
+    +removeMenuShowListener(listener: UIMenuShowListener)
+  }
+  java_org_herac_tuxguitar_ui_qt_menu_QTMenu --|> java_org_herac_tuxguitar_ui_qt_menu_QTAbstractMenu
+  java_org_herac_tuxguitar_ui_qt_menu_QTMenuActionItem --|> java_org_herac_tuxguitar_ui_qt_menu_QTMenuItem
+  java_org_herac_tuxguitar_ui_qt_menu_QTMenuBar --|> java_org_herac_tuxguitar_ui_qt_menu_QTAbstractMenu
+  java_org_herac_tuxguitar_ui_qt_menu_QTMenuCheckableItem --|> java_org_herac_tuxguitar_ui_qt_menu_QTMenuActionItem
+  java_org_herac_tuxguitar_ui_qt_menu_QTMenuItem --> java_org_herac_tuxguitar_ui_qt_menu_QTAbstractMenu : parent
+  java_org_herac_tuxguitar_ui_qt_menu_QTMenuRadioItem --|> java_org_herac_tuxguitar_ui_qt_menu_QTMenuCheckableItem
+  java_org_herac_tuxguitar_ui_qt_menu_QTMenuSeparatorItem --|> java_org_herac_tuxguitar_ui_qt_menu_QTMenuItem
+  java_org_herac_tuxguitar_ui_qt_menu_QTMenuSubMenuItem --> java_org_herac_tuxguitar_ui_qt_menu_QTMenu : subMenu
+  java_org_herac_tuxguitar_ui_qt_menu_QTMenuSubMenuItem --|> java_org_herac_tuxguitar_ui_qt_menu_QTMenuItem
+  java_org_herac_tuxguitar_ui_qt_menu_QTPopupMenu --|> java_org_herac_tuxguitar_ui_qt_menu_QTMenu

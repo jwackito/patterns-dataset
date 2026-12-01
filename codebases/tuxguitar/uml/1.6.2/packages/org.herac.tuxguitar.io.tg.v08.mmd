@@ -1,0 +1,62 @@
+classDiagram
+  class java_org_herac_tuxguitar_io_tg_v08_TGSongReaderImpl["TGSongReaderImpl"] {
+    +SUPPORTED_FORMAT : TGFileFormatVersion
+    -dataInputStream : DataInputStream
+    -factory : TGFactory
+    +TGSongReaderImpl()
+    +getFileFormat() TGFileFormat
+    -read() TGSong
+    +read(handle: TGSongReaderHandle)
+    -readBendEffect() TGEffectBend
+    -readByte() int
+    -readChannel(song: TGSong, track: TGTrack)
+    -readColor(color: TGColor)
+    -readComponent(measure: TGMeasure, previous: TGBeat) TGBeat
+    -readDivisionType(divisionType: TGDivisionType)
+    -readDuration(duration: TGDuration)
+    -readHeader() int
+    -readInstrumentString(number: int) TGString
+    -readMarker(measure: int) TGMarker
+    -readMeasure(measureHeader: TGMeasureHeader, lastMeasure: TGMeasure) TGMeasure
+    -readMeasureHeader(number: int, start: long, lastMeasureHeader: TGMeasureHeader) TGMeasureHeader
+    -readNoteEffect(effect: TGNoteEffect)
+    -readShort() short
+    -readString() String
+    -readTempo(tempo: TGTempo)
+    -readTimeSignature(timeSignature: TGTimeSignature)
+    -readTrack(number: int, song: TGSong) TGTrack
+  }
+  class java_org_herac_tuxguitar_io_tg_v08_TGSongReaderPluginImpl["TGSongReaderPluginImpl"] {
+    #createFileFormatDetector(context: TGContext) TGFileFormatDetector
+    #createInputStream(context: TGContext) TGSongReader
+  }
+  class java_org_herac_tuxguitar_io_tg_v08_TGStream["TGStream"] {
+    #CHANNEL_MUTE : int
+    #CHANNEL_SOLO : int
+    #COMPONENT_EFFECT : int
+    #COMPONENT_NEXT_BEAT : int
+    #COMPONENT_NEXT_DURATION : int
+    #COMPONENT_NOTE : int
+    #COMPONENT_SILENCE : int
+    #COMPONENT_TIEDNOTE : int
+    #DURATION_DOTTED : int
+    #DURATION_DOUBLE_DOTTED : int
+    #DURATION_TUPLETO : int
+    #EFFECT_BEND : int
+    #EFFECT_DEAD_NOTE : int
+    #EFFECT_HAMMER : int
+    #EFFECT_SLIDE : int
+    #EFFECT_VIBRATO : int
+    #MEASURE_CLEF : int
+    #MEASURE_HEADER_CLOSE_REPEAT : int
+    #MEASURE_HEADER_MARKER : int
+    #MEASURE_HEADER_OPEN_REPEAT : int
+    #MEASURE_HEADER_TEMPO : int
+    #MEASURE_HEADER_TIMESIGNATURE : int
+    #MEASURE_HEADER_TRIPLET_FEEL : int
+    #MEASURE_KEYSIGNATURE : int
+    #TG_FORMAT : TGFileFormat
+    #TG_FORMAT_CODE : String
+    #TG_VERSION : String
+  }
+  java_org_herac_tuxguitar_io_tg_v08_TGSongReaderImpl --|> java_org_herac_tuxguitar_io_tg_v08_TGStream

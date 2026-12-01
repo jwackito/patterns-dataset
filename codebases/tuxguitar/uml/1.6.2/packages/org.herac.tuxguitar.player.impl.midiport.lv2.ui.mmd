@@ -1,0 +1,50 @@
+classDiagram
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_ui_LV2AudioProcessorChooser["LV2AudioProcessorChooser"] {
+    -context : TGContext
+    -world : LV2World
+    +LV2AudioProcessorChooser(context: TGContext, world: LV2World)
+    +choose(parent: UIWindow, validator: LV2PluginValidator, handler: LV2AudioProcessorChooserHandler)
+    +chooseInCurrentThread(parent: UIWindow, validator: LV2PluginValidator, handler: LV2AudioProcessorChooserHandler)
+    +getSortedPlugins() List<LV2Plugin>
+    +onSelectPlugin(handler: LV2AudioProcessorChooserHandler, plugin: LV2Plugin)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_ui_LV2AudioProcessorChooser_LV2AudioProcessorChooserHandler["LV2AudioProcessorChooser.LV2AudioProcessorChooserHandler"] {
+    <<interface>>
+    ~onSelectPlugin(plugin: LV2Plugin)
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_ui_LV2AudioProcessorDialog["LV2AudioProcessorDialog"] {
+    -callback : TGAudioProcessorUICallback
+    -context : TGContext
+    -dialog : UIWindow
+    -labelParameterValue : UILabel[]
+    -portIndices : List<Integer>
+    -processor : LV2AudioProcessor
+    -scaleParameterValue : UIScale[]
+    +LV2AudioProcessorDialog(context: TGContext, processor: LV2AudioProcessor, callback: TGAudioProcessorUICallback)
+    +addEventListeners()
+    +close()
+    +focus()
+    +isOpen() boolean
+    +open(parent: UIWindow)
+    +openInCurrentThread(parent: UIWindow)
+    +processEvent(event: TGEvent)
+    +removeEventListeners()
+    +updateItems()
+    +updateItemsUiThread()
+  }
+  class java_org_herac_tuxguitar_player_impl_midiport_lv2_ui_LV2AudioProcessorUI["LV2AudioProcessorUI"] {
+    -callback : TGAudioProcessorUICallback
+    -context : TGContext
+    -dialog : LV2AudioProcessorDialog
+    -processor : LV2AudioProcessorWrapper
+    -validator : LV2PluginValidator
+    +LV2AudioProcessorUI(context: TGContext, processor: LV2AudioProcessorWrapper, validator: LV2PluginValidator, callback: TGAudioProcessorUICallback)
+    +choosePlugin(parent: UIWindow)
+    +close()
+    +focus()
+    +getLabel() String
+    +isOpen() boolean
+    +onUpdate()
+    +open(parent: UIWindow)
+  }
+  java_org_herac_tuxguitar_player_impl_midiport_lv2_ui_LV2AudioProcessorUI --> java_org_herac_tuxguitar_player_impl_midiport_lv2_ui_LV2AudioProcessorDialog : dialog

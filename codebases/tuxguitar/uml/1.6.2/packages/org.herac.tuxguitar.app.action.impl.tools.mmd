@@ -1,0 +1,35 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_action_impl_tools_TGOpenScaleDialogAction["TGOpenScaleDialogAction"] {
+    +NAME : String
+    +TGOpenScaleDialogAction(context: TGContext)
+    #processAction(tgActionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_tools_TGOpenTransposeDialogAction["TGOpenTransposeDialogAction"] {
+    +NAME : String
+    +TGOpenTransposeDialogAction(context: TGContext)
+    #processAction(tgActionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_tools_TGSelectScaleAction["TGSelectScaleAction"] {
+    +ATTRIBUTE_INDEX : String
+    +ATTRIBUTE_KEY : String
+    +NAME : String
+    +TGSelectScaleAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_tools_TGToggleBrowserAction["TGToggleBrowserAction"] {
+    +NAME : String
+    +TGToggleBrowserAction(context: TGContext)
+    #processAction(tgActionContext: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_app_action_impl_tools_TGTransposeAction["TGTransposeAction"] {
+    +ATTRIBUTE_APPLY_TO_ALL_MEASURES : String
+    +ATTRIBUTE_APPLY_TO_ALL_TRACKS : String
+    +ATTRIBUTE_APPLY_TO_CHORDS : String
+    +ATTRIBUTE_TRANSPOSITION : String
+    +ATTRIBUTE_TRY_KEEP_STRING : String
+    +NAME : String
+    +TGTransposeAction(context: TGContext)
+    #processAction(context: TGActionContext)
+    +transposeMeasure(songManager: TGSongManager, song: TGSong, measure: TGMeasure, transposition: int, tryKeepString: boolean, applyToChords: boolean)
+    +transposeTrack(songManager: TGSongManager, song: TGSong, track: TGTrack, transposition: int, tryKeepString: boolean, applyToChords: boolean)
+  }

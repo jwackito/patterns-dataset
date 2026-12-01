@@ -1,0 +1,76 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_action_composition_TGChangeClefAction["TGChangeClefAction"] {
+    +ATTRIBUTE_APPLY_TO_END : String
+    +ATTRIBUTE_CLEF : String
+    +NAME : String
+    +TGChangeClefAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_composition_TGChangeInfoAction["TGChangeInfoAction"] {
+    +ATTRIBUTE_ALBUM : String
+    +ATTRIBUTE_ARTIST : String
+    +ATTRIBUTE_AUTHOR : String
+    +ATTRIBUTE_COMMENTS : String
+    +ATTRIBUTE_COPYRIGHT : String
+    +ATTRIBUTE_DATE : String
+    +ATTRIBUTE_NAME : String
+    +ATTRIBUTE_TRANSCRIBER : String
+    +ATTRIBUTE_WRITER : String
+    +NAME : String
+    +TGChangeInfoAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_composition_TGChangeKeySignatureAction["TGChangeKeySignatureAction"] {
+    +ATTRIBUTE_APPLY_TO_END : String
+    +ATTRIBUTE_KEY_SIGNATURE : String
+    +NAME : String
+    +TGChangeKeySignatureAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_composition_TGChangeTempoAction["TGChangeTempoAction"] {
+    +NAME : String
+    +TGChangeTempoAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_composition_TGChangeTempoRangeAction["TGChangeTempoRangeAction"] {
+    +APPLY_TO_ALL : int
+    +APPLY_TO_END : int
+    +APPLY_TO_NEXT : int
+    +ATTRIBUTE_APPLY_TO : String
+    +ATTRIBUTE_TEMPO : String
+    +MAX_TEMPO : int
+    +MIN_TEMPO : int
+    +NAME : String
+    +TGChangeTempoRangeAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_composition_TGChangeTimeSignatureAction["TGChangeTimeSignatureAction"] {
+    +ATTRIBUTE_APPLY_TO_END : String
+    +NAME : String
+    +TGChangeTimeSignatureAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_composition_TGChangeTripletFeelAction["TGChangeTripletFeelAction"] {
+    +ATTRIBUTE_APPLY_TO_END : String
+    +ATTRIBUTE_TRIPLET_FEEL : String
+    +NAME : String
+    +TGChangeTripletFeelAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_composition_TGRepeatAlternativeAction["TGRepeatAlternativeAction"] {
+    +ATTRIBUTE_REPEAT_ALTERNATIVE : String
+    +NAME : String
+    +TGRepeatAlternativeAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_composition_TGRepeatCloseAction["TGRepeatCloseAction"] {
+    +ATTRIBUTE_REPEAT_COUNT : String
+    +NAME : String
+    +TGRepeatCloseAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_composition_TGRepeatOpenAction["TGRepeatOpenAction"] {
+    +NAME : String
+    +TGRepeatOpenAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }

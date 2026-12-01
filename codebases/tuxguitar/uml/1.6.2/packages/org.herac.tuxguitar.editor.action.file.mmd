@@ -1,0 +1,40 @@
+classDiagram
+  class java_org_herac_tuxguitar_editor_action_file_TGLoadSongAction["TGLoadSongAction"] {
+    +NAME : String
+    +TGLoadSongAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_file_TGLoadTemplateAction["TGLoadTemplateAction"] {
+    +ATTRIBUTE_TEMPLATE : String
+    +NAME : String
+    +TGLoadTemplateAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_file_TGNewSongAction["TGNewSongAction"] {
+    +NAME : String
+    +TGNewSongAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_file_TGReadSongAction["TGReadSongAction"] {
+    +ATTRIBUTE_INPUT_STREAM : String
+    +NAME : String
+    +TGReadSongAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_editor_action_file_TGSongPersistenceActionBase["TGSongPersistenceActionBase"] {
+    <<abstract>>
+    +ATTRIBUTE_CONTEXT : String
+    +ATTRIBUTE_FORMAT : String
+    +ATTRIBUTE_FORMAT_CODE : String
+    +ATTRIBUTE_MIME_TYPE : String
+    +TGSongPersistenceActionBase(context: TGContext, name: String)
+    #findSongStreamContext(actionContext: TGActionContext) TGSongStreamContext
+  }
+  class java_org_herac_tuxguitar_editor_action_file_TGWriteSongAction["TGWriteSongAction"] {
+    +ATTRIBUTE_OUTPUT_STREAM : String
+    +NAME : String
+    +TGWriteSongAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  java_org_herac_tuxguitar_editor_action_file_TGReadSongAction --|> java_org_herac_tuxguitar_editor_action_file_TGSongPersistenceActionBase
+  java_org_herac_tuxguitar_editor_action_file_TGWriteSongAction --|> java_org_herac_tuxguitar_editor_action_file_TGSongPersistenceActionBase

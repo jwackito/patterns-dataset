@@ -1,0 +1,158 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelHandle["TGChannelHandle"] {
+    -context : TGContext
+    +TGChannelHandle(context: TGContext)
+    +addChannel()
+    +getChannels() List<TGChannel>
+    -getDocumentManager() TGDocumentManager
+    -getManager() TGSongManager
+    +isAnyPercussionChannel() boolean
+    +isAnyTrackConnectedToChannel(channel: TGChannel) boolean
+    +isPlayerRunning() boolean
+    +removeChannel(channel: TGChannel)
+    +updateChannel(id: int, bnk: short, prg: short, vol: short, bal: short, cho: short, rev: short, pha: short, tre: short, name: String)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelItem["TGChannelItem"] {
+    -MAXIMUM_KNOB_VALUE : int
+    -MINIMUM_KNOB_INCREMENT : int
+    -MINIMUM_KNOB_VALUE : int
+    -balanceScale : UIKnob
+    -bankCombo : UIDropDownSelect<Short>
+    -channel : TGChannel
+    -channelUI : TGChannelSettingsDialog
+    -chorusScale : UIKnob
+    -composite : UIPanel
+    -dialog : TGChannelManagerDialog
+    -nameText : UITextField
+    -percussionButton : UICheckBox
+    -phaserScale : UIKnob
+    -programCombo : UIDropDownSelect<Short>
+    -removeChannelButton : UIButton
+    -reverbScale : UIKnob
+    -setupChannelButton : UIButton
+    -tremoloScale : UIKnob
+    -volumeScale : UIKnob
+    +TGChannelItem(dialog: TGChannelManagerDialog)
+    +checkForNameModified()
+    +dispose()
+    +disposeChannelUI()
+    +doActionWhenStable()
+    +getChannel() TGChannel
+    +getComposite() UIPanel
+    +getContext() TGContext
+    +getHandle() TGChannelHandle
+    -getProgramNames() List<String>
+    -isDifferentList(list1: List<? extends Object>, list2: List<? extends Object>) boolean
+    +isDisposed() boolean
+    +loadChannel(channel: TGChannel)
+    +loadIcons()
+    +loadProperties()
+    +removeChannel()
+    +setupChannel()
+    +show(parent: UIContainer)
+    -updateBankCombo(playerRunning: boolean)
+    +updateChannel(percussionChanged: boolean)
+    -updateIgnoreEvents(ignoreEvents: boolean)
+    +updateItems()
+    -updateProgramCombo(playerRunning: boolean)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelList["TGChannelList"] {
+    -SCROLL_INCREMENT : int
+    #channelItemArea : UIPanel
+    #channelItemAreaSC : UIScrollBarPanel
+    -channelItems : List<TGChannelItem>
+    -dialog : TGChannelManagerDialog
+    +TGChannelList(dialog: TGChannelManagerDialog)
+    +getControl() UIScrollBarPanel
+    +getOrCreateChannelItemAt(index: int) TGChannelItem
+    +layoutItems()
+    +loadIcons()
+    +loadProperties()
+    +removeChannelsAfter(count: int)
+    +show(parent: UILayoutContainer)
+    +updateItems()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelManagerDialog["TGChannelManagerDialog"] {
+    -MINIMUN_HEIGHT : float
+    -addChannelButton : UIButton
+    -channelHandle : TGChannelHandle
+    -channelList : TGChannelList
+    -channelSettingsHandlerManager : TGChannelSettingsHandlerManager
+    -context : TGContext
+    -cursorController : TGCursorController
+    -dialog : UIWindow
+    -loadIconsProcess : TGProcess
+    -loadPropertiesProcess : TGProcess
+    -updateItemsProcess : TGProcess
+    -volumeScale : UIScale
+    -volumeTip : String
+    -volumeValue : int
+    -volumeValueLabel : UILabel
+    -volumeValueTitleLabel : UILabel
+    +TGChannelManagerDialog(context: TGContext)
+    +addListeners()
+    -changeVolume()
+    -createChannelList(parent: UILayoutContainer) UIControl
+    -createPreferredSize(size: UISize) UISize
+    -createRightComposite(parent: UILayoutContainer) UIPanel
+    +createSyncProcesses()
+    +dispose()
+    +getChannelSettingsHandlerManager() TGChannelSettingsHandlerManager
+    +getContext() TGContext
+    +getHandle() TGChannelHandle
+    +getInstance(context: TGContext) TGChannelManagerDialog
+    +getUIFactory() UIFactory
+    +getWindow() UIWindow
+    +isDisposed() boolean
+    +loadCursor(cursor: UICursor)
+    +loadIcons()
+    +loadProperties()
+    +processEvent(event: TGEvent)
+    +processUpdateEvent(event: TGEvent)
+    +removeListeners()
+    +show(viewContext: TGViewContext)
+    +updateItems()
+    +updateItems(force: boolean)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelManagerDialogController["TGChannelManagerDialogController"] {
+    +toggleView(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelSettingsDialog["TGChannelSettingsDialog"] {
+    <<interface>>
+    ~close()
+    ~isOpen() boolean
+    ~open(parent: UIWindow)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelSettingsHandler["TGChannelSettingsHandler"] {
+    <<interface>>
+    ~createChannelSettingsDialog(midiDevice: MidiDevice, channel: TGChannel, song: TGSong) TGChannelSettingsDialog
+    ~isMidiDeviceSupported(midiDevice: MidiDevice) boolean
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelSettingsHandlerManager["TGChannelSettingsHandlerManager"] {
+    -channelSettingsHandler : List<TGChannelSettingsHandler>
+    -context : TGContext
+    +TGChannelSettingsHandlerManager(context: TGContext)
+    +addChannelSettingsHandler(handler: TGChannelSettingsHandler)
+    +findChannelSettingsDialog(channel: TGChannel) TGChannelSettingsDialog
+    +findSupportedChannelSettingsHandler() TGChannelSettingsHandler
+    -getMidiDevice() MidiDevice
+    -getSong() TGSong
+    +isChannelSettingsHandlerAvailable() boolean
+    +removeChannelSettingsHandler(handler: TGChannelSettingsHandler)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelSettingsPlugin["TGChannelSettingsPlugin"] {
+    <<abstract>>
+    -handler : TGChannelSettingsHandler
+    +connect(context: TGContext)
+    #createHandler(context: TGContext) TGChannelSettingsHandler
+    +disconnect(context: TGContext)
+  }
+  java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelItem --> java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelManagerDialog : dialog
+  java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelItem --> java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelSettingsDialog : channelUI
+  java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelList --> java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelItem : channelItems
+  java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelList --> java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelManagerDialog : dialog
+  java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelManagerDialog --> java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelHandle : channelHandle
+  java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelManagerDialog --> java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelList : channelList
+  java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelManagerDialog --> java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelSettingsHandlerManager : channelSettingsHandlerManager
+  java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelSettingsHandlerManager --> java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelSettingsHandler : channelSettingsHandler
+  java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelSettingsPlugin --> java_org_herac_tuxguitar_app_view_dialog_channel_TGChannelSettingsHandler : handler

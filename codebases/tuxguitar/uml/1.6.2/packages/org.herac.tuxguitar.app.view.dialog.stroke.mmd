@@ -1,0 +1,20 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_stroke_TGStrokeDialog["TGStrokeDialog"] {
+    +HEIGHT : int
+    +STATUS_CANCEL : int
+    +STATUS_CLEAN : int
+    +STATUS_OK : int
+    +WIDTH : int
+    -duration16 : UIRadioButton
+    -duration32 : UIRadioButton
+    -duration4 : UIRadioButton
+    -duration64 : UIRadioButton
+    -duration8 : UIRadioButton
+    +TGStrokeDialog()
+    +changeStroke(context: TGContext, measure: TGMeasure, beat: TGBeat, direction: int, value: int)
+    +getSelection() int
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_stroke_TGStrokeDialogController["TGStrokeDialogController"] {
+    +openView(context: TGViewContext)
+  }

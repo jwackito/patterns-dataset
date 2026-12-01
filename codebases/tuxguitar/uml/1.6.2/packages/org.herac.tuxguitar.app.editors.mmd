@@ -1,0 +1,75 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_editors_EditorCache["EditorCache"] {
+    -editBeat : TGBeatImpl
+    -editUpdate : boolean
+    -playBeat : TGBeatImpl
+    -playBeatEnd : long
+    -playChanges : boolean
+    -playMeasure : TGMeasureImpl
+    -playStart : long
+    -playTick : long
+    -playTrack : int
+    -playUpdate : boolean
+    +EditorCache()
+    +getEditBeat() TGBeatImpl
+    +getPlayBeat() TGBeatImpl
+    +getPlayMeasure() TGMeasureImpl
+    +getPlayStart() long
+    +getPlayTick() long
+    +isPlaying(measure: TGMeasure) boolean
+    +isPlaying(measure: TGMeasure, b: TGBeat) boolean
+    +reset()
+    -resetEditMode()
+    -resetPlayMode()
+    +shouldRedraw() boolean
+    +updateEditMode()
+    +updatePlayMode()
+  }
+  class java_org_herac_tuxguitar_app_editors_TGScrollBar["TGScrollBar"] {
+    +DEFAULT_INCREMENT : int
+    -buttonDown : JButton
+    -buttonUp : JButton
+    -maximum : float
+    -value : float
+    +TGScrollBar()
+    +getComponent() Component
+    +getMaximum() float
+    +getValue() float
+    +setMaximum(maximum: float)
+    +setValue(value: float)
+  }
+  class java_org_herac_tuxguitar_app_editors_TGScrollBar_TGScrollBarAction["TGScrollBar.TGScrollBarAction"] {
+    -direction : int
+    -pressed : boolean
+    -scrollBar : TGScrollBar
+    +TGScrollBarAction(scrollBar: TGScrollBar, direction: int)
+    +mousePressed(e: MouseEvent)
+    +mouseReleased(e: MouseEvent)
+    +process()
+    +run()
+  }
+  class java_org_herac_tuxguitar_app_editors_TablatureEditor["TablatureEditor"] {
+    -bufferGraphics : Graphics2D
+    -bufferImage : Image
+    -context : TGContext
+    -loaded : boolean
+    -scrollBar : TGScrollBar
+    -serialVersionUID : long
+    -size : Dimension
+    -started : boolean
+    -tablature : Tablature
+    +TablatureEditor(context: TGContext)
+    +dispose()
+    +getPanel() Component
+    +getScrollBar() Component
+    +getTablature() Tablature
+    +isStarted() boolean
+    +loadTablature()
+    +paint(g: Graphics)
+    -paintLoading(painter: AWTPainter)
+    +repaint()
+    +start()
+    +update(g: Graphics)
+  }
+  java_org_herac_tuxguitar_app_editors_TGScrollBar_TGScrollBarAction --> java_org_herac_tuxguitar_app_editors_TGScrollBar : scrollBar
+  java_org_herac_tuxguitar_app_editors_TablatureEditor --> java_org_herac_tuxguitar_app_editors_TGScrollBar : scrollBar

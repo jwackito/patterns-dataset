@@ -1,0 +1,132 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_activity_TGActivity["TGActivity"] {
+    -LANGUAGE_RESOURCE : String
+    -actionBar : TGActivityActionBarController
+    -context : TGContext
+    -destroyed : boolean
+    -drawerManager : TGDrawerManager
+    -navigationManager : TGNavigationManager
+    -permissionResultManager : TGActivityPermissionResultManager
+    -resultManager : TGActivityResultManager
+    +TGActivity()
+    +attachInstance()
+    +callBackAction()
+    +callFinishAction()
+    +callLoadDefaultSong()
+    +callProcessIntent()
+    +clearContext()
+    +connectPlugins()
+    +createModules()
+    +destroy()
+    +destroyEditor()
+    +destroyModules()
+    +detachInstance()
+    +disconnectPlugins()
+    +findContext() TGContext
+    +getActionBarController() TGActivityActionBarController
+    +getDrawerManager() TGDrawerManager
+    +getNavigationManager() TGNavigationManager
+    +getPermissionResultManager() TGActivityPermissionResultManager
+    +getResultManager() TGActivityResultManager
+    +getTuningManager() TuningManager
+    +isDestroyed() boolean
+    +loadDefaultFragment()
+    +loadDefaultSong()
+    +onActivityResult(requestCode: int, resultCode: int, data: Intent)
+    +onBackPressed()
+    +onConfigurationChanged(configuration: Configuration)
+    #onCreate(savedInstanceState: Bundle)
+    +onCreateContextMenu(menu: ContextMenu, v: View, menuInfo: ContextMenuInfo)
+    #onDestroy()
+    +onKeyDown(keyCode: int, event: KeyEvent) boolean
+    #onNewIntent(intent: Intent)
+    +onOptionsItemSelected(item: MenuItem) boolean
+    #onPostCreate(savedInstanceState: Bundle)
+    +onRequestPermissionsResult(requestCode: int, permissions: String[], grantResults: int[])
+    +onSaveInstanceState(savedInstanceState: Bundle)
+    +openContextMenu()
+    +updateCache(updateItems: boolean)
+    +updateCache(updateItems: boolean, sourceContext: TGAbstractContext)
+  }
+  class java_org_herac_tuxguitar_android_activity_TGActivityActionBarController["TGActivityActionBarController"] {
+    -activity : TGActivity
+    +TGActivityActionBarController(activity: TGActivity)
+    +getActionBar() ActionBar
+    +setDisplayHomeAsUpEnabled(showHomeAsUp: boolean)
+    +setDisplayShowHomeEnabled(showHome: boolean)
+    +setDisplayShowTitleEnabled(showTitle: boolean)
+    +setDisplayUseLogoEnabled(useLogo: boolean)
+    +setHomeButtonEnabled(enabled: boolean)
+    +setLogo(resId: int)
+    +setTitle(resId: int)
+    +setTitle(title: CharSequence)
+  }
+  class java_org_herac_tuxguitar_android_activity_TGActivityController["TGActivityController"] {
+    -activity : TGActivity
+    +TGActivityController()
+    +getActivity() TGActivity
+    +getInstance(context: TGContext) TGActivityController
+    +setActivity(activity: TGActivity)
+  }
+  class java_org_herac_tuxguitar_android_activity_TGActivityPermissionRequest["TGActivityPermissionRequest"] {
+    -activity : TGActivity
+    -onPermissionDenied : Runnable
+    -onPermissionGranted : Runnable
+    -permissionRationale : String
+    -permissions : String[]
+    -requestCode : int
+    -resultHandler : TGActivityPermissionResultHandler
+    +TGActivityPermissionRequest(activity: TGActivity, permissions: String[], permissionRationale: String, onPermissionGranted: Runnable, onPermissionDenied: Runnable)
+    -addResultHandlers()
+    -callRequestPermissions(requiredPermissions: String[])
+    -checkPermissions(ignoreRationale: boolean)
+    -checkPermissionsAsyncTask(ignoreRationale: boolean) AsyncTask<Void, Void, Void>
+    -createPermissionRequestResultHandler() TGActivityPermissionResultHandler
+    +createThreadRunnable(target: Runnable) Runnable
+    -isShowingRequestPermissionRationale(permissions: String[]) boolean
+    -onPermissionDenied()
+    -onPermissionGranted()
+    +process()
+    -processPermissionRequestResult(permissions: String[], grantResults: int[])
+    -removeResultHandlers()
+    -showRequestPermissionRationale()
+  }
+  class java_org_herac_tuxguitar_android_activity_TGActivityPermissionResultHandler["TGActivityPermissionResultHandler"] {
+    <<interface>>
+    ~onRequestPermissionsResult(permissions: String[], grantResults: int[])
+  }
+  class java_org_herac_tuxguitar_android_activity_TGActivityPermissionResultManager["TGActivityPermissionResultManager"] {
+    -handlers : Map<Object, List<TGActivityPermissionResultHandler>>
+    -requestCode : int
+    +TGActivityPermissionResultManager()
+    +addHandler(requestCode: Integer, handler: TGActivityPermissionResultHandler)
+    +createRequestCode() int
+    +getHandlers(requestCode: Integer) List<TGActivityPermissionResultHandler>
+    +initialize()
+    +onRequestPermissionsResult(requestCode: Integer, permissions: String[], grantResults: int[])
+    +removeHandler(requestCode: Integer, handler: TGActivityPermissionResultHandler)
+  }
+  class java_org_herac_tuxguitar_android_activity_TGActivityResultHandler["TGActivityResultHandler"] {
+    <<interface>>
+    ~onActivityResult(resultCode: int, data: Intent)
+  }
+  class java_org_herac_tuxguitar_android_activity_TGActivityResultManager["TGActivityResultManager"] {
+    -handlers : Map<Object, List<TGActivityResultHandler>>
+    -requestCode : int
+    +TGActivityResultManager()
+    +addHandler(requestCode: Integer, handler: TGActivityResultHandler)
+    +createRequestCode() int
+    +getHandlers(requestCode: Integer) List<TGActivityResultHandler>
+    +initialize()
+    +onActivityResult(requestCode: Integer, resultCode: Integer, data: Intent)
+    +removeHandler(requestCode: Integer, handler: TGActivityResultHandler)
+  }
+  java_org_herac_tuxguitar_android_activity_TGActivity --> java_org_herac_tuxguitar_android_activity_TGActivityActionBarController : actionBar
+  java_org_herac_tuxguitar_android_activity_TGActivity --> java_org_herac_tuxguitar_android_activity_TGActivityPermissionResultManager : permissionResultManager
+  java_org_herac_tuxguitar_android_activity_TGActivity --> java_org_herac_tuxguitar_android_activity_TGActivityResultManager : resultManager
+  java_org_herac_tuxguitar_android_activity_TGActivityActionBarController --> java_org_herac_tuxguitar_android_activity_TGActivity : activity
+  java_org_herac_tuxguitar_android_activity_TGActivityController --> java_org_herac_tuxguitar_android_activity_TGActivity : activity
+  java_org_herac_tuxguitar_android_activity_TGActivityPermissionRequest --> java_org_herac_tuxguitar_android_activity_TGActivity : activity
+  java_org_herac_tuxguitar_android_activity_TGActivityPermissionRequest --> java_org_herac_tuxguitar_android_activity_TGActivityPermissionResultHandler : resultHandler
+  java_org_herac_tuxguitar_android_activity_TGActivityPermissionResultManager --> java_org_herac_tuxguitar_android_activity_TGActivityPermissionResultHandler : handlers
+  java_org_herac_tuxguitar_android_activity_TGActivityResultManager --> java_org_herac_tuxguitar_android_activity_TGActivityResultHandler : handlers

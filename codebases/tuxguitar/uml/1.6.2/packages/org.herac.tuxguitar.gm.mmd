@@ -1,0 +1,43 @@
+classDiagram
+  class java_org_herac_tuxguitar_gm_GMChannelRoute["GMChannelRoute"] {
+    +NULL_VALUE : int
+    +PARAMETER_GM_CHANNEL_1 : String
+    +PARAMETER_GM_CHANNEL_2 : String
+    -channel1 : int
+    -channel2 : int
+    -channelId : int
+    +GMChannelRoute(channelId: int)
+    +getChannel1() int
+    +getChannel2() int
+    +getChannelId() int
+    +setChannel1(channel1: int)
+    +setChannel2(channel2: int)
+  }
+  class java_org_herac_tuxguitar_gm_GMChannelRouter["GMChannelRouter"] {
+    +MAX_CHANNELS : short
+    +PERCUSSION_CHANNEL : short
+    -midiChannels : List<GMChannelRoute>
+    +GMChannelRouter()
+    +configureRoutes(route: GMChannelRoute, percussionChannel: boolean)
+    +configureRoutesRecursively(route: GMChannelRoute, percussionChannel: boolean)
+    +findConflictingRoutes(gmChannelRoute: GMChannelRoute) List<GMChannelRoute>
+    +findOrphanRoutes() List<GMChannelRoute>
+    +getFreeChannels() List<Integer>
+    +getFreeChannels(forRoute: GMChannelRoute) List<Integer>
+    +getRoute(channelId: int) GMChannelRoute
+    +removeRoute(route: GMChannelRoute)
+    +resetRoutes()
+  }
+  class java_org_herac_tuxguitar_gm_GMChannelRouterConfigurator["GMChannelRouterConfigurator"] {
+    -router : GMChannelRouter
+    +GMChannelRouterConfigurator(router: GMChannelRouter)
+    +configureRouter(channels: List<TGChannel>)
+    +configureRouter(iterator: Iterator<TGChannel>)
+    -findChannelParameter(tgChannel: TGChannel, key: String) TGChannelParameter
+    -findCurrentRoute(routes: List<GMChannelRoute>, channel: TGChannel) GMChannelRoute
+    -findCurrentRoutes(channels: List<TGChannel>) List<GMChannelRoute>
+    -findOrCreateCurrentRoute(routes: List<GMChannelRoute>, channel: TGChannel) GMChannelRoute
+    -getIntegerChannelParameter(tgChannel: TGChannel, key: String, nullValue: int) int
+  }
+  java_org_herac_tuxguitar_gm_GMChannelRouter --> java_org_herac_tuxguitar_gm_GMChannelRoute : midiChannels
+  java_org_herac_tuxguitar_gm_GMChannelRouterConfigurator --> java_org_herac_tuxguitar_gm_GMChannelRouter : router

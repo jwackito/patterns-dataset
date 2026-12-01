@@ -1,0 +1,113 @@
+classDiagram
+  class java_org_herac_tuxguitar_ui_qt_resource_QTColor["QTColor"] {
+    +QTColor(handle: QColor)
+    +QTColor(model: UIColorModel)
+    +QTColor(red: int, green: int, blue: int)
+    +getBlue() int
+    +getGreen() int
+    +getRed() int
+  }
+  class java_org_herac_tuxguitar_ui_qt_resource_QTCursor["QTCursor"] {
+    -CURSOR_MAP : Map<UICursor, QCursor>
+    -QTCursor()
+    -createCursorMap() Map<UICursor, QCursor>
+    +getCursor(cursor: UICursor) QCursor
+  }
+  class java_org_herac_tuxguitar_ui_qt_resource_QTFont["QTFont"] {
+    -alignment : UIFontAlignment
+    +QTFont(fm: UIFontModel)
+    +QTFont(font: QFont)
+    +checkName(name: String) String
+    +getAlignment() UIFontAlignment
+    +getHeight() float
+    +getName() String
+    +isBold() boolean
+    +isItalic() boolean
+    +toModel() UIFontModel
+  }
+  class java_org_herac_tuxguitar_ui_qt_resource_QTImage["QTImage"] {
+    +QTImage(inputStream: InputStream)
+    +QTImage(pixmap: QImage)
+    +QTImage(width: float, height: float)
+    +createIcon() QIcon
+    +createPainter() UIPainter
+    +createPixmap() QPixmap
+    +getHeight() float
+    +getWidth() float
+  }
+  class java_org_herac_tuxguitar_ui_qt_resource_QTInputStream["QTInputStream"] {
+    +QTInputStream(data: QByteArray)
+    +QTInputStream(data: byte[])
+    +QTInputStream(stream: InputStream)
+    -toByteArray(in: InputStream) byte[]
+  }
+  class java_org_herac_tuxguitar_ui_qt_resource_QTKey["QTKey"] {
+    -KEY_MAP : QTKeyMap[]
+    +getCombination(keyEvent: QKeyEvent) UIKeyCombination
+    +getKey(keyEvent: QKeyEvent) UIKey
+  }
+  class java_org_herac_tuxguitar_ui_qt_resource_QTKey_QTKeyMap["QTKey.QTKeyMap"] {
+    -code : Key
+    -key : UIKey
+    +QTKeyMap(code: Key, key: UIKey)
+    +getCode() Key
+    +getKey() UIKey
+  }
+  class java_org_herac_tuxguitar_ui_qt_resource_QTMouseButton["QTMouseButton"] {
+    -MOUSE_BUTTON_MAP : Map<MouseButton, Integer>
+    -QTMouseButton()
+    -createMouseButtonMap() Map<MouseButton, Integer>
+    +getMouseButton(mouseButton: MouseButton) Integer
+  }
+  class java_org_herac_tuxguitar_ui_qt_resource_QTPainter["QTPainter"] {
+    -fontAlignment : UIFontAlignment
+    -path : QPainterPath
+    -pathEmpty : boolean
+    -style : int
+    +QTPainter(handle: QPainter)
+    +addCircle(x: float, y: float, width: float)
+    +addRectangle(x: float, y: float, width: float, height: float)
+    +closePath()
+    +cubicTo(arg0: float, arg1: float, arg2: float, arg3: float, arg4: float, arg5: float)
+    +dispose()
+    +drawImage(image: UIImage, srcX: float, srcY: float, srcWidth: float, srcHeight: float, destX: float, destY: float, destWidth: float, destHeight: float)
+    +drawImage(image: UIImage, x: float, y: float)
+    +drawString(string: String, x: float, y: float)
+    +getColor(color: UIColor) QColor
+    +getFMBaseLine() float
+    +getFMHeight() float
+    +getFMMiddleLine() float
+    +getFMTopLine() float
+    +getFMWidth(text: String) float
+    +getFont(font: UIFont) QFont
+    +getFontAlignment(font: UIFont) UIFontAlignment
+    +getFontSize() float
+    +getImage(image: UIImage) QImage
+    +initPath()
+    +initPath(style: int)
+    +lineTo(arg0: float, arg1: float)
+    +moveTo(arg0: float, arg1: float)
+    +setAdvanced(advanced: boolean)
+    +setAlpha(alpha: int)
+    +setAntialias(enabled: boolean)
+    +setBackground(color: UIColor)
+    +setFont(font: UIFont)
+    +setForeground(color: UIColor)
+    +setLineStyleDash()
+    +setLineStyleDashDot()
+    +setLineStyleDot()
+    +setLineStyleSolid()
+    +setLineWidth(width: float)
+    +toInt(value: float) int
+    +toRect(x: float, y: float, width: float, height: float) QRect
+  }
+  class java_org_herac_tuxguitar_ui_qt_resource_QTResourceFactory["QTResourceFactory"] {
+    +QTResourceFactory()
+    +createColor(model: UIColorModel) UIColor
+    +createColor(red: int, green: int, blue: int) UIColor
+    +createFont(model: UIFontModel) UIFont
+    +createFont(name: String, height: float, bold: boolean, italic: boolean) UIFont
+    +createImage(inputStream: InputStream) UIImage
+    +createImage(width: float, height: float) UIImage
+  }
+  java_org_herac_tuxguitar_ui_qt_resource_QTKey --* java_org_herac_tuxguitar_ui_qt_resource_QTKey_QTKeyMap : KEY_MAP

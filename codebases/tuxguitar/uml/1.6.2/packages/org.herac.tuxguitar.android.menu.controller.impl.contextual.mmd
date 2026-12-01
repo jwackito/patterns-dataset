@@ -1,0 +1,55 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_menu_controller_impl_contextual_TGBeatMenu["TGBeatMenu"] {
+    +TGBeatMenu(activity: TGActivity)
+    +inflate(menu: Menu, inflater: MenuInflater)
+    +initializeItems(menu: Menu)
+  }
+  class java_org_herac_tuxguitar_android_menu_controller_impl_contextual_TGCaretMenu["TGCaretMenu"] {
+    +TGCaretMenu(activity: TGActivity)
+    +inflate(menu: Menu, inflater: MenuInflater)
+    +initializeItems(menu: Menu)
+  }
+  class java_org_herac_tuxguitar_android_menu_controller_impl_contextual_TGCompositionMenu["TGCompositionMenu"] {
+    +TGCompositionMenu(activity: TGActivity)
+    +inflate(menu: Menu, inflater: MenuInflater)
+    +initializeItems(menu: Menu)
+  }
+  class java_org_herac_tuxguitar_android_menu_controller_impl_contextual_TGDurationMenu["TGDurationMenu"] {
+    +TGDurationMenu(activity: TGActivity)
+    +createDivisionTypeActionProcessor(divisionType: TGDivisionType) TGActionProcessorListener
+    +inflate(menu: Menu, inflater: MenuInflater)
+    +initializeDivisionItem(menu: Menu, id: int, divisionType: TGDivisionType, duration: TGDuration, running: boolean)
+    +initializeItems(menu: Menu)
+  }
+  class java_org_herac_tuxguitar_android_menu_controller_impl_contextual_TGEditMenu["TGEditMenu"] {
+    +TGEditMenu(activity: TGActivity)
+    +inflate(menu: Menu, inflater: MenuInflater)
+    +initializeItems(menu: Menu)
+  }
+  class java_org_herac_tuxguitar_android_menu_controller_impl_contextual_TGEffectMenu["TGEffectMenu"] {
+    +TGEffectMenu(activity: TGActivity)
+    +inflate(menu: Menu, inflater: MenuInflater)
+    +initializeItems(menu: Menu)
+  }
+  class java_org_herac_tuxguitar_android_menu_controller_impl_contextual_TGMeasureMenu["TGMeasureMenu"] {
+    +TGMeasureMenu(activity: TGActivity)
+    +inflate(menu: Menu, inflater: MenuInflater)
+    +initializeItems(menu: Menu)
+  }
+  class java_org_herac_tuxguitar_android_menu_controller_impl_contextual_TGTrackMenu["TGTrackMenu"] {
+    +TGTrackMenu(activity: TGActivity)
+    +inflate(menu: Menu, inflater: MenuInflater)
+    +initializeItems(menu: Menu)
+  }
+  class java_org_herac_tuxguitar_android_menu_controller_impl_contextual_TGVelocityMenu["TGVelocityMenu"] {
+    +TGVelocityMenu(activity: TGActivity)
+    +createVelocityActionProcessor(velocity: Integer) TGActionProcessorListener
+    +inflate(menu: Menu, inflater: MenuInflater)
+    +initializeItems(menu: Menu)
+    +initializeVelocityItem(menu: Menu, id: int, value: int, selection: int, playerRunning: boolean)
+  }
+  class java_org_herac_tuxguitar_android_menu_controller_impl_contextual_TGViewMenu["TGViewMenu"] {
+    +TGViewMenu(activity: TGActivity)
+    +inflate(menu: Menu, inflater: MenuInflater)
+    +initializeItems(menu: Menu)
+  }

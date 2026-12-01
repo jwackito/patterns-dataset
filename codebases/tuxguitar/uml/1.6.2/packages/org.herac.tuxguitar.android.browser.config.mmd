@@ -1,0 +1,19 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_browser_config_TGBrowserProperties["TGBrowserProperties"] {
+    +COLLECTION_SETTINGS : String
+    +COLLECTION_TITLE : String
+    +COLLECTION_TYPE : String
+    +MODULE : String
+    +PROPERTY_COLLECTIONS : String
+    +PROPERTY_DEFAULT_COLLECTION : String
+    +RESOURCE : String
+    -context : TGContext
+    -properties : TGProperties
+    +TGBrowserProperties(context: TGContext)
+    +getCollections() List<TGBrowserCollection>
+    +getDefaultCollectionIndex() int
+    +load()
+    +save()
+    +setCollections(collections: List<TGBrowserCollection>)
+    +setDefaultCollectionIndex(index: int)
+  }

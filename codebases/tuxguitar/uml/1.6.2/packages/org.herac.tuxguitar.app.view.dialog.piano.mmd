@@ -1,0 +1,143 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_piano_TGPiano["TGPiano"] {
+    -MAX_OCTAVES : int
+    -NATURAL_HEIGHT : int
+    -NATURAL_NOTES : int
+    -NATURAL_WIDTH : int
+    -SHARP_HEIGHT : int
+    -SHARP_WIDTH : int
+    -TYPE_NOTES : boolean
+    -beat : TGBeat
+    -canvas : UICanvas
+    -changes : boolean
+    -config : TGPianoConfig
+    -context : TGContext
+    -control : UIPanel
+    -decrement : UIButton
+    -duration : int
+    -durationLabel : UIImageView
+    -externalBeat : TGBeat
+    -goLeft : UIButton
+    -goRight : UIButton
+    -image : UIImage
+    -increment : UIButton
+    -scale : UIButton
+    -scaleName : UILabel
+    -settings : UIButton
+    -toolComposite : UIPanel
+    +TGPiano(context: TGContext, parent: UIWindow)
+    -addNote(value: int) boolean
+    +configure()
+    +createControlLayout()
+    -createToolBarLayout()
+    -createToolItemLayout(uiControl: UIControl, column: int)
+    -createToolItemLayout(uiControl: UIControl, column: int, alignX: Integer, alignY: Integer, fillX: Boolean, fillY: Boolean)
+    -createToolSeparator(uiFactory: UIFactory, column: int)
+    +dispose()
+    +getCanvas() UICanvas
+    +getControl() UIPanel
+    +getExternalBeat() TGBeat
+    #getRealNoteValue(note: TGNote) int
+    -getSelection(x: float) int
+    +getUIFactory() UIFactory
+    +hasChanges() boolean
+    #hit(x: float, y: float)
+    -initCanvas()
+    -initToolBar()
+    +isDisposed() boolean
+    +isVisible() boolean
+    -loadDurationImage(force: boolean)
+    +loadIcons()
+    +loadProperties()
+    +loadScale()
+    -loadScaleName()
+    -makePianoImage() UIImage
+    #paintEditor(painter: UIPainter)
+    #paintNote(painter: UIPainter, value: int)
+    -paintScale(painter: UIPainter)
+    +redraw()
+    +redrawPlayingMode()
+    +reloadFromConfig()
+    -removeNote(value: int) boolean
+    +setChanges(changes: boolean)
+    +setExternalBeat(externalBeat: TGBeat)
+    +setVisible(visible: boolean)
+    #updateEditor()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_piano_TGPiano_TGPianoMouseListener["TGPiano.TGPianoMouseListener"] {
+    -context : TGContext
+    +TGPianoMouseListener(context: TGContext)
+    +onMouseUp(event: UIMouseEvent)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_piano_TGPiano_TGPianoPainterListener["TGPiano.TGPianoPainterListener"] {
+    +TGPianoPainterListener()
+    +getPaintableControl() UICanvas
+    +paintControl(painter: UIPainter)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_piano_TGPianoConfig["TGPianoConfig"] {
+    -MINIMUM_BUTTON_HEIGHT : float
+    -MINIMUM_BUTTON_WIDTH : float
+    -MINIMUM_CONTROL_WIDTH : float
+    -colorNatural : UIColor
+    -colorNotNatural : UIColor
+    -colorNote : UIColor
+    -colorScale : UIColor
+    -context : TGContext
+    +TGPianoConfig(context: TGContext)
+    #applyChanges()
+    +configure(parent: UIWindow)
+    +createColor(factory: UIFactory, cm: UIColorModel) UIColor
+    +defaults()
+    +dispose()
+    -getColorChooser(window: UIWindow, parent: UILayoutContainer, title: String, rgb: UIColor, row: int) UIColorModel
+    +getColorNatural() UIColor
+    +getColorNotNatural() UIColor
+    +getColorNote() UIColor
+    +getColorScale() UIColor
+    +getUIFactory() UIFactory
+    +load()
+    +save(rgbNatural: UIColorModel, rgbNotNatural: UIColorModel, rgbNote: UIColorModel, rgbScale: UIColorModel)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_piano_TGPianoConfig_ButtonColor["TGPianoConfig.ButtonColor"] {
+    -button : UIButton
+    -color : UIColor
+    -value : UIColorModel
+    -window : UIWindow
+    +ButtonColor(window: UIWindow, parent: UIContainer, text: String)
+    +addListeners()
+    +disposeColor()
+    +getControl() UIControl
+    +getValue() UIColorModel
+    +loadColor(cm: UIColorModel)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_piano_TGPianoEditor["TGPianoEditor"] {
+    -context : TGContext
+    -piano : TGPiano
+    -window : UIWindow
+    +TGPianoEditor(context: TGContext)
+    +addListeners()
+    +dispose()
+    +getInstance(context: TGContext) TGPianoEditor
+    +getPiano() TGPiano
+    -getPianoWindow() UIWindow
+    +hideExternalBeat()
+    +isDisposed() boolean
+    +isPianoDisposed() boolean
+    +isWindowDisposed() boolean
+    +loadIcons()
+    +loadProperties()
+    +loadScale()
+    +processEvent(event: TGEvent)
+    +processExternalBeatEvent(event: TGEvent)
+    +processRedrawEvent(event: TGEvent)
+    +redraw()
+    +redrawPlayingMode()
+    +removeListeners()
+    +show()
+    +showExternalBeat(beat: TGBeat)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_piano_TGPianoEditorController["TGPianoEditorController"] {
+    +toggleView(context: TGViewContext)
+  }
+  java_org_herac_tuxguitar_app_view_dialog_piano_TGPiano --> java_org_herac_tuxguitar_app_view_dialog_piano_TGPianoConfig : config
+  java_org_herac_tuxguitar_app_view_dialog_piano_TGPianoEditor --> java_org_herac_tuxguitar_app_view_dialog_piano_TGPiano : piano

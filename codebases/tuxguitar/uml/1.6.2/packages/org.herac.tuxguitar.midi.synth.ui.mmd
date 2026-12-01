@@ -1,0 +1,100 @@
+classDiagram
+  class java_org_herac_tuxguitar_midi_synth_ui_TGAudioProcessorUI["TGAudioProcessorUI"] {
+    <<interface>>
+    ~close()
+    ~focus()
+    ~getLabel() String
+    ~isOpen() boolean
+    ~open(parent: UIWindow)
+  }
+  class java_org_herac_tuxguitar_midi_synth_ui_TGAudioProcessorUICallback["TGAudioProcessorUICallback"] {
+    <<interface>>
+    ~onChange(notifyImmediately: boolean)
+  }
+  class java_org_herac_tuxguitar_midi_synth_ui_TGAudioProcessorUIFactory["TGAudioProcessorUIFactory"] {
+    <<interface>>
+    ~create(processor: TGAudioProcessor, callback: TGAudioProcessorUICallback) TGAudioProcessorUI
+    ~getType() String
+  }
+  class java_org_herac_tuxguitar_midi_synth_ui_TGAudioProcessorUIManager["TGAudioProcessorUIManager"] {
+    -context : TGContext
+    -TGAudioProcessorUIManager(context: TGContext)
+    +createUI(type: String, processor: TGAudioProcessor, callback: TGAudioProcessorUICallback) TGAudioProcessorUI
+    +findFactory(type: String) TGAudioProcessorUIFactory
+    +getInstance(context: TGContext) TGAudioProcessorUIManager
+  }
+  class java_org_herac_tuxguitar_midi_synth_ui_TGSynthDialog["TGSynthDialog"] {
+    -buttonOutputAdd : UIButton
+    -buttonOutputDelete : UIButton
+    -buttonOutputEdit : UIButton
+    -buttonOutputMoveDown : UIButton
+    -buttonOutputMoveUp : UIButton
+    -buttonReceiverAdd : UIButton
+    -buttonReceiverEdit : UIButton
+    -channel : TGChannel
+    -context : TGContext
+    -dialog : UIWindow
+    -loadIconsProcess : TGProcess
+    -loadPropertiesProcess : TGProcess
+    -outputs : UICheckTable<TGProgramElement>
+    -processorsUI : Map<TGAudioProcessor, TGAudioProcessorUI>
+    -receiver : UIReadOnlyTextField
+    -song : TGSong
+    -synthesizer : TGSynthesizer
+    -updateProcess : TGProcess
+    +TGSynthDialog(context: TGContext, synthesizer: TGSynthesizer, channel: TGChannel, song: TGSong)
+    +addListeners()
+    +callUpdateChannelParametersAction(parameters: List<TGChannelParameter>)
+    +close()
+    +createProcessorCallback(element: TGProgramElement, processor: TGAudioProcessor) TGAudioProcessorUICallback
+    +createSyncProcesses()
+    +getProcessorLabel(element: TGProgramElement) String
+    +getProcessorUI(element: TGProgramElement) TGAudioProcessorUI
+    +getProcessorUI(element: TGProgramElement, processor: TGAudioProcessor) TGAudioProcessorUI
+    +isOpen() boolean
+    +loadChannel()
+    +loadIcons()
+    +loadMidiReceiver(program: TGProgram)
+    +loadOutputsItems(program: TGProgram)
+    +loadProperties()
+    +onAddOutput()
+    +onAddReceiver()
+    +onEditElement(element: TGProgramElement)
+    +onEditReceiver()
+    +onEnableOuput(output: TGProgramElement, enabled: boolean)
+    +onMoveOutputDown(output: TGProgramElement)
+    +onMoveOutputUp(output: TGProgramElement)
+    +onOutputSelected(type: String)
+    +onProcessorUpdated(source: TGProgramElement, processor: TGAudioProcessor)
+    +onProgramUpdated(program: TGProgram)
+    +onReceiverSelected(type: String)
+    +onRemoveOutput(output: TGProgramElement)
+    +open(parent: UIWindow)
+    +openOutputSelectionDialog()
+    +openProcessorUI(element: TGProgramElement)
+    +openReceiverSelectionDialog()
+    +processEvent(event: TGEvent)
+    +processUpdateEvent(event: TGEvent)
+    +removeListeners()
+    +updateItems()
+  }
+  class java_org_herac_tuxguitar_midi_synth_ui_TGSynthDialogDelayedCallback["TGSynthDialogDelayedCallback"] {
+    -TIMEOUT : Integer
+    -onProcessorUpdated : Runnable
+    -onProcessorUpdatedDelayed : TGProcess
+    +TGSynthDialogDelayedCallback(context: TGContext, onProcessorUpdated: Runnable)
+    +onChange(notifyImmediately: boolean)
+  }
+  class java_org_herac_tuxguitar_midi_synth_ui_TGSynthDialogHandler["TGSynthDialogHandler"] {
+    -context : TGContext
+    +TGSynthDialogHandler(context: TGContext)
+    +createChannelSettingsDialog(midiDevice: MidiDevice, channel: TGChannel, song: TGSong) TGChannelSettingsDialog
+    +isMidiDeviceSupported(midiDevice: MidiDevice) boolean
+  }
+  class java_org_herac_tuxguitar_midi_synth_ui_TGSynthDialogPlugin["TGSynthDialogPlugin"] {
+    +TGSynthDialogPlugin()
+    #createHandler(context: TGContext) TGChannelSettingsHandler
+    +getModuleId() String
+  }
+  java_org_herac_tuxguitar_midi_synth_ui_TGSynthDialog --> java_org_herac_tuxguitar_midi_synth_ui_TGAudioProcessorUI : processorsUI
+  java_org_herac_tuxguitar_midi_synth_ui_TGSynthDialogDelayedCallback ..|> java_org_herac_tuxguitar_midi_synth_ui_TGAudioProcessorUICallback

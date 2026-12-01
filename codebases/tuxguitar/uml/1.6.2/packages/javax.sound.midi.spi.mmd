@@ -1,0 +1,13 @@
+classDiagram
+  class java_javax_sound_midi_spi_MidiDeviceProvider["MidiDeviceProvider"] {
+    <<abstract>>
+    +getDevice(info: MidiDevice.Info) MidiDevice
+    +getDeviceInfo() MidiDevice.Info[]
+    +isDeviceSupported(info: MidiDevice.Info) boolean
+  }
+  class java_javax_sound_midi_spi_SoundbankReader["SoundbankReader"] {
+    <<abstract>>
+    +getSoundbank(file: File) Soundbank
+    +getSoundbank(stream: InputStream) Soundbank
+    +getSoundbank(url: URL) Soundbank
+  }

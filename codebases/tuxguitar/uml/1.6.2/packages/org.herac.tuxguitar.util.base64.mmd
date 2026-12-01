@@ -1,0 +1,18 @@
+classDiagram
+  class java_org_herac_tuxguitar_util_base64_Base64Decoder["Base64Decoder"] {
+    -BUFFER_SIZE : int
+    -check(ch: int) int
+    +decode(bytes: byte[]) byte[]
+    -get1(buf: byte, off: int) int
+    -get2(buf: byte, off: int) int
+    -get3(buf: byte, off: int) int
+  }
+  class java_org_herac_tuxguitar_util_base64_Base64Encoder["Base64Encoder"] {
+    -BUFFER_SIZE : int
+    -ENCODING : byte
+    +encode(bytes: byte[]) byte[]
+    -get1(buf: byte, off: int) int
+    -get2(buf: byte, off: int) int
+    -get3(buf: byte, off: int) int
+    -get4(buf: byte, off: int) int
+  }

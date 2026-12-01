@@ -1,0 +1,22 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_view_dialog_stroke_TGStrokeDialog["TGStrokeDialog"] {
+    +TGStrokeDialog()
+    +createDirectionValues() TGSelectableItem[]
+    +fillDirection()
+    +fillDuration(id: int, value: int, selection: int)
+    +fillDurations()
+    +findSelectedDirection() int
+    +findSelectedDuration() int
+    +getBeat() TGBeat
+    +getMeasure() TGMeasure
+    +initializeDurationsState()
+    +onCreateOptionsMenu(menu: Menu, menuInflater: MenuInflater)
+    +onPostCreate(savedInstanceState: Bundle)
+    +onPostInflateView()
+    +processAction()
+    +updateDurationsState(enabled: boolean)
+    +updateDurationsState(id: int, enabled: boolean)
+  }
+  class java_org_herac_tuxguitar_android_view_dialog_stroke_TGStrokeDialogController["TGStrokeDialogController"] {
+    +createNewInstance() TGStrokeDialog
+  }

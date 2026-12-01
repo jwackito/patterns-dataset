@@ -1,0 +1,114 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_drawer_main_TGMainDrawer["TGMainDrawer"] {
+    -ATTRIBUTE_SELECTED_TAB : String
+    -actionHandler : TGMainDrawerActionHandler
+    -fileListAdapter : TGMainDrawerListAdapter
+    -trackListAdapter : TGMainDrawerListAdapter
+    +TGMainDrawer(context: Context, attrs: AttributeSet)
+    +addActionListeners()
+    +attachListeners()
+    +createTab(tabLayout: TabLayout, layoutId: int, indicator: String, selectedTab: Object)
+    +createTabSelectionListener(tabLayout: TabLayout)
+    +createTabs()
+    +detachListeners()
+    +fillFileListView()
+    +fillListView(id: int, adapter: TGMainDrawerListAdapter)
+    +fillTrackListView()
+    +findActivity() TGActivity
+    +findContext() TGContext
+    +getActionHandler() TGMainDrawerActionHandler
+    #onAttachedToWindow()
+    #onDetachedFromWindow()
+    +onFinishInflate()
+    +onTabSelectionUpdate(tab: TabLayout.Tab, selected: Boolean)
+  }
+  class java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerActionHandler["TGMainDrawerActionHandler"] {
+    -mainDrawer : TGMainDrawer
+    +TGMainDrawerActionHandler(mainDrawer: TGMainDrawer)
+    +createAction(actionId: String) TGActionProcessorListener
+    +createAddTrackAction() TGActionProcessorListener
+    +createDialogAction(controller: TGDialogController) TGActionProcessorListener
+    +createFragmentAction(controller: TGFragmentController<?>) TGActionProcessorListener
+    +createGoToTrackAction(track: TGTrack) TGActionProcessorListener
+    +createGoToTrackWithSmartMenuAction(track: TGTrack) TGActionProcessorListener
+    +createNewFileAction() TGActionProcessorListener
+    +createOpenFileAction() TGActionProcessorListener
+    +createOpenInfoAction() TGActionProcessorListener
+    +createOpenInstrumentsAction() TGActionProcessorListener
+    +createSaveFileAction() TGActionProcessorListener
+    +createSaveFileAsAction() TGActionProcessorListener
+  }
+  class java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerFileAction["TGMainDrawerFileAction"] {
+    -label : int
+    -processor : TGActionProcessorListener
+    +TGMainDrawerFileAction(label: int, processor: TGActionProcessorListener)
+    +getLabel() int
+    +getProcessor() TGActionProcessorListener
+  }
+  class java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerFileListAdapter["TGMainDrawerFileListAdapter"] {
+    -actions : List<TGMainDrawerFileAction>
+    +TGMainDrawerFileListAdapter(mainDrawer: TGMainDrawer)
+    +createActions()
+    +getCount() int
+    +getItem(position: int) Object
+    +getView(position: int, convertView: View, parent: ViewGroup) View
+  }
+  class java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerListAdapter["TGMainDrawerListAdapter"] {
+    <<abstract>>
+    -mainDrawer : TGMainDrawer
+    +TGMainDrawerListAdapter(mainDrawer: TGMainDrawer)
+    +attachListeners()
+    +detachListeners()
+    +getItemId(position: int) long
+    +getLayoutInflater() LayoutInflater
+    +getMainDrawer() TGMainDrawer
+  }
+  class java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerTrackListAdapter["TGMainDrawerTrackListAdapter"] {
+    -eventListener : TGEventListener
+    -items : List<TGMainDrawerTrackListItem>
+    -selection : TGTrack
+    -updateSelectionProcess : TGProcess
+    -updateTracksProcess : TGProcess
+    +TGMainDrawerTrackListAdapter(mainDrawer: TGMainDrawer)
+    +attachListeners()
+    -createSyncProcesses()
+    +detachListeners()
+    +getCount() int
+    +getItem(position: int) Object
+    +getView(position: int, convertView: View, parent: ViewGroup) View
+    -isSelected(track: TGTrack) boolean
+    -isUpdateRequired() boolean
+    +processUpdateSelection()
+    +processUpdateTracks()
+    -updateSelection()
+    -updateTrackItems()
+    -updateTracks()
+  }
+  class java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerTrackListItem["TGMainDrawerTrackListItem"] {
+    -label : String
+    -selected : Boolean
+    -track : TGTrack
+    +TGMainDrawerTrackListItem()
+    +getLabel() String
+    +getSelected() Boolean
+    +getTrack() TGTrack
+    +setLabel(label: String)
+    +setSelected(selected: Boolean)
+    +setTrack(track: TGTrack)
+  }
+  class java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerTrackListListener["TGMainDrawerTrackListListener"] {
+    -adapter : TGMainDrawerTrackListAdapter
+    +TGMainDrawerTrackListListener(adapter: TGMainDrawerTrackListAdapter)
+    +processEvent(event: TGEvent)
+    +processUpdateEvent(event: TGEvent)
+  }
+  java_org_herac_tuxguitar_android_drawer_main_TGMainDrawer --> java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerActionHandler : actionHandler
+  java_org_herac_tuxguitar_android_drawer_main_TGMainDrawer --> java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerListAdapter : fileListAdapter
+  java_org_herac_tuxguitar_android_drawer_main_TGMainDrawer --> java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerListAdapter : trackListAdapter
+  java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerActionHandler --> java_org_herac_tuxguitar_android_drawer_main_TGMainDrawer : mainDrawer
+  java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerFileListAdapter --> java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerFileAction : actions
+  java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerFileListAdapter --|> java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerListAdapter
+  java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerListAdapter --> java_org_herac_tuxguitar_android_drawer_main_TGMainDrawer : mainDrawer
+  java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerTrackListAdapter --> java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerTrackListItem : items
+  java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerTrackListAdapter --|> java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerListAdapter
+  java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerTrackListListener --> java_org_herac_tuxguitar_android_drawer_main_TGMainDrawerTrackListAdapter : adapter

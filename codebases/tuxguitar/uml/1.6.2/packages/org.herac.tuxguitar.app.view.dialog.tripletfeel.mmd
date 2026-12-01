@@ -1,0 +1,9 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_tripletfeel_TGTripletFeelDialog["TGTripletFeelDialog"] {
+    +changeTripletFeel(context: TGContext, song: TGSong, header: TGMeasureHeader, tripletFeel: Integer, applyToEnd: Boolean)
+    #parseTripletFeel(tripletFeelNone: UIRadioButton, tripletFeelEighth: UIRadioButton, tripletFeelSixteenth: UIRadioButton) int
+    +show(context: TGViewContext)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_tripletfeel_TGTripletFeelDialogController["TGTripletFeelDialogController"] {
+    +openView(context: TGViewContext)
+  }

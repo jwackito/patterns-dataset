@@ -1,0 +1,193 @@
+classDiagram
+  class java_org_herac_tuxguitar_app_view_dialog_settings_items_LanguageOption["LanguageOption"] {
+    -PACKED_HEIGHT : float
+    -initialized : boolean
+    -table : UITable<String>
+    +LanguageOption(configEditor: TGSettingsEditor, toolBar: UIToolBar, parent: UILayoutContainer)
+    +createOption()
+    #getLanguageItems(languages: String[]) List<LanguageItem>
+    #loadConfig()
+    #loadTableItem(text: String, data: String, selected: boolean)
+    +updateConfig()
+    +updateDefaults()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_settings_items_LanguageOption_LanguageItem["LanguageOption.LanguageItem"] {
+    -key : String
+    -value : String
+    +LanguageItem(key: String, value: String)
+    +getKey() String
+    +getValue() String
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_settings_items_MainOption["MainOption"] {
+    -VAR_END : String
+    -VAR_NAMES : String[]
+    -VAR_START : String
+    -autoSizeTable : UICheckBox
+    -initialized : boolean
+    -showSplash : UICheckBox
+    -windowTitle : UITextField
+    +MainOption(configEditor: TGSettingsEditor, toolBar: UIToolBar, parent: UILayoutContainer)
+    +createOption()
+    +getVar(varName: String) String
+    #loadConfig()
+    +updateConfig()
+    +updateDefaults()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_settings_items_SkinOption["SkinOption"] {
+    -PREVIEW_HEIGHT : float
+    -PREVIEW_WIDTH : float
+    -authorLabel : UILabel
+    -combo : UIDropDownSelect<SkinInfo>
+    -descriptionLabel : UILabel
+    -initialized : boolean
+    -nameLabel : UILabel
+    -preview : UIImage
+    -previewArea : UICanvas
+    -skinInfoComposite : UIPanel
+    -skins : List<SkinInfo>
+    -versionLabel : UILabel
+    +SkinOption(configEditor: TGSettingsEditor, toolBar: UIToolBar, parent: UILayoutContainer)
+    +createOption()
+    +dispose()
+    +disposePreview()
+    +loadConfig()
+    +showSkinInfo()
+    +showSkinInfo(info: SkinInfo)
+    +updateConfig()
+    +updateDefaults()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_settings_items_SkinOption_SkinInfo["SkinOption.SkinInfo"] {
+    -author : String
+    -date : String
+    -description : String
+    -name : String
+    -preview : String
+    -skin : String
+    -version : String
+    +SkinInfo(skin: String)
+    +getAuthor() String
+    +getDate() String
+    +getDescription() String
+    +getName() String
+    +getPreview() String
+    +getSkin() String
+    +getVersion() String
+    +setAuthor(author: String)
+    +setDate(date: String)
+    +setDescription(description: String)
+    +setName(name: String)
+    +setPreview(preview: String)
+    +setVersion(version: String)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_settings_items_SoundOption["SoundOption"] {
+    -initialized : boolean
+    -mpCombo : UIDropDownSelect<MidiOutputPort>
+    -mpCurrentKey : String
+    -mpList : List<MidiOutputPort>
+    -msCombo : UIDropDownSelect<MidiSequencer>
+    -msCurrentKey : String
+    -msList : List<MidiSequencer>
+    +SoundOption(configEditor: TGSettingsEditor, toolBar: UIToolBar, parent: UILayoutContainer)
+    +createOption()
+    +loadConfig()
+    +updateConfig()
+    +updateDefaults()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_settings_items_StylesOption["StylesOption"] {
+    -BUTTON_WIDTH : float
+    -defaultFontButton : UIButton
+    -defaultFontData : UIFontModel
+    -initialized : boolean
+    -linesColorButton : UIColorButton
+    -lyricFontButton : UIButton
+    -lyricFontData : UIFontModel
+    -noteFontButton : UIButton
+    -noteFontData : UIFontModel
+    -playNoteColorButton : UIColorButton
+    -printerDefaultFontButton : UIButton
+    -printerDefaultFontData : UIFontModel
+    -printerLyricFontButton : UIButton
+    -printerLyricFontData : UIFontModel
+    -printerNoteFontButton : UIButton
+    -printerNoteFontData : UIFontModel
+    -printerTextFontButton : UIButton
+    -printerTextFontData : UIFontModel
+    -scoreNoteColorButton : UIColorButton
+    -selectionColorButton : UIColorButton
+    -tabNoteColorButton : UIColorButton
+    -textFontButton : UIButton
+    -textFontData : UIFontModel
+    +StylesOption(configEditor: TGSettingsEditor, toolBar: UIToolBar, parent: UILayoutContainer)
+    -addFontButtonListeners(button: UIButton, fontModel: UIFontModel)
+    #copyFontData(src: UIFontModel, dst: UIFontModel)
+    +createColorButton(parent: UILayoutContainer, text: String, row: int, col: int) UIColorButton
+    +createFontButton(parent: UILayoutContainer, fontModel: UIFontModel, row: int, col: int) UIButton
+    +createOption()
+    #loadColor(button: UIColorButton, rgb: UIColorModel)
+    #loadConfig()
+    #loadFontData(src: UIFontModel, dst: UIFontModel, button: UIButton)
+    #setButtonFontData(button: UIButton, fontModel: UIFontModel)
+    +updateConfig()
+    +updateDefaults()
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_settings_items_StylesOption_UIColorButton["StylesOption.UIColorButton"] {
+    -button : UIButton
+    -color : UIColor
+    -value : UIColorModel
+    -window : UIWindow
+    +UIColorButton(window: UIWindow, parent: UIContainer, text: String)
+    +addListeners()
+    +disposeColor()
+    +getControl() UIControl
+    +getValue() UIColorModel
+    +loadColor(cm: UIColorModel)
+  }
+  class java_org_herac_tuxguitar_app_view_dialog_settings_items_TGSettingsOption["TGSettingsOption"] {
+    <<abstract>>
+    +DEFAULT_INDENT : float
+    -composite : UIPanel
+    -configEditor : TGSettingsEditor
+    -group : UILegendPanel
+    -toolBar : UIToolBar
+    -toolItem : UIToolCheckableItem
+    +TGSettingsOption(configEditor: TGSettingsEditor, toolBar: UIToolBar, parent: UILayoutContainer, text: String)
+    +TGSettingsOption(configEditor: TGSettingsEditor, toolBar: UIToolBar, parent: UILayoutContainer, text: String, horizontalAlignment: int, verticalAlignment: int)
+    #addSyncThread(runnable: Runnable)
+    +createOption()
+    +dispose()
+    +getConfig() TGConfigManager
+    +getDefaults() TGProperties
+    +getEditor() TablatureEditor
+    +getPanel() UIPanel
+    +getToolItem() UIToolCheckableItem
+    +getUIFactory() UIFactory
+    +getViewContext() TGViewContext
+    +getWindow() UIWindow
+    #indent(control: UIControl, row: int, col: int)
+    #indent(control: UIControl, row: int, col: int, alignX: int, alignY: int, fillX: boolean, fillY: boolean)
+    #indent(control: UIControl, row: int, col: int, alignX: int, alignY: int, fillX: boolean, fillY: boolean, indent: float)
+    #isDisposed() boolean
+    +loadCursor(cursor: UICursor)
+    +onSelect(event: UISelectionEvent)
+    +pack()
+    +setVisible(visible: boolean)
+    #showImageLabel(parent: UILayoutContainer, image: UIImage, row: int, col: int) UIImageView
+    #showImageLabel(parent: UILayoutContainer, image: UIImage, row: int, col: int, alignX: int, alignY: int, fillX: boolean, fillY: boolean) UIImageView
+    #showLabel(parent: UILayoutContainer, text: String, bold: boolean, row: int, col: int) UILabel
+    #showLabel(parent: UILayoutContainer, text: String, bold: boolean, row: int, col: int, alignX: int, alignY: int) UILabel
+    #showLabel(parent: UILayoutContainer, text: String, bold: boolean, row: int, col: int, alignX: int, alignY: int, fillX: boolean, fillY: boolean) UILabel
+    +updateConfig()
+    +updateDefaults()
+  }
+  java_org_herac_tuxguitar_app_view_dialog_settings_items_LanguageOption --|> java_org_herac_tuxguitar_app_view_dialog_settings_items_TGSettingsOption
+  java_org_herac_tuxguitar_app_view_dialog_settings_items_MainOption --|> java_org_herac_tuxguitar_app_view_dialog_settings_items_TGSettingsOption
+  java_org_herac_tuxguitar_app_view_dialog_settings_items_SkinOption --> java_org_herac_tuxguitar_app_view_dialog_settings_items_SkinOption_SkinInfo : combo
+  java_org_herac_tuxguitar_app_view_dialog_settings_items_SkinOption --> java_org_herac_tuxguitar_app_view_dialog_settings_items_SkinOption_SkinInfo : skins
+  java_org_herac_tuxguitar_app_view_dialog_settings_items_SkinOption --|> java_org_herac_tuxguitar_app_view_dialog_settings_items_TGSettingsOption
+  java_org_herac_tuxguitar_app_view_dialog_settings_items_SoundOption --|> java_org_herac_tuxguitar_app_view_dialog_settings_items_TGSettingsOption
+  java_org_herac_tuxguitar_app_view_dialog_settings_items_StylesOption --> java_org_herac_tuxguitar_app_view_dialog_settings_items_StylesOption_UIColorButton : linesColorButton
+  java_org_herac_tuxguitar_app_view_dialog_settings_items_StylesOption --> java_org_herac_tuxguitar_app_view_dialog_settings_items_StylesOption_UIColorButton : playNoteColorButton
+  java_org_herac_tuxguitar_app_view_dialog_settings_items_StylesOption --> java_org_herac_tuxguitar_app_view_dialog_settings_items_StylesOption_UIColorButton : scoreNoteColorButton
+  java_org_herac_tuxguitar_app_view_dialog_settings_items_StylesOption --> java_org_herac_tuxguitar_app_view_dialog_settings_items_StylesOption_UIColorButton : selectionColorButton
+  java_org_herac_tuxguitar_app_view_dialog_settings_items_StylesOption --> java_org_herac_tuxguitar_app_view_dialog_settings_items_StylesOption_UIColorButton : tabNoteColorButton
+  java_org_herac_tuxguitar_app_view_dialog_settings_items_StylesOption --|> java_org_herac_tuxguitar_app_view_dialog_settings_items_TGSettingsOption

@@ -1,0 +1,31 @@
+classDiagram
+  class java_org_herac_tuxguitar_jack_console_JackConsoleDialog["JackConsoleDialog"] {
+    -buttonAutoConnectPorts : UICheckBox
+    -buttonRestoreConnections : UIButton
+    -buttonStoreConnections : UIButton
+    -context : TGContext
+    -dialog : UIWindow
+    -groupOptions : UILegendPanel
+    -jackConnectionManager : JackConnectionManager
+    +JackConsoleDialog(context: TGContext, jackConnectionManager: JackConnectionManager)
+    +isDisposed() boolean
+    +loadIcons()
+    +loadIcons(layout: boolean)
+    +loadProperties()
+    +loadProperties(layout: boolean)
+    +processEvent(event: TGEvent)
+    +restoreConnections()
+    +show()
+    +showInfoMessage(title: String, message: String)
+    +storeConnections()
+    +updateAutoConnectPorts(autoConnectPorts: boolean)
+  }
+  class java_org_herac_tuxguitar_jack_console_JackConsolePlugin["JackConsolePlugin"] {
+    -jackConsoleDialog : JackConsoleDialog
+    #doAction(context: TGContext)
+    -findConnectionManager(context: TGContext) JackConnectionManager
+    -findConnectionPlugin(context: TGContext) JackConnectionPlugin
+    #getItemName() String
+    +getModuleId() String
+  }
+  java_org_herac_tuxguitar_jack_console_JackConsolePlugin --> java_org_herac_tuxguitar_jack_console_JackConsoleDialog : jackConsoleDialog

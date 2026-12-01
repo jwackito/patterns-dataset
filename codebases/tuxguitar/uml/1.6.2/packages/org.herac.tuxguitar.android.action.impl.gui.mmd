@@ -1,0 +1,66 @@
+classDiagram
+  class java_org_herac_tuxguitar_android_action_impl_gui_TGBackAction["TGBackAction"] {
+    +ATTRIBUTE_ACTIVITY : String
+    +NAME : String
+    +TGBackAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_gui_TGExitAction["TGExitAction"] {
+    +ATTRIBUTE_ACTIVITY : String
+    +NAME : String
+    +TGExitAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_gui_TGFinishAction["TGFinishAction"] {
+    +ATTRIBUTE_ACTIVITY : String
+    +NAME : String
+    +TGFinishAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_gui_TGOpenCabMenuAction["TGOpenCabMenuAction"] {
+    +ATTRIBUTE_MENU_ACTIVITY : String
+    +ATTRIBUTE_MENU_CONTROLLER : String
+    +ATTRIBUTE_MENU_SELECTABLE_VIEW : String
+    +NAME : String
+    +TGOpenCabMenuAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_gui_TGOpenDialogAction["TGOpenDialogAction"] {
+    +ATTRIBUTE_DIALOG_ACTIVITY : String
+    +ATTRIBUTE_DIALOG_CONTROLLER : String
+    +NAME : String
+    +TGOpenDialogAction(context: TGContext)
+    #createDialogContext(context: TGActionContext) TGDialogContext
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_gui_TGOpenFragmentAction["TGOpenFragmentAction"] {
+    +ATTRIBUTE_ACTIVITY : String
+    +ATTRIBUTE_CONTROLLER : String
+    +ATTRIBUTE_TAG_ID : String
+    +NAME : String
+    +TGOpenFragmentAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_gui_TGOpenMenuAction["TGOpenMenuAction"] {
+    +ATTRIBUTE_MENU_ACTIVITY : String
+    +ATTRIBUTE_MENU_CONTROLLER : String
+    +NAME : String
+    +TGOpenMenuAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_gui_TGRequestPermissionsAction["TGRequestPermissionsAction"] {
+    +ATTRIBUTE_ACTIVITY : String
+    +ATTRIBUTE_PERMISSIONS : String
+    +ATTRIBUTE_REQUEST_CODE : String
+    +NAME : String
+    +TGRequestPermissionsAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
+  class java_org_herac_tuxguitar_android_action_impl_gui_TGStartActivityForResultAction["TGStartActivityForResultAction"] {
+    +ATTRIBUTE_ACTIVITY : String
+    +ATTRIBUTE_INTENT : String
+    +ATTRIBUTE_REQUEST_CODE : String
+    +NAME : String
+    +TGStartActivityForResultAction(context: TGContext)
+    #processAction(context: TGActionContext)
+  }
